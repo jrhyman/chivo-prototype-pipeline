@@ -1,6 +1,6 @@
 // Part C: scripted journeys through the flow player, clicking what a tester clicks.
 const ex = require('./ex.js'), p = ex.P;
-const __main = require('fs').readFileSync((process.env.CHIVO_SRC || __dirname + '/src') + '/Main.dc.html', 'utf8');
+const __main = require('fs').readFileSync(require('./rt.js').SRC + '/Main.dc.html', 'utf8');
 const BUILD_LINE = /var BUILD_LINE = '([^']*)'/.exec(__main)[1], BUILD_N = +/build (\d+)/.exec(BUILD_LINE)[1], BUILD_TAG = BUILD_LINE.split(' · ')[0];
 
 const res = []; let cur;

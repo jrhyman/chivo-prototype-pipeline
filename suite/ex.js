@@ -1,5 +1,5 @@
 // explorer: run steps; on 'C' print only screen + clickables + inputs briefly
-const { makeWorld } = require('./rt.js'); const TOUR = require('fs').readFileSync((process.env.CHIVO_SRC || __dirname + '/src') + '/Main.dc.html', 'utf8').match(/TOUR_KEY = '([^']*)'/)[1];
+const { makeWorld, SRC } = require('./rt.js'); const TOUR = require('fs').readFileSync(SRC + '/Main.dc.html', 'utf8').match(/TOUR_KEY = '([^']*)'/)[1];
 exports.start = function (o) { o = o || {}; const W = makeWorld(o.world || (process.env.NODEF ? { defaults: false } : undefined)); if (!o.tour) W.store[TOUR] = '1'; W.mount('Main', o.props || {}); return W; };
 exports.go = function (W, steps) {
   for (const s of steps) {

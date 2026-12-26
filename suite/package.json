@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "The test rig's one dependency. setup_links.sh installs it with npm ci, at the version in package-lock.json.",
+  "dependencies": {
+    "htmlparser2": "12.0.0"
+  }
+}

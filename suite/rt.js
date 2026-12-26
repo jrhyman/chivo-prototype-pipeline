@@ -2,7 +2,15 @@
 // click and type, and run timers. NOT the real viewer: no layout, no CSS, no real DOM.
 const fs = require('fs'), path = require('path');
 const { parseDocument } = require('htmlparser2');
-const SRC = process.env.CHIVO_SRC || path.join(__dirname, 'src');
+// The boards under test. Default: what build.py just wrote (../prototype/out). CHIVO_SRC=<folder> tests another folder.
+// This is the only place the default is set; ex.js, the suites and copy_registry.js take SRC from here.
+const SRC = process.env.CHIVO_SRC || path.join(__dirname, '..', 'prototype', 'out');
+// A test suite (s_*.js) says which build it is testing. On stderr, so the suites' stdout is unchanged.
+if (require.main && /[\\/]s_\w+\.js$/.test(require.main.filename)) {
+  let line = 'unknown build';
+  try { line = (/var BUILD_LINE = '([^']*)'/.exec(fs.readFileSync(path.join(SRC, 'Main.dc.html'), 'utf8')) || [])[1] || line; } catch (e) {}
+  process.stderr.write('rig: testing ' + line + ' (' + path.resolve(SRC) + ')\n');
+}
 
 function makeWorld(opts) {
   opts = opts || {};

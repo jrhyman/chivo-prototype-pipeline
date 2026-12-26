@@ -1,5 +1,5 @@
 import re,json,glob,os
-SRC='/home/claude/suite/src/'
+SRC='/home/claude/b793/out/'
 s=json.load(open('str.json'))
 clicks={o['t'] for o in json.load(open('clicks.json')) if o['kinds']==['button']}
 out={}

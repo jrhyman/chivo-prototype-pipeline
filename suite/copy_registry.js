@@ -9,8 +9,7 @@
 //      the JUMP menu or the test pills (see MAIN_L_SKIP); key "Main.L:<en>"
 // Not copy: DEV notes, the testing guide, the change log, JUMP labels, pill labels and tooltips, aria-labels.
 const fs = require('fs'), path = require('path');
-const { makeWorld } = require('./rt.js');
-const SRC = process.env.CHIVO_SRC || path.join(__dirname, 'src');
+const { makeWorld, SRC } = require('./rt.js');
 const W = makeWorld();
 const boards = fs.readdirSync(SRC).filter(f => f.endsWith('.dc.html')).map(f => f.slice(0, -8)).sort();
 const reg = {};

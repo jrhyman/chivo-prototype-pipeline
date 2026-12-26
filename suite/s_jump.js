@@ -1,6 +1,6 @@
 // Part B: every JUMP row in both languages, with its DEV notes, plus an English-left-in-Spanish scan.
 const ex = require('./ex.js'); const fs = require('fs');
-const code = fs.readFileSync((process.env.CHIVO_SRC || __dirname + '/src') + '/Main.dc.html', 'utf8');
+const code = fs.readFileSync(require('./rt.js').SRC + '/Main.dc.html', 'utf8');
 const JUMPS = new Function(code.slice(code.indexOf('var JUMPS = {'), code.indexOf('var JUMPS_ES')) + '; return JUMPS;')();
 const out = { checks: 0, fails: [] }; const ok = (c, msg) => { out.checks++; if (!c) out.fails.push(msg); return c; };
 const BAD = /\bundefined\b|\bNaN\b|\[object Object\]|\{\{|\}\}/;
