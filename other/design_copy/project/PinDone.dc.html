@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo – Reset your PIN: done</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit}
+button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
+/* Test-control tooltips: CSS, from data-tip / data-tip-es; data-tip-at sets where they open. */
+@keyframes chivoTip{from{opacity:0}to{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{position:absolute;top:calc(100% + 6px);right:0;bottom:auto;left:auto;z-index:1;box-sizing:border-box;width:max-content;max-width:230px;padding:7px 10px;border-radius:8px;border:1px solid #F9AE00;background:#080628;color:#FFFFFF;font:400 11px/1.4 'Lato',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;visibility:visible;transition:visibility 0s 99999s;animation:chivoTip .08s ease .1s both}
+[data-tip-at~="left"]::after{left:0;right:auto}
+[data-tip-at~="center"]::after{left:50%;right:auto;transform:translateX(-50%)}
+[data-tip-at~="above"]::after{top:auto;bottom:calc(100% + 6px)}
+[data-tip-at~="side"]::after{top:0;margin-top:clamp(0px,calc((100% - 236px) * 9999),34px);right:min(calc(max(100%,var(--tip-col,0px)) + 6px),max(0px,calc((236px - 100%) * 9999)));max-width:max(min(240px,calc(366px - max(100%,var(--tip-col,0px)))),min(240px,calc((100% - 236px) * 9999)))}
+[data-tip-at~="r118"]::after{margin-top:0;right:calc(100% + 6px);max-width:min(240px,max(110px,calc(260px - 100%)))}
+[data-tip-at~="drop"]::after{margin-top:34px}
+[data-tip]:active::after{visibility:hidden;transition:visibility 0s}
+[data-tip]:focus-visible{z-index:90 !important}
+[data-tip]:focus-visible::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:focus-visible::after{content:attr(data-tip-es)}
+@media (hover:hover){
+[data-tip]:hover{z-index:90 !important}
+[data-tip]:hover::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:hover::after{content:attr(data-tip-es)}
+}
+</style>
+</helmet>
+<!-- PIN reset, last screen. Continue returns to Welcome to log in with the new PIN. -->
+<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Lato', system-ui, sans-serif; background: #F4F1EA; color: {{navy}}">
+
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 84px; background: {{navy}}">
+<div style="position: relative; display: flex; align-items: center; justify-content: center; padding: 20px 16px 0; height: 44px">
+<h1 style="margin: 0; text-align: center; color: #FFFFFF; font-size: 20px; font-weight: 700">{{t.bar}}</h1>
+</div>
+</div>
+
+<div style="position: absolute; top: 84px; left: 0; right: 0; bottom: 0; background: #F4F1EA; display: flex; flex-direction: column; align-items: center; padding: 64px 32px 24px; box-sizing: border-box; text-align: center">
+<div aria-hidden="true" style="width: 96px; height: 96px; border-radius: 999px; background: #E3F1E4; display: flex; align-items: center; justify-content: center">
+<div style="width: 68px; height: 68px; border-radius: 999px; background: #2E7D32; display: flex; align-items: center; justify-content: center">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+</div>
+</div>
+<h2 style="margin: 28px 0 0; font-size: 26px; line-height: 1.2; font-weight: 900">{{t.h2}}</h2>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: #5F5C6B">{{body}}</p>
+<div style="flex: 1"></div>
+<button type="button" onClick="{{next}}" style="width: 100%; height: 56px; border-radius: 999px; border: 0; background: {{navy}}; color: #FFFFFF; font-size: 18px; font-weight: 700; cursor: pointer">{{t.cta}}</button>
+</div>
+
+<!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->
+<sc-if value="{{langPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleLang}}" aria-label="Prototype only: switch language" data-tip="Switches this screen between English and Spanish." data-tip-es="Cambia esta pantalla entre inglés y español." data-tip-at="above left" style="position: absolute; left: 12px; bottom: 12px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{langLabel}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#0A0658","#101A3C"],"default":"#0A0658","section":"Theme"},"purpose":{"editor":"enum","options":["reset","rekyc"],"default":"reset","section":"Flow"},"next":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+// Copy, both languages (Spanish is a draft).
+var STR = {
+  en: { bar: 'Reset Your PIN', h2: 'Your PIN has been reset', body: 'We have sent a text message confirming this change.', bodyRekyc: 'We have sent a text message confirming this change. Next, let’s finish verifying your account.', cta: 'Continue' },
+  es: { bar: 'Restablece tu PIN', h2: 'Tu PIN se restableció', body: 'Te enviamos un mensaje de texto confirmando este cambio.', bodyRekyc: 'Te enviamos un mensaje de texto confirmando este cambio. Ahora terminemos de verificar tu cuenta.', cta: 'Continuar' }
+};
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; this.lastReport = ''; }
+  componentDidMount() { this.report(); }
+  componentDidUpdate() { this.report(); }
+  report() {
+    if (typeof this.props.report !== 'function') return;
+    var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
+    var L = function (a, b) { return es ? b : a; };
+    var pur = this.props.purpose ?? 'reset';
+    var rows = [
+      { k: L('Screen', 'Pantalla'), v: L('PIN reset · done', 'Restablecer PIN · listo') + ' · PinDone.dc.html (' + L('purpose ', 'propósito ') + pur + ')' },
+      { k: L('Rule', 'Regla'), v: L('Terminal screen of the reset: no Back', 'Pantalla final del restablecimiento: sin Atrás') },
+      { k: L('Should', 'Requisito'), v: L('A reset on a verified account leaves it verified. One started on the first 4.0 log in leaves the account unverified until the remaining steps are finished, with the identity check recorded as passed. Log the reset (time, device, document type). End sessions on other devices and forget those devices', 'Un restablecimiento en una cuenta verificada la deja verificada. Uno iniciado en el primer inicio en 4.0 deja la cuenta sin verificar hasta terminar los pasos restantes, con la verificación de identidad registrada como aprobada. Registrar el restablecimiento (hora, dispositivo, tipo de documento). Cerrar las sesiones en otros dispositivos y olvidar esos dispositivos') },
+      { k: L('Next', 'Siguiente'), v: pur === 'rekyc' ? L('Continue → Contact and address · Contact.dc.html; the document step is not shown again', 'Continuar → Contacto y dirección · Contact.dc.html; el paso del documento no se muestra de nuevo') : L('Continue → Welcome · Main.dc.html, to log in with the new PIN', 'Continuar → Bienvenida · Main.dc.html, para iniciar sesión con el PIN nuevo') },
+      { k: L('Payload', 'Datos enviados'), v: L('none', 'ninguno') }
+    ];
+    var key = JSON.stringify(rows);
+    if (key === this.lastReport) return;
+    this.lastReport = key;
+    this.props.report(rows);
+  }
+  renderVals() {
+    var self = this;
+    var lang = (this.state && this.state.langOverride) || this.props.lang || 'en'; var T = STR[lang];
+    return {
+      navy: this.props.navy ?? '#0A0658',
+      t: T,
+      body: (this.props.purpose ?? 'reset') === 'rekyc' ? T.bodyRekyc : T.body, lang: lang, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
+      toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
+      next: function () { if (typeof self.props.next === 'function') self.props.next(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

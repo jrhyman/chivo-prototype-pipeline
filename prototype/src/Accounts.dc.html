@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo – Choose an account</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit}
+button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
+/* Test-control tooltips: CSS, from data-tip / data-tip-es; data-tip-at sets where they open. */
+@keyframes chivoTip{from{opacity:0}to{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{position:absolute;top:calc(100% + 6px);right:0;bottom:auto;left:auto;z-index:1;box-sizing:border-box;width:max-content;max-width:230px;padding:7px 10px;border-radius:8px;border:1px solid #F9AE00;background:#080628;color:#FFFFFF;font:400 11px/1.4 'Lato',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;visibility:visible;transition:visibility 0s 99999s;animation:chivoTip .08s ease .1s both}
+[data-tip-at~="left"]::after{left:0;right:auto}
+[data-tip-at~="center"]::after{left:50%;right:auto;transform:translateX(-50%)}
+[data-tip-at~="above"]::after{top:auto;bottom:calc(100% + 6px)}
+[data-tip-at~="side"]::after{top:0;margin-top:clamp(0px,calc((100% - 236px) * 9999),34px);right:min(calc(max(100%,var(--tip-col,0px)) + 6px),max(0px,calc((236px - 100%) * 9999)));max-width:max(min(240px,calc(366px - max(100%,var(--tip-col,0px)))),min(240px,calc((100% - 236px) * 9999)))}
+[data-tip-at~="r118"]::after{margin-top:0;right:calc(100% + 6px);max-width:min(240px,max(110px,calc(260px - 100%)))}
+[data-tip-at~="drop"]::after{margin-top:34px}
+[data-tip]:active::after{visibility:hidden;transition:visibility 0s}
+[data-tip]:focus-visible{z-index:90 !important}
+[data-tip]:focus-visible::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:focus-visible::after{content:attr(data-tip-es)}
+@media (hover:hover){
+[data-tip]:hover{z-index:90 !important}
+[data-tip]:hover::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:hover::after{content:attr(data-tip-es)}
+}
+</style>
+</helmet>
+<!-- Accounts: one person can hold several accounts on a phone number (one Personal, one Business per NIT), each with its own PIN, so the account is chosen before the PIN. Modes: login (after the SMS code on a new device), verify (first 4.0 log in, two or more old accounts, none verified), mixed (some verified in 4.0, so each row carries its status). Rows show the account type and, for Business, the company name. No switching inside the app; a new account is opened from Register. -->
+<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Lato', system-ui, sans-serif; background: #F4F1EA; color: {{navy}}">
+
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 84px; background: {{navy}}">
+<div style="position: relative; display: flex; align-items: center; gap: 12px; padding: 20px 16px 0; height: 44px">
+<sc-if value="{{showBack}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="width: 44px; height: 44px; flex: none; border-radius: 999px; border: 2px solid #FFFFFF; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
+</button>
+</sc-if>
+<h1 style="flex: 1; margin: 0; padding-right: {{titlePad}}; text-align: center; color: #FFFFFF; font-size: 20px; font-weight: 700">{{barTitle}}</h1>
+</div>
+</div>
+
+<!-- Prototype only (mode login, when the flow player passes no ids): how many accounts this person has. In modes verify and mixed the accounts come from the flow player (LEGACY and VERIFIED on the Log in phone number screen). -->
+<sc-if value="{{showCountPill}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{toggleCount}}" aria-label="Demo: how many accounts this person has" data-tip="Simulates how many accounts the user has on this phone number.&#10;1: a Personal account only.&#10;2 or 3: a Personal account plus 1 or 2 Business accounts." data-tip-es="Simula cuántas cuentas tiene el usuario en este número de celular.&#10;1: solo una cuenta Personal.&#10;2 o 3: una cuenta Personal más 1 o 2 cuentas de Negocio." data-tip-at="side" style="position: absolute; right: 12px; top: 92px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{countLabel}}</button>
+</sc-if>
+
+<div style="position: absolute; top: 84px; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 44px 24px 24px; display: flex; flex-direction: column; overflow-y: auto">
+<h2 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 900">{{h2}}</h2>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: #5F5C6B">{{intro}}</p>
+<sc-if value="{{showNote}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: #5F5C6B">{{note}}</p>
+</sc-if>
+
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px">
+<!-- Slot 1: the first account (the Personal one, when the number has it). -->
+<button type="button" onClick="{{pick1}}" style="display: flex; align-items: center; gap: 12px; min-height: 72px; box-sizing: border-box; padding: 12px 16px; border-radius: 16px; background: #FFFFFF; border: {{border1}}; text-align: left; cursor: pointer; color: {{navy}}">
+<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 999px; background: #E2DDD1; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900">{{badge1}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5F5C6B">{{type1}}</span><span style="font-size: 16px; line-height: 20px; font-weight: 700; overflow-wrap: anywhere">{{name1}}</span><span style="display: {{stDisp}}; font-size: 13px; line-height: 18px; font-weight: 700; color: {{stColor1}}">{{st1}}</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+<!-- Slots 2 and 3: the other accounts (Business, one per NIT). Mode mixed adds the status line to every row. -->
+<sc-if value="{{show2}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{pick2}}" style="display: flex; align-items: center; gap: 12px; min-height: 72px; box-sizing: border-box; padding: 12px 16px; border-radius: 16px; background: #FFFFFF; border: {{border2}}; text-align: left; cursor: pointer; color: {{navy}}">
+<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 999px; background: #E2DDD1; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900">{{badge2}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5F5C6B">{{type2}}</span><span style="font-size: 16px; line-height: 20px; font-weight: 700; overflow-wrap: anywhere">{{name2}}</span><span style="display: {{stDisp}}; font-size: 13px; line-height: 18px; font-weight: 700; color: {{stColor2}}">{{st2}}</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+</sc-if>
+<sc-if value="{{show3}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{pick3}}" style="display: flex; align-items: center; gap: 12px; min-height: 72px; box-sizing: border-box; padding: 12px 16px; border-radius: 16px; background: #FFFFFF; border: {{border3}}; text-align: left; cursor: pointer; color: {{navy}}">
+<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 999px; background: #E2DDD1; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900">{{badge3}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5F5C6B">{{type3}}</span><span style="font-size: 16px; line-height: 20px; font-weight: 700; overflow-wrap: anywhere">{{name3}}</span><span style="display: {{stDisp}}; font-size: 13px; line-height: 18px; font-weight: 700; color: {{stColor3}}">{{st3}}</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+</sc-if>
+</div>
+
+<div style="flex: 1; min-height: 24px"></div>
+</div>
+
+<!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->
+<sc-if value="{{langPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleLang}}" aria-label="Prototype only: switch language" data-tip="Switches this screen between English and Spanish." data-tip-es="Cambia esta pantalla entre inglés y español." data-tip-at="above left" style="position: absolute; left: 12px; bottom: 12px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{langLabel}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#0A0658","#101A3C"],"default":"#0A0658","section":"Theme"},"mode":{"editor":"enum","options":["login","verify","mixed"],"default":"login","section":"Flow"},"count":{"editor":"enum","options":["1","2","3"],"default":"3","section":"Flow"},"ids":{"editor":"text","default":"","section":"Flow"},"verified":{"editor":"text","default":"","section":"Flow"},"pick":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+// Sample data: one Personal and two Business accounts of one person.
+var ACCOUNTS = [
+  { id: 'p1', tipo: 'persona', name: 'María Hernández', nit: '', usd: '$10.35' },
+  { id: 'b1', tipo: 'negocio', name: 'Pupusería La Ceiba, S.A. de C.V.', nit: '0614-010120-101-0', usd: '$1,284.50' },
+  { id: 'b2', tipo: 'negocio', name: 'Distribuidora Hernández, S.A. de C.V.', nit: '0614-150322-102-4', usd: '$312.00' }
+];
+function initials(name) { return (name || '').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join(''); }
+
+// Copy, both languages (Spanish is a draft).
+var STR = {
+  en: { barLogin: 'Log In', back: 'Back',
+    h2Login: 'Choose an account', introLogin: 'This phone number has more than one account. Each has its own PIN.',
+    personal: 'Personal', business: 'Business', pAccount: 'Personal account', vBusiness: 'Business account',
+    h2Verify: 'Which account do you want to verify?', introVerify: 'This phone number has a Personal account and a Business account.', introVerify2: 'This phone number has a Personal account and 2 Business accounts.', introVerifyB2: 'This phone number has 2 Business accounts.',
+    verifyPick: 'Please select the account you want to verify now. If you want, you can verify your other account after this one.', verifyPick2: 'Please select the account you want to verify now. If you want, you can verify your other accounts after this one.',
+    mixedNote: 'An account must be verified before you can use it.', stVerified: 'Verified', stNot: 'Not verified yet' },
+  es: { barLogin: 'Iniciar sesión', back: 'Atrás',
+    h2Login: 'Elige una cuenta', introLogin: 'Este número de celular tiene más de una cuenta. Cada una tiene su propio PIN.',
+    personal: 'Personal', business: 'Negocio', pAccount: 'Cuenta Personal', vBusiness: 'Cuenta de Negocio',
+    h2Verify: '¿Qué cuenta quieres verificar?', introVerify: 'Este número de celular tiene una cuenta Personal y una cuenta de Negocio.', introVerify2: 'Este número de celular tiene una cuenta Personal y 2 cuentas de Negocio.', introVerifyB2: 'Este número de celular tiene 2 cuentas de Negocio.',
+    verifyPick: 'Selecciona la cuenta que quieres verificar ahora. Si quieres, puedes verificar tu otra cuenta después de esta.', verifyPick2: 'Selecciona la cuenta que quieres verificar ahora. Si quieres, puedes verificar tus otras cuentas después de esta.',
+    mixedNote: 'Una cuenta debe verificarse antes de poder usarla.', stVerified: 'Verificada', stNot: 'Aún sin verificar' }
+};
+function csv(v) { return String(v || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean); }
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; this.lastReport = ''; }
+  mode() { var m = this.props.mode || 'login'; return (m === 'verify' || m === 'mixed') ? m : 'login'; }
+  // Accounts listed: the ids the flow player passes; else the first n samples (ACCOUNTS pill, or the count prop). Modes verify and mixed need two or more: on their own they show a Personal and a Business account.
+  hasIds() { return csv(this.props.ids).length > 0; }
+  list() {
+    var ids = csv(this.props.ids);
+    var out = ACCOUNTS.filter(function (a) { return ids.indexOf(a.id) >= 0; });
+    if (out.length) return out;
+    var m = this.mode();
+    if (m === 'verify' || m === 'mixed') return ACCOUNTS.slice(0, 2);
+    var n = (this.state && this.state.countOverride) || parseInt(this.props.count, 10) || 3;
+    return ACCOUNTS.slice(0, Math.max(1, Math.min(3, n)));
+  }
+  // Mode mixed: the ids already verified in 4.0. On its own the board marks the first account.
+  verifiedIds() { if (this.mode() !== 'mixed') return []; var v = csv(this.props.verified); return v.length ? v : [this.list()[0].id]; }
+  rows(T) {
+    var m = this.mode(), ver = this.verifiedIds(), list = this.list();
+    var nBiz = list.filter(function (a) { return a.tipo === 'negocio'; }).length;
+    return list.map(function (a) {
+      var biz = a.tipo === 'negocio';
+      var plain = biz && m === 'verify' && nBiz === 1;   // first 4.0 log in with one Business account: the row reads “Business account”, no company name
+      return { a: a, type: (biz && !plain) ? T.business : '', name: biz ? (plain ? T.vBusiness : a.name) : T.pAccount, badge: biz ? (plain ? T.business.charAt(0) : initials(a.name)) : T.personal.charAt(0), verified: ver.indexOf(a.id) >= 0 };
+    });
+  }
+  componentDidMount() { this.report(); }
+  componentDidUpdate() { this.report(); }
+  report() {
+    if (typeof this.props.report !== 'function') return;
+    var m = this.mode(), n = this.list().length, ver = this.verifiedIds().length;
+    var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
+    var L = function (a, b) { return es ? b : a; };
+    var name = { login: L('Choose an account', 'Elige una cuenta'), verify: L('Which account do you want to verify?', '¿Qué cuenta quieres verificar?'), mixed: L('Choose an account (some not yet verified)', 'Elige una cuenta (algunas sin verificar)') }[m];
+    var rule = { login: L('Shown after the SMS code on a new device, when the number has 2+ accounts and all are verified in 4.0. With one account this screen is skipped', 'Se muestra después del código SMS en un dispositivo nuevo, cuando el número tiene 2 o más cuentas y todas están verificadas en 4.0. Con una sola cuenta esta pantalla se omite'),
+      verify: L('Shown after the SMS code, when the number has 2+ accounts from the old app and none is verified in 4.0. The person picks one, then enters that account’s existing PIN. The others are verified later, one per log in. A Business row shows the company name only when the number has 2+ Business accounts', 'Se muestra después del código SMS, cuando el número tiene 2 o más cuentas de la app anterior y ninguna está verificada en 4.0. La persona elige una y luego ingresa el PIN existente de esa cuenta. Las otras se verifican después, una por inicio de sesión. Una fila de Negocio muestra el nombre de la empresa solo cuando el número tiene 2 o más cuentas de Negocio'),
+      mixed: L('Shown after the SMS code, when some accounts connected to the phone number are verified in 4.0 and some are not\nA verified row → that account’s PIN → Home\nA row not yet verified → its existing PIN → the verification', 'Se muestra después del código SMS, cuando algunas cuentas vinculadas al número de celular están verificadas en 4.0 y otras no\nUna fila verificada → el PIN de esa cuenta → Inicio\nUna fila sin verificar → su PIN existente → la verificación') }[m];
+    var demo = (m === 'verify' || m === 'mixed') ? (this.hasIds() ? L('LEGACY pill on the Log in phone number screen sets the accounts', 'La píldora ANTERIORES de la pantalla del número de celular define las cuentas') + (m === 'mixed' ? L('; VERIFIED sets how many are verified', '; VERIFICADAS define cuántas están verificadas') : '') : L('On its own: a Personal and a Business account; the “ids” and “verified” tweaks change them', 'Sola: una cuenta Personal y una de Negocio; los ajustes “ids” y “verified” las cambian')) + L('. Accounts: ', '. Cuentas: ') + n + (m === 'mixed' ? L(', verified: ', ', verificadas: ') + ver : '')
+      : L('ACCOUNTS pill: 1 to 3 sample accounts (one Personal, two Business). Current: ', 'Píldora CUENTAS: de 1 a 3 cuentas de ejemplo (una Personal, dos de Negocio). Actual: ') + n;
+    var next = { login: L('Enter PIN · PinEnter.dc.html (the picked account’s PIN)', 'Ingresar PIN · PinEnter.dc.html (el PIN de la cuenta elegida)'), verify: L('Enter existing PIN · PinEnter.dc.html (purpose rekyc), which names the picked account', 'Ingresar el PIN existente · PinEnter.dc.html (purpose rekyc), que nombra la cuenta elegida'), mixed: L('Verified: Enter PIN · PinEnter.dc.html\nNot verified: Enter existing PIN · PinEnter.dc.html (purpose rekyc)\nBoth name the picked account', 'Verificada: Ingresar PIN · PinEnter.dc.html\nSin verificar: Ingresar el PIN existente · PinEnter.dc.html (purpose rekyc)\nAmbas nombran la cuenta elegida') }[m];
+    var rows = [
+      { k: L('Screen', 'Pantalla'), v: name + ' · Accounts.dc.html (' + L('mode ', 'modo ') + m + ')' },
+      { k: L('Rule', 'Regla'), v: rule },
+      { k: L('Shows', 'Muestra'), v: L('Before any PIN is entered, each row shows the account type and, for Business, the company name', 'Antes de ingresar cualquier PIN, cada fila muestra el tipo de cuenta y, para Negocio, el nombre de la empresa') + (m === 'mixed' ? L(', plus each account’s status', ', más el estado de cada cuenta') : '') + L('. No personal name, NIT or balance', '. Sin nombre personal, NIT ni saldo') },
+      { k: L('Should', 'Requisito'), v: L('Return the list only after the SMS code is verified. No switching inside the app: log out, then log in. A new account is opened from Register', 'Devolver la lista solo después de verificar el código SMS. Sin cambio de cuenta dentro de la app: cerrar sesión e iniciar sesión. Una cuenta nueva se abre desde Registrarse') },
+      { k: 'Demo', v: demo },
+      { k: L('Back', 'Atrás'), v: L('Phone number and SMS code', 'Número de celular y código SMS') },
+      { k: L('Next', 'Siguiente'), v: next },
+      { k: L('Payload', 'Datos enviados'), v: '{ "account_id": "…", "tipo_cuenta": "persona" | "negocio" }' }
+    ];
+    var key = JSON.stringify(rows);
+    if (key === this.lastReport) return;
+    this.lastReport = key;
+    this.props.report(rows);
+  }
+  renderVals() {
+    var self = this;
+    var navy = this.props.navy ?? '#0A0658';
+    var lang = (this.state && this.state.langOverride) || this.props.lang || 'en'; var T = STR[lang];
+    var m = this.mode(), rows = this.rows(T), n = rows.length;
+    var nBiz = rows.filter(function (r) { return r.a.tipo === 'negocio'; }).length;
+    var off = '1px solid #ECE8DF';
+    // The app sends the account id. Name, NIT and balance ride along so the flow player can show the picked account on later screens.
+    var pick = function (i) { return function () { var r = rows[i]; if (!r || typeof self.props.pick !== 'function') return; var a = r.a; var p = { account_id: a.id, tipo_cuenta: a.tipo, name: a.name, nit: a.nit, usd: a.usd }; if (m === 'mixed') p.verified = r.verified; self.props.pick(p); }; };
+    var cell = function (i, k, d) { return rows[i] ? rows[i][k] : d; };
+    var st = function (i) { return rows[i] ? (rows[i].verified ? T.stVerified : T.stNot) : ''; };
+    var stColor = function (i) { return (rows[i] && rows[i].verified) ? '#1B6B45' : '#8A5A00'; };
+    return {
+      navy: navy,
+      t: T, lang: lang, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
+      toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
+      barTitle: T.barLogin,
+      showBack: true,
+      titlePad: '56px',
+      back: function () { if (typeof self.props.back === 'function') self.props.back(); },
+      h2: m === 'verify' ? T.h2Verify : T.h2Login,
+      // First 4.0 log in: the sentence says what the number holds. A number can hold Business accounts and no Personal account.
+      intro: m === 'verify' ? (nBiz === n ? T.introVerifyB2 : (n >= 3 ? T.introVerify2 : T.introVerify)) : T.introLogin,
+      showNote: m === 'verify' || m === 'mixed',
+      note: m === 'mixed' ? T.mixedNote : (n >= 3 ? T.verifyPick2 : T.verifyPick),
+      showCountPill: m === 'login' && !this.hasIds(),
+      countLabel: (lang === 'es' ? 'CUENTAS: ' : 'ACCOUNTS: ') + n,
+      toggleCount: function () { self.setState({ countOverride: n >= 3 ? 1 : n + 1 }); },
+      show2: n >= 2, show3: n >= 3,
+      type1: cell(0, 'type', ''), type2: cell(1, 'type', ''), type3: cell(2, 'type', ''),
+      name1: cell(0, 'name', ''), name2: cell(1, 'name', ''), name3: cell(2, 'name', ''),
+      badge1: cell(0, 'badge', ''), badge2: cell(1, 'badge', ''), badge3: cell(2, 'badge', ''),
+      // Mode mixed: each row says whether that account is verified in 4.0.
+      stDisp: m === 'mixed' ? 'block' : 'none', st1: st(0), st2: st(1), st3: st(2), stColor1: stColor(0), stColor2: stColor(1), stColor3: stColor(2),
+      border1: off, border2: off, border3: off,
+      pick1: pick(0), pick2: pick(1), pick3: pick(2)
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo KYC – Politically exposed person</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}@font-face{font-family:'Articulat CF';font-weight:400;font-style:normal;font-display:swap;src:url(/_blob/eadd4342fbcc5a0f52847ac8069b27a9) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:500;font-style:normal;font-display:swap;src:url(/_blob/328bbdf7e3073f672966f9cd6d0c9be0) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:600;font-style:normal;font-display:swap;src:url(/_blob/f5f6552d327d9b6a3561fd185958db83) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:700;font-style:normal;font-display:swap;src:url(/_blob/b35c0b504106c56e922ca006f87dd9be) format('woff2')}[data-btn="primary"]:disabled{opacity:1 !important;background:#FCE2B4 !important;color:#717689 !important;box-shadow:none !important;text-shadow:none !important;cursor:default}input::placeholder,textarea::placeholder{color:#5C6279;opacity:1}input:focus::placeholder,textarea:focus::placeholder{color:transparent}select option{color:#121A3A}*{text-wrap:pretty}h1,h2,h3{text-wrap:balance}input[type=checkbox]:not([style*='3B6CF6']){appearance:none !important;-webkit-appearance:none !important;width:24px !important;height:24px !important;border-radius:7px !important;border:0 !important;background:rgba(255,255,255,0.92) !important;box-shadow:inset 0 1px 1px rgba(16,40,95,0.28), 0 1px 1px rgba(255,255,255,0.8) !important;cursor:pointer}input[type=checkbox]:not([style*='3B6CF6']):checked{background:#243374 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17' fill='none'><path d='M2.38 8.585L6.46 12.665L14.62 3.485' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>") center/15px 15px no-repeat !important;box-shadow:inset 0 1px 1px #121A3A, 0 1px 0.5px #FFFFFF !important}[data-check-card]{background:linear-gradient(180deg,#F2F3F7 0%,#DCDFEA 100%);box-shadow:0 1px 1px rgba(16,39,95,0.25)}button[role=radio]{border-radius:12px !important;border:0 !important;background:linear-gradient(180deg,#F2F3F7 0%,#DCDFEA 100%) !important;box-shadow:0 1px 1px rgba(16,39,95,0.25) !important}button[role=radio] > span[aria-hidden]{width:29px !important;height:29px !important;border:0 !important;background:rgba(167,174,199,0.51) !important;box-shadow:inset 0 1px 0 rgba(17,42,102,0.6), 0 1px 1px #FFFFFF !important}button[role=radio][aria-checked="true"] > span[aria-hidden]{background:#243374 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17' fill='none'><path d='M2.38 8.585L6.46 12.665L14.62 3.485' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>") center/17px 17px no-repeat !important;box-shadow:inset 0 1px 1px #121A3A, 0 1px 0.5px #FFFFFF !important}
+@keyframes chivoFade{0%,92%{opacity:1}100%{opacity:0}}
+input,button{font-family:inherit}
+input:focus{outline:2px solid #F7AD29;outline-offset:1px}
+button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
+/* Test-control tooltips: CSS, from data-tip / data-tip-es; data-tip-at sets where they open. */
+@keyframes chivoTip{from{opacity:0}to{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{position:absolute;top:calc(100% + 6px);right:0;bottom:auto;left:auto;z-index:1;box-sizing:border-box;width:max-content;max-width:230px;padding:7px 10px;border-radius:8px;border:1px solid #F7AD29;background:#080628;color:#FFFFFF;font:400 11px/1.4 'Articulat CF',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;visibility:visible;transition:visibility 0s 99999s;animation:chivoTip .08s ease .1s both}
+[data-tip-at~="left"]::after{left:0;right:auto}
+[data-tip-at~="center"]::after{left:50%;right:auto;transform:translateX(-50%)}
+[data-tip-at~="above"]::after{top:auto;bottom:calc(100% + 6px)}
+[data-tip-at~="side"]::after{top:0;margin-top:clamp(0px,calc((100% - 236px) * 9999),34px);right:min(calc(max(100%,var(--tip-col,0px)) + 6px),max(0px,calc((236px - 100%) * 9999)));max-width:max(min(240px,calc(366px - max(100%,var(--tip-col,0px)))),min(240px,calc((100% - 236px) * 9999)))}
+[data-tip-at~="r118"]::after{margin-top:0;right:calc(100% + 6px);max-width:min(240px,max(110px,calc(260px - 100%)))}
+[data-tip-at~="drop"]::after{margin-top:34px}
+[data-tip]:active::after{visibility:hidden;transition:visibility 0s}
+[data-tip]:focus-visible{z-index:90 !important}
+[data-tip]:focus-visible::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:focus-visible::after{content:attr(data-tip-es)}
+@media (hover:hover){
+[data-tip]:hover{z-index:90 !important}
+[data-tip]:hover::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:hover::after{content:attr(data-tip-es)}
+}
+</style>
+</helmet>
+<!-- PEP declaration, after Source & Use of Funds on both paths. Two Yes/No questions; a Yes on either opens the PEP details. Every visible field is required. Save draft opens the progress-saved tray. -->
+<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Articulat CF', system-ui, sans-serif; background: #EAECF5; color: {{navy}}">
+
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 125px; background: {{navy}}">
+<div style="position: relative; display: flex; align-items: center; gap: 12px; padding: 51px 20px 0">
+<sc-if value="{{hasBack}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="width: 45px; height: 45px; flex: none; border-radius: 12px; border: 0; background: rgba(255,255,255,0.12); box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg aria-hidden="true" width="27" height="27" viewBox="0 0 27 27" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg>
+</button>
+</sc-if>
+<h1 style="flex: 1; margin: 0; padding-right: {{titlePad}}; text-align: center; color: #FFFFFF; font-size: 26px; line-height: 44px; font-weight: 400; letter-spacing: 0.005em; white-space: nowrap; pointer-events: none">{{t.bar}}</h1>
+</div>
+<!-- Prototype only: FILL: VALID, shown while a Yes needs details; fills the visible fields with passing values. -->
+<sc-if value="{{showFill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{fillValid}}" aria-label="Demo: fill the PEP details with passing values" data-tip="Fills the details with sample values: position and country, plus the name and relationship for a related person." data-tip-es="Llena los detalles con valores de muestra: cargo y país, más el nombre y la relación para una persona relacionada." data-tip-at="side" style="position: absolute; right: 12px; top: 133px; z-index: 22; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{fillLabel}}</button>
+</sc-if>
+<!-- Section progress: segment 4 of 4. -->
+<div aria-hidden="true" style="position: absolute; left: 22px; right: 22px; bottom: 10px; display: flex; gap: 14px"><span style="flex: 1; height: 5px; border-radius: 999px; background: #F7AD29"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: #F7AD29"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: #F7AD29"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: #F7AD29"></span></div>
+</div>
+
+<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; timeline-scope: --body">
+<div style="flex: 1; overflow-y: auto; scroll-timeline-name: --body; scroll-timeline-axis: block; padding: 28px 24px 12px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 8px">
+<h2 style="margin: 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left">{{t.h2}}</h2>
+<!-- Info icon right of the title: tap shows the PEP definition under it, tap again hides it. -->
+<button type="button" aria-label="{{t.infoAria}}" aria-expanded="{{infoExpanded}}" onClick="{{toggleInfo}}" style="flex: none; width: 44px; height: 44px; margin: -10px -10px -10px -8px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 999px; border: 2px solid {{navy}}; background: {{infoFill}}; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="7.6" r="1.9" fill="{{infoStroke}}"></circle><rect x="11.4" y="11" width="3.2" height="8.6" rx="1.2" fill="{{infoStroke}}"></rect></svg></span></button>
+</div>
+<sc-if value="{{infoOpen}}" hint-placeholder-val="{{ false }}">
+<div role="note" style="display: flex; gap: 12px; padding: 14px 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid rgba(18,26,58,0.10)">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9.5"></circle><path d="M12 11v6"></path><path d="M12 7.5v.01"></path></svg>
+<p style="margin: 0; font-size: 13px; line-height: 1.5">{{t.definition}}</p>
+</div>
+</sc-if>
+
+<!-- Q1 -->
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span id="q1Label" style="font-size: 16px; font-weight: 600; line-height: 1.35">{{t.q1}}</span>
+<div role="radiogroup" aria-labelledby="q1Label" style="display: flex; gap: 12px">
+<button type="button" role="radio" aria-checked="{{q1IsYes}}" onClick="{{q1Yes}}" style="flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; height: 56px; padding: 0 18px; border-radius: 16px; background: #FFFFFF; border: {{q1YesBorder}}; font-family: inherit; font-size: 16px; font-weight: 600; color: {{navy}}; cursor: pointer"><span>{{t.yes}}</span><span aria-hidden="true" style="width: 22px; height: 22px; flex: none; border-radius: 999px; border: 2px solid {{q1YesDot}}; background: {{q1YesFill}}"></span></button>
+<button type="button" role="radio" aria-checked="{{q1IsNo}}" onClick="{{q1No}}" style="flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; height: 56px; padding: 0 18px; border-radius: 16px; background: #FFFFFF; border: {{q1NoBorder}}; font-family: inherit; font-size: 16px; font-weight: 600; color: {{navy}}; cursor: pointer"><span>{{t.no}}</span><span aria-hidden="true" style="width: 22px; height: 22px; flex: none; border-radius: 999px; border: 2px solid {{q1NoDot}}; background: {{q1NoFill}}"></span></button>
+</div>
+</div>
+
+<!-- Q2: asked only when Q1 is No. -->
+<sc-if value="{{askQ2}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span id="q2Label" style="font-size: 16px; font-weight: 600; line-height: 1.35">{{t.q2}}</span>
+<div role="radiogroup" aria-labelledby="q2Label" style="display: flex; gap: 12px">
+<button type="button" role="radio" aria-checked="{{q2IsYes}}" onClick="{{q2Yes}}" style="flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; height: 56px; padding: 0 18px; border-radius: 16px; background: #FFFFFF; border: {{q2YesBorder}}; font-family: inherit; font-size: 16px; font-weight: 600; color: {{navy}}; cursor: pointer"><span>{{t.yes}}</span><span aria-hidden="true" style="width: 22px; height: 22px; flex: none; border-radius: 999px; border: 2px solid {{q2YesDot}}; background: {{q2YesFill}}"></span></button>
+<button type="button" role="radio" aria-checked="{{q2IsNo}}" onClick="{{q2No}}" style="flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; height: 56px; padding: 0 18px; border-radius: 16px; background: #FFFFFF; border: {{q2NoBorder}}; font-family: inherit; font-size: 16px; font-weight: 600; color: {{navy}}; cursor: pointer"><span>{{t.no}}</span><span aria-hidden="true" style="width: 22px; height: 22px; flex: none; border-radius: 999px; border: 2px solid {{q2NoDot}}; background: {{q2NoFill}}"></span></button>
+</div>
+</div>
+</sc-if>
+
+<!-- Details, when either answer is Yes: plain label + field, as on Source & Use of Funds. -->
+<sc-if value="{{anyYes}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 15px; line-height: 1.45">{{detailsIntro}}</p>
+<sc-if value="{{askName}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="pepName" style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.name}}</label>
+<input id="pepName" type="text" maxLength="80" autoComplete="off" placeholder="{{t.namePh}}" value="{{pepName}}" onChange="{{onName}}" style="width: 100%; height: 56px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(18,26,58,0.10); background: #EDEEF4; padding: 0 24px; font-size: 20px; color: #121A3A; box-shadow: inset 0 1px 1px rgba(16,40,95,0.22), 0 1px 1px #FFFFFF">
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="pepRole" style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{roleLabel}}</label>
+<input id="pepRole" type="text" maxLength="80" autoComplete="off" placeholder="{{t.rolePh}}" value="{{pepRole}}" onChange="{{onRole}}" style="width: 100%; height: 56px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(18,26,58,0.10); background: #EDEEF4; padding: 0 24px; font-size: 20px; color: #121A3A; box-shadow: inset 0 1px 1px rgba(16,40,95,0.22), 0 1px 1px #FFFFFF">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span id="countryLabel" style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.country}}</span>
+<!-- Country picker as on Contact and address: a field that opens a searchable sheet. Alphabetical, nothing pinned. -->
+<button type="button" aria-haspopup="dialog" aria-labelledby="countryLabel countryValue" onClick="{{openPicker}}" style="width: 100%; height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; border-radius: 14px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; padding: 0 16px; font-size: 16px; font-family: inherit; color: {{countryColor}}; cursor: pointer; text-align: left">
+<span id="countryValue" style="flex: 1">{{countryDisplay}}</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+</div>
+<sc-if value="{{askName}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="pepRel" style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.rel}}</label>
+<input id="pepRel" type="text" maxLength="60" autoComplete="off" placeholder="{{t.relPh}}" value="{{pepRel}}" onChange="{{onRel}}" style="width: 100%; height: 56px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(18,26,58,0.10); background: #EDEEF4; padding: 0 24px; font-size: 20px; color: #121A3A; box-shadow: inset 0 1px 1px rgba(16,40,95,0.22), 0 1px 1px #FFFFFF">
+</div>
+</sc-if>
+</sc-if>
+</div>
+<!-- Fade over content that scrolls under the buttons; shown only while the card can scroll further (scroll timeline). -->
+<div style="position: relative; padding: 12px 24px 24px; display: flex; flex-direction: column; gap: 12px">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: -56px; height: 56px; pointer-events: none; opacity: 0; animation: chivoFade linear both; animation-timeline: --body; background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 60%, #EAECF5 100%); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); -webkit-mask-image: linear-gradient(180deg, transparent, #000); mask-image: linear-gradient(180deg, transparent, #000)"></div>
+<button type="button" disabled="{{continueDisabled}}" onClick="{{next}}" data-btn="primary" style="height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5); opacity: {{continueOpacity}}">{{t.cont}}</button>
+<button type="button" onClick="{{saveDraft}}" style="height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.saveDraft}}</button>
+</div>
+</div>
+
+<!-- Country picker sheet, as on Contact and address without the pinned United States row. -->
+<sc-if value="{{pickerOpen}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(12, 11, 48, 0.5)"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="pickerTitle" style="position: absolute; left: 0; right: 0; bottom: 0; height: 720px; background: #EAECF5; border-radius: 24px 24px 0 0; display: flex; flex-direction: column; padding: 12px 20px 0; box-sizing: border-box">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
+<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px">
+<h2 id="pickerTitle" style="flex: 1; margin: 0; font-size: 22px; font-weight: 700">{{t.selectCountry}}</h2>
+<button type="button" aria-label="{{t.close}}" onClick="{{closePicker}}" style="width: 44px; height: 44px; border-radius: 999px; border: 0; background: #E9E4D8; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+</button>
+</div>
+<div style="position: relative; margin-bottom: 8px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5C6279" stroke-width="2.2" stroke-linecap="round" style="position: absolute; left: 16px; top: 16px; pointer-events: none"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input id="countrySearch" type="search" aria-label="{{t.searchCountry}}" placeholder="{{t.searchCountry}}" autoComplete="off" autoFocus="{{ true }}" value="{{query}}" onChange="{{onQuery}}" style="width: 100%; height: 52px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(18,26,58,0.10); background: #EDEEF4; box-shadow: inset 0 1px 1px rgba(16,40,95,0.22), 0 1px 1px #FFFFFF; padding: 0 48px 0 46px; font-size: 18px; color: {{navy}}; -webkit-appearance: none; appearance: none">
+<sc-if value="{{hasQuery}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.clearSearch}}" onClick="{{clearQuery}}" style="position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5C6279" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+</button>
+</sc-if>
+</div>
+<div role="listbox" aria-label="{{t.countries}}" style="flex: 1; overflow-y: auto; margin: 0 -24px; padding: 0 24px 24px">
+<sc-for list="{{results}}" as="r" hint-placeholder-count="12">
+<button type="button" role="option" aria-selected="{{r.selected}}" onClick="{{r.pick}}" style="width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; border: 0; border-bottom: 1px solid #E2DDD1; background: transparent; padding: 0 4px; font-size: 16px; font-family: inherit; font-weight: {{r.weight}}; color: {{navy}}; text-align: left; cursor: pointer">
+<span style="flex: 1">{{r.name}}</span>
+<sc-if value="{{r.selected}}" hint-placeholder-val="{{ false }}">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+</sc-if>
+</button>
+</sc-for>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 24px 4px 0; font-size: 15px; line-height: 1.45; color: #5C6279">{{t.noResA}}“{{query}}”{{t.noResB}}</p>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<!-- Save draft tray. -->
+<sc-if value="{{draftOpen}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.close}}" onClick="{{keepGoing}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="draftTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #EAECF5; border-radius: 24px 24px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
+<h2 id="draftTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{t.draftTitle}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">{{t.draftBody}}</p>
+<button type="button" onClick="{{keepGoing}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.keepGoing}}</button>
+<button type="button" onClick="{{exitForNow}}" style="margin-top: 12px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.exitForNow}}</button>
+</div>
+</sc-if>
+
+<!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->
+<sc-if value="{{langPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleLang}}" aria-label="Prototype only: switch language" data-tip="Switches this screen between English and Spanish." data-tip-es="Cambia esta pantalla entre inglés y español." data-tip-at="above left" style="position: absolute; left: 12px; bottom: 12px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{langLabel}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"next":{"editor":null},"back":{"editor":null},"exit":{"editor":null},"saved":{"editor":null},"keep":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+var COUNTRIES = ["Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Burundi","Cabo Verde","Cambodia","Cameroon","Canada","Central African Republic","Chad","Chile","China","Colombia","Comoros","Congo","Costa Rica","Côte d'Ivoire","Croatia","Cuba","Cyprus","Czechia","Democratic Republic of the Congo","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia","Germany","Ghana","Greece","Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Holy See","Honduras","Hong Kong","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati","Kosovo","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Macau","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria","North Korea","North Macedonia","Norway","Oman","Pakistan","Palau","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Puerto Rico","Qatar","Romania","Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia","Saint Vincent and the Grenadines","Samoa","San Marino","São Tomé and Príncipe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Timor-Leste","Togo","Tonga","Trinidad and Tobago","Tunisia","Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","Uruguay","Uzbekistan","Vanuatu","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"].sort(function (a, b) { return a.localeCompare(b, 'en'); });
+
+// Aliases people may type (English short forms, Spanish names).
+// El Salvador is in this list (Contact and address leaves it out: that picker is for people living abroad).
+var ALIASES = {
+"El Salvador": ["salvador", "sv", "es"],
+"United States": ["usa", "us", "u.s.", "america", "estados unidos", "eeuu", "ee.uu."],
+"United Kingdom": ["uk", "great britain", "britain", "england", "reino unido", "inglaterra"],
+"United Arab Emirates": ["uae", "emiratos arabes unidos"],
+"Spain": ["espana"], "Germany": ["alemania"], "Italy": ["italia"], "France": ["francia"],
+"Netherlands": ["holland", "holanda", "paises bajos"], "Switzerland": ["suiza"], "Sweden": ["suecia"],
+"Norway": ["noruega"], "Denmark": ["dinamarca"], "Ireland": ["irlanda"], "Belgium": ["belgica"],
+"Japan": ["japon"], "South Korea": ["korea", "corea del sur"], "North Korea": ["corea del norte"],
+"Brazil": ["brasil"], "Dominican Republic": ["republica dominicana"], "Turkey": ["turkiye", "turquia"],
+"Russia": ["rusia"], "Czechia": ["czech republic", "republica checa"], "Côte d'Ivoire": ["ivory coast"],
+"Eswatini": ["swaziland"], "Myanmar": ["burma"], "Holy See": ["vatican"], "Cabo Verde": ["cape verde"],
+"Timor-Leste": ["east timor"], "Haiti": ["haiti"], "Peru": ["peru"]
+};
+function norm(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
+var ES_NAMES = {"Afghanistan": "Afganistán", "Algeria": "Argelia", "Antigua and Barbuda": "Antigua y Barbuda", "Azerbaijan": "Azerbaiyán", "Bahrain": "Baréin", "Bangladesh": "Bangladés", "Belarus": "Bielorrusia", "Belgium": "Bélgica", "Belize": "Belice", "Benin": "Benín", "Bhutan": "Bután", "Bosnia and Herzegovina": "Bosnia y Herzegovina", "Botswana": "Botsuana", "Brazil": "Brasil", "Brunei": "Brunéi", "Cambodia": "Camboya", "Cameroon": "Camerún", "Canada": "Canadá", "Central African Republic": "República Centroafricana", "Comoros": "Comoras", "Côte d'Ivoire": "Costa de Marfil", "Croatia": "Croacia", "Cyprus": "Chipre", "Czechia": "Chequia", "Democratic Republic of the Congo": "República Democrática del Congo", "Denmark": "Dinamarca", "Djibouti": "Yibuti", "Dominican Republic": "República Dominicana", "Egypt": "Egipto", "Equatorial Guinea": "Guinea Ecuatorial", "Eswatini": "Esuatini", "Ethiopia": "Etiopía", "Fiji": "Fiyi", "Finland": "Finlandia", "France": "Francia", "Gabon": "Gabón", "Germany": "Alemania", "Greece": "Grecia", "Grenada": "Granada", "Guinea-Bissau": "Guinea-Bisáu", "Haiti": "Haití", "Holy See": "Santa Sede", "Hungary": "Hungría", "Iceland": "Islandia", "Iran": "Irán", "Iraq": "Irak", "Ireland": "Irlanda", "Italy": "Italia", "Japan": "Japón", "Jordan": "Jordania", "Kazakhstan": "Kazajistán", "Kenya": "Kenia", "Kyrgyzstan": "Kirguistán", "Latvia": "Letonia", "Lebanon": "Líbano", "Lesotho": "Lesoto", "Libya": "Libia", "Lithuania": "Lituania", "Luxembourg": "Luxemburgo", "Macau": "Macao", "Malawi": "Malaui", "Malaysia": "Malasia", "Maldives": "Maldivas", "Mali": "Malí", "Marshall Islands": "Islas Marshall", "Mauritius": "Mauricio", "Mexico": "México", "Moldova": "Moldavia", "Monaco": "Mónaco", "Morocco": "Marruecos", "Myanmar": "Birmania (Myanmar)", "Netherlands": "Países Bajos", "New Zealand": "Nueva Zelanda", "Niger": "Níger", "North Korea": "Corea del Norte", "North Macedonia": "Macedonia del Norte", "Norway": "Noruega", "Oman": "Omán", "Pakistan": "Pakistán", "Palau": "Palaos", "Palestine": "Palestina", "Panama": "Panamá", "Papua New Guinea": "Papúa Nueva Guinea", "Peru": "Perú", "Philippines": "Filipinas", "Poland": "Polonia", "Qatar": "Catar", "Romania": "Rumania", "Russia": "Rusia", "Rwanda": "Ruanda", "Saint Kitts and Nevis": "San Cristóbal y Nieves", "Saint Lucia": "Santa Lucía", "Saint Vincent and the Grenadines": "San Vicente y las Granadinas", "São Tomé and Príncipe": "Santo Tomé y Príncipe", "Saudi Arabia": "Arabia Saudita", "Sierra Leone": "Sierra Leona", "Singapore": "Singapur", "Slovakia": "Eslovaquia", "Slovenia": "Eslovenia", "Solomon Islands": "Islas Salomón", "South Africa": "Sudáfrica", "South Korea": "Corea del Sur", "South Sudan": "Sudán del Sur", "Spain": "España", "Sudan": "Sudán", "Suriname": "Surinam", "Sweden": "Suecia", "Switzerland": "Suiza", "Syria": "Siria", "Taiwan": "Taiwán", "Tajikistan": "Tayikistán", "Thailand": "Tailandia", "Timor-Leste": "Timor Oriental", "Trinidad and Tobago": "Trinidad y Tobago", "Tunisia": "Túnez", "Turkey": "Turquía", "Turkmenistan": "Turkmenistán", "Ukraine": "Ucrania", "United Arab Emirates": "Emiratos Árabes Unidos", "United Kingdom": "Reino Unido", "United States": "Estados Unidos", "Uzbekistan": "Uzbekistán", "Zimbabwe": "Zimbabue"};
+function nameOf(c, lang) { return lang === 'es' ? (ES_NAMES[c] || c) : c; }
+// Rank 0: name, alias or a word in the name starts with the query. Rank 1: contains it. Alphabetical within each rank, in the current language. Nothing pinned.
+function searchCountries(query, lang) {
+  var q = norm(query);
+  var all = lang === 'es' ? COUNTRIES.slice().sort(function (a, b) { return nameOf(a, 'es').localeCompare(nameOf(b, 'es'), 'es'); }) : COUNTRIES;
+  if (!q) return all.slice();
+  var first = [], second = [];
+  all.forEach(function (c) {
+    var name = norm(c);
+    var aliases = (ALIASES[c] || []).map(norm).concat(ES_NAMES[c] ? [norm(ES_NAMES[c])] : []);
+    var starts = name.indexOf(q) === 0 || name.split(/[\s-]+/).some(function (w) { return w.indexOf(q) === 0; }) || aliases.some(function (a) { return a.indexOf(q) === 0; });
+    if (starts) first.push(c);
+    else if (name.indexOf(q) !== -1 || aliases.some(function (a) { return a.indexOf(q) !== -1; })) second.push(c);
+  });
+  return first.concat(second);
+}
+
+// Copy, both languages. The Spanish is a draft for compliance to confirm.
+var STR = {
+  en: { bar: 'Last Questions', back: 'Back', h2: 'Politically exposed person', infoAria: 'What is a Politically Exposed Person?', yes: 'Yes', no: 'No', close: 'Close',
+    q1: 'Are you, or have you been in the last 5 years, a Politically Exposed Person (PEP)?',
+    q2: 'Are you the spouse, life partner, a relative up to the second degree or a close associate of a PEP?',
+    introSelf: 'Please answer the following questions. ', introRel: 'Please provide the name, position, country and relationship to you. ',
+    reassure: 'Answering “Yes” does not mean your application will be refused, but we may ask for more information.',
+    name: 'PEP’s name', namePh: 'Full name', position: 'Position', yourPosition: 'Your position', rolePh: 'e.g. Minister of Finance', country: 'Country', selectCountry: 'Select country', rel: 'Relationship to you', relPh: 'e.g. Father, business partner',
+    definition: 'A Politically Exposed Person (PEP) is someone who holds or has held a prominent public role in El Salvador or another country, for example: President, minister, member of the Legislative Assembly, mayor or council member, judge or magistrate, Attorney General, ambassador, head of an autonomous institution or state-owned company, political party leader, general of the Armed Forces or Director of the PNC. A person remains a PEP for 5 years after leaving the role.',
+    cont: 'Continue', saveDraft: 'Save Draft', draftTitle: 'Your progress is saved', draftBody: 'Come back anytime and pick up where you left off.', keepGoing: 'Keep Going', exitForNow: 'Exit for Now',
+    searchCountry: 'Search country', clearSearch: 'Clear search', countries: 'Countries', noResA: 'No countries match ', noResB: '. Check the spelling or try the country’s name in English.' },
+  es: { bar: 'Últimas preguntas', back: 'Atrás', h2: 'Persona expuesta políticamente', infoAria: '¿Qué es una Persona Expuesta Políticamente?', yes: 'Sí', no: 'No', close: 'Cerrar',
+    q1: '¿Eres o has sido en los últimos 5 años una Persona Expuesta Políticamente (PEP)?',
+    q2: '¿Eres cónyuge, conviviente, pariente hasta el segundo grado o asociado cercano de una PEP?',
+    introSelf: 'Responde las siguientes preguntas. ', introRel: 'Indica el nombre, el cargo, el país y tu relación con la PEP. ',
+    reassure: 'Responder “Sí” no significa que tu solicitud será rechazada, pero podríamos pedirte más información.',
+    name: 'Nombre de la PEP', namePh: 'Nombre completo', position: 'Cargo', yourPosition: 'Tu cargo', rolePh: 'Ej. Ministro de Hacienda', country: 'País', selectCountry: 'Selecciona un país', rel: 'Relación contigo', relPh: 'Ej. Padre, socio de negocios',
+    definition: 'Una Persona Expuesta Políticamente (PEP) es quien ocupa o ha ocupado un cargo público destacado en El Salvador u otro país, por ejemplo: Presidente, ministro, diputado de la Asamblea Legislativa, alcalde o concejal, juez o magistrado, Fiscal General, embajador, titular de una institución autónoma o empresa estatal, dirigente de partido político, general de la Fuerza Armada o Director de la PNC. Una persona sigue siendo PEP durante 5 años después de dejar el cargo.',
+    cont: 'Continuar', saveDraft: 'Guardar borrador', draftTitle: 'Tu progreso está guardado', draftBody: 'Vuelve cuando quieras y continúa donde lo dejaste.', keepGoing: 'Seguir', exitForNow: 'Salir por ahora',
+    searchCountry: 'Buscar país', clearSearch: 'Borrar búsqueda', countries: 'Países', noResA: 'Ningún país coincide con ', noResB: '. Revisa la ortografía o prueba con el nombre en inglés.' }
+};
+
+var KEPT = ['q1', 'q2', 'name', 'role', 'country', 'rel'];   // the answers the flow player keeps across Back
+
+class Component extends DCLogic {
+  // On Back or Continue the answers go to the flow player (keep).
+  stash() { if (typeof this.props.keep !== 'function') return; var o = {}, s = this.state; KEPT.forEach(function (k) { o[k] = s[k]; }); this.props.keep(o); }
+  constructor(props) {
+    super(props);
+    // q1: is or was a PEP in the last 5 years. q2: spouse, partner, relative to the second degree or close associate of a PEP. Each '', 'yes' or 'no'.
+    // Details show when either is yes. Name and relationship only when q2 is yes (a PEP answering q1 describes their own role).
+    this.state = { q1: '', q2: '', name: '', role: '', country: '', rel: '', draftOpen: false, infoOpen: false, pickerOpen: false, query: '' };
+    // saved: earlier answers, handed back after Back.
+    var kept = props.saved, st = this.state;
+    if (kept && typeof kept === 'object') KEPT.forEach(function (k) { if (typeof kept[k] === 'string') st[k] = kept[k]; });
+    this.lastReport = '';
+  }
+  derive() {
+    var s = this.state;
+    var askQ2 = s.q1 === 'no';
+    var anyYes = s.q1 === 'yes' || (askQ2 && s.q2 === 'yes');
+    var askName = askQ2 && s.q2 === 'yes';
+    var missing = [];
+    if (!s.q1) missing.push('question 1');
+    if (askQ2 && !s.q2) missing.push('question 2');
+    if (anyYes) {
+      if (askName && !s.name.trim()) missing.push('the PEP’s name');
+      if (!s.role.trim()) missing.push('the position');
+      if (!s.country) missing.push('the country');
+      if (askName && !s.rel.trim()) missing.push('the relationship');
+    }
+    var payload = { es_pep: s.q1 === 'yes', relacionado_pep: askQ2 ? s.q2 === 'yes' : null,
+      pep_nombre: askName ? (s.name.trim() || null) : null, pep_cargo: anyYes ? (s.role.trim() || null) : null, pep_pais: anyYes ? (s.country || null) : null, pep_relacion: askName ? (s.rel.trim() || null) : null };
+    return { askQ2: askQ2, anyYes: anyYes, askName: askName, missing: missing, ready: missing.length === 0, payload: payload };
+  }
+  componentDidMount() { this.report(); }
+  componentDidUpdate() { this.report(); }
+  report() {
+    if (typeof this.props.report !== 'function') return;
+    var s = this.state, v = this.derive();
+    var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
+    var L = function (a, b) { return es ? b : a; };
+    var rows = [
+      { k: L('Screen', 'Pantalla'), v: L('Politically exposed person', 'Persona expuesta políticamente') + ' · Pep.dc.html' + (s.draftOpen ? L(' (progress saved screen open)', ' (pantalla de progreso guardado abierta)') : '') + (s.infoOpen ? L(' (definition shown)', ' (definición visible)') : '') + (s.pickerOpen ? L(' (country picker open', ' (selector de país abierto') + (s.query ? L(', searching "', ', buscando "') + s.query + '"' : '') + ')' : '') },
+      { k: L('Rule', 'Regla'), v: L('Continue disabled until every shown question and detail is answered', 'Continuar deshabilitado hasta responder cada pregunta y cada detalle mostrado') },
+      { k: L('Questions', 'Preguntas'), v: L('Question 2 appears only after a No to question 1; a Yes to question 1 hides and clears it. A Yes on either shows the details: position and country; for question 2 also the PEP’s name and the relationship. Country picker: nothing pinned', 'La pregunta 2 aparece solo tras un No en la pregunta 1; un Sí en la pregunta 1 la oculta y la borra. Un Sí en cualquiera muestra los detalles: cargo y país; en la pregunta 2 también el nombre de la PEP y el parentesco. Selector de país: sin países fijos') },
+      { k: L('Save Draft', 'Guardar borrador'), v: L('Exit for Now saves the state and closes the app (prototype: → Welcome). Resuming lands here', 'Salir por ahora guarda el estado y cierra la app (prototipo: → Bienvenida). Al retomar se llega aquí') },
+      { k: L('Should', 'Requisito'), v: L('A Yes flags the record for enhanced due diligence on the back end; it never blocks the flow, and the screens up to the Declaration are the same\nA Yes to either question sends the application to review instead of automatic approval (see Goes to review on Results)\nScreen the declared name against PEP and sanctions lists with the identity result. A person flagged on the AML / sanctions list check also goes to review, whatever they answered here', 'Un Sí marca el registro para debida diligencia reforzada en el servidor; nunca bloquea el flujo, y las pantallas hasta la Declaración son las mismas\nUn Sí a cualquiera de las preguntas envía la solicitud a revisión en lugar de la aprobación automática (ver Pasa a revisión en Resultados)\nCotejar el nombre declarado contra listas de PEP y de sanciones junto con el resultado de identidad. Una persona marcada en la verificación de listas AML / de sanciones también pasa a revisión, sin importar lo que respondió aquí') },
+      { k: L('Back', 'Atrás'), v: L('Source & Use of Funds, with its answers kept', 'Origen y uso de fondos, con sus respuestas') },
+      { k: L('Next', 'Siguiente'), v: L('Continue sends the PEP answers and opens the Declaration', 'Continuar envía las respuestas de PEP y abre la Declaración') },
+      { k: L('Payload', 'Datos enviados'), v: JSON.stringify(v.payload) + (v.ready ? '' : L('  (sent only when complete)', '  (se envía solo cuando está completo)')) }
+    ];
+    var key = JSON.stringify(rows);
+    if (key === this.lastReport) return;
+    this.lastReport = key;
+    this.props.report(rows);
+  }
+  renderVals() {
+    var s = this.state, self = this, v = this.derive();
+    var navy = this.props.navy ?? '#121A3A';
+    var lang = s.langOverride || this.props.lang || 'en'; var T = STR[lang];
+
+    var hasBack = typeof this.props.back === 'function', hasNext = typeof this.props.next === 'function';
+    function radio(q, val) {
+      var on = s[q] === val;
+      return { border: on ? '2px solid ' + navy : '1px solid #E2DDD1', dot: on ? navy : '#C9C3B5', fill: on ? navy : 'transparent', is: on ? 'true' : 'false' };
+    }
+    var a = radio('q1', 'yes'), b = radio('q1', 'no'), c = radio('q2', 'yes'), d = radio('q2', 'no');
+    var results = s.pickerOpen ? searchCountries(s.query, lang) : [];
+    return {
+      navy: navy, hasBack: hasBack, titlePad: hasBack ? '57px' : '0px',
+      showFill: v.anyYes,
+      fillValid: function () { self.setState(v.askName ? { name: 'Carlos Hernández', role: 'Minister of Finance', country: 'El Salvador', rel: 'Father', pickerOpen: false } : { role: 'Minister of Finance', country: 'El Salvador', pickerOpen: false }); },
+      t: T, lang: lang, fillLabel: lang === 'es' ? 'LLENAR: VÁLIDO' : 'FILL: VALID', noPill: false, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
+      toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
+      infoOpen: s.infoOpen, infoExpanded: s.infoOpen ? 'true' : 'false', infoFill: s.infoOpen ? '#FFFFFF' : navy, infoStroke: s.infoOpen ? navy : '#FFFFFF',
+      toggleInfo: function () { self.setState({ infoOpen: !s.infoOpen }); },
+      back: function () { if (hasBack) { self.stash(); self.props.back(); } },
+      q1IsYes: a.is, q1YesBorder: a.border, q1YesDot: a.dot, q1YesFill: a.fill, q1Yes: function () { self.setState({ q1: 'yes', q2: '', name: '', rel: '' }); },
+      q1IsNo: b.is, q1NoBorder: b.border, q1NoDot: b.dot, q1NoFill: b.fill, q1No: function () { self.setState({ q1: 'no' }); },
+      q2IsYes: c.is, q2YesBorder: c.border, q2YesDot: c.dot, q2YesFill: c.fill, q2Yes: function () { self.setState({ q2: 'yes' }); },
+      q2IsNo: d.is, q2NoBorder: d.border, q2NoDot: d.dot, q2NoFill: d.fill, q2No: function () { self.setState({ q2: 'no' }); },
+      askQ2: v.askQ2, anyYes: v.anyYes, askName: v.askName,
+      roleLabel: v.askName ? T.position : T.yourPosition,
+      pepName: s.name, onName: function (e) { self.setState({ name: (e.target.value || '').slice(0, 80) }); },
+      pepRole: s.role, onRole: function (e) { self.setState({ role: (e.target.value || '').slice(0, 80) }); },
+      // Intro above the details: shorter when the user is the PEP; both include the reassurance sentence.
+      detailsIntro: (s.q1 === 'yes' ? T.introSelf : T.introRel) + T.reassure,
+      countryDisplay: s.country ? nameOf(s.country, lang) : T.selectCountry, countryColor: s.country ? navy : navy,
+      pickerOpen: s.pickerOpen,
+      openPicker: function () { self.setState({ pickerOpen: true, query: '' }); },
+      closePicker: function () { self.setState({ pickerOpen: false, query: '' }); },
+      query: s.query, hasQuery: s.query.length > 0,
+      onQuery: function (e) { self.setState({ query: e.target.value }); },
+      clearQuery: function () { self.setState({ query: '' }); var el = document.getElementById('countrySearch'); if (el) el.focus(); },
+      results: results.map(function (c) { var sel = c === s.country; return { name: nameOf(c, lang), selected: sel, weight: sel ? 700 : 400, pick: function () { self.setState({ country: c, pickerOpen: false, query: '' }); } }; }),
+      noResults: results.length === 0,
+      pepRel: s.rel, onRel: function (e) { self.setState({ rel: (e.target.value || '').slice(0, 60) }); },
+      continueDisabled: !v.ready, continueOpacity: v.ready ? 1 : 0.4,
+      next: function () { if (v.ready && hasNext) { self.stash(); self.props.next(v.payload); } },
+      draftOpen: s.draftOpen,
+      saveDraft: function () { self.setState({ draftOpen: true, pickerOpen: false }); },
+      keepGoing: function () { self.setState({ draftOpen: false }); },
+      exitForNow: function () { self.setState({ draftOpen: false }); if (typeof self.props.exit === 'function') self.props.exit(v.payload); }
+    };
+  }
+}
+</script>
+</body>
+</html>

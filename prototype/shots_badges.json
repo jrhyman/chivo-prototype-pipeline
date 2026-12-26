@@ -1,0 +1,12 @@
+[
+ {"id":"R14","lang":"en","name":"b_R14","pills":["PUSH: ALLOWED"],"wait":7000},
+ {"id":"R20","lang":"en","name":"b_R20","wait":7000},
+ {"id":"R14","lang":"en","name":"b_R14_checking","pills":["PUSH: ALLOWED"]},
+ {"id":"R14","lang":"en","name":"b_R14_problem","pills":["PUSH: ALLOWED","NETKI: PROBLEM"],"wait":7000},
+ {"id":"R20","lang":"en","name":"b_R20_review","pills":["RESULT: REVIEW"],"wait":7000},
+ {"id":"P6","lang":"en","name":"b_P6"},
+ {"id":"C6","lang":"en","name":"b_C6"},
+ {"id":"L14","lang":"en","name":"b_L14"},
+ {"id":"C5","lang":"es","name":"b_C5_es"},
+ {"id":"R14","lang":"es","name":"b_R14_es","pills":["PUSH: PERMITIDO"],"wait":7000}
+]

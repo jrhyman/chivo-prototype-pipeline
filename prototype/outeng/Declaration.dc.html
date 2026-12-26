@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo KYC – Declaration</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}@font-face{font-family:'Articulat CF';font-weight:400;font-style:normal;font-display:swap;src:url(/_blob/e6a3ef54ef9c29e89b2068d18f047405) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:500;font-style:normal;font-display:swap;src:url(/_blob/a8b7c4b5bb5c9d764b5b992752b6d072) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:600;font-style:normal;font-display:swap;src:url(/_blob/c70d27e4d7ac5681ec8b92807314c0f2) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:700;font-style:normal;font-display:swap;src:url(/_blob/9ef8e8c14a01ba4f482fd8bb31e14960) format('woff2')}[data-btn="primary"]:disabled{opacity:1 !important;background:#FCE2B4 !important;color:#717689 !important;box-shadow:none !important;text-shadow:none !important;cursor:default}input::placeholder,textarea::placeholder{color:#5C6279;opacity:1}input:focus::placeholder,textarea:focus::placeholder{color:transparent}select option{color:#121A3A}*{text-wrap:pretty}h1,h2,h3{text-wrap:balance}input[type=checkbox]:not([style*='3B6CF6']){appearance:none !important;-webkit-appearance:none !important;width:24px !important;height:24px !important;border-radius:7px !important;border:0 !important;background:rgba(255,255,255,0.92) !important;box-shadow:inset 0 1px 1px rgba(16,40,95,0.28), 0 1px 1px rgba(255,255,255,0.8) !important;cursor:pointer}input[type=checkbox]:not([style*='3B6CF6']):checked{background:#243374 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17' fill='none'><path d='M2.38 8.585L6.46 12.665L14.62 3.485' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>") center/15px 15px no-repeat !important;box-shadow:inset 0 1px 1px #121A3A, 0 1px 0.5px #FFFFFF !important}[data-check-card]{background:linear-gradient(180deg,#F2F3F7 0%,#DCDFEA 100%);box-shadow:0 1px 1px rgba(16,39,95,0.25)}button[role=radio]{border-radius:12px !important;border:0 !important;background:linear-gradient(180deg,#F2F3F7 0%,#DCDFEA 100%) !important;box-shadow:0 1px 1px rgba(16,39,95,0.25) !important}button[role=radio] > span[aria-hidden]{width:29px !important;height:29px !important;border:0 !important;background:rgba(167,174,199,0.51) !important;box-shadow:inset 0 1px 0 rgba(17,42,102,0.6), 0 1px 1px #FFFFFF !important}button[role=radio][aria-checked="true"] > span[aria-hidden]{background:#243374 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17' fill='none'><path d='M2.38 8.585L6.46 12.665L14.62 3.485' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>") center/17px 17px no-repeat !important;box-shadow:inset 0 1px 1px #121A3A, 0 1px 0.5px #FFFFFF !important}
+@keyframes chivoFade{0%,92%{opacity:1}100%{opacity:0}}
+input,button{font-family:inherit}
+input:focus{outline:2px solid #F7AD29;outline-offset:1px}
+button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
+/* Test-control tooltips: CSS, from data-tip / data-tip-es; data-tip-at sets where they open. */
+@keyframes chivoTip{from{opacity:0}to{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{position:absolute;top:calc(100% + 6px);right:0;bottom:auto;left:auto;z-index:1;box-sizing:border-box;width:max-content;max-width:230px;padding:7px 10px;border-radius:8px;border:1px solid #F7AD29;background:#080628;color:#FFFFFF;font:400 11px/1.4 'Articulat CF',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;visibility:visible;transition:visibility 0s 99999s;animation:chivoTip .08s ease .1s both}
+[data-tip-at~="left"]::after{left:0;right:auto}
+[data-tip-at~="center"]::after{left:50%;right:auto;transform:translateX(-50%)}
+[data-tip-at~="above"]::after{top:auto;bottom:calc(100% + 6px)}
+[data-tip-at~="side"]::after{top:0;margin-top:clamp(0px,calc((100% - 236px) * 9999),34px);right:min(calc(max(100%,var(--tip-col,0px)) + 6px),max(0px,calc((236px - 100%) * 9999)));max-width:max(min(240px,calc(366px - max(100%,var(--tip-col,0px)))),min(240px,calc((100% - 236px) * 9999)))}
+[data-tip-at~="r118"]::after{margin-top:0;right:calc(100% + 6px);max-width:min(240px,max(110px,calc(260px - 100%)))}
+[data-tip-at~="drop"]::after{margin-top:34px}
+[data-tip]:active::after{visibility:hidden;transition:visibility 0s}
+[data-tip]:focus-visible{z-index:90 !important}
+[data-tip]:focus-visible::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:focus-visible::after{content:attr(data-tip-es)}
+@media (hover:hover){
+[data-tip]:hover{z-index:90 !important}
+[data-tip]:hover::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:hover::after{content:attr(data-tip-es)}
+}
+</style>
+</helmet>
+<!-- Declaration: one required box (the sworn declaration) and one optional (marketing by email and SMS). Continue depends on the first only. -->
+<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Articulat CF', system-ui, sans-serif; background: #EAECF5; color: {{navy}}">
+
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 125px; background: {{navy}}">
+<div style="position: relative; display: flex; align-items: center; gap: 12px; padding: 51px 20px 0">
+<sc-if value="{{hasBack}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="width: 45px; height: 45px; flex: none; border-radius: 12px; border: 0; background: rgba(255,255,255,0.12); box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg aria-hidden="true" width="27" height="27" viewBox="0 0 27 27" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg>
+</button>
+</sc-if>
+<h1 style="flex: 1; margin: 0; padding-right: {{titlePad}}; text-align: center; color: #FFFFFF; font-size: 26px; line-height: 44px; font-weight: 400; letter-spacing: 0.005em; white-space: nowrap; pointer-events: none">{{t.bar}}</h1>
+</div>
+<!-- Section progress: segment 4 of 4. -->
+<div aria-hidden="true" style="position: absolute; left: 22px; right: 22px; bottom: 10px; display: flex; gap: 14px"><span style="flex: 1; height: 5px; border-radius: 999px; background: #F7AD29"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: #F7AD29"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: #F7AD29"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: #F7AD29"></span></div>
+</div>
+
+<!-- Prototype only: whether the document on record is still valid at Continue. In the app the server compares the stored expiry date with today. -->
+<sc-if value="{{showIdPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleId}}" aria-label="Demo: whether the ID on record is still valid at Continue" data-tip="Simulates the check at Continue.&#10;VALID: Continue submits the registration.&#10;EXPIRED: the document expired after the ID check passed, so Continue opens the scan step first. After the scan the user returns here." data-tip-es="Simula la comprobación al tocar Continuar.&#10;VIGENTE: Continuar envía el registro.&#10;VENCIDO: el documento venció después de aprobar la verificación de identidad, así que Continuar abre antes el paso de escaneo. Después del escaneo la persona vuelve aquí." data-tip-at="side" style="position: absolute; right: 12px; top: 133px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-family: inherit; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{idLabel}}</button>
+</sc-if>
+<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; timeline-scope: --body">
+<div style="flex: 1; overflow-y: auto; scroll-timeline-name: --body; scroll-timeline-axis: block; padding: {{bodyPadTop}} 24px 12px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left">{{t.h2}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.45">{{t.intro}}</p>
+
+<!-- Required: the sworn declaration. The whole card toggles the box. -->
+<div data-check-card style="border: 1.5px solid {{oathBorder}}; border-radius: 12px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 12px">
+<input type="checkbox" id="oath" checked="{{oath}}" onChange="{{onOath}}" style="width: 22px; height: 22px; margin: 1px 0 0; flex-shrink: 0; accent-color: {{navy}}; cursor: pointer">
+<label for="oath" style="font-size: 14px; line-height: 1.5; color: {{navy}}; cursor: pointer">{{t.oath}}</label>
+</div>
+
+<!-- Optional: marketing by email and SMS. -->
+<h3 style="margin: 6px 0 -6px; font-size: 16px; font-weight: 600">{{t.optional}}</h3>
+<div data-check-card style="border: 1.5px solid transparent; border-radius: 12px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 12px">
+<input type="checkbox" id="mkt" checked="{{mkt}}" onChange="{{onMkt}}" aria-describedby="mktNote" style="width: 22px; height: 22px; margin: 1px 0 0; flex-shrink: 0; accent-color: {{navy}}; cursor: pointer">
+<label for="mkt" style="font-size: 14px; line-height: 1.5; color: {{navy}}; cursor: pointer">{{t.mkt}}</label>
+</div>
+<p id="mktNote" style="margin: -8px 0 0 4px; font-size: 12px; line-height: 1.45; color: #5C6279">{{t.mktNote}}</p>
+</div>
+<!-- Fade over content that scrolls under the buttons; shown only while the card can scroll further (scroll timeline). -->
+<div style="position: relative; padding: 12px 24px 24px; display: flex; flex-direction: column; gap: 12px">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: -56px; height: 56px; pointer-events: none; opacity: 0; animation: chivoFade linear both; animation-timeline: --body; background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 60%, #EAECF5 100%); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); -webkit-mask-image: linear-gradient(180deg, transparent, #000); mask-image: linear-gradient(180deg, transparent, #000)"></div>
+<button type="button" disabled="{{continueDisabled}}" onClick="{{next}}" data-btn="primary" style="height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5); opacity: {{continueOpacity}}">{{t.cont}}</button>
+<button type="button" onClick="{{saveDraft}}" style="height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.saveDraft}}</button>
+</div>
+</div>
+
+<!-- Save draft tray. -->
+<sc-if value="{{draftOpen}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.close}}" onClick="{{keepGoing}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="draftTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #EAECF5; border-radius: 24px 24px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
+<h2 id="draftTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{t.draftTitle}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">{{t.draftBody}}</p>
+<button type="button" onClick="{{keepGoing}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.keepGoing}}</button>
+<button type="button" onClick="{{exitForNow}}" style="margin-top: 12px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.exitForNow}}</button>
+</div>
+</sc-if>
+
+<!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->
+<sc-if value="{{langPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleLang}}" aria-label="Prototype only: switch language" data-tip="Switches this screen between English and Spanish." data-tip-es="Cambia esta pantalla entre inglés y español." data-tip-at="above left" style="position: absolute; left: 12px; bottom: 12px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{langLabel}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"next":{"editor":null},"back":{"editor":null},"exit":{"editor":null},"expired":{"editor":null},"saved":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+// Copy, both languages. Legal must confirm the Spanish: it is the sworn text.
+var STR = {
+  en: { bar: 'Last Questions', back: 'Back', h2: 'One last step.', intro: 'Please read and confirm the following.', optional: 'Optional',
+    oath: 'I declare under oath that the information I have provided and reviewed is true, complete and current; and that the funds I will use with Chivo come from lawful activities and will not be used for unlawful activities. I agree to tell Chivo about any change to my information and to provide supporting documents when requested.',
+    mkt: 'I would like to receive advance news, offers and promotions about Chivo’s services by email and SMS.',
+    mktNote: 'You can change this at any time in the app or with the unsubscribe options in every email or SMS.',
+    cont: 'Continue', saveDraft: 'Save Draft', close: 'Close', draftTitle: 'Your progress is saved', draftBody: 'Come back anytime and pick up where you left off.', keepGoing: 'Keep Going', exitForNow: 'Exit for Now' },
+  es: { bar: 'Últimas preguntas', back: 'Atrás', h2: 'Un último paso.', intro: 'Lee y confirma lo siguiente.', optional: 'Opcional',
+    oath: 'Declaro bajo juramento que la información que he proporcionado y revisado es verdadera, completa y actual; y que los fondos que usaré con Chivo provienen de actividades lícitas y no serán utilizados para actividades ilícitas. Me comprometo a informar a Chivo de cualquier cambio en mi información y a presentar los documentos de respaldo cuando me los soliciten.',
+    mkt: 'Quiero recibir noticias anticipadas, ofertas y promociones sobre los servicios de Chivo por correo electrónico y SMS.',
+    mktNote: 'Puedes cambiarlo en cualquier momento en la app o con las opciones para darte de baja en cada correo o SMS.',
+    cont: 'Continuar', saveDraft: 'Guardar borrador', close: 'Cerrar', draftTitle: 'Tu progreso está guardado', draftBody: 'Vuelve cuando quieras y continúa donde lo dejaste.', keepGoing: 'Seguir', exitForNow: 'Salir por ahora' }
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // oath: the sworn declaration (required). mkt: marketing (optional, off by default: consent is opt-in).
+    // saved: the boxes as they stood when Continue found the document expired; the flow player hands them back after the repeat scan. idv: the ID pill, 'valid' | 'expired'.
+    var sv = props.saved;
+    this.state = { oath: !!(sv && sv.declaracion_jurada), mkt: !!(sv && sv.acepta_marketing), draftOpen: false, idv: 'valid' };
+    this.lastReport = '';
+  }
+  payload() { return { declaracion_jurada: this.state.oath, acepta_marketing: this.state.mkt }; }
+  componentDidMount() { this.report(); }
+  componentDidUpdate() { this.report(); }
+  report() {
+    if (typeof this.props.report !== 'function') return;
+    var s = this.state;
+    var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
+    var L = function (a, b) { return es ? b : a; };
+    var rows = [
+      { k: L('Screen', 'Pantalla'), v: L('Declaration', 'Declaración') + ' · Declaration.dc.html' + (s.draftOpen ? L(' (progress saved screen open)', ' (pantalla de progreso guardado abierta)') : '') },
+      { k: L('Rule', 'Regla'), v: L('Continue disabled until the sworn declaration is ticked. Marketing box: optional, opt-in, off by default', 'Continuar deshabilitado hasta marcar la declaración jurada. Casilla de mercadeo: opcional, de aceptación voluntaria, desmarcada por defecto') },
+      { k: L('ID expiry', 'Vigencia del documento'), v: L('The document must still be valid when the registration is submitted\nThe expiry date of every document on record is already in Chivo’s database, for a DUI and for a passport, and it is the document’s own expiry date (the El Salvador ops team, Dec 20, 2026). The check is a database read; no Netki call. A new ID check stores the date read from the scanned document, for the account and with the registration in progress, and replaces the date on record for that document\nCompare that date with today, in El Salvador time, once: at Continue on this screen, when the user finishes the Declaration\nThis one check also covers a user who does not finish in one session. A registration in progress can be up to 30 days old, and the document may have expired since it was scanned; it is caught here, at the last moment before the application is submitted\nThere is no check when the user returns to an unfinished registration (decided Dec 14, 2026)\nIf the document has expired → the scan step opens with the notice “Your ID has expired”, and the user scans a valid document: the same one renewed or, for Personal, the other accepted type. Business: the same legal representative’s DUI\nAfter an approved scan the user returns to the step they were on, with every answer kept, including the boxes on this screen. A repeat scan does not extend the 30 days of a registration in progress\nThe new document is checked like the first. Its number goes through the duplicate check of ID details again, ignoring this registration. For a Personal registration the check for a second Personal account runs again\nA repeat scan that is not approved follows the usual results: Problem → the registration continues and ends in needs review; expired again → the expired screen\nIf no expiry date is on record for the document, a DUI or a passport → the application goes to review, where a person checks the document (required by Compliance). Every document on record has a date (the El Salvador ops team, Dec 20, 2026), so this is a safeguard and not a normal path\nConfirmed Dec 14, 2026: Chivo already receives and stores the expiry date for each account, for DUIs and for passports. The check at Continue and the no-date rule are confirmed. Confirmed Dec 20, 2026 (the El Salvador ops team): the date is in the database for every document on record, DUIs and passports, as the document’s own expiry, and every record has one; no extra Netki call\nTo see it in the prototype: set the ID pill on this screen to EXPIRED and tap Continue. JUMP L12 opens the scan step in that state.', 'El documento debe seguir vigente cuando se envía el registro\nLa fecha de vencimiento de cada documento registrado ya está en la base de datos de Chivo, para DUI y para pasaporte, y es la fecha de vencimiento del propio documento (equipo de operaciones de El Salvador, 20 dic 2026). La comprobación es una lectura de la base de datos; no hay llamada a Netki. Una verificación de identidad nueva guarda la fecha leída del documento escaneado, para la cuenta y con el registro en curso, y reemplaza la fecha registrada de ese documento\nComparar esa fecha con la de hoy, en hora de El Salvador, una sola vez: al tocar Continuar en esta pantalla, cuando la persona termina la Declaración\nEsta única comprobación también cubre a quien no termina en una sola sesión. Un registro en curso puede tener hasta 30 días, y el documento puede haber vencido desde que se escaneó; se detecta aquí, en el último momento antes de enviar la solicitud\nNo hay comprobación cuando la persona vuelve a un registro sin terminar (decidido el 14 dic 2026)\nSi el documento venció → se abre el paso de escaneo con el aviso “Tu documento venció”, y la persona escanea un documento vigente: el mismo renovado o, en Personal, el otro tipo aceptado. Negocio: el DUI del mismo representante legal\nDespués de un escaneo aprobado la persona vuelve al paso en que estaba, con todas sus respuestas, incluidas las casillas de esta pantalla. Un escaneo repetido no extiende los 30 días de un registro en curso\nEl documento nuevo se comprueba como el primero. Su número pasa otra vez por la comprobación de duplicados de Datos del documento, sin contar este registro. En un registro Personal se repite la comprobación de segunda cuenta Personal\nUn escaneo repetido que no se aprueba sigue los resultados habituales: Problema → el registro continúa y termina en revisión; vencido otra vez → la pantalla de documento vencido\nSi no hay fecha de vencimiento registrada para el documento, sea DUI o pasaporte → la solicitud pasa a revisión, donde una persona revisa el documento (exigido por Cumplimiento). Todos los documentos registrados tienen fecha (equipo de operaciones de El Salvador, 20 dic 2026), así que esto es un resguardo y no una ruta normal\nConfirmado el 14 dic 2026: Chivo ya recibe y guarda la fecha de vencimiento de cada cuenta, para DUI y para pasaportes. La comprobación al tocar Continuar y la regla de la falta de fecha están confirmadas. Confirmado el 20 dic 2026 (equipo de operaciones de El Salvador): la fecha está en la base de datos para cada documento registrado, DUI y pasaportes, como vencimiento del propio documento, y todos los registros la tienen; sin llamada adicional a Netki\nPara verlo en el prototipo: pon la píldora DOCUMENTO de esta pantalla en VENCIDO y toca Continuar. IR A L12 abre el paso de escaneo en ese estado.') },
+      { k: L('Save Draft', 'Guardar borrador'), v: L('Exit for Now saves the state and closes the app (prototype: → Welcome). Resuming lands here', 'Salir por ahora guarda el estado y cierra la app (prototipo: → Bienvenida). Al retomar se llega aquí') },
+      { k: L('Should', 'Requisito'), v: L('Record the declaration with a timestamp, the exact text version shown, the language, and the device/IP. Store marketing consent separately with its own timestamp and version; it must be revocable in the app and from every message. Pre-ticking the marketing box is not allowed', 'Registrar la declaración con fecha y hora, la versión exacta del texto mostrado, el idioma y el dispositivo/IP. Guardar el consentimiento de promociones por separado con su propia fecha y versión; debe poder revocarse en la app y desde cada mensaje. No se permite premarcar la casilla de promociones') },
+      { k: L('Back', 'Atrás'), v: L('The PEP declaration, with its answers kept', 'La declaración PEP, con sus respuestas') },
+      { k: L('Next', 'Siguiente'), v: L('Continue submits the registration → Registration result · Outcome.dc.html', 'Continuar envía el registro → Resultado del registro · Outcome.dc.html') },
+      { k: L('Payload', 'Datos enviados'), v: JSON.stringify(this.payload()) + (s.oath ? '' : L('  (sent only once the declaration is ticked)', '  (se envía solo al marcar la declaración)')) }
+    ];
+    var key = JSON.stringify(rows);
+    if (key === this.lastReport) return;
+    this.lastReport = key;
+    this.props.report(rows);
+  }
+  renderVals() {
+    var s = this.state, self = this;
+    var lang = s.langOverride || this.props.lang || 'en'; var T = STR[lang];
+    var navy = this.props.navy ?? '#121A3A';
+    var hasBack = typeof this.props.back === 'function', hasNext = typeof this.props.next === 'function';
+    return {
+      navy: navy, hasBack: hasBack, titlePad: hasBack ? '57px' : '0px',
+      t: T, lang: lang, noPill: false, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
+      toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
+      back: function () { if (hasBack) self.props.back(); },
+      oath: s.oath, onOath: function (e) { self.setState({ oath: !!e.target.checked }); },
+      oathBorder: 'transparent',
+      mkt: s.mkt, onMkt: function (e) { self.setState({ mkt: !!e.target.checked }); },
+      continueDisabled: !s.oath, continueOpacity: s.oath ? 1 : 0.4,
+      // ID pill at EXPIRED: Continue hands the boxes to the flow player, which opens the scan step and comes back here. On its own the board has no pill.
+      showIdPill: typeof this.props.expired === 'function', bodyPadTop: typeof this.props.expired === 'function' ? '55px' : '35px',
+      idLabel: lang === 'es' ? ('DOCUMENTO: ' + (s.idv === 'expired' ? 'VENCIDO' : 'VIGENTE')) : ('ID: ' + (s.idv === 'expired' ? 'EXPIRED' : 'VALID')),
+      toggleId: function () { self.setState({ idv: self.state.idv === 'expired' ? 'valid' : 'expired' }); },
+      next: function () { if (!self.state.oath) return; if (self.state.idv === 'expired' && typeof self.props.expired === 'function') { self.props.expired(self.payload()); return; } if (hasNext) self.props.next(self.payload()); },
+      draftOpen: s.draftOpen,
+      saveDraft: function () { self.setState({ draftOpen: true }); },
+      keepGoing: function () { self.setState({ draftOpen: false }); },
+      exitForNow: function () { self.setState({ draftOpen: false }); if (typeof self.props.exit === 'function') self.props.exit(self.payload()); }
+    };
+  }
+}
+</script>
+</body>
+</html>

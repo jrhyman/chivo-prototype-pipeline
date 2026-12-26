@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo KYC – Address in El Salvador</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes chivoFade{0%,92%{opacity:1}100%{opacity:0}}
+a{color:#0A0658}a:hover{color:#2B2985}
+input,textarea,select,button{font-family:inherit}
+textarea:focus{outline:2px solid #F9AE00;outline-offset:1px}
+select:focus{outline:2px solid #F9AE00;outline-offset:1px}
+input:focus{outline:2px solid #F9AE00;outline-offset:1px}
+button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
+/* Test-control tooltips: CSS, from data-tip / data-tip-es; data-tip-at sets where they open. */
+@keyframes chivoTip{from{opacity:0}to{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{position:absolute;top:calc(100% + 6px);right:0;bottom:auto;left:auto;z-index:1;box-sizing:border-box;width:max-content;max-width:230px;padding:7px 10px;border-radius:8px;border:1px solid #F9AE00;background:#080628;color:#FFFFFF;font:400 11px/1.4 'Lato',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;visibility:visible;transition:visibility 0s 99999s;animation:chivoTip .08s ease .1s both}
+[data-tip-at~="left"]::after{left:0;right:auto}
+[data-tip-at~="center"]::after{left:50%;right:auto;transform:translateX(-50%)}
+[data-tip-at~="above"]::after{top:auto;bottom:calc(100% + 6px)}
+[data-tip-at~="side"]::after{top:0;margin-top:clamp(0px,calc((100% - 236px) * 9999),34px);right:min(calc(max(100%,var(--tip-col,0px)) + 6px),max(0px,calc((236px - 100%) * 9999)));max-width:max(min(240px,calc(366px - max(100%,var(--tip-col,0px)))),min(240px,calc((100% - 236px) * 9999)))}
+[data-tip-at~="r118"]::after{margin-top:0;right:calc(100% + 6px);max-width:min(240px,max(110px,calc(260px - 100%)))}
+[data-tip-at~="drop"]::after{margin-top:34px}
+[data-tip]:active::after{visibility:hidden;transition:visibility 0s}
+[data-tip]:focus-visible{z-index:90 !important}
+[data-tip]:focus-visible::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:focus-visible::after{content:attr(data-tip-es)}
+@media (hover:hover){
+[data-tip]:hover{z-index:90 !important}
+[data-tip]:hover::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:hover::after{content:attr(data-tip-es)}
+}
+</style>
+</helmet>
+<!-- Address in El Salvador. Data (14 departamentos, 44 municipios, 262 distritos; post-2024 structure), search rules and payload match the spec build (the engineering hand-off). Shown only to users who live in El Salvador, after Contact and address. -->
+<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Lato', system-ui, sans-serif; background: #F4F1EA; color: {{navy}}">
+
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 84px; background: {{navy}}">
+<div style="position: relative; display: flex; align-items: center; gap: 12px; padding: 20px 16px 0">
+<button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="width: 44px; height: 44px; flex: none; border-radius: 999px; border: 2px solid #FFFFFF; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
+</button>
+<h1 style="flex: 1; margin: 0; padding-right: 56px; text-align: center; color: #FFFFFF; font-size: 20px; font-weight: 700">{{t.bar}}</h1>
+</div>
+<!-- Section progress: segment 2 of 4. The bar title is the section name. -->
+<div aria-hidden="true" style="position: absolute; left: 16px; right: 16px; bottom: 7px; display: flex; gap: 5px"><span style="flex: 1; height: 3px; border-radius: 999px; background: #F9AE00"></span><span style="flex: 1; height: 3px; border-radius: 999px; background: #F9AE00"></span><span style="flex: 1; height: 3px; border-radius: 999px; background: rgba(255,255,255,0.28)"></span><span style="flex: 1; height: 3px; border-radius: 999px; background: rgba(255,255,255,0.28)"></span></div>
+</div>
+
+<div style="position: absolute; top: 84px; left: 0; right: 0; bottom: 0; background: #F4F1EA; display: flex; flex-direction: column; timeline-scope: --body">
+<div style="flex: 1; overflow-y: auto; scroll-timeline-name: --body; scroll-timeline-axis: block; padding: 28px 24px 12px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 900">{{t.h2}}</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: #5F5C6B">{{t.intro}}</p>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="dep" style="font-size: 16px; font-weight: 700">{{t.dep}}</label>
+<div style="position: relative">
+<select id="dep" value="{{dep}}" onChange="{{onDep}}" style="width: 100%; height: 56px; box-sizing: border-box; appearance: none; -webkit-appearance: none; border-radius: 14px; border: 1px solid #E2DDD1; background: #FFFFFF; padding: 0 44px 0 16px; font-size: 16px; color: {{depColor}}; cursor: pointer">
+<option value="">{{t.depPh}}</option>
+<sc-for list="{{deps}}" as="d" hint-placeholder-count="14"><option value="{{d.iso}}">{{d.name}}</option></sc-for>
+</select>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 16px; top: 18px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg>
+</div>
+</div>
+
+<sc-if value="{{useDropdown}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="distSel" style="font-size: 16px; font-weight: 700">{{t.dist}}</label>
+<div style="position: relative">
+<select id="distSel" disabled="{{distSelDisabled}}" value="{{distSelValue}}" onChange="{{onDistSel}}" style="width: 100%; height: 56px; box-sizing: border-box; appearance: none; -webkit-appearance: none; border-radius: 14px; border: 1px solid #E2DDD1; background: #FFFFFF; padding: 0 44px 0 16px; font-size: 16px; color: {{distSelColor}}; cursor: pointer; opacity: {{distSelOpacity}}">
+<option value="">{{distSelPlaceholder}}</option>
+<sc-for list="{{depMunicipios}}" as="m" hint-placeholder-count="3">
+<optgroup label="{{m.name}}">
+<sc-for list="{{m.distritos}}" as="x" hint-placeholder-count="5"><option value="{{x.did}}">{{x.name}}</option></sc-for>
+</optgroup>
+</sc-for>
+</select>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 16px; top: 18px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg>
+</div>
+</div>
+
+</sc-if>
+<sc-if value="{{useSearch}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="dist" style="font-size: 16px; font-weight: 700">{{t.dist}}</label>
+<div style="position: relative">
+<input id="dist" type="text" autoComplete="off" autoCapitalize="words" placeholder="{{t.distPh}}" value="{{query}}" onChange="{{onQuery}}" onFocus="{{onDistFocus}}" onBlur="{{onDistBlur}}" onKeyDown="{{onDistKey}}" style="width: 100%; height: 56px; box-sizing: border-box; border-radius: 14px; border: 1px solid {{distBorder}}; background: #FFFFFF; padding: 0 48px 0 16px; font-size: 16px; color: {{navy}}">
+<sc-if value="{{noQuery}}" hint-placeholder-val="{{ true }}">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 16px; top: 18px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg>
+</sc-if>
+<sc-if value="{{hasQuery}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.distClear}}" onClick="{{clearDist}}" style="position: absolute; right: 6px; top: 6px; width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F5C6B" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+</button>
+</sc-if>
+<sc-if value="{{listOpen}}" hint-placeholder-val="{{ false }}">
+<div role="listbox" aria-label="{{t.distList}}" style="position: absolute; left: 0; right: 0; top: 62px; z-index: 20; box-sizing: border-box; max-height: 330px; overflow-y: auto; padding: 6px; border: 1px solid #E2DDD1; border-radius: 14px; background: #FFFFFF; box-shadow: 0 12px 32px rgba(27, 29, 77, 0.12)">
+<sc-for list="{{results}}" as="r" hint-placeholder-count="8">
+<button type="button" role="option" aria-selected="{{r.selected}}" onMouseDown="{{r.pick}}" style="width: 100%; min-height: 44px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; border: 0; border-radius: 10px; background: {{r.bg}}; padding: 9px 12px; font-family: inherit; color: {{navy}}; text-align: left; cursor: pointer">
+<span style="font-size: 15px; font-weight: 700">{{r.dist}}{{r.check}}</span>
+<span style="font-size: 12.5px; color: #5F5C6B">{{r.where}}</span>
+</button>
+</sc-for>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 0; padding: 10px 12px; font-size: 14px; line-height: 1.45; color: #5F5C6B">{{t.noResults}}</p>
+</sc-if>
+<sc-if value="{{moreResults}}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 0; padding: 10px 12px; font-size: 13px; color: #5F5C6B">{{showingText}}</p>
+</sc-if>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{distError}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; font-size: 13px; line-height: 1.45; color: #B3261E">{{distErrorText}}</p>
+</sc-if>
+<sc-if value="{{noDistError}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #5F5C6B">{{distHelp}}</p>
+</sc-if>
+</div>
+
+</sc-if>
+
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="direccion" style="font-size: 16px; font-weight: 700">{{t.dir}}</label>
+<textarea id="direccion" rows="3" maxLength="200" placeholder="{{t.dirPh}}" value="{{direccion}}" onChange="{{onDireccion}}" style="width: 100%; box-sizing: border-box; border-radius: 14px; border: 1px solid #E2DDD1; background: #FFFFFF; padding: 14px 16px; font-size: 16px; line-height: 1.4; color: {{navy}}; resize: none"></textarea>
+<div style="display: flex; justify-content: flex-end; font-size: 13px; color: #5F5C6B"><span>{{dirCount}}/200</span></div>
+</div>
+</div>
+<!-- Fade over content that scrolls under the buttons; shown only while the card can scroll further (scroll timeline). -->
+<div style="position: relative; padding: 12px 24px 24px; display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: -56px; height: 56px; pointer-events: none; opacity: 0; animation: chivoFade linear both; animation-timeline: --body; background: linear-gradient(180deg, rgba(244, 241, 234, 0) 0%, rgba(244, 241, 234, 0.85) 60%, #F4F1EA 100%); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); -webkit-mask-image: linear-gradient(180deg, transparent, #000); mask-image: linear-gradient(180deg, transparent, #000)"></div>
+<button type="button" disabled="{{continueDisabled}}" onClick="{{next}}" style="height: 56px; border-radius: 999px; border: 0; background: {{navy}}; color: #FFFFFF; font-size: 18px; font-weight: 700; cursor: pointer; opacity: {{continueOpacity}}">{{t.cont}}</button>
+</div>
+</div>
+
+
+<!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->
+<sc-if value="{{langPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleLang}}" aria-label="Prototype only: switch language" data-tip="Switches this screen between English and Spanish." data-tip-es="Cambia esta pantalla entre inglés y español." data-tip-at="above left" style="position: absolute; left: 12px; bottom: 12px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{langLabel}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#0A0658","#101A3C"],"default":"#0A0658","section":"Theme"},"distritoControl":{"editor":"enum","options":["hybrid","dropdown"],"default":"hybrid","section":"Flow"},"next":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+// Territorial structure since 2024: [iso, departamento, [[municipio id, municipio, [[distrito id, distrito], ...]], ...]]. The server keeps its own copy and resolves distrito_id to departamento + municipio.
+var DATA = [["SV-AH","Ahuachapán",[["ahuachapan-norte","Ahuachapán Norte",[["SV-AH/ahuachapan-norte/atiquizaya","Atiquizaya"],["SV-AH/ahuachapan-norte/el-refugio","El Refugio"],["SV-AH/ahuachapan-norte/san-lorenzo","San Lorenzo"],["SV-AH/ahuachapan-norte/turin","Turín"]]],["ahuachapan-centro","Ahuachapán Centro",[["SV-AH/ahuachapan-centro/ahuachapan","Ahuachapán"],["SV-AH/ahuachapan-centro/apaneca","Apaneca"],["SV-AH/ahuachapan-centro/concepcion-de-ataco","Concepción de Ataco"],["SV-AH/ahuachapan-centro/tacuba","Tacuba"]]],["ahuachapan-sur","Ahuachapán Sur",[["SV-AH/ahuachapan-sur/guaymango","Guaymango"],["SV-AH/ahuachapan-sur/jujutla","Jujutla"],["SV-AH/ahuachapan-sur/san-francisco-menendez","San Francisco Menéndez"],["SV-AH/ahuachapan-sur/san-pedro-puxtla","San Pedro Puxtla"]]]]],["SV-CA","Cabañas",[["cabanas-este","Cabañas Este",[["SV-CA/cabanas-este/dolores","Dolores"],["SV-CA/cabanas-este/guacotecti","Guacotecti"],["SV-CA/cabanas-este/san-isidro","San Isidro"],["SV-CA/cabanas-este/sensuntepeque","Sensuntepeque"],["SV-CA/cabanas-este/victoria","Victoria"]]],["cabanas-oeste","Cabañas Oeste",[["SV-CA/cabanas-oeste/cinquera","Cinquera"],["SV-CA/cabanas-oeste/ilobasco","Ilobasco"],["SV-CA/cabanas-oeste/jutiapa","Jutiapa"],["SV-CA/cabanas-oeste/tejutepeque","Tejutepeque"]]]]],["SV-CH","Chalatenango",[["chalatenango-norte","Chalatenango Norte",[["SV-CH/chalatenango-norte/citala","Citalá"],["SV-CH/chalatenango-norte/la-palma","La Palma"],["SV-CH/chalatenango-norte/san-ignacio","San Ignacio"]]],["chalatenango-centro","Chalatenango Centro",[["SV-CH/chalatenango-centro/agua-caliente","Agua Caliente"],["SV-CH/chalatenango-centro/dulce-nombre-de-maria","Dulce Nombre de María"],["SV-CH/chalatenango-centro/el-paraiso","El Paraíso"],["SV-CH/chalatenango-centro/la-reina","La Reina"],["SV-CH/chalatenango-centro/nueva-concepcion","Nueva Concepción"],["SV-CH/chalatenango-centro/san-fernando","San Fernando"],["SV-CH/chalatenango-centro/san-francisco-morazan","San Francisco Morazán"],["SV-CH/chalatenango-centro/san-rafael","San Rafael"],["SV-CH/chalatenango-centro/santa-rita","Santa Rita"],["SV-CH/chalatenango-centro/tejutla","Tejutla"]]],["chalatenango-sur","Chalatenango Sur",[["SV-CH/chalatenango-sur/arcatao","Arcatao"],["SV-CH/chalatenango-sur/azacualpa","Azacualpa"],["SV-CH/chalatenango-sur/chalatenango","Chalatenango"],["SV-CH/chalatenango-sur/comalapa","Comalapa"],["SV-CH/chalatenango-sur/concepcion-quezaltepeque","Concepción Quezaltepeque"],["SV-CH/chalatenango-sur/el-carrizal","El Carrizal"],["SV-CH/chalatenango-sur/la-laguna","La Laguna"],["SV-CH/chalatenango-sur/las-vueltas","Las Vueltas"],["SV-CH/chalatenango-sur/nombre-de-jesus","Nombre de Jesús"],["SV-CH/chalatenango-sur/nueva-trinidad","Nueva Trinidad"],["SV-CH/chalatenango-sur/ojos-de-agua","Ojos de Agua"],["SV-CH/chalatenango-sur/potonico","Potonico"],["SV-CH/chalatenango-sur/san-antonio-de-la-cruz","San Antonio de la Cruz"],["SV-CH/chalatenango-sur/san-antonio-los-ranchos","San Antonio Los Ranchos"],["SV-CH/chalatenango-sur/san-francisco-lempa","San Francisco Lempa"],["SV-CH/chalatenango-sur/san-isidro-labrador","San Isidro Labrador"],["SV-CH/chalatenango-sur/san-jose-cancasque","San José Cancasque"],["SV-CH/chalatenango-sur/san-jose-las-flores","San José Las Flores"],["SV-CH/chalatenango-sur/san-luis-del-carmen","San Luis del Carmen"],["SV-CH/chalatenango-sur/san-miguel-de-mercedes","San Miguel de Mercedes"]]]]],["SV-CU","Cuscatlán",[["cuscatlan-norte","Cuscatlán Norte",[["SV-CU/cuscatlan-norte/oratorio-de-concepcion","Oratorio de Concepción"],["SV-CU/cuscatlan-norte/san-bartolome-perulapia","San Bartolomé Perulapía"],["SV-CU/cuscatlan-norte/san-jose-guayabal","San José Guayabal"],["SV-CU/cuscatlan-norte/san-pedro-perulapan","San Pedro Perulapán"],["SV-CU/cuscatlan-norte/suchitoto","Suchitoto"]]],["cuscatlan-sur","Cuscatlán Sur",[["SV-CU/cuscatlan-sur/candelaria","Candelaria"],["SV-CU/cuscatlan-sur/cojutepeque","Cojutepeque"],["SV-CU/cuscatlan-sur/el-carmen","El Carmen"],["SV-CU/cuscatlan-sur/el-rosario","El Rosario"],["SV-CU/cuscatlan-sur/monte-san-juan","Monte San Juan"],["SV-CU/cuscatlan-sur/san-cristobal","San Cristóbal"],["SV-CU/cuscatlan-sur/san-rafael-cedros","San Rafael Cedros"],["SV-CU/cuscatlan-sur/san-ramon","San Ramón"],["SV-CU/cuscatlan-sur/santa-cruz-analquito","Santa Cruz Analquito"],["SV-CU/cuscatlan-sur/santa-cruz-michapa","Santa Cruz Michapa"],["SV-CU/cuscatlan-sur/tenancingo","Tenancingo"]]]]],["SV-LI","La Libertad",[["la-libertad-norte","La Libertad Norte",[["SV-LI/la-libertad-norte/quezaltepeque","Quezaltepeque"],["SV-LI/la-libertad-norte/san-matias","San Matías"],["SV-LI/la-libertad-norte/san-pablo-tacachico","San Pablo Tacachico"]]],["la-libertad-centro","La Libertad Centro",[["SV-LI/la-libertad-centro/ciudad-arce","Ciudad Arce"],["SV-LI/la-libertad-centro/san-juan-opico","San Juan Opico"]]],["la-libertad-oeste","La Libertad Oeste",[["SV-LI/la-libertad-oeste/colon","Colón"],["SV-LI/la-libertad-oeste/jayaque","Jayaque"],["SV-LI/la-libertad-oeste/sacacoyo","Sacacoyo"],["SV-LI/la-libertad-oeste/talnique","Talnique"],["SV-LI/la-libertad-oeste/tepecoyo","Tepecoyo"]]],["la-libertad-este","La Libertad Este",[["SV-LI/la-libertad-este/antiguo-cuscatlan","Antiguo Cuscatlán"],["SV-LI/la-libertad-este/huizucar","Huizúcar"],["SV-LI/la-libertad-este/nuevo-cuscatlan","Nuevo Cuscatlán"],["SV-LI/la-libertad-este/san-jose-villanueva","San José Villanueva"],["SV-LI/la-libertad-este/zaragoza","Zaragoza"]]],["la-libertad-costa","La Libertad Costa",[["SV-LI/la-libertad-costa/chiltiupan","Chiltiupán"],["SV-LI/la-libertad-costa/jicalapa","Jicalapa"],["SV-LI/la-libertad-costa/la-libertad","La Libertad"],["SV-LI/la-libertad-costa/tamanique","Tamanique"],["SV-LI/la-libertad-costa/teotepeque","Teotepeque"]]],["la-libertad-sur","La Libertad Sur",[["SV-LI/la-libertad-sur/comasagua","Comasagua"],["SV-LI/la-libertad-sur/santa-tecla","Santa Tecla"]]]]],["SV-PA","La Paz",[["la-paz-oeste","La Paz Oeste",[["SV-PA/la-paz-oeste/cuyultitan","Cuyultitán"],["SV-PA/la-paz-oeste/olocuilta","Olocuilta"],["SV-PA/la-paz-oeste/san-francisco-chinameca","San Francisco Chinameca"],["SV-PA/la-paz-oeste/san-juan-talpa","San Juan Talpa"],["SV-PA/la-paz-oeste/san-luis-talpa","San Luis Talpa"],["SV-PA/la-paz-oeste/san-pedro-masahuat","San Pedro Masahuat"],["SV-PA/la-paz-oeste/tapalhuaca","Tapalhuaca"]]],["la-paz-centro","La Paz Centro",[["SV-PA/la-paz-centro/el-rosario","El Rosario"],["SV-PA/la-paz-centro/jerusalen","Jerusalén"],["SV-PA/la-paz-centro/mercedes-la-ceiba","Mercedes La Ceiba"],["SV-PA/la-paz-centro/paraiso-de-osorio","Paraíso de Osorio"],["SV-PA/la-paz-centro/san-antonio-masahuat","San Antonio Masahuat"],["SV-PA/la-paz-centro/san-emigdio","San Emigdio"],["SV-PA/la-paz-centro/san-juan-tepezontes","San Juan Tepezontes"],["SV-PA/la-paz-centro/san-luis-la-herradura","San Luis La Herradura"],["SV-PA/la-paz-centro/san-miguel-tepezontes","San Miguel Tepezontes"],["SV-PA/la-paz-centro/san-pedro-nonualco","San Pedro Nonualco"],["SV-PA/la-paz-centro/santa-maria-ostuma","Santa María Ostuma"],["SV-PA/la-paz-centro/santiago-nonualco","Santiago Nonualco"]]],["la-paz-este","La Paz Este",[["SV-PA/la-paz-este/san-juan-nonualco","San Juan Nonualco"],["SV-PA/la-paz-este/san-rafael-obrajuelo","San Rafael Obrajuelo"],["SV-PA/la-paz-este/zacatecoluca","Zacatecoluca"]]]]],["SV-UN","La Unión",[["la-union-norte","La Unión Norte",[["SV-UN/la-union-norte/anamoros","Anamorós"],["SV-UN/la-union-norte/bolivar","Bolívar"],["SV-UN/la-union-norte/concepcion-de-oriente","Concepción de Oriente"],["SV-UN/la-union-norte/el-sauce","El Sauce"],["SV-UN/la-union-norte/lislique","Lislique"],["SV-UN/la-union-norte/nueva-esparta","Nueva Esparta"],["SV-UN/la-union-norte/pasaquina","Pasaquina"],["SV-UN/la-union-norte/poloros","Polorós"],["SV-UN/la-union-norte/san-jose-la-fuente","San José La Fuente"],["SV-UN/la-union-norte/santa-rosa-de-lima","Santa Rosa de Lima"]]],["la-union-sur","La Unión Sur",[["SV-UN/la-union-sur/conchagua","Conchagua"],["SV-UN/la-union-sur/el-carmen","El Carmen"],["SV-UN/la-union-sur/intipuca","Intipucá"],["SV-UN/la-union-sur/la-union","La Unión"],["SV-UN/la-union-sur/meanguera-del-golfo","Meanguera del Golfo"],["SV-UN/la-union-sur/san-alejo","San Alejo"],["SV-UN/la-union-sur/yayantique","Yayantique"],["SV-UN/la-union-sur/yucuaiquin","Yucuaiquín"]]]]],["SV-MO","Morazán",[["morazan-norte","Morazán Norte",[["SV-MO/morazan-norte/arambala","Arambala"],["SV-MO/morazan-norte/cacaopera","Cacaopera"],["SV-MO/morazan-norte/corinto","Corinto"],["SV-MO/morazan-norte/el-rosario","El Rosario"],["SV-MO/morazan-norte/joateca","Joateca"],["SV-MO/morazan-norte/jocoaitique","Jocoaitique"],["SV-MO/morazan-norte/meanguera","Meanguera"],["SV-MO/morazan-norte/perquin","Perquín"],["SV-MO/morazan-norte/san-fernando","San Fernando"],["SV-MO/morazan-norte/san-isidro","San Isidro"],["SV-MO/morazan-norte/torola","Torola"]]],["morazan-sur","Morazán Sur",[["SV-MO/morazan-sur/chilanga","Chilanga"],["SV-MO/morazan-sur/delicias-de-concepcion","Delicias de Concepción"],["SV-MO/morazan-sur/el-divisadero","El Divisadero"],["SV-MO/morazan-sur/gualococti","Gualococti"],["SV-MO/morazan-sur/guatajiagua","Guatajiagua"],["SV-MO/morazan-sur/jocoro","Jocoro"],["SV-MO/morazan-sur/lolotiquillo","Lolotiquillo"],["SV-MO/morazan-sur/osicala","Osicala"],["SV-MO/morazan-sur/san-carlos","San Carlos"],["SV-MO/morazan-sur/san-francisco-gotera","San Francisco Gotera"],["SV-MO/morazan-sur/san-simon","San Simón"],["SV-MO/morazan-sur/sensembra","Sensembra"],["SV-MO/morazan-sur/sociedad","Sociedad"],["SV-MO/morazan-sur/yamabal","Yamabal"],["SV-MO/morazan-sur/yoloaiquin","Yoloaiquín"]]]]],["SV-SM","San Miguel",[["san-miguel-norte","San Miguel Norte",[["SV-SM/san-miguel-norte/carolina","Carolina"],["SV-SM/san-miguel-norte/chapeltique","Chapeltique"],["SV-SM/san-miguel-norte/ciudad-barrios","Ciudad Barrios"],["SV-SM/san-miguel-norte/nuevo-eden-de-san-juan","Nuevo Edén de San Juan"],["SV-SM/san-miguel-norte/san-antonio-del-mosco","San Antonio del Mosco"],["SV-SM/san-miguel-norte/san-gerardo","San Gerardo"],["SV-SM/san-miguel-norte/san-luis-de-la-reina","San Luis de la Reina"],["SV-SM/san-miguel-norte/sesori","Sesori"]]],["san-miguel-centro","San Miguel Centro",[["SV-SM/san-miguel-centro/chirilagua","Chirilagua"],["SV-SM/san-miguel-centro/comacaran","Comacarán"],["SV-SM/san-miguel-centro/moncagua","Moncagua"],["SV-SM/san-miguel-centro/quelepa","Quelepa"],["SV-SM/san-miguel-centro/san-miguel","San Miguel"],["SV-SM/san-miguel-centro/uluazapa","Uluazapa"]]],["san-miguel-oeste","San Miguel Oeste",[["SV-SM/san-miguel-oeste/chinameca","Chinameca"],["SV-SM/san-miguel-oeste/el-transito","El Tránsito"],["SV-SM/san-miguel-oeste/lolotique","Lolotique"],["SV-SM/san-miguel-oeste/nueva-guadalupe","Nueva Guadalupe"],["SV-SM/san-miguel-oeste/san-jorge","San Jorge"],["SV-SM/san-miguel-oeste/san-rafael-oriente","San Rafael Oriente"]]]]],["SV-SS","San Salvador",[["san-salvador-norte","San Salvador Norte",[["SV-SS/san-salvador-norte/aguilares","Aguilares"],["SV-SS/san-salvador-norte/el-paisnal","El Paisnal"],["SV-SS/san-salvador-norte/guazapa","Guazapa"]]],["san-salvador-oeste","San Salvador Oeste",[["SV-SS/san-salvador-oeste/apopa","Apopa"],["SV-SS/san-salvador-oeste/nejapa","Nejapa"]]],["san-salvador-este","San Salvador Este",[["SV-SS/san-salvador-este/ilopango","Ilopango"],["SV-SS/san-salvador-este/san-martin","San Martín"],["SV-SS/san-salvador-este/soyapango","Soyapango"],["SV-SS/san-salvador-este/tonacatepeque","Tonacatepeque"]]],["san-salvador-centro","San Salvador Centro",[["SV-SS/san-salvador-centro/ayutuxtepeque","Ayutuxtepeque"],["SV-SS/san-salvador-centro/ciudad-delgado","Ciudad Delgado"],["SV-SS/san-salvador-centro/cuscatancingo","Cuscatancingo"],["SV-SS/san-salvador-centro/mejicanos","Mejicanos"],["SV-SS/san-salvador-centro/san-salvador","San Salvador"]]],["san-salvador-sur","San Salvador Sur",[["SV-SS/san-salvador-sur/panchimalco","Panchimalco"],["SV-SS/san-salvador-sur/rosario-de-mora","Rosario de Mora"],["SV-SS/san-salvador-sur/san-marcos","San Marcos"],["SV-SS/san-salvador-sur/santiago-texacuangos","Santiago Texacuangos"],["SV-SS/san-salvador-sur/santo-tomas","Santo Tomás"]]]]],["SV-SV","San Vicente",[["san-vicente-norte","San Vicente Norte",[["SV-SV/san-vicente-norte/apastepeque","Apastepeque"],["SV-SV/san-vicente-norte/san-esteban-catarina","San Esteban Catarina"],["SV-SV/san-vicente-norte/san-ildefonso","San Ildefonso"],["SV-SV/san-vicente-norte/san-lorenzo","San Lorenzo"],["SV-SV/san-vicente-norte/san-sebastian","San Sebastián"],["SV-SV/san-vicente-norte/santa-clara","Santa Clara"],["SV-SV/san-vicente-norte/santo-domingo","Santo Domingo"]]],["san-vicente-sur","San Vicente Sur",[["SV-SV/san-vicente-sur/guadalupe","Guadalupe"],["SV-SV/san-vicente-sur/san-cayetano-istepeque","San Cayetano Istepeque"],["SV-SV/san-vicente-sur/san-vicente","San Vicente"],["SV-SV/san-vicente-sur/tecoluca","Tecoluca"],["SV-SV/san-vicente-sur/tepetitan","Tepetitán"],["SV-SV/san-vicente-sur/verapaz","Verapaz"]]]]],["SV-SA","Santa Ana",[["santa-ana-norte","Santa Ana Norte",[["SV-SA/santa-ana-norte/masahuat","Masahuat"],["SV-SA/santa-ana-norte/metapan","Metapán"],["SV-SA/santa-ana-norte/santa-rosa-guachipilin","Santa Rosa Guachipilín"],["SV-SA/santa-ana-norte/texistepeque","Texistepeque"]]],["santa-ana-centro","Santa Ana Centro",[["SV-SA/santa-ana-centro/santa-ana","Santa Ana"]]],["santa-ana-este","Santa Ana Este",[["SV-SA/santa-ana-este/coatepeque","Coatepeque"],["SV-SA/santa-ana-este/el-congo","El Congo"]]],["santa-ana-oeste","Santa Ana Oeste",[["SV-SA/santa-ana-oeste/candelaria-de-la-frontera","Candelaria de la Frontera"],["SV-SA/santa-ana-oeste/chalchuapa","Chalchuapa"],["SV-SA/santa-ana-oeste/el-porvenir","El Porvenir"],["SV-SA/santa-ana-oeste/san-antonio-pajonal","San Antonio Pajonal"],["SV-SA/santa-ana-oeste/san-sebastian-salitrillo","San Sebastián Salitrillo"],["SV-SA/santa-ana-oeste/santiago-de-la-frontera","Santiago de la Frontera"]]]]],["SV-SO","Sonsonate",[["sonsonate-norte","Sonsonate Norte",[["SV-SO/sonsonate-norte/juayua","Juayúa"],["SV-SO/sonsonate-norte/nahuizalco","Nahuizalco"],["SV-SO/sonsonate-norte/salcoatitan","Salcoatitán"],["SV-SO/sonsonate-norte/santa-catarina-masahuat","Santa Catarina Masahuat"]]],["sonsonate-centro","Sonsonate Centro",[["SV-SO/sonsonate-centro/nahulingo","Nahulingo"],["SV-SO/sonsonate-centro/san-antonio-del-monte","San Antonio del Monte"],["SV-SO/sonsonate-centro/santo-domingo-de-guzman","Santo Domingo de Guzmán"],["SV-SO/sonsonate-centro/sonsonate","Sonsonate"],["SV-SO/sonsonate-centro/sonzacate","Sonzacate"]]],["sonsonate-este","Sonsonate Este",[["SV-SO/sonsonate-este/armenia","Armenia"],["SV-SO/sonsonate-este/caluco","Caluco"],["SV-SO/sonsonate-este/cuisnahuat","Cuisnahuat"],["SV-SO/sonsonate-este/izalco","Izalco"],["SV-SO/sonsonate-este/san-julian","San Julián"],["SV-SO/sonsonate-este/santa-isabel-ishuatan","Santa Isabel Ishuatán"]]],["sonsonate-oeste","Sonsonate Oeste",[["SV-SO/sonsonate-oeste/acajutla","Acajutla"]]]]],["SV-US","Usulután",[["usulutan-norte","Usulután Norte",[["SV-US/usulutan-norte/alegria","Alegría"],["SV-US/usulutan-norte/berlin","Berlín"],["SV-US/usulutan-norte/el-triunfo","El Triunfo"],["SV-US/usulutan-norte/estanzuelas","Estanzuelas"],["SV-US/usulutan-norte/jucuapa","Jucuapa"],["SV-US/usulutan-norte/mercedes-umana","Mercedes Umaña"],["SV-US/usulutan-norte/nueva-granada","Nueva Granada"],["SV-US/usulutan-norte/san-buenaventura","San Buenaventura"],["SV-US/usulutan-norte/santiago-de-maria","Santiago de María"]]],["usulutan-este","Usulután Este",[["SV-US/usulutan-este/california","California"],["SV-US/usulutan-este/concepcion-batres","Concepción Batres"],["SV-US/usulutan-este/ereguayquin","Ereguayquín"],["SV-US/usulutan-este/jucuaran","Jucuarán"],["SV-US/usulutan-este/ozatlan","Ozatlán"],["SV-US/usulutan-este/san-dionisio","San Dionisio"],["SV-US/usulutan-este/santa-elena","Santa Elena"],["SV-US/usulutan-este/santa-maria","Santa María"],["SV-US/usulutan-este/tecapan","Tecapán"],["SV-US/usulutan-este/usulutan","Usulután"]]],["usulutan-oeste","Usulután Oeste",[["SV-US/usulutan-oeste/jiquilisco","Jiquilisco"],["SV-US/usulutan-oeste/puerto-el-triunfo","Puerto El Triunfo"],["SV-US/usulutan-oeste/san-agustin","San Agustín"],["SV-US/usulutan-oeste/san-francisco-javier","San Francisco Javier"]]]]]];
+// Historical or colloquial names that do not appear inside the official name.
+var ALIASES = { 'Santa Tecla': ['Nueva San Salvador'], 'San José La Fuente': ['San José de la Fuente'] };
+function norm(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+var INDEX = [];
+DATA.forEach(function (d) {
+  d[2].forEach(function (m) {
+    m[2].forEach(function (x) {
+      var n = norm(x[1]);
+      INDEX.push({ did: x[0], depIso: d[0], dep: d[1], mun: m[1], munN: norm(m[1]), dist: x[1], n: n, words: n.split(' '), aliases: (ALIASES[x[1]] || []).map(norm) });
+    });
+  });
+});
+var MAX = 262;  // every district is always listed; the box scrolls
+// Rank 0: district starts with the query; 1: a word in it does; 2: contains it; 3: an alias matches; 4: the municipality matches.
+function search(q, depIso) {
+  var qn = norm(q.trim()).replace(/\s+/g, ' ');
+  var pool = depIso ? INDEX.filter(function (r) { return r.depIso === depIso; }) : INDEX;
+  if (!qn) return pool.slice().sort(function (a, b) { return a.dist.localeCompare(b.dist, 'es'); });   // nothing typed: every district A to Z (the department's, or all 262)
+  var res = [];
+  pool.forEach(function (r) {
+    var s = 9;
+    if (r.n.indexOf(qn) === 0) s = 0;
+    else if (r.words.some(function (w) { return w.indexOf(qn) === 0; })) s = 1;
+    else if (r.n.indexOf(qn) >= 0) s = 2;
+    else if (r.aliases.some(function (a) { return a.indexOf(qn) === 0 || a.indexOf(' ' + qn) >= 0; })) s = 3;
+    else if (r.munN.indexOf(qn) === 0 || r.munN.indexOf(' ' + qn) >= 0) s = 4;
+    if (s < 9) res.push({ s: s, r: r });
+  });
+  res.sort(function (a, b) { return a.s - b.s || a.r.dist.localeCompare(b.r.dist, 'es') || a.r.dep.localeCompare(b.r.dep, 'es'); });
+  return res.map(function (x) { return x.r; });
+}
+
+// Copy, both languages: the spec build's strings.
+var STR = {
+  en: { bar: 'Your Information', back: 'Back', h2: 'Current address', intro: 'The law requires us to know our users. Your answers help us protect your account.',
+    dep: 'Department', depPh: 'Select a department', dist: 'Municipality / district', distPh: 'Select or start typing your district', distClear: 'Clear district', distList: 'Districts',
+    distSelPick: 'Select your district', distSelFirst: 'Choose a department first',
+    helpNodep: 'You can start typing without choosing a department.', helpDepA: 'Tap to see the districts of ', helpDepB: ', or start typing to narrow the list.',
+    lblDep: 'Department: ', lblMun: 'Municipality: ', lblDist: 'District: ',
+    dir: 'Current home address', dirPh: 'e.g. Col. Las Flores, Calle 3, house #12, across from the pharmacy',
+    noResults: 'We could not find that district. Please check your spelling.', errPick: 'Select your district from the list.',
+    showingA: 'Showing ', showingOf: ' of ', showingB: '. Keep typing to narrow it down.', cont: 'Continue' },
+  es: { bar: 'Tu información', back: 'Atrás', h2: 'Dirección actual', intro: 'La ley nos exige conocer a nuestros usuarios. Tus respuestas nos ayudan a proteger tu cuenta.',
+    dep: 'Departamento', depPh: 'Selecciona un departamento', dist: 'Municipio / distrito', distPh: 'Selecciona o empieza a escribir tu distrito', distClear: 'Borrar distrito', distList: 'Distritos',
+    distSelPick: 'Selecciona tu distrito', distSelFirst: 'Primero elige un departamento',
+    helpNodep: 'Puedes empezar a escribir sin elegir un departamento.', helpDepA: 'Toca para ver los distritos de ', helpDepB: ', o empieza a escribir para acotar la lista.',
+    lblDep: 'Departamento: ', lblMun: 'Municipio: ', lblDist: 'Distrito: ',
+    dir: 'Dirección de residencia actual', dirPh: 'Ej. Col. Las Flores, Calle 3, casa #12, frente a la farmacia',
+    noResults: 'No encontramos ese distrito. Por favor revisa la ortografía.', errPick: 'Selecciona tu distrito de la lista.',
+    showingA: 'Mostrando ', showingOf: ' de ', showingB: '. Sigue escribiendo para afinar.', cont: 'Continuar' }
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // dep: departamento iso or ''. query: what is typed in the district field. pick: the chosen INDEX entry or null. direccion: free text, 200 max.
+    // distError: set when the user leaves the field with text that did not resolve to a district ('spelling' or 'pick'); cleared on the next focus, keystroke or pick.
+    this.state = { dep: '', query: '', pick: null, listOpen: false, direccion: '', distError: null };
+    this.lastReport = '';
+  }
+  componentDidMount() { this.report(); }
+  componentDidUpdate() { this.report(); }
+  report() {
+    if (typeof this.props.report !== 'function') return;
+    var s = this.state;
+    var ready = !!s.pick && !!s.direccion.trim();
+    var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
+    var L = function (a, b) { return es ? b : a; };
+    var useDropdown = (this.props.distritoControl ?? 'hybrid') === 'dropdown';
+    var rows = [
+      { k: L('Screen', 'Pantalla'), v: L('Address in El Salvador', 'Dirección en El Salvador') + ' · Address.dc.html' },
+      { k: L('Rule', 'Regla'), v: L('Continue disabled until a district is chosen from the list and a street address is entered (200 characters at most). Free text never submits as a district', 'Continuar deshabilitado hasta elegir un distrito de la lista e ingresar una dirección (200 caracteres como máximo). El texto libre nunca se envía como distrito') },
+      { k: L('District field', 'Campo de distrito'), v: L('Post-2024 structure: 14 departments, 44 municipalities, 262 districts. ', 'Estructura posterior a 2024: 14 departamentos, 44 municipios, 262 distritos. ') + (useDropdown ? L('Two dropdowns: department, then its districts grouped by municipality', 'Dos listas: departamento y luego sus distritos agrupados por municipio') : L('One field: lists districts A to Z; typing narrows (accents ignored; by district, word, alias or municipality). Picking a district fills the department; an exact district name is selected on leaving the field', 'Un campo: lista los distritos de la A a la Z; al escribir se filtra (sin acentos; por distrito, palabra, alias o municipio). Elegir un distrito llena el departamento; un nombre exacto de distrito se selecciona al salir del campo')) },
+      { k: L('Back', 'Atrás'), v: L('Contact and address', 'Contacto y dirección') },
+      { k: L('Next', 'Siguiente'), v: L('Personal: Document verification, the scan · Document.dc.html\nBusiness: Document verification, the scan · DocumentBusiness.dc.html\nDocument step already passed: Source & Use of Funds', 'Personal: Verificación de documento, el escaneo · Document.dc.html\nNegocio: Verificación de documento, el escaneo · DocumentBusiness.dc.html\nPaso de documento ya aprobado: Origen y uso de fondos') },
+      { k: L('Payload', 'Datos enviados'), v: ready ? '{ "pais": "SV", "distrito_id": "' + s.pick.did + '", "direccion": "' + s.direccion.trim().replace(/"/g, '\\"') + '" }' + L('  (server resolves distrito_id to departamento and municipio)', '  (el servidor resuelve distrito_id a departamento y municipio)') : L('nothing is sent until Continue', 'no se envía nada hasta Continuar') }
+    ];
+    var key = JSON.stringify(rows);
+    if (key === this.lastReport) return;
+    this.lastReport = key;
+    this.props.report(rows);
+  }
+  renderVals() {
+    var s = this.state;
+    var self = this;
+    var navy = this.props.navy ?? '#0A0658';
+    var lang = s.langOverride || this.props.lang || 'en'; var T = STR[lang];
+    var hasBack = typeof this.props.back === 'function';
+    var hasNext = typeof this.props.next === 'function';
+    var results = s.listOpen ? search(s.query, s.dep) : [];
+    var shown = results.slice(0, MAX);
+    var ready = !!s.pick && !!s.direccion.trim();
+    var depName = '', depMuns = [];
+    DATA.forEach(function (d) { if (d[0] === s.dep) { depName = d[1]; depMuns = d[2]; } });
+    var useDropdown = (this.props.distritoControl ?? 'hybrid') === 'dropdown';
+    return {
+      navy: navy,
+      t: T, lang: lang, noPill: false, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
+      toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
+      useDropdown: useDropdown,
+      useSearch: !useDropdown,
+      // Native dropdown variant: the department's districts, grouped by municipality; disabled until a department is chosen.
+      distSelDisabled: !s.dep,
+      distSelOpacity: s.dep ? 1 : 0.5,
+      distSelColor: s.pick ? navy : '#5F5C6B',
+      distSelPlaceholder: s.dep ? T.distSelPick : T.distSelFirst,
+      distSelValue: s.pick ? s.pick.did : '',
+      depMunicipios: depMuns.map(function (m) { return { name: m[1], distritos: m[2].map(function (x) { return { did: x[0], name: x[1] }; }) }; }),
+      onDistSel: function (e) {
+        var did = e.target.value, hit = null;
+        INDEX.forEach(function (r) { if (r.did === did) hit = r; });
+        self.setState({ pick: hit, query: hit ? hit.dist : '', listOpen: false });
+      },
+      deps: DATA.map(function (d) { return { iso: d[0], name: d[1] }; }),
+      dep: s.dep,
+      depColor: s.dep ? navy : '#5F5C6B',
+      // Choosing a department narrows the search; a district picked elsewhere is dropped if it is outside it.
+      onDep: function (e) {
+        var iso = e.target.value;
+        var keep = s.pick && s.pick.depIso === iso ? s.pick : null;
+        self.setState({ dep: iso, pick: keep, query: keep ? keep.dist : '', listOpen: false });   // the list opens only when the user taps into the district field
+      },
+      query: s.query,
+      hasQuery: s.query.length > 0,
+      noQuery: s.query.length === 0,
+      distBorder: s.distError ? '#B3261E' : (s.listOpen ? navy : '#E2DDD1'),
+      onQuery: function (e) { self.setState({ query: e.target.value, pick: null, listOpen: true, distError: null }); },
+      onDistFocus: function () { self.setState({ listOpen: true, distError: null }); },
+      // On leaving the field: text that is exactly one district's name selects it;
+      // any other unselected text shows an inline error (the list and its no-match message have closed).
+      onDistBlur: function () { setTimeout(function () {
+        var st = self.state;
+        if (st.pick || !st.query.trim()) { self.setState({ listOpen: false }); return; }
+        var qn = norm(st.query.trim()).replace(/\s+/g, ' ');
+        var found = search(st.query, st.dep);
+        var exact = found.filter(function (r) { return r.n === qn; });
+        if (exact.length === 1) { var r = exact[0]; self.setState({ pick: r, query: r.dist, dep: r.depIso, listOpen: false, distError: null }); return; }
+        self.setState({ listOpen: false, distError: found.length ? 'pick' : 'spelling' });
+      }, 120); },
+      // Enter on a lone result is the keyboard equivalent of tapping it.
+      onDistKey: function (e) {
+        if (!e || e.key !== 'Enter') return;
+        var found = search(s.query, s.dep);
+        if (s.query.trim() && found.length === 1) { e.preventDefault(); var r = found[0]; self.setState({ pick: r, query: r.dist, dep: r.depIso, listOpen: false, distError: null }); }
+      },
+      clearDist: function () { self.setState({ query: '', pick: null, listOpen: true, distError: null }); var el = document.getElementById('dist'); if (el) el.focus(); },
+      listOpen: s.listOpen,
+      results: shown.map(function (r) {
+        var sel = !!s.pick && s.pick.did === r.did;
+        return { dist: r.dist, where: r.mun + ' · ' + r.dep, selected: sel, check: sel ? ' ✓' : '', bg: sel ? '#E7E8F6' : 'transparent',
+          // mousedown, not click: the field's blur would close the list before a click lands
+          pick: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ pick: r, query: r.dist, dep: r.depIso, listOpen: false, distError: null }); } };
+      }),
+      noResults: s.query.trim().length > 0 && results.length === 0,
+      moreResults: results.length > MAX,
+      showingText: T.showingA + Math.min(MAX, results.length) + T.showingOf + results.length + T.showingB,
+      distError: !!s.distError,
+      noDistError: !s.distError,
+      distErrorText: s.distError === 'spelling' ? T.noResults : T.errPick,
+      // After a selection the help line reads the labeled hierarchy: Department · Municipality · District.
+      distHelp: s.pick ? T.lblDep + s.pick.dep + ' · ' + T.lblMun + s.pick.mun + ' · ' + T.lblDist + s.pick.dist : (s.dep ? T.helpDepA + depName + T.helpDepB : T.helpNodep),
+      hasPick: !!s.pick,
+      pickDep: s.pick ? s.pick.dep : '',
+      pickMun: s.pick ? s.pick.mun : '',
+      pickDist: s.pick ? s.pick.dist : '',
+      direccion: s.direccion,
+      dirCount: s.direccion.length,
+      onDireccion: function (e) { self.setState({ direccion: (e.target.value || '').slice(0, 200) }); },
+      continueDisabled: !ready,
+      continueOpacity: ready ? 1 : 0.4,
+      back: function () { if (hasBack) self.props.back(); },
+      next: function () { if (ready && hasNext) self.props.next({ pais: 'SV', distrito_id: s.pick.did, direccion: s.direccion.trim() }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Chivo – Política de privacidad al iniciar sesión</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0A0658}a:hover{color:#13114F}
+</style>
+</helmet>
+<!-- Spanish board of the Log in privacy notice (draft translation). Mounted by Main.dc.html when ES is selected. -->
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{navy}}; font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif; color: #343852; display: flex; flex-direction: column; overflow: hidden; -webkit-font-smoothing: antialiased">
+  <div style="position: relative; height: 84px; box-sizing: border-box; padding: 20px 16px 0; flex-shrink: 0; display: flex; align-items: flex-start">
+    <div style="position: relative; width: 100%; height: 44px; display: flex; align-items: center; justify-content: center">
+      <sc-if value="{{hasBack}}" hint-placeholder-val="{{ true }}">
+      <button type="button" aria-label="Atrás" onClick="{{back}}" style="position: absolute; left: 0; top: 0; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center">
+        <svg width="44" height="44" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="16" stroke="#FFFFFF" stroke-width="2"></circle><path d="M24 18H13M17 13l-5 5 5 5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      </sc-if>
+      <sc-if value="{{noBack}}" hint-placeholder-val="{{ false }}">
+      <a href="Main.dc.html" aria-label="Atrás" style="position: absolute; left: 0; top: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; text-decoration: none">
+        <svg width="44" height="44" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="16" stroke="#FFFFFF" stroke-width="2"></circle><path d="M24 18H13M17 13l-5 5 5 5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+      </sc-if>
+      <div style="font-size: 20px; font-weight: 700; color: #FFFFFF; letter-spacing: 0.01em">Iniciar sesión</div>
+    </div>
+  </div>
+  <div style="flex: 1 1 auto; min-height: 0; background: #F6F1E8; display: flex; flex-direction: column">
+    <!-- The text scrolls; Continue stays pinned below it. -->
+    <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 32px 24px 0; display: flex; flex-direction: column">
+    <h1 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: {{navy}}">¡Hola de nuevo!</h1>
+    <div style="margin: 14px 0 0; font-size: 16px; line-height: 25px; color: #343852"><p dir="ltr">Chivo está bajo nueva administración y estamos verificando todas las cuentas para asegurarnos de que tu información esté segura y protegida.</p>
+<p dir="ltr"></p><span>Para seguir usando Chivo, confirmemos que eres tú. Si tu cuenta aún no ha sido verificada, necesitarás tu documento de identidad, buena iluminación y unos tres minutos.</span></div>
+    <div style="margin-top: 36px; background: #FFFFFF; border: 1.5px solid #C9C3B6; border-radius: 12px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 12px">
+      <input type="checkbox" id="ack" checked="{{acked}}" onChange="{{onAck}}" style="width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: {{navy}}; cursor: pointer">
+      <label for="ack" style="font-size: 14px; line-height: 22px; font-weight: 700; color: {{navy}}; cursor: pointer">He leído la Política de Privacidad</label>
+    </div>
+    <!-- Terms and Conditions: second required box. Its link opens in a new tab without toggling the box. -->
+    <div style="margin-top: 16px; background: #FFFFFF; border: 1.5px solid #C9C3B6; border-radius: 12px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 12px">
+      <input type="checkbox" id="tos" checked="{{tosed}}" onChange="{{onTos}}" style="width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: {{navy}}; cursor: pointer">
+      <label for="tos" style="font-size: 14px; line-height: 22px; font-weight: 700; color: {{navy}}; cursor: pointer">He leído los Términos y Condiciones</label>
+    </div>
+
+    <p style="margin: 32px 0 0; font-size: 13px; line-height: 1.53; color: #343852">Chivo usa tus datos (teléfono, documento de identidad, selfie, dirección y perfil financiero) para abrir y administrar tu cuenta, verificar tu identidad, prevenir fraudes y cumplir con la ley. Tu selfie es un dato sensible: solo la usamos si lo autorizas. No te enviaremos promociones sin tu permiso. <br><br>Lee nuestra <a href="https://www.chivowallet.com/politica-de-privacidad.html" target="_blank" rel="noopener" style="color: {{navy}}; font-weight: 700; text-decoration: underline; text-underline-offset: 2px">Política de Privacidad</a> y nuestros <a href="https://www.chivowallet.com/terminos-y-condiciones.html" target="_blank" rel="noopener" style="color: {{navy}}; font-weight: 700; text-decoration: underline; text-underline-offset: 2px">Términos y Condiciones</a>.</p><div style="flex: 1 1 0; min-height: 24px"></div>
+    </div>
+    <div style="flex: none; box-sizing: border-box; padding: 0 24px 24px; display: flex; flex-direction: column">
+    <button type="button" disabled="{{continueDisabled}}" onClick="{{next}}" style="margin: 0 16px; height: 56px; flex-shrink: 0; border: 0; border-radius: 28px; background: {{navy}}; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; opacity: {{continueOpacity}}; cursor: {{continueCursor}}">Continuar</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"navy":{"editor":"color","options":["#0A0658","#101A3C"],"default":"#0A0658","section":"Theme"},"next":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+// Rows for the DEV panel, from the state that drives the screen.
+var SCREEN = 'Privacidad – después de Iniciar sesión (ES) · PrivacyLoginEs.dc.html';
+function devRows(acked, tosed) {
+  var ok = acked && tosed;
+  return [
+    { k: 'Pantalla', v: SCREEN },
+    { k: 'Regla', v: 'Todo inicio de sesión en un dispositivo no conocido empieza con esta pantalla. La ven todos los usuarios, porque la app no sabe de qué cuenta se trata hasta el código SMS. Un dispositivo conocido la omite. Continuar deshabilitado hasta marcar ambas casillas' },
+    { k: 'Requisito', v: 'Guardar la aceptación junto al número de celular una vez que el código SMS lo confirme, con la hora, el dispositivo y la versión de cada documento' },
+    { k: 'Versiones', v: 'Marcar las dos casillas acepta la versión vigente de cada documento. Cuando una versión posterior debe aceptarse otra vez (un ajuste que Cumplimiento controla en cada versión): un dispositivo conocido muestra la pantalla de términos actualizados después del PIN o la biometría (L15); un dispositivo nuevo muestra esta pantalla, que de todos modos recoge las dos casillas' },
+    { k: 'Atrás', v: 'Bienvenida · Main.dc.html' },
+    { k: 'Siguiente', v: 'Tu número de celular · Phone.dc.html' },
+    { k: 'Datos enviados', v: ok ? '{ "privacy_ack": true, "terms_ack": true, "flow": "login", "lang": "es" }' : 'no se envía nada hasta Continuar' }
+  ];
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // acked, tosed: the two boxes. Continue is disabled until both are ticked.
+    this.state = { acked: false, tosed: false };
+  }
+  componentDidMount() { this.report(); }
+  report() { if (typeof this.props.report === 'function') this.props.report(devRows(!!this.state.acked, !!this.state.tosed)); }
+  renderVals() {
+    var self = this;
+    var acked = !!this.state.acked, tosed = !!this.state.tosed, ok = acked && tosed;
+    var hasBack = typeof this.props.back === 'function';
+    var hasNext = typeof this.props.next === 'function';
+    return {
+      navy: this.props.navy ?? '#0A0658',
+      acked: acked, tosed: tosed,
+      onAck: function (e) { self.setState({ acked: !!e.target.checked }, function () { self.report(); }); },
+      onTos: function (e) { self.setState({ tosed: !!e.target.checked }, function () { self.report(); }); },
+      continueDisabled: !ok,
+      continueOpacity: ok ? 1 : 0.4,
+      continueCursor: ok ? 'pointer' : 'default',
+      hasBack: hasBack,
+      noBack: !hasBack,
+      back: function () { if (hasBack) self.props.back(); },
+      next: function () { if (ok && hasNext) self.props.next(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

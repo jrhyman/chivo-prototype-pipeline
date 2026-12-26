@@ -1,0 +1,42 @@
+// Render prototype screens from the build 793 boards with the real Articulat CF fonts and the uploaded SVG assets.
+// Usage: CHIVO_SRC=/home/claude/b793/out node render.js shots.json outdir
+//   shots.json: [{id:'W', lang:'en', pills:['RESULT: SUCCESS'], wait:7000, name:'W_en', keepChrome:false, steps:[...]}]
+const fs = require('fs'); const path = require('path'); const { chromium } = require('playwright');
+const ex = require('/home/claude/suite/ex.js');
+const SRC = process.env.CHIVO_SRC || '/home/claude/b793/out';
+const VOID = new Set(['img', 'br', 'input', 'hr', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse', 'stop', 'use']);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escA = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+function txt(v) { return v.text != null ? v.text : (v.children || []).map(txt).join(' '); }
+function ser(v, keepChrome) {
+  if (v.text != null) return esc(v.text);
+  const a = v.attrs || {};
+  if (!keepChrome && a['data-tip'] !== undefined) return '';
+  if (!keepChrome && v.tag === 'p' && /^(Master Prototype|Prototipo maestro|build \d+|compilación \d+|Copied|Master build)/.test(txt(v).trim())) return '';
+  let tag = v.tag === 'dc-import' ? 'div' : v.tag;
+  let at = '';
+  if (v.tag === 'dc-import') at = ' style="display:contents"';
+  else for (const k in a) { const val = a[k]; if (typeof val === 'function' || val === false || val == null) continue; if (/^on[A-Z]/.test(k) || k === 'ref' || k === 'key') continue; at += ' ' + k + (val === true ? '' : '="' + escA(val) + '"'); }
+  const kids = (v.children || []).map(c => ser(c, keepChrome)).join('');
+  if (tag === 'div' && !kids.trim() && v.tag !== 'dc-import' && (v.children || []).length && (v.children || []).every(c => c.text == null && (c.attrs || {})['data-tip'] !== undefined)) return '';
+  if (VOID.has(tag) && !kids) return '<' + tag + at + '>' + (['path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse', 'stop', 'use'].includes(tag) ? '</' + tag + '>' : '');
+  return '<' + tag + at + '>' + kids + '</' + tag + '>';
+}
+const boardOf = W => { let n = null; (function w(l) { for (const v of l) { if (v.text != null) continue; if (v.tag === 'dc-import' && !n) n = v.attrs.name; w(v.children || []); } })(W.tree); return n || 'Main'; };
+// assets: fonts and svgs by blob id
+const B64 = (p, mime) => 'data:' + mime + ';base64,' + fs.readFileSync(p).toString('base64');
+const BLOBS = {
+  'eadd4342fbcc5a0f52847ac8069b27a9': B64('/home/claude/fonts_in/woff2/ArticulatCF-Regular.woff2', 'font/woff2'),
+  '328bbdf7e3073f672966f9cd6d0c9be0': B64('/home/claude/fonts_in/woff2/ArticulatCF-Medium.woff2', 'font/woff2'),
+  'f5f6552d327d9b6a3561fd185958db83': B64('/home/claude/fonts_in/woff2/ArticulatCF-DemiBold.woff2', 'font/woff2'),
+  'b35c0b504106c56e922ca006f87dd9be': B64('/home/claude/fonts_in/woff2/ArticulatCF-Bold.woff2', 'font/woff2'),
+  'dba2d46a80c6c54bbecd336d65111c4b': B64('/home/claude/figdesign/svg/logotype_white.svg', 'image/svg+xml'),
+  '1f18c26276d643b5bdffeb27dfb67688': B64('/home/claude/figdesign/svg/pattern_topright.svg', 'image/svg+xml'),
+  '6c03ff43e622ec0d674b7aa0e916436c': B64('/home/claude/figdesign/svg/pattern_bottomleft.svg', 'image/svg+xml'),
+};
+const blobs = s => s.replace(/\/_blob\/([a-f0-9]{32})/g, (m, id) => BLOBS[id] || m);
+const helmetCss = b => { const t = fs.readFileSync(SRC + '/' + b + '.dc.html', 'utf8'); const h = t.match(/<helmet>([\s\S]*?)<\/helmet>/); if (!h) return ''; return [...h[1].matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n'); };
+const page_html = (h, boards) => '<!doctype html><html><head><meta charset="utf-8"><style>' + blobs(boards.map(helmetCss).join('\n')) + '</style></head><body>' + blobs(h) + '</body></html>';
+const open = (id, es) => { const w = ex.start(); if (es) w.click('ES'); if (id === 'W') return w; w.click(es ? 'IR A' : 'JUMP'); const row = w.clickables().map(w.label).find(x => x.split(' ')[0] === id); if (!row) throw new Error('no JUMP row ' + id); w.click(row); return w; };
+
+module.exports={ser,boardOf,page_html,open,blobs,helmetCss};

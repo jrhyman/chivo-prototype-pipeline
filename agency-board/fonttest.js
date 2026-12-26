@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');const fs=require('fs');
+const src=fs.readFileSync('measure.js','utf8');const face=eval(src.slice(src.indexOf('const face=')+11,src.indexOf('const page_html')).replace(/;\s*$/,'').replace('${F}','${F}').replace(/^/,'(()=>{const F="file:///home/claude/illus/node_modules/@fontsource/lato/files/";return ')+'})()');
+(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.setContent(`<html><head><style>${face}</style></head><body><p style="font:700 20px Lato">Verificación ñ</p><p style="font:400 20px Lato">abc</p><p style="font:900 20px Lato">abc</p></body></html>`,{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);
+console.log(await p.evaluate(()=>[document.fonts.check('700 20px Lato'),document.fonts.check('400 20px Lato'),[...document.fonts].map(f=>f.weight+f.status).join(',')]));await b.close()})();

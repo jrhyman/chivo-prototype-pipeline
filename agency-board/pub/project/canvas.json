@@ -1,0 +1,362 @@
+{
+ "v": 3,
+ "title": "Chivo 4.0: screens with space for illustrations",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "A01_Welcome.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "W · Welcome · 295 px open"
+  },
+  "A02_Registrationtype.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "R3 · Registration type · 361 px open"
+  },
+  "A03_Politicallyexposedperson.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "R18 · Politically exposed person · 397 px open"
+  },
+  "A04_Documentscanstep.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "R9 · Document scan step · 168 px open"
+  },
+  "A05_Identitycheckunavailableouta.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "R11 · Identity check unavailable (outage) · 315 px open"
+  },
+  "A06_IDcheckdocumentexpired.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "P4 · ID check: document expired · 292 px open"
+  },
+  "A07_Resultssubmitting.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "R20 · Results: submitting · 559 px open"
+  },
+  "A08_Resultsaccountready.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "R20 · Results: account ready · 457 px open"
+  },
+  "A09_Resultsunderreview.dc.html": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "R20 · Results: under review · 185 px open"
+  },
+  "A10_CreatePIN.dc.html": {
+   "x": 940,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "R6 · Create PIN · 244 px open"
+  },
+  "A11_EnterPIN.dc.html": {
+   "x": 1410,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "L4 · Enter PIN · 212 px open"
+  },
+  "A12_Chooseanaccount2accounts.dc.html": {
+   "x": 1880,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "L3 · Choose an account (2 accounts) · 446 px open"
+  },
+  "A13_Chooseanaccountsomeverified.dc.html": {
+   "x": 2350,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "L13 · Choose an account (some verified) · 396 px open"
+  },
+  "A14_Whichaccounttoverify.dc.html": {
+   "x": 2820,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "L9 · Which account to verify · 356 px open"
+  },
+  "A15_BiometricofferiPhone.dc.html": {
+   "x": 0,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "L5 · Biometric offer (iPhone) · 306 px open"
+  },
+  "A16_BiometricofferAndroid.dc.html": {
+   "x": 470,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "L5 · Biometric offer (Android) · 306 px open"
+  },
+  "A17_Updatedterms.dc.html": {
+   "x": 940,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "L15 · Updated terms · 279 px open"
+  },
+  "A18_Applicationunderreview.dc.html": {
+   "x": 1410,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "L14 · Application under review · 185 px open"
+  },
+  "A19_Applicationdeclined.dc.html": {
+   "x": 1880,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "L14 · Application declined · 185 px open"
+  },
+  "A20_Oldaccountproblemvalidating.dc.html": {
+   "x": 2350,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "L14 · Old account: problem validating · 208 px open"
+  },
+  "A21_Profilenoemail.dc.html": {
+   "x": 2820,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "A1 · Profile (no email) · 299 px open"
+  },
+  "A22_Profileemailnotconfirmed.dc.html": {
+   "x": 0,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "A1 · Profile (email not confirmed) · 250 px open"
+  },
+  "A23_PINresetidentitycheckintro.dc.html": {
+   "x": 470,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "P2 · PIN reset: identity check intro · 390 px open"
+  },
+  "A24_Changephoneidentitycheckintr.dc.html": {
+   "x": 940,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "C1 · Change phone: identity check intro · 309 px open"
+  },
+  "A25_PINresetdone.dc.html": {
+   "x": 1410,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "P6 · PIN reset done · 406 px open"
+  },
+  "A26_Phonenumberupdated.dc.html": {
+   "x": 1880,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "C5 · Phone number updated · 361 px open"
+  },
+  "A27_Couldnotverifyyouridentity.dc.html": {
+   "x": 2350,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "C5 · Could not verify your identity · 141 px open"
+  },
+  "B01_PhonenumberRegister.dc.html": {
+   "x": 0,
+   "y": 4116,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "R2 · Phone number (Register) · 461 px open"
+  },
+  "B02_PhonenumberLogin.dc.html": {
+   "x": 470,
+   "y": 4116,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "L2 · Phone number (Log in) · 356 px open"
+  },
+  "B03_IDdetailsPersonal.dc.html": {
+   "x": 940,
+   "y": 4116,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "R4 · ID details (Personal) · 258 px open"
+  },
+  "B04_IDdetailsBusiness.dc.html": {
+   "x": 1410,
+   "y": 4116,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "R5 · ID details (Business) · 202 px open"
+  },
+  "B05_ContactandaddressPersonal.dc.html": {
+   "x": 1880,
+   "y": 4116,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "R7 · Contact and address (Personal) · 280 px open"
+  },
+  "B06_ContactandaddressBusiness.dc.html": {
+   "x": 2350,
+   "y": 4116,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "R7 · Contact and address (Business) · 299 px open"
+  },
+  "B07_AddressinElSalvador.dc.html": {
+   "x": 2820,
+   "y": 4116,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "R8 · Address in El Salvador · 162 px open"
+  },
+  "B08_Identitycheckdocumentdetails.dc.html": {
+   "x": 0,
+   "y": 5080,
+   "w": 390,
+   "h": 844,
+   "radius": 28,
+   "title": "P3 · Identity check: document details · 148 px open"
+  }
+ },
+ "order": [
+  "A01_Welcome.dc.html",
+  "A02_Registrationtype.dc.html",
+  "A03_Politicallyexposedperson.dc.html",
+  "A04_Documentscanstep.dc.html",
+  "A05_Identitycheckunavailableouta.dc.html",
+  "A06_IDcheckdocumentexpired.dc.html",
+  "A07_Resultssubmitting.dc.html",
+  "A08_Resultsaccountready.dc.html",
+  "A09_Resultsunderreview.dc.html",
+  "A10_CreatePIN.dc.html",
+  "A11_EnterPIN.dc.html",
+  "A12_Chooseanaccount2accounts.dc.html",
+  "A13_Chooseanaccountsomeverified.dc.html",
+  "A14_Whichaccounttoverify.dc.html",
+  "A15_BiometricofferiPhone.dc.html",
+  "A16_BiometricofferAndroid.dc.html",
+  "A17_Updatedterms.dc.html",
+  "A18_Applicationunderreview.dc.html",
+  "A19_Applicationdeclined.dc.html",
+  "A20_Oldaccountproblemvalidating.dc.html",
+  "A21_Profilenoemail.dc.html",
+  "A22_Profileemailnotconfirmed.dc.html",
+  "A23_PINresetidentitycheckintro.dc.html",
+  "A24_Changephoneidentitycheckintr.dc.html",
+  "A25_PINresetdone.dc.html",
+  "A26_Phonenumberupdated.dc.html",
+  "A27_Couldnotverifyyouridentity.dc.html",
+  "B01_PhonenumberRegister.dc.html",
+  "B02_PhonenumberLogin.dc.html",
+  "B03_IDdetailsPersonal.dc.html",
+  "B04_IDdetailsBusiness.dc.html",
+  "B05_ContactandaddressPersonal.dc.html",
+  "B06_ContactandaddressBusiness.dc.html",
+  "B07_AddressinElSalvador.dc.html",
+  "B08_Identitycheckdocumentdetails.dc.html"
+ ],
+ "notes": {
+  "heading": {
+   "kind": "title1",
+   "x": 0,
+   "y": -420,
+   "maxW": 3210,
+   "text": "Screens with open space for illustrations"
+  },
+  "about": {
+   "x": 0,
+   "y": -300,
+   "w": 1500,
+   "text": "Snapshot of the onboarding prototype, build 790 (Dec 15, 2026), in English. 35 screens: every screen and state with an open band at least 140 px tall across the full width of a 390 × 844 frame. The dashed box marks the tallest open band on each screen; the px figure is its height. Test controls and the build label are left out. Each frame name starts with the JUMP row where the screen is found in the prototype."
+  },
+  "secA": {
+   "x": 1560,
+   "y": -300,
+   "w": 1500,
+   "text": "First group (27 screens): the open space is free at all times.\n\nSecond group, at the bottom (8 screens): the open space is there when the screen opens, but the phone keyboard covers the lower part of it while the user types. An illustration there would sit above the keyboard line or be hidden during typing."
+  },
+  "secB": {
+   "kind": "title1",
+   "x": 0,
+   "y": 3946,
+   "maxW": 3210,
+   "text": "Open when the screen loads; the keyboard covers part of it while typing"
+  },
+  "notin": {
+   "x": 0,
+   "y": 6084,
+   "w": 1500,
+   "text": "Not shown, because the tallest open band is under 140 px: privacy notices (R1, L1), source and use of funds (R16, R17), declaration (R19), document scan for Business (R10), ID check in progress and its results (R14, R15), repeat scan (L12), known-device unlock (L6), Home (L7, L8), the limit screens (P7, C6). Also not shown: Netki’s capture screens (R11 to R13), which are Netki’s own design."
+  }
+ },
+ "designSystems": []
+}

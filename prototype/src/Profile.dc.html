@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo – Profile (email: edit, resend, status)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input,button{font-family:inherit}
+input:focus{outline:2px solid #F9AE00;outline-offset:1px}
+button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
+/* Test-control tooltips: CSS, from data-tip / data-tip-es; data-tip-at sets where they open. */
+@keyframes chivoTip{from{opacity:0}to{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{position:absolute;top:calc(100% + 6px);right:0;bottom:auto;left:auto;z-index:1;box-sizing:border-box;width:max-content;max-width:230px;padding:7px 10px;border-radius:8px;border:1px solid #F9AE00;background:#080628;color:#FFFFFF;font:400 11px/1.4 'Lato',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;visibility:visible;transition:visibility 0s 99999s;animation:chivoTip .08s ease .1s both}
+[data-tip-at~="left"]::after{left:0;right:auto}
+[data-tip-at~="center"]::after{left:50%;right:auto;transform:translateX(-50%)}
+[data-tip-at~="above"]::after{top:auto;bottom:calc(100% + 6px)}
+[data-tip-at~="side"]::after{top:0;margin-top:clamp(0px,calc((100% - 236px) * 9999),34px);right:min(calc(max(100%,var(--tip-col,0px)) + 6px),max(0px,calc((236px - 100%) * 9999)));max-width:max(min(240px,calc(366px - max(100%,var(--tip-col,0px)))),min(240px,calc((100% - 236px) * 9999)))}
+[data-tip-at~="r118"]::after{margin-top:0;right:calc(100% + 6px);max-width:min(240px,max(110px,calc(260px - 100%)))}
+[data-tip-at~="drop"]::after{margin-top:34px}
+[data-tip]:active::after{visibility:hidden;transition:visibility 0s}
+[data-tip]:focus-visible{z-index:90 !important}
+[data-tip]:focus-visible::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:focus-visible::after{content:attr(data-tip-es)}
+@media (hover:hover){
+[data-tip]:hover{z-index:90 !important}
+[data-tip]:hover::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:hover::after{content:attr(data-tip-es)}
+}
+</style>
+</helmet>
+<!-- Profile: view or change the account email and resend the confirmation link; Log out. Opened from Home's Profile tab and from Change email on Home's email nudge (opens in edit mode). Only the email card, the Home tab and Log out work; the other rows are placeholders. -->
+<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Lato', system-ui, sans-serif; background: #F4F1EA; color: {{navy}}">
+
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 84px; background: {{navy}}">
+<div style="position: relative; display: flex; align-items: center; justify-content: center; padding: 20px 16px 0; height: 44px">
+<h1 style="margin: 0; text-align: center; color: #FFFFFF; font-size: 20px; font-weight: 700">{{t.bar}}</h1>
+</div>
+</div>
+
+<!-- Prototype only: the state of the account email. -->
+<sc-if value="{{showEmailPill}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{toggleEmail}}" aria-label="Demo: the state of the email on the account" data-tip="Simulates the state of the account’s email.&#10;UNCONFIRMED: “Resend link” shows.&#10;CONFIRMED: the email is confirmed.&#10;NONE: the account has no email." data-tip-es="Simula el estado del correo de la cuenta.&#10;SIN CONFIRMAR: aparece “Reenviar enlace”.&#10;CONFIRMADO: el correo está confirmado.&#10;NINGUNO: la cuenta no tiene correo." data-tip-at="side" style="position: absolute; right: 12px; top: 92px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{emailPillLabel}}</button>
+</sc-if>
+
+<div style="position: absolute; top: 84px; left: 0; right: 0; bottom: 70px; box-sizing: border-box; padding: 44px 24px 20px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto">
+
+<div style="display: flex; align-items: center; gap: 14px">
+<div aria-hidden="true" style="width: 52px; height: 52px; flex: none; border-radius: 999px; background: #E2DDD1; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900">{{initials}}</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 20px; line-height: 24px; font-weight: 900; overflow-wrap: anywhere">{{name}}</span><span style="font-size: 13px; line-height: 16px; color: #5F5C6B">{{typeLine}}</span></div>
+</div>
+
+<!-- Placeholder rows, not tappable. -->
+<div style="border-radius: 16px; background: #FFFFFF; border: 1px solid #ECE8DF; padding: 4px 16px">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 48px"><span style="flex: 1; font-size: 15px; color: #5F5C6B">{{t.phoneLabel}}</span><span style="font-size: 15px; font-weight: 700">{{phoneValue}}</span></div>
+</div>
+
+<!-- Email card: view mode. -->
+<sc-if value="{{viewMode}}" hint-placeholder-val="{{ true }}">
+<div style="border-radius: 16px; background: #FFFFFF; border: 1px solid #ECE8DF; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="flex: 1; font-size: 15px; color: #5F5C6B">{{t.emailLabel}}</span>
+<sc-if value="{{hasEmail}}" hint-placeholder-val="{{ true }}">
+<span style="flex: none; height: 24px; padding: 0 10px; border-radius: 999px; background: {{chipBg}}; color: {{chipInk}}; display: flex; align-items: center; font-size: 12px; font-weight: 700">{{chipText}}</span>
+</sc-if>
+</div>
+<span style="font-size: 16px; line-height: 22px; font-weight: 700; overflow-wrap: anywhere">{{addrText}}</span>
+<sc-if value="{{showNote}}" hint-placeholder-val="{{ true }}">
+<p role="status" style="margin: 0; font-size: 13px; line-height: 1.45; color: #5F5C6B">{{noteText}}</p>
+</sc-if>
+<div style="display: flex; align-items: center; gap: 22px; margin-top: 2px">
+<button type="button" onClick="{{startEdit}}" style="height: 44px; padding: 0; border: 0; background: transparent; color: {{navy}}; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{editLabel}}</button>
+<sc-if value="{{showResend}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{resend}}" disabled="{{resent}}" style="height: 44px; padding: 0; border: 0; background: transparent; color: {{navy}}; font-size: 15px; font-weight: 700; text-decoration: {{resendDeco}}; text-underline-offset: 3px; cursor: pointer; opacity: {{resendOpacity}}">{{t.resend}}</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<!-- Email card: edit mode. Save stores the address as unconfirmed and sends the confirmation link. -->
+<sc-if value="{{editMode}}" hint-placeholder-val="{{ false }}">
+<div style="border-radius: 16px; background: #FFFFFF; border: 2px solid {{navy}}; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<label for="pemail" style="font-size: 16px; font-weight: 700">{{t.editTitle}}</label>
+<input id="pemail" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck="false" value="{{draft}}" onChange="{{onDraft}}" style="height: 56px; box-sizing: border-box; border-radius: 14px; border: 1px solid {{draftBorder}}; background: #FFFFFF; padding: 0 16px; font-size: 16px; color: {{navy}}">
+<sc-if value="{{showError}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; font-size: 13px; line-height: 1.4; color: #B3261E">{{t.invalid}}</p>
+</sc-if>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #5F5C6B">{{editHelp}}</p>
+<button type="button" onClick="{{save}}" disabled="{{saveDisabled}}" style="height: 50px; border-radius: 999px; border: 0; background: {{navy}}; color: #FFFFFF; font-size: 17px; font-weight: 700; cursor: pointer; opacity: {{saveOpacity}}">{{t.save}}</button>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<button type="button" onClick="{{cancel}}" style="height: 44px; padding: 0; border: 0; background: transparent; color: {{navy}}; font-size: 15px; font-weight: 700; cursor: pointer">{{t.cancel}}</button>
+<sc-if value="{{showRemove}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{remove}}" style="height: 44px; padding: 0; border: 0; background: transparent; color: #B3261E; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{t.remove}}</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<div style="flex: 1; min-height: 8px"></div>
+<button type="button" onClick="{{logout}}" style="flex: none; height: 56px; border-radius: 999px; border: 2px solid {{navy}}; background: transparent; color: {{navy}}; font-size: 18px; font-weight: 700; cursor: pointer">{{t.logout}}</button>
+</div>
+
+<!-- Tab bar as on Home; Profile is current. Home returns to Home; Convert does nothing. -->
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: #FFFFFF; border-top: 1px solid #ECE8DF; display: flex; align-items: stretch">
+<button type="button" onClick="{{back}}" style="flex: 1; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #9A98A8; font-size: 12px; font-weight: 400; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A98A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>{{t.home}}</button>
+<button type="button" style="flex: 1; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #9A98A8; font-size: 12px; font-weight: 400; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A98A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14"></path><path d="M15 5l3 3-3 3"></path><path d="M20 16H6"></path><path d="M9 13l-3 3 3 3"></path></svg>{{t.convert}}</button>
+<button type="button" aria-current="page" style="flex: 1; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{navy}}; font-size: 12px; font-weight: 700; cursor: pointer; position: relative"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>{{t.profile}}<span aria-hidden="true" style="position: absolute; bottom: 8px; width: 22px; height: 3px; border-radius: 999px; background: #F9AE00"></span></button>
+</nav>
+
+<!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->
+<sc-if value="{{langPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleLang}}" aria-label="Prototype only: switch language" data-tip="Switches this screen between English and Spanish." data-tip-es="Cambia esta pantalla entre inglés y español." data-tip-at="above left" style="position: absolute; left: 12px; bottom: 82px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{langLabel}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#0A0658","#101A3C"],"default":"#0A0658","section":"Theme"},"account":{"editor":"enum","options":["personal","business"],"default":"personal","section":"Flow"},"email":{"editor":"enum","options":["unconfirmed","confirmed","none"],"default":"unconfirmed","section":"Flow"},"startEdit":{"editor":"boolean","default":false,"section":"Flow"},"name":{"editor":"text","default":"María Hernández","section":"Sample data"},"emailAddr":{"editor":"text","default":"maria.h@example.com","section":"Sample data"},"phoneEnd":{"editor":"text","default":"4567","section":"Sample data"},"save":{"editor":null},"resend":{"editor":null},"logout":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+var LINK_HOURS = 72;   // life of the confirmation link
+var SAMPLE = 'maria.h@example.com';
+function initials(name) { return (name || '').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join(''); }
+function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+
+// Copy, both languages (drafts). Tab labels match Home.
+var STR = {
+  en: { bar: 'Profile', home: 'Home', convert: 'Convert', profile: 'Profile',
+    personal: 'Personal account', business: 'Business account', phoneLabel: 'Phone number', phoneValue: 'Ending in {n}',
+    emailLabel: 'Email address', none: 'No email added', confirmed: 'Confirmed', unconfirmed: 'Not confirmed',
+    sentLine: 'We sent a confirmation link to this address. Links expire after ' + LINK_HOURS + ' hours.', resent: 'Link sent. Check your inbox.',
+    edit: 'Edit', addEmail: 'Add an Email', resend: 'Resend Link',
+    editTitle: 'Email address', helpPersonal: 'We’ll send a link to confirm this address.',
+    invalid: 'Enter a valid email address.', save: 'Save', cancel: 'Cancel', remove: 'Remove Email', logout: 'Log Out' },
+  es: { bar: 'Perfil', home: 'Inicio', convert: 'Convertir', profile: 'Perfil',
+    personal: 'Cuenta Personal', business: 'Cuenta de Negocio', phoneLabel: 'Número de celular', phoneValue: 'Terminado en {n}',
+    emailLabel: 'Correo electrónico', none: 'Sin correo', confirmed: 'Confirmado', unconfirmed: 'Sin confirmar',
+    sentLine: 'Enviamos un enlace de confirmación a este correo. Los enlaces vencen después de ' + LINK_HOURS + ' horas.', resent: 'Enlace enviado. Revisa tu correo.',
+    edit: 'Editar', addEmail: 'Agregar un correo', resend: 'Reenviar enlace',
+    editTitle: 'Correo electrónico', helpPersonal: 'Te enviaremos un enlace para confirmar este correo.',
+    invalid: 'Ingresa un correo válido.', save: 'Guardar', cancel: 'Cancelar', remove: 'Quitar correo', logout: 'Cerrar sesión' }
+};
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; this.lastReport = ''; }
+  // Render order: this screen's saved or pill value, else the flow player's props, else the defaults.
+  biz() { return this.props.account === 'business'; }
+  cur() {
+    var o = this.state && this.state.over;
+    var state = (o && o.state) || this.props.email || 'unconfirmed';
+    if (this.biz() && state === 'none') state = 'unconfirmed';   // a Business account always has an email
+    var addr = state === 'none' ? '' : ((o && o.addr) || this.props.emailAddr || SAMPLE);
+    return { state: state, addr: addr };
+  }
+  editing() { var e = this.state && this.state.editing; return e === undefined ? this.props.startEdit === true : e; }
+  draft() { var d = this.state && this.state.draft; return d === undefined ? this.cur().addr : d; }
+  componentDidMount() { this.report(); }
+  componentDidUpdate() { this.report(); }
+  report() {
+    if (typeof this.props.report !== 'function') return;
+    var c = this.cur(), biz = this.biz();
+    var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
+    var L = function (a, b) { return es ? b : a; };
+    var S = STR[es ? 'es' : 'en'];
+    var rows = [
+      { k: L('Screen', 'Pantalla'), v: L('Profile · email', 'Perfil · correo') + ' · Profile.dc.html' + (this.editing() ? L(' (editing the email)', ' (editando el correo)') : '') },
+      { k: L('Rule', 'Regla'), v: L('The account’s email: view, add, change. Change Email on the Home nudge opens it in edit mode', 'El correo de la cuenta: ver, agregar, cambiar. Cambiar correo en el aviso de Inicio lo abre en modo edición') },
+      { k: L('Saving', 'Guardar'), v: L('A new or changed address gets a confirmation link and is marked Not confirmed; nothing is blocked meanwhile. ', 'Una dirección nueva o cambiada recibe un enlace de confirmación y queda Sin confirmar; mientras tanto no se bloquea nada. ') + S.resend + L(': rate-limited. The same for Personal and Business', ': con límite de frecuencia. Igual para Personal y Negocio') },
+      { k: L('Remove', 'Quitar'), v: L('Personal: Remove Email deletes the address\nBusiness: an email is required, so there is no Remove', 'Personal: Quitar correo borra la dirección\nNegocio: el correo es obligatorio, así que no hay Quitar') },
+      { k: L('Link', 'Enlace'), v: L('Expires after ', 'Vence a las ') + LINK_HOURS + L(' hours; works once, from any country or device, without being logged in. A resend or a changed address cancels earlier links. Landing page: confirmed, or expired (open Chivo, tap ', ' horas; funciona una vez, desde cualquier país o dispositivo, sin iniciar sesión. Un reenvío o un cambio de dirección cancela los enlaces anteriores. Página de destino: confirmado, o vencido (abrir Chivo y tocar ') + S.resend + ')' },
+      { k: L('Notices', 'Avisos'), v: L('An unconfirmed address receives no account or security notices; those go by SMS only. Adding, changing or removing the email sends an SMS to the phone number, and an email to the old address if that one was confirmed', 'Una dirección sin confirmar no recibe avisos de cuenta ni de seguridad; esos van solo por SMS. Agregar, cambiar o quitar el correo envía un SMS al número de celular, y un correo a la dirección anterior si estaba confirmada') },
+      { k: L('Log Out', 'Cerrar sesión'), v: L('Log Out → Welcome. The device is forgotten for every account on it, and the biometric credential is deleted', 'Cerrar sesión → Bienvenida. El dispositivo se olvida para todas las cuentas que tiene, y la credencial biométrica se borra') },
+      { k: 'Demo', v: L('Edit accepts any well-formed address', 'Editar acepta cualquier dirección con formato válido') },
+      { k: L('Not built', 'No construido'), v: L('Every other Profile row is out of scope for the first release. The phone number row is read-only; a number is changed with the Change phone flow, from Log in\nIn scope for the first release, not shown here: the switch that turns biometric login on and off (see the Biometric offer). Its design is handled separately, with the post-KYC prototype', 'Las demás filas de Perfil quedan fuera del primer lanzamiento. La fila del número de celular es de solo lectura; un número se cambia con el flujo Cambio de número, desde Iniciar sesión\nEn alcance para el primer lanzamiento, no se muestra aquí: el interruptor que activa y desactiva el inicio con biometría (ver la Oferta de biometría). Su diseño se maneja aparte, con el prototipo posterior al KYC') },
+      { k: L('Back', 'Atrás'), v: L('Home tab → Home · Home.dc.html', 'Pestaña Inicio → Inicio · Home.dc.html') },
+      { k: L('Payload', 'Datos enviados'), v: (biz ? '{ "email": "…" }' : '{ "email": "…" | null }') + L('  (saved at once as unconfirmed; the link confirms it later)', '  (se guarda de inmediato como sin confirmar; el enlace la confirma después)') }
+    ];
+    var key = JSON.stringify(rows);
+    if (key === this.lastReport) return;
+    this.lastReport = key;
+    this.props.report(rows);
+  }
+  renderVals() {
+    var s = this.state || {}, self = this;
+    var navy = this.props.navy ?? '#0A0658';
+    var lang = s.langOverride || this.props.lang || 'en'; var T = STR[lang];
+    var biz = this.biz(), c = this.cur(), editing = this.editing(), draft = this.draft();
+    var name = this.props.name || 'María Hernández';
+    var has = c.state !== 'none';
+    var conf = c.state === 'confirmed';
+    var draftOk = validEmail(draft.trim());
+    var changed = draft.trim() !== c.addr;
+    var canSave = draftOk && (changed || !has);
+    return {
+      navy: navy,
+      t: T, lang: lang, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
+      toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
+      name: name, initials: initials(name),
+      typeLine: biz ? T.business : T.personal,
+      phoneValue: T.phoneValue.replace('{n}', this.props.phoneEnd || '4567'),
+      // Prototype pill. Business has no NONE state: a Business account always has an email.
+      showEmailPill: true,
+      emailPillLabel: lang === 'es' ? ('CORREO: ' + (c.state === 'confirmed' ? 'CONFIRMADO' : (c.state === 'none' ? 'NINGUNO' : 'SIN CONFIRMAR'))) : ('EMAIL: ' + c.state.toUpperCase()),
+      toggleEmail: function () { var n = c.state === 'unconfirmed' ? 'confirmed' : (c.state === 'confirmed' ? (biz ? 'unconfirmed' : 'none') : 'unconfirmed'); self.setState({ over: { state: n, addr: n === 'none' ? '' : (c.addr || self.props.emailAddr || SAMPLE) }, editing: false, draft: undefined, resent: false, justSaved: false, touched: false }); },
+      viewMode: !editing,
+      editMode: editing,
+      hasEmail: has,
+      addrText: has ? c.addr : T.none,
+      chipText: conf ? T.confirmed : T.unconfirmed,
+      chipBg: conf ? '#E3F1E4' : '#FBEFD2',
+      chipInk: conf ? '#1E5E23' : '#7A5200',
+      showNote: has && !conf,
+      noteText: s.resent ? T.resent : T.sentLine,
+      editLabel: has ? T.edit : T.addEmail,
+      startEdit: function () { self.setState({ editing: true, draft: c.addr, touched: false }); },
+      showResend: has && !conf,
+      resent: !!s.resent,
+      resendDeco: s.resent ? 'none' : 'underline',
+      resendOpacity: s.resent ? 0.5 : 1,
+      resend: function () { self.setState({ resent: true }); if (typeof self.props.resend === 'function') self.props.resend(); },
+      draft: draft,
+      onDraft: function (e) { self.setState({ draft: (e.target.value || '').replace(/\s/g, ''), touched: true }); },
+      draftBorder: s.touched && draft && !draftOk ? '#B3261E' : '#E2DDD1',
+      showError: !!(s.touched && draft && !draftOk),
+      editHelp: T.helpPersonal,
+      saveDisabled: !canSave,
+      saveOpacity: canSave ? 1 : 0.4,
+      // Save: stored as unconfirmed and the link is sent, Personal and Business alike.
+      save: function () {
+        if (!canSave) return;
+        var addr = draft.trim();
+        self.setState({ over: { state: 'unconfirmed', addr: addr }, editing: false, draft: undefined, touched: false, resent: false });
+        if (typeof self.props.save === 'function') self.props.save({ email: addr, state: 'unconfirmed' });
+      },
+      cancel: function () { self.setState({ editing: false, draft: undefined, touched: false }); },
+      showRemove: !biz && has,
+      remove: function () { self.setState({ over: { state: 'none', addr: '' }, editing: false, draft: undefined, touched: false, resent: false }); if (typeof self.props.save === 'function') self.props.save({ email: '', state: 'none' }); },
+      logout: function () { if (typeof self.props.logout === 'function') self.props.logout(); },
+      back: function () { if (typeof self.props.back === 'function') self.props.back(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

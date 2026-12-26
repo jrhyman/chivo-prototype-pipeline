@@ -1,0 +1,44 @@
+[
+ {
+  "name": "f_R4",
+  "board": "Document",
+  "where": "idDetails",
+  "fonts": 6,
+  "errors": []
+ },
+ {
+  "name": "f_R7",
+  "board": "Contact",
+  "where": "contact",
+  "fonts": 6,
+  "errors": []
+ },
+ {
+  "name": "f_R8",
+  "board": "Address",
+  "where": "address",
+  "fonts": 6,
+  "errors": []
+ },
+ {
+  "name": "f_R2",
+  "board": "Phone",
+  "where": "phone",
+  "fonts": 4,
+  "errors": []
+ },
+ {
+  "name": "f_R16",
+  "board": "FundsPersonal",
+  "where": "fundsPersonal",
+  "fonts": 6,
+  "errors": []
+ },
+ {
+  "name": "f_R5_es",
+  "board": "DocumentBusiness",
+  "where": "idDetailsB",
+  "fonts": 6,
+  "errors": []
+ }
+]

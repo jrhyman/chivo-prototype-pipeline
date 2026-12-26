@@ -1,0 +1,272 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "A02_Registrationtype.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R3 · Registration type · 361 px open",
+   "w": 390,
+   "x": 720,
+   "y": 4920
+  },
+  "A03_Politicallyexposedperson.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R18 · Politically exposed person · General illustration",
+   "w": 390,
+   "x": 1190,
+   "y": 984
+  },
+  "A05_Identitycheckunavailableouta.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R11 · Identity check unavailable (outage) · Error illustration",
+   "w": 390,
+   "x": 720,
+   "y": 1968
+  },
+  "A06_IDcheckdocumentexpired.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "P4 · ID check: document expired · Error illustration",
+   "w": 390,
+   "x": 1190,
+   "y": 1968
+  },
+  "A07_Resultssubmitting.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R20 · Results: submitting · 559 px open",
+   "w": 390,
+   "x": 1190,
+   "y": 4920
+  },
+  "A08_Resultsaccountready.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R20 · Results: account ready · 457 px open",
+   "w": 390,
+   "x": 1660,
+   "y": 4920
+  },
+  "A09_Resultsunderreview.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R20 · Results: under review · 185 px open",
+   "w": 390,
+   "x": 2130,
+   "y": 4920
+  },
+  "A12_Chooseanaccount2accounts.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L3 · Choose an account (2 accounts) · Accounts illustration",
+   "w": 390,
+   "x": 720,
+   "y": 0
+  },
+  "A13_Chooseanaccountsomeverified.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L13 · Choose an account (some verified) · Accounts illustration",
+   "w": 390,
+   "x": 1190,
+   "y": 0
+  },
+  "A14_Whichaccounttoverify.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L9 · Which account to verify · Accounts illustration",
+   "w": 390,
+   "x": 1660,
+   "y": 0
+  },
+  "A15_BiometricofferiPhone.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L5 · Biometric offer (iPhone) · 306 px open",
+   "w": 390,
+   "x": 2600,
+   "y": 4920
+  },
+  "A16_BiometricofferAndroid.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L5 · Biometric offer (Android) · 306 px open",
+   "w": 390,
+   "x": 720,
+   "y": 5884
+  },
+  "A17_Updatedterms.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L15 · Updated terms · General illustration",
+   "w": 390,
+   "x": 720,
+   "y": 984
+  },
+  "A23_PINresetidentitycheckintro.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "P2 · PIN reset: identity check intro · 390 px open",
+   "w": 390,
+   "x": 1190,
+   "y": 5884
+  },
+  "A24_Changephoneidentitycheckintr.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "C1 · Change phone: identity check intro · 309 px open",
+   "w": 390,
+   "x": 1660,
+   "y": 5884
+  },
+  "A25_PINresetdone.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "P6 · PIN reset done · 406 px open",
+   "w": 390,
+   "x": 2130,
+   "y": 5884
+  },
+  "A26_Phonenumberupdated.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "C5 · Phone number updated · 361 px open",
+   "w": 390,
+   "x": 2600,
+   "y": 5884
+  },
+  "B01_PhonenumberRegister.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R2 · Phone number (Register) · Phone number illustration",
+   "w": 390,
+   "x": 720,
+   "y": 2952
+  },
+  "B02_PhonenumberLogin.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L2 · Phone number (Log in) · Phone number illustration",
+   "w": 390,
+   "x": 1190,
+   "y": 2952
+  },
+  "B05_ContactandaddressPersonal.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R7 · Contact and address (Personal) · Contact illustration",
+   "w": 390,
+   "x": 720,
+   "y": 3936
+  },
+  "B06_ContactandaddressBusiness.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R7 · Contact and address (Business) · Contact illustration",
+   "w": 390,
+   "x": 1190,
+   "y": 3936
+  },
+  "P0_Brief.dc.html": {
+   "x": 0,
+   "y": -820,
+   "w": 2990,
+   "h": 700,
+   "radius": 20,
+   "title": "Illustration brief"
+  },
+  "P1_Accounts.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "1 · Accounts illustration"
+  },
+  "P2_General.dc.html": {
+   "x": 0,
+   "y": 984,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "2 · General illustration"
+  },
+  "P3_Error.dc.html": {
+   "x": 0,
+   "y": 1968,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "3 · Error illustration"
+  },
+  "P4_Phone.dc.html": {
+   "x": 0,
+   "y": 2952,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "4 · Phone number illustration"
+  },
+  "P5_Contact.dc.html": {
+   "x": 0,
+   "y": 3936,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "5 · Contact illustration"
+  },
+  "P6_Other.dc.html": {
+   "x": 0,
+   "y": 4920,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "Other screens with open space"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-15T20:25:26Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "noteOrder": [],
+ "notes": {},
+ "order": [
+  "P0_Brief.dc.html",
+  "P1_Accounts.dc.html",
+  "A12_Chooseanaccount2accounts.dc.html",
+  "A13_Chooseanaccountsomeverified.dc.html",
+  "A14_Whichaccounttoverify.dc.html",
+  "P2_General.dc.html",
+  "A17_Updatedterms.dc.html",
+  "A03_Politicallyexposedperson.dc.html",
+  "P3_Error.dc.html",
+  "A05_Identitycheckunavailableouta.dc.html",
+  "A06_IDcheckdocumentexpired.dc.html",
+  "P4_Phone.dc.html",
+  "B01_PhonenumberRegister.dc.html",
+  "B02_PhonenumberLogin.dc.html",
+  "P5_Contact.dc.html",
+  "B05_ContactandaddressPersonal.dc.html",
+  "B06_ContactandaddressBusiness.dc.html",
+  "P6_Other.dc.html",
+  "A02_Registrationtype.dc.html",
+  "A07_Resultssubmitting.dc.html",
+  "A08_Resultsaccountready.dc.html",
+  "A09_Resultsunderreview.dc.html",
+  "A15_BiometricofferiPhone.dc.html",
+  "A16_BiometricofferAndroid.dc.html",
+  "A23_PINresetidentitycheckintro.dc.html",
+  "A24_Changephoneidentitycheckintr.dc.html",
+  "A25_PINresetdone.dc.html",
+  "A26_Phonenumberupdated.dc.html"
+ ],
+ "pages": [],
+ "title": "Chivo 4.0: screens with space for illustrations"
+}

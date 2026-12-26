@@ -1,0 +1,632 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "P0_Brief.dc.html": {
+   "x": 0,
+   "y": -960,
+   "w": 2990,
+   "h": 840,
+   "radius": 20,
+   "title": "Illustration brief",
+   "page": "en",
+   "is_interactive": true
+  },
+  "P1_Accounts.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "1 · Accounts illustration",
+   "page": "en"
+  },
+  "A12_Chooseanaccount2accounts.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L3 · Choose an account (2 accounts) · Accounts illustration",
+   "w": 390,
+   "x": 720,
+   "y": 0,
+   "page": "en"
+  },
+  "A13_Chooseanaccountsomeverified.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L13 · Choose an account (some verified) · Accounts illustration",
+   "w": 390,
+   "x": 1190,
+   "y": 0,
+   "page": "en"
+  },
+  "A14_Whichaccounttoverify.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L9 · Which account to verify · Accounts illustration",
+   "w": 390,
+   "x": 1660,
+   "y": 0,
+   "page": "en"
+  },
+  "A02_Registrationtype.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R3 · Registration type · Accounts illustration",
+   "w": 390,
+   "x": 2130,
+   "y": 0,
+   "page": "en"
+  },
+  "P2_General.dc.html": {
+   "x": 0,
+   "y": 984,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "2 · General illustration",
+   "page": "en"
+  },
+  "A17_Updatedterms.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L15 · Updated terms · General illustration",
+   "w": 390,
+   "x": 720,
+   "y": 984,
+   "page": "en"
+  },
+  "A03_Politicallyexposedperson.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R18 · Politically exposed person · General illustration",
+   "w": 390,
+   "x": 1190,
+   "y": 984,
+   "page": "en"
+  },
+  "P3_Error.dc.html": {
+   "x": 0,
+   "y": 1968,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "3 · Error illustration",
+   "page": "en"
+  },
+  "A05_Identitycheckunavailableouta.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R11 · Identity check unavailable (outage) · Error illustration",
+   "w": 390,
+   "x": 720,
+   "y": 1968,
+   "page": "en"
+  },
+  "A06_IDcheckdocumentexpired.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "P4 · ID check: document expired · Error illustration",
+   "w": 390,
+   "x": 1190,
+   "y": 1968,
+   "page": "en"
+  },
+  "P4_Phone.dc.html": {
+   "x": 0,
+   "y": 2952,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "4 · Phone number illustration",
+   "page": "en"
+  },
+  "B01_PhonenumberRegister.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R2 · Phone number (Register) · Phone number illustration",
+   "w": 390,
+   "x": 720,
+   "y": 2952,
+   "page": "en"
+  },
+  "B02_PhonenumberLogin.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L2 · Phone number (Log in) · Phone number illustration",
+   "w": 390,
+   "x": 1190,
+   "y": 2952,
+   "page": "en"
+  },
+  "P5_Contact.dc.html": {
+   "x": 0,
+   "y": 3936,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "5 · Contact illustration",
+   "page": "en"
+  },
+  "B05_ContactandaddressPersonal.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R7 · Contact and address (Personal) · Contact illustration",
+   "w": 390,
+   "x": 720,
+   "y": 3936,
+   "page": "en"
+  },
+  "B06_ContactandaddressBusiness.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R7 · Contact and address (Business) · Contact illustration",
+   "w": 390,
+   "x": 1190,
+   "y": 3936,
+   "page": "en"
+  },
+  "P7_Biometric.dc.html": {
+   "x": 0,
+   "y": 4920,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "6 · Biometric illustration",
+   "page": "en"
+  },
+  "A15_BiometricofferiPhone.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L5 · Biometric offer (iPhone) · Biometric illustration",
+   "w": 390,
+   "x": 720,
+   "y": 4920,
+   "page": "en"
+  },
+  "A16_BiometricofferAndroid.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L5 · Biometric offer (Android) · Biometric illustration",
+   "w": 390,
+   "x": 1190,
+   "y": 4920,
+   "page": "en"
+  },
+  "P8_IdCheck.dc.html": {
+   "x": 0,
+   "y": 5904,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "7 · Identity check illustration",
+   "page": "en"
+  },
+  "A23_PINresetidentitycheckintro.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "P2 · PIN reset: identity check intro · Identity check illustration",
+   "w": 390,
+   "x": 720,
+   "y": 5904,
+   "page": "en"
+  },
+  "A24_Changephoneidentitycheckintr.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "C1 · Change phone: identity check intro · Identity check illustration",
+   "w": 390,
+   "x": 1190,
+   "y": 5904,
+   "page": "en"
+  },
+  "P6_Other.dc.html": {
+   "x": 0,
+   "y": 6888,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "One-off illustrations",
+   "page": "en"
+  },
+  "A07_Resultssubmitting.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R20 · Results: submitting · One-off illustration",
+   "w": 390,
+   "x": 720,
+   "y": 6888,
+   "page": "en"
+  },
+  "A08_Resultsaccountready.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R20 · Results: account ready · One-off illustration",
+   "w": 390,
+   "x": 1190,
+   "y": 6888,
+   "page": "en"
+  },
+  "A09_Resultsunderreview.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R20 · Results: under review · One-off illustration",
+   "w": 390,
+   "x": 1660,
+   "y": 6888,
+   "page": "en"
+  },
+  "A25_PINresetdone.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "P6 · PIN reset done · One-off illustration",
+   "w": 390,
+   "x": 2130,
+   "y": 6888,
+   "page": "en"
+  },
+  "A26_Phonenumberupdated.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "C5 · Phone number updated · One-off illustration",
+   "w": 390,
+   "x": 2600,
+   "y": 6888,
+   "page": "en"
+  },
+  "ES_P0_Brief.dc.html": {
+   "x": 0,
+   "y": -960,
+   "w": 2990,
+   "h": 840,
+   "radius": 20,
+   "title": "Brief de ilustraciones",
+   "page": "es",
+   "is_interactive": true
+  },
+  "ES_P1_Accounts.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "1 · Ilustración de cuentas",
+   "page": "es"
+  },
+  "ES_A12_Chooseanaccount2accounts.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L3 · Elige una cuenta (2 cuentas) · Ilustración de cuentas",
+   "w": 390,
+   "x": 720,
+   "y": 0,
+   "page": "es"
+  },
+  "ES_A13_Chooseanaccountsomeverified.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L13 · Elige una cuenta (algunas verificadas) · Ilustración de cuentas",
+   "w": 390,
+   "x": 1190,
+   "y": 0,
+   "page": "es"
+  },
+  "ES_A14_Whichaccounttoverify.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L9 · Qué cuenta verificar · Ilustración de cuentas",
+   "w": 390,
+   "x": 1660,
+   "y": 0,
+   "page": "es"
+  },
+  "ES_A02_Registrationtype.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R3 · Tipo de registro · Ilustración de cuentas",
+   "w": 390,
+   "x": 2130,
+   "y": 0,
+   "page": "es"
+  },
+  "ES_P2_General.dc.html": {
+   "x": 0,
+   "y": 984,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "2 · Ilustración general",
+   "page": "es"
+  },
+  "ES_A17_Updatedterms.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L15 · Términos actualizados · Ilustración general",
+   "w": 390,
+   "x": 720,
+   "y": 984,
+   "page": "es"
+  },
+  "ES_A03_Politicallyexposedperson.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R18 · Persona expuesta políticamente · Ilustración general",
+   "w": 390,
+   "x": 1190,
+   "y": 984,
+   "page": "es"
+  },
+  "ES_P3_Error.dc.html": {
+   "x": 0,
+   "y": 1968,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "3 · Ilustración de error",
+   "page": "es"
+  },
+  "ES_A05_Identitycheckunavailableouta.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R11 · Verificación de identidad no disponible · Ilustración de error",
+   "w": 390,
+   "x": 720,
+   "y": 1968,
+   "page": "es"
+  },
+  "ES_A06_IDcheckdocumentexpired.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "P4 · Verificación: documento vencido · Ilustración de error",
+   "w": 390,
+   "x": 1190,
+   "y": 1968,
+   "page": "es"
+  },
+  "ES_P4_Phone.dc.html": {
+   "x": 0,
+   "y": 2952,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "4 · Ilustración de número de celular",
+   "page": "es"
+  },
+  "ES_B01_PhonenumberRegister.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R2 · Número de celular (Registro) · Ilustración de número de celular",
+   "w": 390,
+   "x": 720,
+   "y": 2952,
+   "page": "es"
+  },
+  "ES_B02_PhonenumberLogin.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L2 · Número de celular (Inicio de sesión) · Ilustración de número de celular",
+   "w": 390,
+   "x": 1190,
+   "y": 2952,
+   "page": "es"
+  },
+  "ES_P5_Contact.dc.html": {
+   "x": 0,
+   "y": 3936,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "5 · Ilustración de contacto",
+   "page": "es"
+  },
+  "ES_B05_ContactandaddressPersonal.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R7 · Contacto y dirección (Personal) · Ilustración de contacto",
+   "w": 390,
+   "x": 720,
+   "y": 3936,
+   "page": "es"
+  },
+  "ES_B06_ContactandaddressBusiness.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R7 · Contacto y dirección (Negocio) · Ilustración de contacto",
+   "w": 390,
+   "x": 1190,
+   "y": 3936,
+   "page": "es"
+  },
+  "ES_P7_Biometric.dc.html": {
+   "x": 0,
+   "y": 4920,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "6 · Ilustración de biometría",
+   "page": "es"
+  },
+  "ES_A15_BiometricofferiPhone.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L5 · Biometría (iPhone) · Ilustración de biometría",
+   "w": 390,
+   "x": 720,
+   "y": 4920,
+   "page": "es"
+  },
+  "ES_A16_BiometricofferAndroid.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "L5 · Biometría (Android) · Ilustración de biometría",
+   "w": 390,
+   "x": 1190,
+   "y": 4920,
+   "page": "es"
+  },
+  "ES_P8_IdCheck.dc.html": {
+   "x": 0,
+   "y": 5904,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "7 · Ilustración de verificación de identidad",
+   "page": "es"
+  },
+  "ES_A23_PINresetidentitycheckintro.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "P2 · Restablecer PIN: verificación de identidad · Ilustración de verificación de identidad",
+   "w": 390,
+   "x": 720,
+   "y": 5904,
+   "page": "es"
+  },
+  "ES_A24_Changephoneidentitycheckintr.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "C1 · Cambiar número: verificación de identidad · Ilustración de verificación de identidad",
+   "w": 390,
+   "x": 1190,
+   "y": 5904,
+   "page": "es"
+  },
+  "ES_P6_Other.dc.html": {
+   "x": 0,
+   "y": 6888,
+   "w": 640,
+   "h": 844,
+   "radius": 20,
+   "title": "Ilustraciones únicas",
+   "page": "es"
+  },
+  "ES_A07_Resultssubmitting.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R20 · Resultado: enviando · Ilustración única",
+   "w": 390,
+   "x": 720,
+   "y": 6888,
+   "page": "es"
+  },
+  "ES_A08_Resultsaccountready.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R20 · Resultado: cuenta lista · Ilustración única",
+   "w": 390,
+   "x": 1190,
+   "y": 6888,
+   "page": "es"
+  },
+  "ES_A09_Resultsunderreview.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "R20 · Resultado: en revisión · Ilustración única",
+   "w": 390,
+   "x": 1660,
+   "y": 6888,
+   "page": "es"
+  },
+  "ES_A25_PINresetdone.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "P6 · PIN restablecido · Ilustración única",
+   "w": 390,
+   "x": 2130,
+   "y": 6888,
+   "page": "es"
+  },
+  "ES_A26_Phonenumberupdated.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "C5 · Número actualizado · Ilustración única",
+   "w": 390,
+   "x": 2600,
+   "y": 6888,
+   "page": "es"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-15T20:25:26Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas",
+  "page": "en"
+ },
+ "noteOrder": [],
+ "notes": {},
+ "order": [
+  "P0_Brief.dc.html",
+  "P1_Accounts.dc.html",
+  "A12_Chooseanaccount2accounts.dc.html",
+  "A13_Chooseanaccountsomeverified.dc.html",
+  "A14_Whichaccounttoverify.dc.html",
+  "A02_Registrationtype.dc.html",
+  "P2_General.dc.html",
+  "A17_Updatedterms.dc.html",
+  "A03_Politicallyexposedperson.dc.html",
+  "P3_Error.dc.html",
+  "A05_Identitycheckunavailableouta.dc.html",
+  "A06_IDcheckdocumentexpired.dc.html",
+  "P4_Phone.dc.html",
+  "B01_PhonenumberRegister.dc.html",
+  "B02_PhonenumberLogin.dc.html",
+  "P5_Contact.dc.html",
+  "B05_ContactandaddressPersonal.dc.html",
+  "B06_ContactandaddressBusiness.dc.html",
+  "P7_Biometric.dc.html",
+  "A15_BiometricofferiPhone.dc.html",
+  "A16_BiometricofferAndroid.dc.html",
+  "P8_IdCheck.dc.html",
+  "A23_PINresetidentitycheckintro.dc.html",
+  "A24_Changephoneidentitycheckintr.dc.html",
+  "P6_Other.dc.html",
+  "A07_Resultssubmitting.dc.html",
+  "A08_Resultsaccountready.dc.html",
+  "A09_Resultsunderreview.dc.html",
+  "A25_PINresetdone.dc.html",
+  "A26_Phonenumberupdated.dc.html",
+  "ES_P0_Brief.dc.html",
+  "ES_P1_Accounts.dc.html",
+  "ES_A12_Chooseanaccount2accounts.dc.html",
+  "ES_A13_Chooseanaccountsomeverified.dc.html",
+  "ES_A14_Whichaccounttoverify.dc.html",
+  "ES_A02_Registrationtype.dc.html",
+  "ES_P2_General.dc.html",
+  "ES_A17_Updatedterms.dc.html",
+  "ES_A03_Politicallyexposedperson.dc.html",
+  "ES_P3_Error.dc.html",
+  "ES_A05_Identitycheckunavailableouta.dc.html",
+  "ES_A06_IDcheckdocumentexpired.dc.html",
+  "ES_P4_Phone.dc.html",
+  "ES_B01_PhonenumberRegister.dc.html",
+  "ES_B02_PhonenumberLogin.dc.html",
+  "ES_P5_Contact.dc.html",
+  "ES_B05_ContactandaddressPersonal.dc.html",
+  "ES_B06_ContactandaddressBusiness.dc.html",
+  "ES_P7_Biometric.dc.html",
+  "ES_A15_BiometricofferiPhone.dc.html",
+  "ES_A16_BiometricofferAndroid.dc.html",
+  "ES_P8_IdCheck.dc.html",
+  "ES_A23_PINresetidentitycheckintro.dc.html",
+  "ES_A24_Changephoneidentitycheckintr.dc.html",
+  "ES_P6_Other.dc.html",
+  "ES_A07_Resultssubmitting.dc.html",
+  "ES_A08_Resultsaccountready.dc.html",
+  "ES_A09_Resultsunderreview.dc.html",
+  "ES_A25_PINresetdone.dc.html",
+  "ES_A26_Phonenumberupdated.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "en",
+   "name": "English"
+  },
+  {
+   "id": "es",
+   "name": "Español"
+  }
+ ],
+ "title": "Chivo 4.0: screens with space for illustrations"
+}

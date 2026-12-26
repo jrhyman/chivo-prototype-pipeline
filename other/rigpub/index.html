@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chivo prototype test rig (files for the nightly test)</title>
+<meta name="claude:search" content="A plain reference page that holds the script files of the test rig for the Chivo onboarding prototype. The nightly test run downloads the files listed here and runs them against the prototype's screens. It is a short text page with a file list and the expected results; there is nothing to interact with.">
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; color: #1a1a2e; background: #fff; max-width: 720px; margin: 40px auto; padding: 0 20px; }
+  h1 { font-size: 22px; }
+  code { background: #f1f1f4; padding: 1px 5px; border-radius: 4px; }
+  li { margin: 4px 0; }
+  @media (prefers-color-scheme: dark) { body { background: #14141c; color: #e8e8f0; } code { background: #2a2a38; } }
+</style>
+</head>
+<body>
+<h1>Chivo prototype test rig</h1>
+<p>These are the script files of the stand-in test rig for the Chivo 4.0 onboarding prototype. The nightly test run reads them from this page's files and runs them against the prototype's screen files. They test logic and text, not layout.</p>
+<h2>Files</h2>
+<ul>
+  <li><code>rig/rt.js</code>: the stand-in runtime that loads and runs a screen file</li>
+  <li><code>rig/ex.js</code>, <code>rig/paths.js</code>: helpers and common paths</li>
+  <li><code>rig/s_journeys.js</code>: scripted journeys through the flows</li>
+  <li><code>rig/s_jump.js</code>: every JUMP row, in English and Spanish</li>
+  <li><code>rig/s_748.js</code>: the add-account suite</li>
+  <li><code>rig/s_static.js</code>: every screen on its own, every option</li>
+  <li><code>rig/s_fuzz.js</code>: random walks</li>
+</ul>
+<h2>How to run</h2>
+<p>Put the files in one folder, the prototype's <code>project/*.dc.html</code> files in a <code>src</code> folder beside them, run <code>npm i htmlparser2</code>, then run each <code>s_*.js</code> with Node (<code>s_fuzz.js 500 80</code>).</p>
+<h2>Expected results</h2>
+<ul>
+  <li>Journeys: 0 with failures</li>
+  <li>JUMP: 0 failures, and no English left on Spanish screens</li>
+  <li>Build 748 suite: 0 failures</li>
+  <li>Static: 384 distinct failures, all known and harmless (missing optional values when a screen is mounted without defaults)</li>
+  <li>Fuzz: 0 distinct problems</li>
+</ul>
+<p>Kept in step with the prototype by the main working chat. Last updated at build 789, Dec 14, 2026.</p>
+</body>
+</html>

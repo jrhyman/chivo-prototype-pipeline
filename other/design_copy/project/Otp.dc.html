@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo – Verification code</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+/* Test-control tooltips: CSS, from data-tip / data-tip-es; data-tip-at sets where they open. */
+@keyframes chivoTip{from{opacity:0}to{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{position:absolute;top:calc(100% + 6px);right:0;bottom:auto;left:auto;z-index:1;box-sizing:border-box;width:max-content;max-width:230px;padding:7px 10px;border-radius:8px;border:1px solid #F9AE00;background:#080628;color:#FFFFFF;font:400 11px/1.4 'Lato',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;visibility:visible;transition:visibility 0s 99999s;animation:chivoTip .08s ease .1s both}
+[data-tip-at~="left"]::after{left:0;right:auto}
+[data-tip-at~="center"]::after{left:50%;right:auto;transform:translateX(-50%)}
+[data-tip-at~="above"]::after{top:auto;bottom:calc(100% + 6px)}
+[data-tip-at~="side"]::after{top:0;margin-top:clamp(0px,calc((100% - 236px) * 9999),34px);right:min(calc(max(100%,var(--tip-col,0px)) + 6px),max(0px,calc((236px - 100%) * 9999)));max-width:max(min(240px,calc(366px - max(100%,var(--tip-col,0px)))),min(240px,calc((100% - 236px) * 9999)))}
+[data-tip-at~="r118"]::after{margin-top:0;right:calc(100% + 6px);max-width:min(240px,max(110px,calc(260px - 100%)))}
+[data-tip-at~="drop"]::after{margin-top:34px}
+[data-tip]:active::after{visibility:hidden;transition:visibility 0s}
+[data-tip]:focus-visible{z-index:90 !important}
+[data-tip]:focus-visible::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:focus-visible::after{content:attr(data-tip-es)}
+@media (hover:hover){
+[data-tip]:hover{z-index:90 !important}
+[data-tip]:hover::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:hover::after{content:attr(data-tip-es)}
+}
+</style>
+</helmet>
+<!-- SMS code screen. Mounted by Phone.dc.html after Next; on its own, Back and Edit number link to the phone screen. -->
+<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Lato', system-ui, sans-serif; background: #F8F4EC; color: {{navy}}">
+
+<!-- Header: solid navy. -->
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 84px; background: {{navy}}">
+<!-- Back: a button when the parent passes a handler; on its own, a link to the phone screen. -->
+<sc-if value="{{hasBack}}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="position: absolute; left: 12px; top: 20px; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<span style="width: 30px; height: 30px; box-sizing: border-box; border: 2px solid #FFFFFF; border-radius: 999px; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6"></path><path d="M12 6l-6 6 6 6"></path></svg>
+</span>
+</button>
+</sc-if>
+<sc-if value="{{noBack}}" hint-placeholder-val="{{ false }}">
+<a href="Phone.dc.html" aria-label="{{t.back}}" style="position: absolute; left: 12px; top: 20px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; text-decoration: none">
+<span style="width: 30px; height: 30px; box-sizing: border-box; border: 2px solid #FFFFFF; border-radius: 999px; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6"></path><path d="M12 6l-6 6 6 6"></path></svg>
+</span>
+</a>
+</sc-if>
+<h1 style="position: absolute; left: 0; right: 0; top: 31px; margin: 0; text-align: center; color: #FFFFFF; font-size: 19px; line-height: 22px; font-weight: 700; pointer-events: none">{{barTitle}}</h1>
+<!-- Section progress: segment 1 of 4 (Account · Your details · Identity · Final questions). Shown when the Phone board passes section="account" (Register); hidden on Log in and the PIN reset. -->
+<sc-if value="{{showStrip}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 16px; right: 16px; bottom: 7px; display: flex; gap: 5px"><span style="flex: 1; height: 3px; border-radius: 999px; background: #F9AE00"></span><span style="flex: 1; height: 3px; border-radius: 999px; background: {{seg2Bg}}"></span><span style="flex: 1; height: 3px; border-radius: 999px; background: rgba(255,255,255,0.28)"></span><span style="flex: 1; height: 3px; border-radius: 999px; background: rgba(255,255,255,0.28)"></span></div>
+</sc-if>
+<!-- Prototype only. OS: iOS or Android (the keyboard and how the code arrives). SMS AUTOFILL: simulates the SMS arriving. CODE: simulates an expired code. -->
+<button type="button" onClick="{{togglePlatform}}" aria-label="Demo: switch the phone's operating system" data-tip="Simulates an iPhone or an Android phone.&#10;IOS: the iPhone number pad, with the code suggested above it (“From Messages”).&#10;ANDROID: the keypad inside the app, and the phone fills in the code by itself." data-tip-es="Simula un iPhone o un teléfono Android.&#10;IOS: el teclado numérico del iPhone, con el código sugerido arriba (“De Mensajes”).&#10;ANDROID: el teclado dentro de la app, y el teléfono llena el código solo." data-tip-at="side" style="position: absolute; right: 12px; top: 92px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{platformLabel}}</button>
+<button type="button" onClick="{{toggleAutofill}}" aria-label="Demo: simulate the code arriving and the autofill suggestion" data-tip="Simulates the SMS code arriving on this phone.&#10;ON: the code arrives a moment after the screen opens, and one tap fills it in.&#10;OFF: the code is typed by hand." data-tip-es="Simula la llegada del código SMS a este teléfono.&#10;SÍ: el código llega un momento después de abrir la pantalla, y un toque lo llena.&#10;NO: el código se escribe a mano." data-tip-at="side" style="position: absolute; right: 12px; top: 126px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{autofillLabel}}</button>
+<button type="button" onClick="{{toggleExpiry}}" aria-label="Demo: simulate an expired code" data-tip="Simulates a code that has expired.&#10;FRESH: the code works.&#10;EXPIRED: the next code entered is rejected as expired. Resend sends a new one." data-tip-es="Simula un código que ya venció.&#10;VIGENTE: el código funciona.&#10;VENCIDO: el siguiente código ingresado se rechaza por vencido. Reenviar manda uno nuevo." data-tip-at="side" style="position: absolute; right: 12px; top: 160px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{expiryLabel}}</button>
+</div>
+
+<div style="position: absolute; top: 84px; left: 0; right: 0; bottom: 28px; box-sizing: border-box; background: #F8F4EC; padding: 28px 22px 28px; display: flex; flex-direction: column">
+<!-- Register: the bar names the section (Create Account), so the step name shows here as the heading. Log in and the PIN reset: the bar says Verification Code and there is no heading. -->
+<sc-if value="{{showStrip}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 0 0 12px; font-size: 26px; font-weight: 900">{{headingText}}</h2>
+</sc-if>
+<p style="margin: 0 0 6px; text-align: center; font-size: 14px; line-height: 21px; color: #67688A">{{sentToText}}</p>
+<p style="margin: 0; text-align: center; font-size: 16px; line-height: 22px; font-weight: 700; color: {{navy}}">{{phone}}</p>
+
+<!-- The code. The real input is visually hidden: tapping the boxes focuses it, so a keyboard or a pasted code works. The keypad writes to the same value. The sixth digit verifies on its own; there is no Next. -->
+<input id="otp" type="text" inputMode="numeric" autoComplete="one-time-code" aria-label="{{t.title}}" value="{{digits}}" onChange="{{onType}}" onFocus="{{onFocus}}" onBlur="{{onBlur}}" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">
+<label for="otp" style="align-self: center; margin-top: 16px; display: flex; align-items: center; gap: 6px; cursor: text">
+<span style="width: 40px; height: 46px; box-sizing: border-box; border-radius: 10px; background: #FFFFFF; border: 1px solid {{b1}}; box-shadow: 0 1px 2px rgba(10, 6, 88, 0.05); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: {{navy}}">{{d1}}</span>
+<span style="width: 40px; height: 46px; box-sizing: border-box; border-radius: 10px; background: #FFFFFF; border: 1px solid {{b2}}; box-shadow: 0 1px 2px rgba(10, 6, 88, 0.05); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: {{navy}}">{{d2}}</span>
+<span style="width: 40px; height: 46px; box-sizing: border-box; border-radius: 10px; background: #FFFFFF; border: 1px solid {{b3}}; box-shadow: 0 1px 2px rgba(10, 6, 88, 0.05); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: {{navy}}">{{d3}}</span>
+<span aria-hidden="true" style="width: 10px; text-align: center; font-size: 18px; line-height: 46px; font-weight: 700; color: {{navy}}">-</span>
+<span style="width: 40px; height: 46px; box-sizing: border-box; border-radius: 10px; background: #FFFFFF; border: 1px solid {{b4}}; box-shadow: 0 1px 2px rgba(10, 6, 88, 0.05); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: {{navy}}">{{d4}}</span>
+<span style="width: 40px; height: 46px; box-sizing: border-box; border-radius: 10px; background: #FFFFFF; border: 1px solid {{b5}}; box-shadow: 0 1px 2px rgba(10, 6, 88, 0.05); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: {{navy}}">{{d5}}</span>
+<span style="width: 40px; height: 46px; box-sizing: border-box; border-radius: 10px; background: #FFFFFF; border: 1px solid {{b6}}; box-shadow: 0 1px 2px rgba(10, 6, 88, 0.05); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: {{navy}}">{{d6}}</span>
+</label>
+
+<!-- One reserved line for feedback about the code, so nothing below it jumps -->
+<div style="min-height: 18px; margin: 6px 30px 0; font-size: 13px; line-height: 18px">
+<sc-if value="{{showError}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; color: #B3261E">{{errText}}</p></sc-if>
+<sc-if value="{{showVerifying}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; color: {{navy}}">{{t.verifying}}</p></sc-if>
+<sc-if value="{{showConfirmed}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; color: #2E7D32">{{t.confirmed}}</p></sc-if>
+</div>
+
+<!-- Secondary actions on one row. Back returns to the number entry, so there is no Edit button; on its own the board links to the phone screen. -->
+<div style="display: flex; justify-content: space-between; align-items: center; margin: 2px 18px 0">
+<button type="button" disabled="{{resendDisabled}}" onClick="{{resend}}" style="height: 44px; border: 0; background: transparent; padding: 0 12px; font-family: inherit; font-size: 15px; font-weight: 700; color: {{resendColor}}; text-decoration: {{resendDeco}}; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: {{resendCursor}}">
+<sc-if value="{{coolingDown}}" hint-placeholder-val="{{ false }}"><span>{{t.resendIn}} <span style="font-variant-numeric: tabular-nums">{{cooldownText}}</span></span></sc-if>
+<sc-if value="{{canResend}}" hint-placeholder-val="{{ true }}"><span>{{resendText}}</span></sc-if>
+</button>
+<sc-if value="{{noBack}}" hint-placeholder-val="{{ false }}">
+<a href="Phone.dc.html" style="height: 44px; padding: 0 12px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: {{navy}}; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px">{{t.edit}}</a>
+</sc-if>
+</div>
+
+<!-- Resend confirmation, under the greyed-out link while it counts down -->
+<div style="height: 18px; margin: -9px 30px 0; font-size: 13px; line-height: 18px">
+<sc-if value="{{showSent}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; color: {{navy}}">{{sentText}}</p></sc-if>
+</div>
+
+<!-- In-app keypad (Android mode; on iOS the system number pad shows instead). Greyed and inert once the code is confirmed. -->
+<sc-if value="{{isAndroid}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 12px 9px 0">
+<button type="button" onClick="{{k1}}" style="height: 50px; border: 0; background: transparent; padding: 0; font-family: inherit; font-size: 28px; font-weight: 700; color: {{keyColor}}; cursor: {{keyCursor}}">1</button>
+<button type="button" onClick="{{k2}}" style="height: 50px; border: 0; background: transparent; padding: 0; font-family: inherit; font-size: 28px; font-weight: 700; color: {{keyColor}}; cursor: {{keyCursor}}">2</button>
+<button type="button" onClick="{{k3}}" style="height: 50px; border: 0; background: transparent; padding: 0; font-family: inherit; font-size: 28px; font-weight: 700; color: {{keyColor}}; cursor: {{keyCursor}}">3</button>
+<button type="button" onClick="{{k4}}" style="height: 50px; border: 0; background: transparent; padding: 0; font-family: inherit; font-size: 28px; font-weight: 700; color: {{keyColor}}; cursor: {{keyCursor}}">4</button>
+<button type="button" onClick="{{k5}}" style="height: 50px; border: 0; background: transparent; padding: 0; font-family: inherit; font-size: 28px; font-weight: 700; color: {{keyColor}}; cursor: {{keyCursor}}">5</button>
+<button type="button" onClick="{{k6}}" style="height: 50px; border: 0; background: transparent; padding: 0; font-family: inherit; font-size: 28px; font-weight: 700; color: {{keyColor}}; cursor: {{keyCursor}}">6</button>
+<button type="button" onClick="{{k7}}" style="height: 50px; border: 0; background: transparent; padding: 0; font-family: inherit; font-size: 28px; font-weight: 700; color: {{keyColor}}; cursor: {{keyCursor}}">7</button>
+<button type="button" onClick="{{k8}}" style="height: 50px; border: 0; background: transparent; padding: 0; font-family: inherit; font-size: 28px; font-weight: 700; color: {{keyColor}}; cursor: {{keyCursor}}">8</button>
+<button type="button" onClick="{{k9}}" style="height: 50px; border: 0; background: transparent; padding: 0; font-family: inherit; font-size: 28px; font-weight: 700; color: {{keyColor}}; cursor: {{keyCursor}}">9</button>
+<span aria-hidden="true"></span>
+<button type="button" onClick="{{k0}}" style="height: 50px; border: 0; background: transparent; padding: 0; font-family: inherit; font-size: 28px; font-weight: 700; color: {{keyColor}}; cursor: {{keyCursor}}">0</button>
+<button type="button" aria-label="{{t.del}}" onClick="{{kDel}}" style="height: 50px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: {{keyCursor}}">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{keyColor}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 5.5H9.2a1 1 0 0 0-.75.34L3.2 11.3a1 1 0 0 0 0 1.4l5.25 5.46a1 1 0 0 0 .75.34h11.3a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1z"></path><path d="M17 9.5l-5 5"></path><path d="M12 9.5l5 5"></path></svg>
+</button>
+</div>
+</sc-if>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: #0A0658"></div>
+
+<!-- iOS mode: the system number pad with the QuickType bar where iOS offers the code from the SMS ("From Messages"). In the app the OS draws this; here the keys write to the same value. -->
+<sc-if value="{{isIos}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 10; background: #D1D3D9; font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; padding-bottom: 20px">
+<div style="height: 44px; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{showChip}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{useCode}}" data-tip="{{t.chipHint}}" data-tip-at="above center" style="height: 34px; padding: 0 14px; border: 0; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; gap: 8px; font-family: inherit; cursor: pointer">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6C6C70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2L21 2"></path><path d="M16 7l3 3"></path><path d="M18 5l3 3"></path></svg>
+<span style="font-size: 13px; color: #6C6C70">{{chipFromText}}</span>
+<span style="font-size: 16px; font-weight: 600; color: #000000; letter-spacing: 0.04em">{{smsCode}}</span>
+</button>
+</sc-if>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px 6px; padding: 0 6px">
+<button type="button" onClick="{{k1}}" style="height: 46px; border: 0; border-radius: 5px; background: #FFFFFF; box-shadow: 0 1px 0 #898A8D; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: inherit; color: #000000; padding: 0; cursor: {{keyCursor}}"><span style="font-size: 25px; line-height: 26px">1</span></button>
+<button type="button" onClick="{{k2}}" style="height: 46px; border: 0; border-radius: 5px; background: #FFFFFF; box-shadow: 0 1px 0 #898A8D; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: inherit; color: #000000; padding: 0; cursor: {{keyCursor}}"><span style="font-size: 25px; line-height: 26px">2</span><span style="font-size: 10px; letter-spacing: 1.5px; line-height: 12px; font-weight: 600">ABC</span></button>
+<button type="button" onClick="{{k3}}" style="height: 46px; border: 0; border-radius: 5px; background: #FFFFFF; box-shadow: 0 1px 0 #898A8D; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: inherit; color: #000000; padding: 0; cursor: {{keyCursor}}"><span style="font-size: 25px; line-height: 26px">3</span><span style="font-size: 10px; letter-spacing: 1.5px; line-height: 12px; font-weight: 600">DEF</span></button>
+<button type="button" onClick="{{k4}}" style="height: 46px; border: 0; border-radius: 5px; background: #FFFFFF; box-shadow: 0 1px 0 #898A8D; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: inherit; color: #000000; padding: 0; cursor: {{keyCursor}}"><span style="font-size: 25px; line-height: 26px">4</span><span style="font-size: 10px; letter-spacing: 1.5px; line-height: 12px; font-weight: 600">GHI</span></button>
+<button type="button" onClick="{{k5}}" style="height: 46px; border: 0; border-radius: 5px; background: #FFFFFF; box-shadow: 0 1px 0 #898A8D; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: inherit; color: #000000; padding: 0; cursor: {{keyCursor}}"><span style="font-size: 25px; line-height: 26px">5</span><span style="font-size: 10px; letter-spacing: 1.5px; line-height: 12px; font-weight: 600">JKL</span></button>
+<button type="button" onClick="{{k6}}" style="height: 46px; border: 0; border-radius: 5px; background: #FFFFFF; box-shadow: 0 1px 0 #898A8D; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: inherit; color: #000000; padding: 0; cursor: {{keyCursor}}"><span style="font-size: 25px; line-height: 26px">6</span><span style="font-size: 10px; letter-spacing: 1.5px; line-height: 12px; font-weight: 600">MNO</span></button>
+<button type="button" onClick="{{k7}}" style="height: 46px; border: 0; border-radius: 5px; background: #FFFFFF; box-shadow: 0 1px 0 #898A8D; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: inherit; color: #000000; padding: 0; cursor: {{keyCursor}}"><span style="font-size: 25px; line-height: 26px">7</span><span style="font-size: 10px; letter-spacing: 1.5px; line-height: 12px; font-weight: 600">PQRS</span></button>
+<button type="button" onClick="{{k8}}" style="height: 46px; border: 0; border-radius: 5px; background: #FFFFFF; box-shadow: 0 1px 0 #898A8D; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: inherit; color: #000000; padding: 0; cursor: {{keyCursor}}"><span style="font-size: 25px; line-height: 26px">8</span><span style="font-size: 10px; letter-spacing: 1.5px; line-height: 12px; font-weight: 600">TUV</span></button>
+<button type="button" onClick="{{k9}}" style="height: 46px; border: 0; border-radius: 5px; background: #FFFFFF; box-shadow: 0 1px 0 #898A8D; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: inherit; color: #000000; padding: 0; cursor: {{keyCursor}}"><span style="font-size: 25px; line-height: 26px">9</span><span style="font-size: 10px; letter-spacing: 1.5px; line-height: 12px; font-weight: 600">WXYZ</span></button>
+<span aria-hidden="true"></span>
+<button type="button" onClick="{{k0}}" style="height: 46px; border: 0; border-radius: 5px; background: #FFFFFF; box-shadow: 0 1px 0 #898A8D; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: inherit; color: #000000; padding: 0; cursor: {{keyCursor}}"><span style="font-size: 25px; line-height: 26px">0</span></button>
+<button type="button" aria-label="{{t.del}}" onClick="{{kDel}}" style="height: 46px; border: 0; border-radius: 5px; background: #ACB3BC; display: flex; align-items: center; justify-content: center; padding: 0; cursor: {{keyCursor}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 5.5H9.2a1 1 0 0 0-.75.34L3.2 11.3a1 1 0 0 0 0 1.4l5.25 5.46a1 1 0 0 0 .75.34h11.3a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1z"></path><path d="M17 9.5l-5 5"></path><path d="M12 9.5l5 5"></path></svg></button>
+</div>
+<div aria-hidden="true" style="margin: 14px auto 0; width: 134px; height: 5px; border-radius: 999px; background: #000000"></div>
+</div>
+</sc-if>
+
+<!-- Simulated iOS SMS banner. Tap dismisses it; it slides away after BANNER_HOLD. -->
+<sc-if value="{{showSmsIos}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{dismissSms}}" aria-label="{{smsBody}}" style="position: absolute; left: 10px; right: 10px; top: 12px; z-index: 25; box-sizing: border-box; border: 0; border-radius: 22px; background: rgba(250, 250, 252, 0.96); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28); padding: 11px 14px 12px; display: flex; align-items: flex-start; gap: 11px; text-align: left; font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000000; cursor: pointer">
+<span aria-hidden="true" style="flex: none; width: 38px; height: 38px; border-radius: 9px; background: linear-gradient(180deg, #5DF86E 0%, #0BC43A 100%); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 3C6.5 3 2 6.7 2 11.3c0 2.5 1.3 4.7 3.4 6.2-.2 1.2-.8 2.4-1.7 3.3 1.9-.2 3.6-.9 5-1.9 1 .3 2.1.4 3.3.4 5.5 0 10-3.7 10-8.3S17.5 3 12 3z"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+<span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-size: 15px; font-weight: 600; line-height: 20px">{{t.smsFrom}}</span><span style="font-size: 13px; color: #8A8A8E">{{t.smsNow}}</span></span>
+<span style="font-size: 15px; line-height: 20px">{{smsBody}}</span>
+</span>
+</button>
+</sc-if>
+<!-- Simulated Android heads-up notification. The code then fills itself (SMS Retriever, zero-tap). Tap dismisses it; it slides away after BANNER_HOLD. -->
+<sc-if value="{{showSmsAndroid}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{androidBannerTap}}" aria-label="{{smsBody}}" style="position: absolute; left: 8px; right: 8px; top: 10px; z-index: 25; box-sizing: border-box; border: 0; border-radius: 24px; background: #FFFFFF; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 3px; text-align: left; font-family: Roboto, 'Segoe UI', system-ui, sans-serif; color: #1D1B20; cursor: pointer">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: #49454F"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 999px; background: #1A73E8; display: inline-flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 3C6.5 3 2 6.7 2 11.3c0 2.5 1.3 4.7 3.4 6.2-.2 1.2-.8 2.4-1.7 3.3 1.9-.2 3.6-.9 5-1.9 1 .3 2.1.4 3.3.4 5.5 0 10-3.7 10-8.3S17.5 3 12 3z"></path></svg></span><span>{{andAppText}}</span><span aria-hidden="true">•</span><span>{{t.smsNow}}</span></span>
+<span style="font-size: 14px; line-height: 20px; font-weight: 600">{{t.smsFrom}}</span>
+<span style="font-size: 14px; line-height: 20px">{{smsBody}}</span>
+</button>
+</sc-if>
+
+<!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->
+<sc-if value="{{langPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleLang}}" aria-label="Prototype only: switch language" data-tip="Switches this screen between English and Spanish." data-tip-es="Cambia esta pantalla entre inglés y español." data-tip-at="above left" style="position: absolute; left: 12px; bottom: 12px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{langLabel}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#0A0658","#101A3C"],"default":"#0A0658","section":"Theme"},"phone":{"editor":"text","default":"+503 7000-0000","section":"Sample data"},"demoWrongCode":{"editor":"text","default":"000000","section":"Demo"},"expiry":{"editor":"enum","options":["fresh","expired"],"default":"fresh","section":"Demo"},"autofill":{"editor":"enum","options":["on","off"],"default":"on","section":"Demo"},"platform":{"editor":"enum","options":["ios","android"],"default":"ios","section":"Flow"},"section":{"editor":null},"e164":{"editor":null},"backLabel":{"editor":null},"nextLabel":{"editor":null},"next":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+// The sixth digit verifies on its own. Prototype: every code verifies except demoWrongCode (error, boxes cleared). On success the boxes turn green and, after a short hold, next() runs. The real app checks the code with the SMS service.
+var VERIFY_DELAY = 700;   // ms standing in for the server round trip
+var SUCCESS_HOLD = 600;   // ms the confirmed state stays before the flow moves on
+var RESEND_WAIT = 60;     // seconds before another SMS can be requested
+var GREEN = '#2E7D32';
+var SMS_DELAY = 1800;     // ms before the simulated SMS arrives (after the screen opens, and after Resend)
+var BANNER_HOLD = 6000;   // ms the notification banner stays before it slides away (iOS keeps a banner about 6 s)
+// A fresh six-digit code per visit for the simulated SMS; never the demo wrong code.
+function demoCode(wrong) { var c; do { c = String(Math.floor(100000 + Math.random() * 900000)); } while (c === wrong); return c; }
+var AUTO_DELAY = 900;     // ms after the Android SMS arrives before the code fills itself (SMS Retriever, zero-tap)
+
+function two(n) { return n < 10 ? '0' + n : String(n); }
+
+// Copy, both languages (Spanish is a draft).
+var STR = {
+  en: { title: 'Verification code', back: 'Back', sentTo: 'Enter the code sent by SMS to:', wrong: 'Wrong code. Check it and enter it again, or resend.', expired: 'This code has expired. Tap Resend SMS to get a new one.', verifying: 'Checking…', confirmed: 'Code confirmed.', resendIn: 'Resend in', resend: 'Resend SMS', edit: 'Edit Number', sent: 'New code sent.', del: 'Delete last digit', smsFrom: 'Chivo', smsNow: 'now', smsBody: 'Your Chivo code is {code}. Do not share it with anyone.', chipFrom: 'From Messages', chipHint: 'Tap to fill in the code', andApp: 'Messages' },
+  es: { title: 'Código de verificación', back: 'Atrás', sentTo: 'Ingresa el código que enviamos por SMS a:', wrong: 'Código incorrecto. Revísalo e ingrésalo de nuevo, o pide uno nuevo.', expired: 'Este código ya venció. Toca Reenviar SMS para recibir uno nuevo.', verifying: 'Verificando…', confirmed: 'Código confirmado.', resendIn: 'Reenviar en', resend: 'Reenviar SMS', edit: 'Editar número', sent: 'Enviamos un nuevo código.', del: 'Borrar el último dígito', smsFrom: 'Chivo', smsNow: 'ahora', smsBody: 'Tu código de Chivo es {code}. No lo compartas con nadie.', chipFrom: 'De Mensajes', chipHint: 'Toca para completar el código', andApp: 'Mensajes' }
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { digits: '', focused: false, error: false, verifying: false, confirmed: false, sent: false, cooldown: 0, autofill: (props.autofill ?? 'on'), expiry: (props.expiry ?? 'fresh'), expiredErr: false, smsCode: demoCode(String(props.demoWrongCode ?? '000000')), smsShown: false, chipShown: false, platform: (props.platform ?? 'ios') };
+    this.timer = null;
+    this.smsTimer = null;
+    this.bannerTimer = null;
+    this.autoTimer = null;
+    this.verifyTimer = null;
+    this.nextTimer = null;
+    this.lastReport = '';
+  }
+  componentWillUnmount() {
+    if (this.timer) clearInterval(this.timer);
+    if (this.verifyTimer) clearTimeout(this.verifyTimer);
+    if (this.nextTimer) clearTimeout(this.nextTimer);
+    if (this.smsTimer) clearTimeout(this.smsTimer);
+    if (this.bannerTimer) clearTimeout(this.bannerTimer);
+    if (this.autoTimer) clearTimeout(this.autoTimer);
+    try { window.removeEventListener('keydown', this.onKey); } catch (x) {}
+  }
+  // Simulated SMS: with SMS AUTOFILL on, the code arrives SMS_DELAY ms after the screen opens (and after Resend): a banner drops in and a "From Messages" suggestion appears; tapping it fills the boxes.
+  sendSms() {
+    var self = this;
+    if (this.smsTimer) clearTimeout(this.smsTimer);
+    if (this.bannerTimer) clearTimeout(this.bannerTimer);
+    if (this.autoTimer) clearTimeout(this.autoTimer);
+    this.smsTimer = null; this.bannerTimer = null; this.autoTimer = null;
+    this.setState({ smsShown: false, chipShown: false });
+    if (this.state.autofill !== 'on') return;
+    this.smsTimer = setTimeout(function () {
+      self.smsTimer = null;
+      if (self.state.autofill !== 'on' || self.state.confirmed) return;
+      var android = self.state.platform === 'android';
+      // iOS: the banner plus the From Messages suggestion in the bar above the number pad. Android: the heads-up notification, then the SMS Retriever fills the code itself (zero-tap).
+      self.setState({ smsShown: true, chipShown: !android });
+      self.bannerTimer = setTimeout(function () { self.bannerTimer = null; self.setState({ smsShown: false }); }, BANNER_HOLD);
+      if (android) {
+        self.autoTimer = setTimeout(function () {
+          self.autoTimer = null;
+          if (self.state.platform !== 'android' || self.state.verifying || self.state.confirmed) return;
+          if (self.bannerTimer) clearTimeout(self.bannerTimer); self.bannerTimer = null;
+          self.setState({ smsShown: false, digits: '' });
+          self.setDigits(self.state.smsCode);
+        }, AUTO_DELAY);
+      }
+    }, SMS_DELAY);
+  }
+  // Keyboard: digits and Backspace work without tapping the boxes. The hidden input handles its own typing, paste and autofill, so its events are skipped here.
+  // Report this screen's rows to the DEV panel when they change.
+  componentDidMount() {
+    var self = this;
+    this.onKey = function (e) {
+      if (e.target && (e.target.id === 'otp' || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.key && e.key.length === 1 && e.key >= '0' && e.key <= '9') { e.preventDefault(); self.setDigits(self.state.digits + e.key); }
+      else if (e.key === 'Backspace') { e.preventDefault(); self.setDigits(self.state.digits.slice(0, -1)); }
+    };
+    try { window.addEventListener('keydown', this.onKey); } catch (x) {}
+    this.sendSms();
+    this.report();
+  }
+  componentDidUpdate() { this.report(); }
+  report() {
+    if (typeof this.props.report !== 'function') return;
+    var s = this.state;
+    var wrong = String(this.props.demoWrongCode ?? '000000');
+    var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
+    var L = function (a, b) { return es ? b : a; };
+    var S = STR[es ? 'es' : 'en'];
+    var rows = [
+      { k: L('Screen', 'Pantalla'), v: L('Verification code', 'Código de verificación') + ' · Otp.dc.html' + (s.smsShown ? L(' (notification banner showing)', ' (notificación visible)') : '') + (s.chipShown && !s.confirmed ? L(' (autofill suggestion showing)', ' (sugerencia de autocompletar visible)') : '') },
+      { k: L('Rule', 'Regla'), v: L('The code is checked as soon as the sixth digit is entered; there is no Next button. A wrong code clears the boxes. An expired code shows its own message, which points to ', 'El código se comprueba en cuanto se ingresa el sexto dígito; no hay botón Siguiente. Un código incorrecto borra las casillas. Un código vencido muestra su propio mensaje, que apunta a ') + S.resend },
+      { k: L('Limits', 'Límites'), v: L('A code works once and expires 5 minutes after it is sent. A new code cancels the old one. After 5 wrong entries the code stops working. ', 'Un código sirve una sola vez y vence 5 minutos después de enviarse. Un código nuevo anula el anterior. Tras 5 intentos fallidos el código deja de funcionar. ') + S.resend + L(': ', ': espera de ') + RESEND_WAIT + L(' s wait. At most 5 codes an hour per number and per device\nThese values are decided. Check them against the AlphaPoint back end, which may already set some', ' s. Máximo 5 códigos por hora por número y por dispositivo\nEstos valores están decididos. Verificarlos contra el back end de AlphaPoint, que puede fijar algunos') },
+      { k: L('Autofill', 'Autollenado'), v: L('iOS: system number pad, field tagged one-time-code\nAndroid: in-app keypad; the SMS Retriever API fills the code (the SMS carries the app hash; SMS User Consent as fallback)\nPIN screens: in-app keypad on both platforms, no autofill', 'iOS: teclado numérico del sistema, campo marcado one-time-code\nAndroid: teclado de la app; la API SMS Retriever llena el código (el SMS lleva el hash de la app; SMS User Consent como respaldo)\nPantallas de PIN: teclado de la app en ambas plataformas, sin autollenado') },
+      { k: L('Should', 'Requisito'), v: L('The SMS carries only the code and a line telling the user not to share it. An expired code gets its own server error. A session starts when a code is verified: it expires after 30 minutes without activity, and registration progress is saved once the PIN is created. The user returns to it through Log in and that PIN (see Registration on Create your PIN)', 'El SMS lleva solo el código y una línea que le dice a la persona que no lo comparta. Un código vencido recibe su propio error del servidor. La sesión empieza cuando se verifica un código: vence tras 30 minutos de inactividad, y el progreso del registro se guarda desde que se crea el PIN. La persona vuelve a él por Iniciar sesión y ese PIN (ver Registro en Crea tu PIN)') },
+      { k: 'Demo', v: wrong + L(' → wrong-code error; any other six digits confirm. The SMS arrives ', ' → error de código incorrecto; cualquier otro código de seis dígitos confirma. El SMS llega ') + SMS_DELAY + L(' ms after the screen opens; Android fills it ', ' ms después de abrir la pantalla; Android lo llena ') + AUTO_DELAY + L(' ms later', ' ms después') },
+      { k: L('Back', 'Atrás'), v: this.props.backLabel || L('Your phone number (Back arrow; there is no Edit link)', 'Tu número de celular (flecha Atrás; no hay enlace Editar)') },
+      { k: L('Next', 'Siguiente'), v: (this.props.nextLabel || L('Registration type · AccountType.dc.html', 'Tipo de registro · AccountType.dc.html')) + L(', once the code is confirmed', ', una vez confirmado el código') },
+      { k: L('Payload', 'Datos enviados'), v: s.confirmed ? '{ "phone": "' + (this.props.e164 || '') + '", "code": "' + s.digits + '" }' : L('sent automatically when the sixth digit is entered: ', 'se envía automáticamente al ingresar el sexto dígito: ') + '{ "phone": "' + (this.props.e164 || '') + '", "code": "······" }' }
+    ];
+    rows = rows.filter(function (r) { return r; });
+    var key = JSON.stringify(rows);
+    if (key === this.lastReport) return;
+    this.lastReport = key;
+    this.props.report(rows);
+  }
+  // Digits only, at most six. Any edit clears the error; the resend note stays for its countdown. Six digits start the check.
+  setDigits(d) {
+    if (this.state.verifying || this.state.confirmed) return;
+    var clean = d.replace(/\D/g, '').slice(0, 6);
+    this.setState({ digits: clean, error: false });
+    if (clean.length === 6) this.verify(clean);
+  }
+  verify(code) {
+    var self = this;
+    var wrong = String(this.props.demoWrongCode ?? '000000');
+    this.setState({ verifying: true, error: false, sent: false });
+    this.verifyTimer = setTimeout(function () {
+      self.verifyTimer = null;
+      // Expired code: the server rejects a stale code whatever its digits; Resend issues a fresh one.
+      if (self.state.expiry === 'expired') { self.setState({ verifying: false, error: true, expiredErr: true, digits: '' }); return; }
+      if (code === wrong) { self.setState({ verifying: false, error: true, expiredErr: false, digits: '' }); return; }
+      self.setState({ verifying: false, confirmed: true });
+      self.nextTimer = setTimeout(function () {
+        self.nextTimer = null;
+        if (typeof self.props.next === 'function') self.props.next(code);
+      }, SUCCESS_HOLD);
+    }, VERIFY_DELAY);
+  }
+  renderVals() {
+    var s = this.state;
+    var self = this;
+    var navy = this.props.navy ?? '#0A0658';
+    var lang = s.langOverride || this.props.lang || 'en'; var T = STR[lang];
+    var hasBack = typeof this.props.back === 'function';   // mounted by Phone.dc.html; otherwise this artboard stands alone
+    var locked = s.verifying || s.confirmed;
+    var resendOff = s.cooldown > 0 || locked;
+    var active = (s.focused || s.digits.length > 0) && !locked ? s.digits.length : -1;   // the box the next digit goes in
+
+    var vals = {
+      navy: navy,
+      t: T, lang: lang, noPill: false, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
+      toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
+      phone: this.props.phone ?? '+503 7000-0000',
+      chipFromText: T.chipFrom,
+      andAppText: T.andApp,
+      androidBannerTap: function () { if (self.bannerTimer) clearTimeout(self.bannerTimer); self.bannerTimer = null; self.setState({ smsShown: false }); },
+      sentToText: T.sentTo,
+      resendText: T.resend,
+      sentText: T.sent,
+      showStrip: (this.props.section || '') === 'account',
+      seg2Bg: 'rgba(255,255,255,0.28)',
+      headingText: T.title,
+      // The bar is Title Case; the body heading keeps T.title's sentence case.
+      barTitle: (this.props.section || '') === 'account' ? (lang === 'es' ? 'Crear cuenta' : 'Create Account') : (lang === 'es' ? T.title : 'Verification Code'),
+      digits: s.digits,
+      hasBack: hasBack,
+      noBack: !hasBack,
+      showError: s.error,
+      errText: s.expiredErr ? T.expired : T.wrong,
+      showVerifying: s.verifying,
+      showConfirmed: s.confirmed,
+      showSent: s.sent && !s.error,
+      keyColor: locked ? '#A3A4BD' : navy,
+      keyCursor: locked ? 'default' : 'pointer',
+      coolingDown: s.cooldown > 0,
+      canResend: s.cooldown === 0,
+      cooldownText: Math.floor(s.cooldown / 60) + ':' + two(s.cooldown % 60),
+      resendDisabled: resendOff,
+      resendColor: resendOff ? '#67688A' : navy,
+      resendDeco: resendOff ? 'none' : 'underline',
+      resendCursor: resendOff ? 'default' : 'pointer',
+
+      back: function () { if (hasBack) self.props.back(); },
+
+      onType: function (e) { self.setDigits(e.target.value || ''); },
+      onFocus: function (e) {
+        var el = e.target;
+        self.setState({ focused: true });
+        setTimeout(function () { try { el.setSelectionRange(el.value.length, el.value.length); } catch (x) {} }, 0);
+      },
+      onBlur: function () { self.setState({ focused: false }); },
+      kDel: function () { self.setDigits(self.state.digits.slice(0, -1)); },
+
+      // Prototype only: SMS autofill simulation.
+      autofillLabel: lang === 'es' ? ('AUTOCOMPLETAR SMS: ' + (s.autofill === 'on' ? 'SÍ' : 'NO')) : ('SMS AUTOFILL: ' + (s.autofill === 'on' ? 'ON' : 'OFF')),
+      // Prototype only: EXPIRED makes the next complete entry fail as a stale code; Resend returns it to FRESH.
+      expiryLabel: lang === 'es' ? ('CÓDIGO: ' + (s.expiry === 'expired' ? 'VENCIDO' : 'VIGENTE')) : ('CODE: ' + (s.expiry === 'expired' ? 'EXPIRED' : 'FRESH')),
+      toggleExpiry: function () { self.setState({ expiry: s.expiry === 'expired' ? 'fresh' : 'expired' }); },
+      // OS pill: iOS = system number pad + From Messages suggestion; Android = in-app keypad + zero-tap fill. Switching replays the SMS.
+      platformLabel: (lang === 'es' ? 'SO: ' : 'OS: ') + (s.platform === 'android' ? 'ANDROID' : 'IOS'),
+      togglePlatform: function () { self.setState({ platform: s.platform === 'android' ? 'ios' : 'android' }); self.sendSms(); },
+      isIos: s.platform !== 'android',
+      isAndroid: s.platform === 'android',
+      showSmsIos: s.smsShown && !s.confirmed && s.platform !== 'android',
+      showSmsAndroid: s.smsShown && !s.confirmed && s.platform === 'android',
+      toggleAutofill: function () {
+        var on = self.state.autofill !== 'on';
+        self.setState({ autofill: on ? 'on' : 'off' });
+        if (on) { self.sendSms(); return; }
+        if (self.smsTimer) clearTimeout(self.smsTimer);
+        if (self.bannerTimer) clearTimeout(self.bannerTimer);
+        self.smsTimer = null; self.bannerTimer = null;
+        self.setState({ smsShown: false, chipShown: false });
+      },
+      smsBody: T.smsBody.replace('{code}', s.smsCode),
+      dismissSms: function () { if (self.bannerTimer) clearTimeout(self.bannerTimer); self.bannerTimer = null; self.setState({ smsShown: false }); },
+      showChip: s.chipShown && !locked && s.digits.length < 6 && s.platform !== 'android',
+      smsCode: s.smsCode,
+      useCode: function () {
+        if (self.bannerTimer) clearTimeout(self.bannerTimer); self.bannerTimer = null;
+        self.setState({ smsShown: false, chipShown: false, digits: '' });
+        self.setDigits(self.state.smsCode);
+      },
+
+      // Resend: confirms, then counts down before another send is allowed.
+      resend: function () {
+        if (self.state.cooldown > 0 || self.state.verifying || self.state.confirmed) return;
+        if (self.timer) clearInterval(self.timer);
+        self.setState({ sent: true, error: false, expiredErr: false, expiry: 'fresh', cooldown: RESEND_WAIT, smsCode: demoCode(String(self.props.demoWrongCode ?? '000000')) });
+        self.sendSms();
+        self.timer = setInterval(function () {
+          var c = self.state.cooldown - 1;
+          if (c <= 0) { clearInterval(self.timer); self.timer = null; self.setState({ cooldown: 0, sent: false }); }
+          else { self.setState({ cooldown: c }); }
+        }, 1000);
+      }
+    };
+    for (var i = 0; i < 6; i++) {
+      vals['d' + (i + 1)] = s.digits.charAt(i);
+      vals['b' + (i + 1)] = s.error ? '#B3261E' : (s.confirmed ? GREEN : (i === active ? navy : '#ECE8DF'));
+    }
+    '0123456789'.split('').forEach(function (ch) {
+      vals['k' + ch] = function () { self.setDigits(self.state.digits + ch); };
+    });
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

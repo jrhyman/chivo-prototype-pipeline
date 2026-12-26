@@ -1,0 +1,22 @@
+<svg viewBox="0 0 3840 2160" xmlns="http://www.w3.org/2000/svg">
+<foreignObject data-type="diagram" data-miro-id="3458764691940886107"><edit><old>d4{"No expiry check here&lt;br/&gt;(since build 787):&lt;br/&gt;always Yes"}:::cD
+</old><new></new></edit><edit><old>p5["Not used since build 787.&lt;br/&gt;Expiry is checked once, at&lt;br/&gt;Continue on the Declaration&lt;br/&gt;(chart 2), which opens L12"]:::cP
+</old><new></new></edit><edit><old>fb[["B · ID check"]]:::cF
+</old><new></new></edit><edit><old>d3 --&gt;|"Yes"| d4
+d4 --&gt;|"Yes"| f2
+d4 --&gt;|"Not used"| p5
+p5 --&gt; fb
+fb --&gt;|"Verified"| f2
+</old><new>d3 --&gt;|"Yes"| f2
+</new></edit></foreignObject>
+<foreignObject data-type="diagram" data-miro-id="3458764691940949226"><edit><old>dv{"No expiry check here&lt;br/&gt;(since build 787):&lt;br/&gt;always Yes"}:::cD
+</old><new></new></edit><edit><old>p5["Not used since build 787.&lt;br/&gt;Expiry is checked once, at&lt;br/&gt;Continue on the Declaration&lt;br/&gt;(chart 2), which opens L12"]:::cP
+</old><new></new></edit><edit><old>fb[["B · ID check (results handled&lt;br/&gt;as on chart 2)"]]:::cF
+</old><new></new></edit><edit><old>d5 --&gt;|"Yes"| dv
+dv --&gt;|"Yes"| f10
+dv --&gt;|"Not used"| p5
+p5 --&gt; fb
+fb --&gt;|"Verified"| f10
+</old><new>d5 --&gt;|"Yes"| f10
+</new></edit></foreignObject>
+</svg>

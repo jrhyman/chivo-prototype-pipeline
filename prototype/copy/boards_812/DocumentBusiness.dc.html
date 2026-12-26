@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo KYC – Document verification (Business)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}@font-face{font-family:'Articulat CF';font-weight:400;font-style:normal;font-display:swap;src:url(/_blob/eadd4342fbcc5a0f52847ac8069b27a9) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:500;font-style:normal;font-display:swap;src:url(/_blob/328bbdf7e3073f672966f9cd6d0c9be0) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:600;font-style:normal;font-display:swap;src:url(/_blob/f5f6552d327d9b6a3561fd185958db83) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:700;font-style:normal;font-display:swap;src:url(/_blob/b35c0b504106c56e922ca006f87dd9be) format('woff2')}[data-btn="primary"]:disabled{opacity:1 !important;background:#FCE2B4 !important;color:#717689 !important;box-shadow:none !important;text-shadow:none !important;cursor:default}input::placeholder,textarea::placeholder{color:#5C6279;opacity:1}input:focus::placeholder,textarea:focus::placeholder{color:transparent}select option{color:#121A3A}*{text-wrap:pretty}h1,h2,h3{text-wrap:balance}input[type=checkbox]:not([style*='3B6CF6']){appearance:none !important;-webkit-appearance:none !important;width:24px !important;height:24px !important;border-radius:7px !important;border:0 !important;background:rgba(255,255,255,0.92) !important;box-shadow:inset 0 1px 1px rgba(16,40,95,0.28), 0 1px 1px rgba(255,255,255,0.8) !important;cursor:pointer}input[type=checkbox]:not([style*='3B6CF6']):checked{background:#243374 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17' fill='none'><path d='M2.38 8.585L6.46 12.665L14.62 3.485' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>") center/15px 15px no-repeat !important;box-shadow:inset 0 1px 1px #121A3A, 0 1px 0.5px #FFFFFF !important}[data-check-card]{background:linear-gradient(180deg,#F2F3F7 0%,#DCDFEA 100%);box-shadow:0 1px 1px rgba(16,39,95,0.25)}button[role=radio]{border-radius:12px !important;border:0 !important;background:linear-gradient(180deg,#F2F3F7 0%,#DCDFEA 100%) !important;box-shadow:0 1px 1px rgba(16,39,95,0.25) !important}button[role=radio] > span[aria-hidden]{width:29px !important;height:29px !important;border:0 !important;background:rgba(167,174,199,0.51) !important;box-shadow:inset 0 1px 0 rgba(17,42,102,0.6), 0 1px 1px #FFFFFF !important}button[role=radio][aria-checked="true"] > span[aria-hidden]{background:#243374 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17' fill='none'><path d='M2.38 8.585L6.46 12.665L14.62 3.485' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>") center/17px 17px no-repeat !important;box-shadow:inset 0 1px 1px #121A3A, 0 1px 0.5px #FFFFFF !important}
+@keyframes chivoFade{0%,92%{opacity:1}100%{opacity:0}}
+a{color:#121A3A}a:hover{color:#243374}
+input,textarea,select,button{font-family:inherit}
+textarea:focus{outline:2px solid #F7AD29;outline-offset:1px}
+select:focus{outline:2px solid #F7AD29;outline-offset:1px}
+input:focus{outline:2px solid #F7AD29;outline-offset:1px}
+button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
+/* Test-control tooltips: CSS, from data-tip / data-tip-es; data-tip-at sets where they open. */
+@keyframes chivoTip{from{opacity:0}to{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{position:absolute;top:calc(100% + 6px);right:0;bottom:auto;left:auto;z-index:1;box-sizing:border-box;width:max-content;max-width:230px;padding:7px 10px;border-radius:8px;border:1px solid #F7AD29;background:#080628;color:#FFFFFF;font:400 11px/1.4 'Articulat CF',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;visibility:visible;transition:visibility 0s 99999s;animation:chivoTip .08s ease .1s both}
+[data-tip-at~="left"]::after{left:0;right:auto}
+[data-tip-at~="center"]::after{left:50%;right:auto;transform:translateX(-50%)}
+[data-tip-at~="above"]::after{top:auto;bottom:calc(100% + 6px)}
+[data-tip-at~="side"]::after{top:0;margin-top:clamp(0px,calc((100% - 236px) * 9999),34px);right:min(calc(max(100%,var(--tip-col,0px)) + 6px),max(0px,calc((236px - 100%) * 9999)));max-width:max(min(240px,calc(366px - max(100%,var(--tip-col,0px)))),min(240px,calc((100% - 236px) * 9999)))}
+[data-tip-at~="r118"]::after{margin-top:0;right:calc(100% + 6px);max-width:min(240px,max(110px,calc(260px - 100%)))}
+[data-tip-at~="drop"]::after{margin-top:34px}
+[data-tip]:active::after{visibility:hidden;transition:visibility 0s}
+[data-tip]:focus-visible{z-index:90 !important}
+[data-tip]:focus-visible::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:focus-visible::after{content:attr(data-tip-es)}
+@media (hover:hover){
+[data-tip]:hover{z-index:90 !important}
+[data-tip]:hover::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:hover::after{content:attr(data-tip-es)}
+}
+</style>
+</helmet>
+<!-- Document verification, Business. Fields: company NIT, the legal representative's DUI and date of birth. One board, three uses, picked by the stage prop, as in Document.dc.html. details: the early ID step after Registration type (Continue runs the record check; no camera). scan: the later step, with those details filled in (Scan document, consent, the OS camera permission, the capture). full (default): both on one screen, for the identity check (purpose phoneChange) and for this board on its own. -->
+<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Articulat CF', system-ui, sans-serif; background: #EAECF5; color: {{navy}}">
+
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 125px; background: {{navy}}">
+<sc-if value="{{showCamPills}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{togglePerm}}" aria-label="Demo: toggle the camera permission answer" data-tip="Simulates whether the user has let Chivo use this phone’s camera.&#10;NOT ASKED: the phone asks for permission.&#10;ALLOWED: the camera opens.&#10;DENIED: the “Camera access is needed” screen appears." data-tip-es="Simula si el usuario ya permitió que Chivo use la cámara de este teléfono.&#10;SIN PREGUNTAR: el teléfono pide permiso.&#10;PERMITIDA: la cámara se abre.&#10;DENEGADA: aparece la pantalla “Se necesita acceso a la cámara”." data-tip-at="side" style="position: absolute; right: 12px; top: 133px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{permLabel}}</button>
+<button type="button" onClick="{{togglePlatform}}" aria-label="Demo: switch the phone's operating system" data-tip="Simulates an iPhone or an Android phone. It changes the steps for turning the camera on in Settings." data-tip-es="Simula un iPhone o un teléfono Android. Cambia los pasos para activar la cámara en Configuración." data-tip-at="side" style="position: absolute; right: 12px; top: 167px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{platformLabel}}</button>
+</sc-if>
+<!-- Biometric consent is asked at every selfie request (compliance): the tray always opens. -->
+<sc-if value="{{showConsentPill}}" hint-placeholder-val="{{ false }}">
+<!-- Prototype only (identity check): what the account lookup finds for the entered NIT. NOT FOUND shows the no-account error and Scan document becomes Return to Login. -->
+<button type="button" onClick="{{toggleMatch}}" aria-label="Demo: whether the NIT matches an existing account" data-tip="Simulates whether this NIT matches an existing Chivo account.&#10;FOUND: the check continues.&#10;NOT FOUND: no account matches, whatever NIT is entered." data-tip-es="Simula si este NIT coincide con una cuenta Chivo existente.&#10;SÍ: la verificación continúa.&#10;NO: ninguna cuenta coincide, sin importar el NIT ingresado." data-tip-at="side" style="position: absolute; right: 12px; top: 201px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{matchLabel}}</button>
+</sc-if>
+<!-- Prototype only: FILL: VALID fills the form with passing values. -->
+<button type="button" onClick="{{fillValid}}" aria-label="Demo: fill the form with the passing demo values" data-tip="Fills the form with sample values that pass: numbers made of 1s and a valid date of birth." data-tip-es="Llena el formulario con valores de muestra que pasan: números de puros 1 y una fecha de nacimiento válida." data-tip-at="side" style="position: absolute; right: 12px; top: {{fillTop}}; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{fillLabel}}</button>
+<sc-if value="{{showRecPill}}" hint-placeholder-val="{{ false }}">
+<!-- Prototype only: what the record check finds for the NIT and the representative's DUI. Register: a NIT already in use stops the attempt. First 4.0 log in: NIT + DUI on record passes; a DUI that does not match opens the does-not-match sheet. -->
+<button type="button" onClick="{{toggleRec}}" aria-label="Demo: what the NIT and DUI lookup finds, and in which flow" data-tip="Simulates what Chivo finds when it checks the NIT and DUI on Continue. Each tap picks the next case, and the pill names it." data-tip-es="Simula lo que Chivo encuentra al verificar el NIT y el DUI al continuar. Cada toque pasa al siguiente caso, y la píldora lo nombra." data-tip-at="side" style="position: absolute; right: 12px; top: {{recTop}}; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{recLabel}}</button>
+</sc-if>
+<!-- Prototype only (second account): whether the legal representative is the person who owns this phone number. -->
+<sc-if value="{{showOwnerPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleOwner}}" aria-label="Demo: whether the legal representative is the owner of this phone number" data-tip="Simulates whether the legal representative is the person who owns the phone number.&#10;SAME PERSON: registration continues.&#10;OTHER PERSON: Continue shows the “This phone number belongs to someone else” screen." data-tip-es="Simula si el representante legal es la persona dueña del número de celular.&#10;MISMA PERSONA: el registro continúa.&#10;OTRA PERSONA: Continuar muestra la pantalla “Este número de teléfono pertenece a otra persona”." data-tip-at="side" style="position: absolute; right: 12px; top: {{ownerTop}}; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{ownerLabel}}</button>
+</sc-if>
+<div style="position: relative; display: flex; align-items: center; gap: 12px; padding: 51px 20px 0">
+<button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="width: 45px; height: 45px; flex: none; border-radius: 12px; border: 0; background: rgba(255,255,255,0.12); box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg aria-hidden="true" width="27" height="27" viewBox="0 0 27 27" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg>
+</button>
+<h1 style="flex: 1; margin: 0; padding-right: 57px; text-align: center; color: #FFFFFF; font-size: 26px; line-height: 44px; font-weight: 400; letter-spacing: 0.005em; white-space: nowrap">{{barTitle}}</h1>
+</div>
+<!-- Section progress, 4 segments. Scan: 3. Details: 1 on Register, 2 on the first 4.0 log in. Hidden on the identity check. -->
+<sc-if value="{{showStrip}}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="position: absolute; left: 22px; right: 22px; bottom: 10px; display: flex; gap: 14px"><span style="flex: 1; height: 5px; border-radius: 999px; background: #F7AD29"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: {{seg2}}"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: {{seg3}}"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.18)"></span></div>
+</sc-if>
+</div>
+
+<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; timeline-scope: --body">
+<div style="flex: 1; overflow-y: auto; scroll-timeline-name: --body; scroll-timeline-axis: block; padding: 35px 20px 12px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left">{{h2Text}}</h2>
+<!-- Expired ID (prop reason): the document on record expired after its check passed, so the scan step is shown again. The notice says why and what to do. -->
+<sc-if value="{{showExpired}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; gap: 12px; padding: 14px 16px; border-radius: 16px; background: #FFFFFF; border: 1.5px solid #F7AD29">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><path d="M12 3.5 21.5 20h-19z"></path><path d="M12 10v4.5"></path><path d="M12 17.3v.01"></path></svg>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 600; line-height: 1.3">{{t.expTitle}}</span><span style="font-size: 14px; line-height: 1.45">{{t.expBody}}</span></div>
+</div>
+</sc-if>
+<p style="margin: -22px 0 -5px; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; text-align: left; color: #121A3A">{{introText}}</p>
+<p style="margin: -22px 0 -5px; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; text-align: left; color: #121A3A">{{intro2Text}}</p>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="nit" style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.nit}}</label>
+<input id="nit" type="text" inputMode="numeric" autoComplete="off" placeholder="0000-000000-000-0" value="{{nitShown}}" onChange="{{onNit}}" readOnly="{{nitLocked}}" aria-describedby="nit-on-file" style="height: 56px; box-sizing: border-box; border-radius: 999px; border: 1px solid {{nitBorder}}; background: {{nitBg}}; box-shadow: inset 0 1px 1px rgba(16,40,95,0.22), 0 1px 1px #FFFFFF; padding: 0 24px; font-size: 18px; color: {{navy}}">
+<sc-if value="{{nitLocked}}" hint-placeholder-val="{{ false }}">
+<p id="nit-on-file" style="margin: 0; font-size: 13px; line-height: 1.4; color: #5C6279">{{t.nitOnFile}}</p>
+</sc-if>
+<sc-if value="{{showNitError}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; font-size: 13px; line-height: 1.4; color: #B3261E">{{nitError}}</p>
+</sc-if>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="repdui" style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.repDui}}</label>
+<input id="repdui" type="text" inputMode="numeric" autoComplete="off" placeholder="00000000-0" value="{{duiShown}}" onChange="{{onDui}}" style="height: 56px; box-sizing: border-box; border-radius: 999px; border: 1px solid {{duiBorder}}; background: #EDEEF4; padding: 0 24px; font-size: 20px; color: #121A3A; box-shadow: inset 0 1px 1px rgba(16,40,95,0.22), 0 1px 1px #FFFFFF">
+<sc-if value="{{showDuiError}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; font-size: 13px; line-height: 1.4; color: #B3261E">{{duiError}}</p>
+</sc-if>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span id="dobLabel" style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.repDob}}</span>
+<div role="group" aria-labelledby="dobLabel" style="display: flex; gap: 10px">
+<div style="position: relative; flex: 1 1 0; min-width: 0">
+<select aria-label="{{t.day}}" value="{{day}}" onChange="{{onDay}}" style="width: 100%; height: 56px; box-sizing: border-box; appearance: none; -webkit-appearance: none; border-radius: 12px; border: 1px solid {{dobBorder}}; background: linear-gradient(180deg, #F3F4F8 0%, #DCDFEA 100%); padding: 0 30px 0 16px; font-size: 16px; font-weight: 500; letter-spacing: 0.02em; color: {{dayColor}}; cursor: pointer; box-shadow: 0 1px 0.5px rgba(16,39,95,0.25)">
+<option value="">{{t.day}}</option>
+<sc-for list="{{days}}" as="d" hint-placeholder-count="31"><option value="{{d}}">{{d}}</option></sc-for>
+</select>
+<svg aria-hidden="true" width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="#1B2757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 14px; top: 24px; pointer-events: none"><path d="M1 1l5.68 6.19L12.35 1"></path></svg>
+</div>
+<div style="position: relative; flex: 1.2 1 0; min-width: 0">
+<select aria-label="{{t.month}}" value="{{month}}" onChange="{{onMonth}}" style="width: 100%; height: 56px; box-sizing: border-box; appearance: none; -webkit-appearance: none; border-radius: 12px; border: 1px solid {{dobBorder}}; background: linear-gradient(180deg, #F3F4F8 0%, #DCDFEA 100%); padding: 0 30px 0 16px; font-size: 16px; font-weight: 500; letter-spacing: 0.02em; color: {{monthColor}}; cursor: pointer; box-shadow: 0 1px 0.5px rgba(16,39,95,0.25)">
+<option value="">{{t.month}}</option>
+<sc-for list="{{months}}" as="m" hint-placeholder-count="12"><option value="{{m.v}}">{{m.label}}</option></sc-for>
+</select>
+<svg aria-hidden="true" width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="#1B2757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 14px; top: 24px; pointer-events: none"><path d="M1 1l5.68 6.19L12.35 1"></path></svg>
+</div>
+<div style="position: relative; flex: 1.25 1 0; min-width: 0">
+<select aria-label="{{t.year}}" value="{{year}}" onChange="{{onYear}}" style="width: 100%; height: 56px; box-sizing: border-box; appearance: none; -webkit-appearance: none; border-radius: 12px; border: 1px solid {{dobBorder}}; background: linear-gradient(180deg, #F3F4F8 0%, #DCDFEA 100%); padding: 0 30px 0 16px; font-size: 16px; font-weight: 500; letter-spacing: 0.02em; color: {{yearColor}}; cursor: pointer; box-shadow: 0 1px 0.5px rgba(16,39,95,0.25)">
+<option value="">{{t.year}}</option>
+<sc-for list="{{years}}" as="y" hint-placeholder-count="80"><option value="{{y}}">{{y}}</option></sc-for>
+</select>
+<svg aria-hidden="true" width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="#1B2757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 14px; top: 24px; pointer-events: none"><path d="M1 1l5.68 6.19L12.35 1"></path></svg>
+</div>
+</div>
+<sc-if value="{{showDobError}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; font-size: 13px; line-height: 1.4; color: #B3261E">{{dobError}}</p>
+</sc-if>
+</div>
+</div>
+
+<!-- Fade over content that scrolls under the buttons; shown only while the card can scroll further (scroll timeline). -->
+<div style="position: relative; padding: 12px 20px 20px; display: flex; flex-direction: column; gap: 12px">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: -56px; height: 56px; pointer-events: none; opacity: 0; animation: chivoFade linear both; animation-timeline: --body; background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 60%, #EAECF5 100%); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); -webkit-mask-image: linear-gradient(180deg, transparent, #000); mask-image: linear-gradient(180deg, transparent, #000)"></div>
+<button type="button" disabled="{{cameraDisabled}}" onClick="{{next}}" data-btn="primary" style="height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5); opacity: {{cameraOpacity}}">{{scanLabel}}</button>
+<sc-if value="{{showLater}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{verifyLater}}" style="height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{laterLabel}}</button>
+</sc-if>
+</div>
+</div>
+
+<!-- Verify later tray: Keep going closes it; Exit for now leaves the flow. -->
+<sc-if value="{{draftOpen}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.close}}" onClick="{{keepGoing}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="draftTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #EAECF5; border-radius: 24px 24px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
+<h2 id="draftTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{draftTitleText}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">{{draftBodyText}}</p>
+<button type="button" onClick="{{keepGoing}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.keepGoing}}</button>
+<button type="button" onClick="{{exitForNow}}" style="margin-top: 12px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{exitLabel}}</button>
+</div>
+</sc-if>
+<!-- NIT already in use (Register): the company NIT already belongs to a Chivo account; the attempt stops, like the Personal duplicate sheet. Close & Exit leaves the registration. -->
+<sc-if value="{{showNitDup}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.close}}" onClick="{{recClose}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="nitDupTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #EAECF5; border-radius: 24px 24px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
+<h2 id="nitDupTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{t.nitDupTitle}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">{{t.nitDupBody}}</p>
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px">
+<a href="tel:192" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 10px 16px; border-radius: 14px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); text-decoration: none; color: {{navy}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{t.sv}}</span><span style="font-size: 13px; color: #5C6279">192</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+</a>
+<a href="tel:+12107562362" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 10px 16px; border-radius: 14px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); text-decoration: none; color: {{navy}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{t.us}}</span><span style="font-size: 13px; color: #5C6279">+1 (210) 756-2362</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+</a>
+<a href="tel:+50322119990" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 10px 16px; border-radius: 14px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); text-decoration: none; color: {{navy}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{t.intl}}</span><span style="font-size: 13px; color: #5C6279">+503 2211-9990</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+</a>
+</div>
+<!-- Log in: for the company's own representative, who already has this Business account. In the flow player it returns to Welcome; on its own the sheet just closes. -->
+<button type="button" onClick="{{recLogin}}" data-btn="primary" style="margin-top: 20px; padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.nitLogin}}</button>
+<button type="button" onClick="{{recExit}}" style="margin-top: 12px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.dupClose}}</button>
+</div>
+</sc-if>
+
+<!-- Second account only: the legal representative is not the person who owns this phone number. The attempt stops; Support numbers and Close & Exit. -->
+<sc-if value="{{showOwner}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.close}}" onClick="{{recClose}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="ownerTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #EAECF5; border-radius: 24px 24px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
+<h2 id="ownerTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{t.ownerTitle}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">{{t.ownerBody}}</p>
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px">
+<a href="tel:192" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 10px 16px; border-radius: 14px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); text-decoration: none; color: {{navy}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{t.sv}}</span><span style="font-size: 13px; color: #5C6279">192</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+</a>
+<a href="tel:+12107562362" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 10px 16px; border-radius: 14px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); text-decoration: none; color: {{navy}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{t.us}}</span><span style="font-size: 13px; color: #5C6279">+1 (210) 756-2362</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+</a>
+<a href="tel:+50322119990" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 10px 16px; border-radius: 14px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); text-decoration: none; color: {{navy}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{t.intl}}</span><span style="font-size: 13px; color: #5C6279">+503 2211-9990</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+</a>
+</div>
+<button type="button" onClick="{{recExit}}" style="margin-top: 20px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.dupClose}}</button>
+</div>
+</sc-if>
+
+<!-- DUI does not match the record (first 4.0 log in): the NIT is on record but the representative's DUI is not the one on file. The user is told to finish identity verification; Chivo Support contacts them after. Continue goes on to consent and the capture. -->
+<sc-if value="{{showMismatch}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.close}}" onClick="{{recClose}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="mismatchTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #EAECF5; border-radius: 24px 24px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
+<h2 id="mismatchTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{t.mismatchTitle}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">{{t.mismatchBody}}</p>
+<button type="button" onClick="{{mismatchCont}}" data-btn="primary" style="margin-top: 20px; padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.mismatchCont}}</button>
+</div>
+</sc-if>
+
+<!-- Consent tray, opened by Scan document. I agree records the consent and goes to the camera step; Not now closes it. -->
+<sc-if value="{{consentOpen}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.close}}" onClick="{{consentClose}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="consentTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #EAECF5; border-radius: 24px 24px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
+<h2 id="consentTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{t.consentTitle}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">{{consentBody}}</p>
+<p style="margin: 12px 0 0; font-size: 12px; line-height: 1.45; color: #5C6279">{{t.consentLegal}}</p>
+<button type="button" onClick="{{consentAgree}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.agree}}</button>
+<button type="button" onClick="{{consentClose}}" style="margin-top: 12px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.notNow}}</button>
+</div>
+</sc-if>
+<!-- Camera denied sheet: shown when the OS has refused the camera (its prompt cannot be restyled or repeated). The steps differ for iOS and Android. -->
+<sc-if value="{{deniedOpen}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.close}}" onClick="{{deniedClose}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="deniedTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #EAECF5; border-radius: 24px 24px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
+<h2 id="deniedTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{t.deniedTitle}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">{{t.deniedNeed}}</p>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.5">{{deniedSteps}}</p>
+<button type="button" onClick="{{deniedClose}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.openSettings}}</button>
+<button type="button" onClick="{{deniedVerifyLater}}" style="margin-top: 12px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{laterLabel}}</button>
+</div>
+</sc-if>
+<!-- Simulated OS camera prompt (iOS alert or Android dialog). Only the iOS purpose line is the app's text. -->
+<sc-if value="{{showIos}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: rgba(0, 0, 0, 0.4)"></div>
+<div role="alertdialog" aria-modal="true" aria-labelledby="iosTitle" style="position: absolute; left: 60px; top: 330px; width: 270px; box-sizing: border-box; border-radius: 14px; background: rgba(252, 252, 252, 0.98); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25); font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000000; overflow: hidden">
+<div style="padding: 19px 16px 18px; text-align: center">
+<p id="iosTitle" style="margin: 0 0 4px; font-size: 17px; line-height: 22px; font-weight: 600">{{t.iosTitle}}</p>
+<p style="margin: 0; font-size: 13px; line-height: 16px">{{t.iosBody}}</p>
+</div>
+<div style="display: flex; border-top: 0.5px solid rgba(60, 60, 67, 0.36)">
+<button type="button" onClick="{{iosDeny}}" style="flex: 1; height: 44px; border: 0; border-right: 0.5px solid rgba(60, 60, 67, 0.36); background: transparent; color: #007AFF; font-family: inherit; font-size: 17px; font-weight: 400; cursor: pointer">{{t.iosDeny}}</button>
+<button type="button" onClick="{{iosAllow}}" style="flex: 1; height: 44px; border: 0; background: transparent; color: #007AFF; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">{{t.iosAllow}}</button>
+</div>
+</div>
+</sc-if>
+<!-- Simulated Android dialog. While using the app: granted. Only this time: granted now, asked again next time. Don't allow: denied; after a second denial only Settings can grant it. -->
+<sc-if value="{{showAndroid}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: rgba(0, 0, 0, 0.4)"></div>
+<div role="alertdialog" aria-modal="true" aria-labelledby="andTitle" style="position: absolute; left: 12px; bottom: 28px; width: 366px; box-sizing: border-box; border-radius: 28px; background: #F7F2FA; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); padding: 24px 16px 16px; font-family: Roboto, 'Segoe UI', system-ui, sans-serif; color: #1D1B20; display: flex; flex-direction: column; align-items: stretch">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="#1D1B20" style="align-self: center; margin-bottom: 14px"><path d="M9 3L7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"></path></svg>
+<p id="andTitle" style="margin: 0 0 20px; padding: 0 8px; text-align: center; font-size: 18px; line-height: 24px; font-weight: 400">{{t.andTitle}}</p>
+<button type="button" onClick="{{androidWhile}}" style="height: 56px; border: 0; border-radius: 20px 20px 4px 4px; background: #E6E0E9; color: #1D1B20; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">{{t.andWhile}}</button>
+<button type="button" onClick="{{androidOnce}}" style="margin-top: 2px; height: 56px; border: 0; border-radius: 4px; background: #E6E0E9; color: #1D1B20; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">{{t.andOnce}}</button>
+<button type="button" onClick="{{androidDeny}}" style="margin-top: 2px; height: 56px; border: 0; border-radius: 4px 4px 20px 20px; background: #E6E0E9; color: #1D1B20; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">{{t.andDeny}}</button>
+</div>
+</sc-if>
+
+<!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->
+<sc-if value="{{langPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleLang}}" aria-label="Prototype only: switch language" data-tip="Switches this screen between English and Spanish." data-tip-es="Cambia esta pantalla entre inglés y español." data-tip-at="above left" style="position: absolute; left: 12px; bottom: 12px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{langLabel}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"cameraPermission":{"editor":"enum","options":["ask","granted","denied"],"default":"ask","section":"Flow"},"platform":{"editor":"enum","options":["ios","android"],"default":"ios","section":"Flow"},"purpose":{"editor":"enum","options":["register","phoneChange"],"default":"register","section":"Flow"},"stage":{"editor":"enum","options":["full","details","scan"],"default":"full","section":"Flow"},"nitOnFile":{"editor":"text","default":"","section":"Flow"},"section":{"editor":"enum","options":["account","info"],"default":"account","section":"Flow"},"second":{"editor":"boolean","default":false,"section":"Flow"},"reason":{"editor":"enum","options":["none","expired"],"default":"none","section":"Flow"},"details":{"editor":null},"barLabel":{"editor":null},"path":{"editor":"enum","options":["register","login"],"default":"register","section":"Flow"},"record":{"editor":"enum","options":["none","nitInUse","match","duiMismatch"],"default":"none","section":"Flow"},"match":{"editor":"enum","options":["found","notFound"],"default":"found","section":"Flow"},"next":{"editor":null},"back":{"editor":null},"exit":{"editor":null},"login":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+var MIN_AGE = 18;
+var TODAY = new Date();
+var DAYS = []; for (var i = 1; i <= 31; i++) DAYS.push(String(i));
+var YEARS = []; for (var y = TODAY.getFullYear(); y >= TODAY.getFullYear() - 100; y--) YEARS.push(String(y));   // 100 years back; under 18 is rejected with a message, not hidden
+
+// Prototype rule in place of real validation, as on the Personal screen: a number made of 0s fails, anything else complete passes (1s are the documented success value).
+// The real app validates the NIT against the tax registry format and the DUI check digit (weights 9..2 over the first eight digits, mod 10).
+function allZeros(d) { return d.length > 0 && /^0+$/.test(d); }
+function formatDui(d) { return d.length > 8 ? d.slice(0, 8) + '-' + d.slice(8) : d; }
+// NIT: 14 digits shown as 0000-000000-000-0.
+function formatNit(d) {
+  var out = d.slice(0, 4);
+  if (d.length > 4) out += '-' + d.slice(4, 10);
+  if (d.length > 10) out += '-' + d.slice(10, 13);
+  if (d.length > 13) out += '-' + d.slice(13);
+  return out;
+}
+
+// Copy, both languages. The iOS dialog strings are iOS's own; only the purpose line is the app's.
+var STR = {
+  en: { bar: 'Identity Check', back: 'Back', close: 'Close', h2: 'Document verification',
+    intro: 'Enter your details exactly as they appear on your identity document. Next, you’ll use your phone’s camera to scan your document and take a selfie.',
+    dob: 'Date of birth', day: 'Day', month: 'Month', year: 'Year', months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    demoError: 'Display error messages here.', noMatch: 'We did not find any accounts that match the information provided. Please try again or return to login.', returnLogin: 'Return to Login', dobNotReal: 'That date doesn’t exist.',
+    scan: 'Scan Document', later: 'Verify Later',
+    draftTitle: 'Your progress is saved', draftBody: 'Come back anytime and pick up where you left off.', keepGoing: 'Keep Going', exitForNow: 'Exit for Now',
+    consentTitle: 'Camera Access Needed', consentBody: 'Chivo needs to use your camera to scan your ID document and take your selfie.', consentNext: ' Allow camera access on the next screen.',
+    consentLegal: 'I authorize Chivo to use and keep the photo of my ID document and my selfie to verify my identity and prevent fraud, directly and through its verification provider, Netki, which processes this data outside El Salvador. I know this is sensitive data and that I do not have to provide it. If you prefer to verify your identity with help from Support, please contact us.',
+    agree: 'I Agree', notNow: 'Not Now',
+    deniedTitle: 'Camera access is needed', deniedNeed: 'Chivo needs your camera to scan your ID document and take your selfie.', deniedSteps: { ios: 'Tap Open Settings. On the Chivo page that opens, switch on Camera. Then reopen Chivo; your progress is saved.', android: 'Tap Open Settings. On the Chivo page that opens, tap Permissions, then Camera, and choose “Allow only while using the app”. Then come back to Chivo to continue.' }, openSettings: 'Open Settings',
+    iosTitle: '“Chivo” Would Like to Access the Camera', iosBody: 'Chivo uses your camera to scan your ID document and take a selfie to verify your identity.', iosDeny: 'Don’t Allow', iosAllow: 'Allow', andTitle: 'Allow Chivo to take pictures and record video?', andWhile: 'While using the app', andOnce: 'Only this time', andDeny: 'Don’t allow', intro2: 'We will verify the business legal representative. Their document and selfie will be submitted for review.', nit: 'Company NIT', repDui: 'Legal representative DUI', repDob: 'Representative date of birth', dobUnder: 'The legal representative must be at least 18 years old.',
+    sv: 'El Salvador', us: 'United States', intl: 'International', dupClose: 'Close & Exit',
+    nitDupTitle: 'This NIT is already in use', nitDupBody: 'This NIT already has a Chivo account. If it’s your company’s account, log in to it. If not, call Chivo Support.', nitLogin: 'Log In',
+    mismatchTitle: 'Your information does not match our records', mismatchBody: 'Please finish the identity verification process. Chivo Support will contact you after you’re done.', mismatchCont: 'Continue',
+    barAccount: 'Create Account', barInfo: 'Your Information', cont: 'Continue', h2Details: 'Company details',
+    introDetails: 'Enter the company NIT and the legal representative’s details exactly as they appear on their DUI.', intro2Details: 'The legal representative will scan that DUI later.',
+    introDetailsOnFile: 'Enter the legal representative’s details exactly as they appear on their DUI.', nitOnFile: 'This is the NIT on your Business account.',
+    introScan: 'Check that these details match the legal representative’s DUI. Next, you’ll use your phone’s camera to scan the DUI and take a selfie.',
+    expTitle: 'The DUI has expired', expBody: 'Scan the legal representative’s valid DUI to continue, or come back when they have one. Your progress is saved.',
+    introChange: 'Enter your details exactly as they appear on your identity document that was used to set up your account. Next, you’ll use your phone’s camera to scan your document and take a selfie.',
+    ownerTitle: 'This phone number belongs to someone else', ownerBody: 'A phone number can have accounts for one person only. The legal representative must register with their own phone number, or call Chivo Support.' },
+  es: { bar: 'Verificación', back: 'Atrás', close: 'Cerrar', h2: 'Verificación de documento',
+    intro: 'Ingresa tus datos exactamente como aparecen en tu documento de identidad. Después, usarás la cámara de tu teléfono para escanear tu documento y tomarte una selfie.',
+    dob: 'Fecha de nacimiento', day: 'Día', month: 'Mes', year: 'Año', months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+    demoError: 'Muestra los mensajes de error aquí.', noMatch: 'No encontramos ninguna cuenta que coincida con la información proporcionada. Por favor inténtalo de nuevo o vuelve a iniciar sesión.', returnLogin: 'Volver a iniciar sesión', dobNotReal: 'Esa fecha no existe.',
+    scan: 'Escanear documento', later: 'Verificar después',
+    draftTitle: 'Tu progreso está guardado', draftBody: 'Vuelve cuando quieras y continúa donde lo dejaste.', keepGoing: 'Seguir', exitForNow: 'Salir por ahora',
+    consentTitle: 'Necesitamos acceder a tu cámara', consentBody: 'Chivo necesita usar tu cámara para escanear tu documento de identidad y tomar tu selfie.', consentNext: ' Permite el acceso a la cámara en la siguiente pantalla.',
+    consentLegal: 'Autorizo a Chivo a usar y conservar la foto de mi documento de identidad y mi selfie para verificar mi identidad y prevenir fraudes, directamente y a través de su proveedor de verificación, Netki, que procesa estos datos fuera de El Salvador. Sé que son datos sensibles y que no estoy obligado a proporcionarlos. Si prefieres verificar tu identidad con ayuda de Soporte, contáctanos.',
+    agree: 'Acepto', notNow: 'Ahora no',
+    deniedTitle: 'Se necesita acceso a la cámara', deniedNeed: 'Chivo necesita tu cámara para escanear tu documento de identidad y tomar tu selfie.', deniedSteps: { ios: 'Toca Abrir Configuración. En la página de Chivo que se abre, activa Cámara. Luego vuelve a abrir Chivo; tu progreso está guardado.', android: 'Toca Abrir Configuración. En la página de Chivo que se abre, toca Permisos, luego Cámara, y elige “Permitir solo mientras la app está en uso”. Luego vuelve a Chivo para continuar.' }, openSettings: 'Abrir Configuración',
+    iosTitle: '“Chivo” quiere acceder a la cámara', iosBody: 'Chivo usa tu cámara para escanear tu documento de identidad y tomarte una selfie para verificar tu identidad.', iosDeny: 'No permitir', iosAllow: 'Permitir', andTitle: '¿Permitir que Chivo tome fotos y grabe videos?', andWhile: 'Mientras la app está en uso', andOnce: 'Solo esta vez', andDeny: 'No permitir', intro2: 'Verificaremos al representante legal de la empresa. Su documento y selfie se enviarán para revisión.', nit: 'NIT de la empresa', repDui: 'DUI del representante legal', repDob: 'Fecha de nacimiento del representante', dobUnder: 'El representante legal debe tener al menos 18 años.',
+    sv: 'El Salvador', us: 'Estados Unidos', intl: 'Internacional', dupClose: 'Cerrar y salir',
+    nitDupTitle: 'Este NIT ya está en uso', nitDupBody: 'Este NIT ya tiene una cuenta Chivo. Si es la cuenta de tu empresa, inicia sesión en ella. Si no, llama a Soporte Chivo.', nitLogin: 'Iniciar sesión',
+    mismatchTitle: 'Tu información no coincide con nuestros registros', mismatchBody: 'Por favor completa el proceso de verificación de identidad. Soporte Chivo se pondrá en contacto contigo cuando termines.', mismatchCont: 'Continuar',
+    barAccount: 'Crear cuenta', barInfo: 'Tu información', cont: 'Continuar', h2Details: 'Datos de la empresa',
+    introDetails: 'Ingresa el NIT de la empresa y los datos del representante legal exactamente como aparecen en su DUI.', intro2Details: 'El representante legal escaneará ese DUI más adelante.',
+    introDetailsOnFile: 'Ingresa los datos del representante legal exactamente como aparecen en su DUI.', nitOnFile: 'Este es el NIT de tu cuenta de Negocio.',
+    introScan: 'Revisa que estos datos coincidan con el DUI del representante legal. Después, usarás la cámara de tu teléfono para escanear el DUI y tomar una selfie.',
+    expTitle: 'El DUI está vencido', expBody: 'Escanea el DUI vigente del representante legal para continuar, o vuelve cuando lo tenga. Tu progreso está guardado.',
+    introChange: 'Ingresa tus datos exactamente como aparecen en el documento de identidad que usaste para crear tu cuenta. Después, usarás la cámara de tu teléfono para escanear tu documento y tomarte una selfie.',
+    ownerTitle: 'Este número de teléfono pertenece a otra persona', ownerBody: 'Un número de teléfono solo puede tener cuentas de una misma persona. El representante legal debe registrarse con su propio número de teléfono o llamar a Soporte Chivo.' }
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { nit: '', dui: '', day: '', month: '', year: '', draftOpen: false, consentOpen: false, deniedOpen: false, iosOpen: false, perm: (props.cameraPermission ?? 'ask'), platform: (props.platform ?? 'ios'), match: (props.match ?? 'found'), rec: (props.record ?? 'none'), recPath: null, dupOpen: null, owner: 'same', checked: '' };
+    this.lastReport = '';
+  }
+  // stage: 'details' (the form and Continue, which runs the record check; no camera), 'scan' (the same details filled in, then Scan document) or '' (both on one screen: the identity check, and this board on its own).
+  stage() { if ((this.props.purpose || 'register') === 'phoneChange') return ''; var g = this.props.stage; return (g === 'details' || g === 'scan') ? g : ''; }
+  second() { return this.props.second === true || this.props.second === 'true'; }
+  // nitOnFile: on the first 4.0 log in the company NIT comes from the account on file, so it arrives filled in and locked; the person enters the legal representative's details only. Not used by the identity check (purpose phoneChange), where typing the NIT is part of the proof.
+  nitOnFile() { if ((this.props.purpose || 'register') === 'phoneChange') return ''; var n = String(this.props.nitOnFile || '').replace(/\D/g, ''); return n.length === 14 ? n : ''; }
+  docKey() { var s = this.state; return s.nit + ':' + s.dui + ':' + s.year + '-' + s.month + '-' + s.day; }
+  // Second account: the legal representative must be the person who owns the phone number. Prototype: the OWNER pill, or an all-3s DUI.
+  ownerResult() { var s = this.state; if (!this.second()) return 'same'; return (s.owner === 'other' || (/^3+$/.test(s.dui) && s.dui.length === 9)) ? 'other' : 'same'; }
+  // Details from ID details: applied once per mount and marked as checked. Opened on its own, the scan stage fills demo values.
+  applyDetails() {
+    var nf = this.nitOnFile();
+    if (nf && this.state.nit !== nf) { this.setState({ nit: nf }); return; }
+    var d = this.props.details;
+    if (d && typeof d === 'object' && d.nit_empresa && !this.realDetails) {
+      this.realDetails = true; this.prefilled = true;
+      var parts = String(d.fecha_nacimiento_representante || '').split('-');
+      var st = { nit: String(d.nit_empresa), dui: String(d.dui_representante || ''), year: parts[0] || '', month: parts[1] ? String(parseInt(parts[1], 10)) : '', day: parts[2] ? String(parseInt(parts[2], 10)) : '' };
+      st.checked = st.nit + ':' + st.dui + ':' + st.year + '-' + st.month + '-' + st.day;
+      this.setState(st);
+      return;
+    }
+    if (this.stage() === 'scan' && !this.realDetails && !this.prefilled) { this.prefilled = true; this.setState({ nit: '11111111111111', dui: '111111111', day: '14', month: '5', year: '1990', checked: '11111111111111:111111111:1990-5-14' }); }
+  }
+  // One place computes everything the screen decides, for the UI and the DEV rows.
+  derive() {
+    var s = this.state;
+    var nitComplete = s.nit.length === 14, duiComplete = s.dui.length === 9;
+    var nitValid = nitComplete && !allZeros(s.nit), duiValid = duiComplete && !allZeros(s.dui);
+    var nitError = nitComplete && allZeros(s.nit) ? 'demo' : '';
+    var duiError = duiComplete && allZeros(s.dui) ? 'demo' : '';
+    var dobComplete = !!(s.day && s.month && s.year);
+    var dobValid = false, dobError = '';
+    if (dobComplete) {
+      var d = parseInt(s.day, 10), m = parseInt(s.month, 10), yr = parseInt(s.year, 10);
+      var date = new Date(yr, m - 1, d);
+      var real = date.getFullYear() === yr && date.getMonth() === m - 1 && date.getDate() === d;
+      if (!real) dobError = 'notReal';   // codes; the UI words them
+      else {
+        var cutoff = new Date(TODAY.getFullYear() - MIN_AGE, TODAY.getMonth(), TODAY.getDate());
+        if (date > cutoff) dobError = 'under';
+        else dobValid = true;
+      }
+    }
+    var ready = nitValid && duiValid && dobValid;
+    // Identity check: the account lookup runs once the details are complete, with no button. Editing a field clears the error.
+    var noMatch = (this.props.purpose || 'register') === 'phoneChange' && ready && (/^5+$/.test(s.nit) || s.match === 'notFound');
+    return { nitValid: nitValid, nitError: nitError, duiValid: duiValid, duiError: duiError, dobComplete: dobComplete, dobValid: dobValid, dobError: dobError, ready: ready, noMatch: noMatch,
+      payload: ready ? { tipo_cuenta: 'negocio', nit_empresa: s.nit, dui_representante: s.dui, fecha_nacimiento_representante: s.year + '-' + ('0' + s.month).slice(-2) + '-' + ('0' + s.day).slice(-2) } : null };
+  }
+  componentDidMount() { this.applyDetails(); this.report(); }
+  componentDidUpdate() { this.applyDetails(); this.report(); }
+  // Record check: what the NIT / representative-DUI lookup finds, and in which flow. The pill overrides the numbers and the mounted path; the number rules are all-2s NIT (register: in use) and all-2s DUI (login: mismatch).
+  recResult() {
+    var s = this.state;
+    var path = s.recPath || this.props.path || 'register';
+    if (s.rec && s.rec !== 'none') return { rec: s.rec, path: path };
+    if (path === 'register' && /^2+$/.test(s.nit) && s.nit.length === 14) return { rec: 'nitInUse', path: path };
+    if (path === 'login' && /^2+$/.test(s.dui) && s.dui.length === 9) return { rec: 'duiMismatch', path: path };
+    return { rec: path === 'login' ? 'match' : 'none', path: path };
+  }
+  report() {
+    if (typeof this.props.report !== 'function') return;
+    var s = this.state, v = this.derive();
+    var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
+    var L = function (a, b) { return es ? b : a; };
+    var S = STR[es ? 'es' : 'en'];
+    var isChange = (this.props.purpose || 'register') === 'phoneChange';
+    var stage = this.stage(), loginPath = (this.props.path || 'register') === 'login';
+    var btn = stage === 'details' ? S.cont : S.scan;
+    var sheet = s.draftOpen ? L(' (progress saved screen open)', ' (pantalla de progreso guardado abierta)') : (s.consentOpen ? L(' (consent screen open)', ' (pantalla de consentimiento abierta)') : (s.deniedOpen ? L(' (camera permission denied screen open)', ' (pantalla de permiso de cámara denegado abierta)') : (s.iosOpen ? L(' (' + (s.platform === 'android' ? 'Android' : 'iOS') + ' camera permission dialog open)', ' (diálogo de permiso de cámara de ' + (s.platform === 'android' ? 'Android' : 'iOS') + ' abierto)') : (s.dupOpen === 'nit' ? L(' (NIT already in use screen open)', ' (pantalla de NIT ya en uso abierta)') : (s.dupOpen === 'mismatch' ? L(' (does-not-match-records screen open)', ' (pantalla de datos que no coinciden con el registro abierta)') : (s.dupOpen === 'owner' ? L(' (phone number belongs to someone else screen open)', ' (pantalla de número que pertenece a otra persona abierta)') : ''))))));
+    var second = this.second();
+    var R = {
+      screen: { k: L('Screen', 'Pantalla'), v: (stage === 'details' ? L('ID details, Business', 'Datos del documento, Negocio') + ' · DocumentBusiness.dc.html (stage details)' : (stage === 'scan' ? L('Document verification, Business, the scan', 'Verificación de documento, Negocio, el escaneo') + ' · DocumentBusiness.dc.html (stage scan)' : L('Document verification, Business', 'Verificación de documento, Negocio') + ' · DocumentBusiness.dc.html')) + sheet },
+      rule: { k: L('Rule', 'Regla'), v: btn + (stage === 'scan' ? L(' disabled until the details are valid (rules on ID details)', ' deshabilitado hasta que los datos sean válidos (reglas en Datos del documento)') : L(' disabled until the NIT (14 digits), the representative’s DUI (9 digits) and date of birth are valid', ' deshabilitado hasta que el NIT (14 dígitos), el DUI del representante (9 dígitos) y su fecha de nacimiento sean válidos')) },
+      nitFile: this.nitOnFile() ? { k: 'NIT', v: L('First 4.0 log in: the NIT comes from the account on file, filled in and locked', 'Primer inicio en 4.0: el NIT viene de la cuenta registrada, ya lleno y bloqueado') } : null,
+      check: isChange ? null : { k: L('Record check', 'Verificación de registro'), v: btn + L(' runs the record check\nRegister: the NIT must be new. If it is already in use → “', ' hace la verificación de registro\nRegistro: el NIT debe ser nuevo. Si ya está en uso → “') + S.nitDupTitle + L('” and the flow stops. A NIT on a declined application does not count: it can be used to apply again\nFirst 4.0 log in: the representative’s DUI must match the record. If it does not → “', '” y el flujo se detiene. Un NIT de una solicitud rechazada no cuenta: puede usarse para volver a solicitar\nPrimer inicio en 4.0: el DUI del representante debe coincidir con el registro. Si no coincide → “') + S.mismatchTitle + L('”, but Continue still goes on: the account is flagged and Support follows up', '”, pero Continuar sigue adelante: la cuenta queda marcada y Soporte da seguimiento') },
+      flow: isChange ? { k: L('Lookup', 'Búsqueda'), v: L('The NIT must match an existing Business account, and the representative must be the one on file. The lookup runs by itself as soon as the details are complete. No match → an error under the NIT, and the primary button becomes ', 'El NIT debe coincidir con una cuenta de Negocio existente, y el representante debe ser el registrado. La búsqueda corre sola en cuanto los datos están completos. Sin coincidencia → un error bajo el NIT, y el botón principal pasa a ser ') + S.returnLogin + L('. The PIN is not part of this check\nAt most 5 lookups an hour per device; log each lookup as a security event\nChange phone: the lookup also says whether the account found has reached its limit of 3 failed ID checks in 24 hours. If so, Continue opens the could-not-verify screen with the limit text and no check starts', '. El PIN no es parte de esta verificación\nMáximo 5 búsquedas por hora por dispositivo; registrar cada búsqueda como evento de seguridad\nCambio de número: la búsqueda también dice si la cuenta encontrada llegó a su límite de 3 verificaciones de ID fallidas en 24 horas. Si es así, Continuar abre la pantalla de no se pudo verificar con el texto de límite y no empieza ninguna verificación') } : null,
+      rep: { k: L('Representative', 'Representante'), v: L('DUI only, no passport. The DUI and the selfie are the legal representative’s. The same person can be the legal representative of several companies; each company (NIT) has its own Business account. A new legal representative takes over an account through Support. Business documents are not collected here\nA representative’s DUI is never a duplicate: not for the one-Personal-account check, which looks at Personal accounts only, and AlphaPoint’s error 102 must not block it either (confirmed by Chivo ops, Dec 20, 2026: 102 does not block it)\nEvery Business registration goes to review instead of automatic approval (see Goes to review on Results)', 'Solo DUI, sin pasaporte. El DUI y la selfie son del representante legal. La misma persona puede ser representante legal de varias empresas; cada empresa (NIT) tiene su propia cuenta de Negocio. Un nuevo representante legal asume una cuenta a través de Soporte. Los documentos del negocio no se recogen aquí\nEl DUI de un representante nunca es un duplicado: no para la comprobación de una sola cuenta Personal, que mira solo las cuentas Personales, y el error 102 de AlphaPoint tampoco debe bloquearlo (confirmado por operaciones de Chivo, 20 dic 2026: el 102 no lo bloquea)\nTodo registro de Negocio pasa a revisión en lugar de la aprobación automática (ver Pasa a revisión en Resultados)') },
+      repProof: isChange ? null : { k: L('Not built', 'No construido'), v: L('Proof that this person is the company’s legal representative: a registry check, or a company document reviewed before approval. Compliance handles all for now', 'Prueba de que esta persona es el representante legal de la empresa: una consulta al registro, o un documento de la empresa revisado antes de aprobar. Por ahora Cumplimiento se encarga de todo') },
+      second: second ? { k: L('Second account', 'Segunda cuenta'), v: L('The number already has an account, so the legal representative must be the number’s owner. If not → “', 'El número ya tiene una cuenta, así que el representante legal debe ser la persona dueña del número. Si no lo es → “') + S.ownerTitle + L('” and the flow stops\nChivo’s server makes the match on the DUI number: the representative’s DUI is the DUI of the number’s owner. Neither Netki nor AlphaPoint matches a person across documents (engineering, Dec 15, 2026). The app acts on the result', '” y el flujo se detiene\nEl servidor de Chivo hace la comprobación por el número de DUI: el DUI del representante es el DUI de la persona dueña del número. Ni Netki ni AlphaPoint identifican a una persona con documentos distintos (ingeniería, 15 dic 2026). La app actúa según el resultado') } : null,
+      repeat: this.props.reason === 'expired' ? { k: L('Repeat scan', 'Escaneo repetido'), v: L('The representative’s DUI on record expired after the ID check passed, so a valid DUI is scanned before finishing. The rule is in the ID expiry row of the Declaration', 'El DUI registrado del representante venció después de aprobar la verificación, así que se escanea un DUI vigente antes de terminar. La regla está en la fila Vigencia del documento de la Declaración') + L('\nThe notice “', '\nEl aviso “') + S.expTitle + L('” under the title tells the user why they are asked to scan again', '” bajo el título le dice a la persona por qué se le pide escanear de nuevo') } : null,
+      prefill: { k: L('Prefill', 'Datos llenos'), v: L('The details from ID details arrive filled in and can be edited. If the user changes them, the record check runs again before consent', 'Los datos de Datos del documento llegan llenos y se pueden editar. Si la persona los cambia, la verificación de registro corre de nuevo antes del consentimiento') },
+      consent: { k: L('Consent', 'Consentimiento'), v: S.scan + L(' → the consent screen, shown before the camera every time a selfie is requested\n', ' → la pantalla de consentimiento, que se muestra antes de la cámara cada vez que se pide una selfie\n') + S.agree + L(' → consentimiento_biometrico: true goes into the payload, then the camera permission is asked\n', ' → consentimiento_biometrico: true va en los datos enviados, y luego se pide el permiso de cámara\n') + S.notNow + L(' → nothing is recorded and no scan starts', ' → no se registra nada y no empieza ningún escaneo') },
+      camera: { k: L('Camera', 'Cámara'), v: L('The OS asks for the camera permission in its own dialog. After a denial (two on Android) only Settings can grant it, so the app shows “', 'El sistema pide el permiso de cámara en su propio diálogo. Tras una negativa (dos en Android) solo Configuración puede concederlo, así que la app muestra “') + S.deniedTitle + L('” with ', '” con ') + S.openSettings },
+      later: isChange ? { k: L('Cancel', 'Cancelar'), v: L('Cancel saves nothing', 'Cancelar no guarda nada') } : { k: L('Verify Later', 'Verificar después'), v: L('Exit for Now saves the state and closes the app (prototype: → Welcome). Resuming lands here', 'Salir por ahora guarda el estado y cierra la app (prototipo: → Bienvenida). Al retomar se llega aquí') },
+      real: { k: L('Validation', 'Validación'), v: L('Real app: NIT against the tax registry format; DUI check digit (weights 9 to 2 over the first eight digits, mod 10; confirm against real DUIs). Date of birth: a real date, 18 or older', 'App real: NIT contra el formato del registro tributario; dígito verificador del DUI (pesos de 9 a 2 sobre los primeros ocho dígitos, mod 10; confirmar con DUI reales). Fecha de nacimiento: fecha real, 18 años o más') },
+      shouldOs: { k: L('Should', 'Requisito'), v: L('Record the consent before the OS prompt. iOS purpose string: the simulated dialog’s text (STR iosBody). ', 'Registrar el consentimiento antes del aviso del sistema. Texto de propósito en iOS: el del diálogo simulado (STR iosBody). ') + S.openSettings + L(' → the app’s own settings page. Save the state first; when the user returns, check the permission again and resume here', ' → la página de configuración de la propia app. Guardar antes el estado; cuando la persona vuelve, revisar el permiso de nuevo y retomar aquí') },
+      demo: { k: 'Demo', v: L('All 1s passes · all 0s: field error · ', 'Puros 1 pasa · puros 0: error en el campo · ') + (isChange ? L('all-5s NIT: no account', 'NIT de puros 5: sin cuenta') : L('all-2s NIT (Register): NIT in use · all-2s DUI (first 4.0 log in): DUI mismatch', 'NIT de puros 2 (Registro): NIT en uso · DUI de puros 2 (primer inicio en 4.0): el DUI no coincide')) + (second ? L(' · all-3s DUI: another person’s number', ' · DUI de puros 3: número de otra persona') : '') + L(' · any other complete number passes', ' · cualquier otro número completo pasa') },
+      notBuilt: { k: L('Not built', 'No construido'), v: L('In scope for the first release: the ', 'En alcance para el primer lanzamiento: el enlace directo de ') + S.openSettings + L(' deep link, which opens Chivo’s page in the phone’s settings. It is the only way back after the camera is denied. The prototype’s button does not open them\nThe capture is Netki’s SDK (stand-in: Netki.dc.html)', ', que abre la página de Chivo en la configuración del teléfono. Es la única vuelta después de negar la cámara. El botón del prototipo no la abre\nLa captura es el SDK de Netki (simulado: Netki.dc.html)') },
+      back: { k: L('Back', 'Atrás'), v: isChange ? L('Account already known (the PIN reset): the identity-check intro\nOtherwise: Account type', 'Cuenta ya conocida (restablecer PIN): la introducción de la verificación de identidad\nSi no: Tipo de cuenta') : (this.props.reason === 'expired' ? L('Enter your PIN', 'Ingresa tu PIN') : L('Residents: Address in El Salvador\nAbroad: Contact and address', 'Residentes: Dirección en El Salvador\nExterior: Contacto y dirección')) },
+      next: { k: L('Next', 'Siguiente'), v: L('The Netki capture · Netki.dc.html (the representative’s DUI, then their selfie), then Verifying.dc.html', 'La captura de Netki · Netki.dc.html (el DUI del representante y luego su selfie), y luego Verifying.dc.html') },
+      payload: { k: L('Payload', 'Datos enviados'), v: v.payload ? JSON.stringify(v.payload) : L('nothing is sent until the camera step completes', 'no se envía nada hasta terminar el paso de cámara') }
+    };
+    if (stage === 'details') {
+      R.back = { k: L('Back', 'Atrás'), v: loginPath ? L('Registration type\nAccount picked after the SMS code: Enter your PIN', 'Tipo de registro\nCuenta elegida después del código SMS: Ingresa tu PIN') : L('Registration type · AccountType.dc.html', 'Tipo de registro · AccountType.dc.html') };
+      R.next = { k: L('Next', 'Siguiente'), v: loginPath ? L('Contact and address · Contact.dc.html', 'Contacto y dirección · Contact.dc.html') : L('Create your PIN · PinNew.dc.html', 'Crea tu PIN · PinNew.dc.html') };
+      R.payload = { k: L('Payload', 'Datos enviados'), v: v.payload ? JSON.stringify(v.payload) : L('nothing is sent until Continue', 'no se envía nada hasta Continuar') };
+    }
+    var rows = stage === 'details' ? [R.screen, R.rule, R.nitFile, R.check, R.rep, R.repProof, R.second, R.real, R.demo, R.back, R.next, R.payload]
+      : (stage === 'scan' ? [R.screen, R.rule, R.nitFile, R.repeat, R.prefill, R.consent, R.camera, R.later, R.shouldOs, R.notBuilt, R.back, R.next, R.payload]
+      : [R.screen, R.rule, R.flow, R.check, R.rep, R.consent, R.camera, R.later, R.real, R.shouldOs, R.demo, R.notBuilt, R.back, R.next, R.payload]);
+    rows = rows.filter(function (r) { return r; });
+    var key = JSON.stringify(rows);
+    if (key === this.lastReport) return;
+    this.lastReport = key;
+    this.props.report(rows);
+  }
+  renderVals() {
+    var s = this.state;
+    var self = this;
+    var navy = this.props.navy ?? '#121A3A';
+    var lang = s.langOverride || this.props.lang || 'en'; var T = STR[lang];
+    var v = this.derive();
+    var isChange = (this.props.purpose || 'register') === 'phoneChange';
+    var stage = this.stage(), second = this.second();
+    var sec = this.props.section === 'info' ? 'info' : 'account';
+    var LIT = '#F7AD29', DIM = 'rgba(255,255,255,0.18)';
+    // Pills stack from the top; a hidden pill leaves no gap.
+    var slots = 0; var slot = function (on) { if (!on) return '0px'; var t = (133 + 34 * slots) + 'px'; slots++; return t; };
+    var camOn = stage !== 'details'; slot(camOn); slot(camOn);
+    var recOn = !isChange && stage !== 'scan', ownerOn = !isChange && second && stage !== 'scan';
+    slot(isChange); var recTop = slot(recOn); var ownerTop = slot(ownerOn); var fillTop = slot(true);
+    var hasBack = typeof this.props.back === 'function';
+    var hasNext = typeof this.props.next === 'function';
+    // Camera step: after the consent and the OS permission.
+    var goOn = function () { var w = self.derive(); if (w.ready && hasNext) self.props.next(Object.assign({}, w.payload, { consentimiento_biometrico: true })); };
+    return {
+      navy: navy,
+      t: T, lang: lang, noPill: false, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
+      toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
+      // Identity check: the bar names the flow, not the registration section; no section strip; a CONSENT pill.
+      barTitle: this.props.barLabel || (isChange ? (lang === 'es' ? 'Cambia tu número' : 'Change Number') : (stage === 'details' ? (sec === 'info' ? T.barInfo : T.barAccount) : T.bar)),
+      seg2: (stage === 'details' && sec !== 'info') ? DIM : LIT,
+      seg3: stage === 'details' ? DIM : LIT,
+      h2Text: stage === 'details' ? T.h2Details : T.h2,
+      intro2Text: stage === 'details' ? T.intro2Details : T.intro2,
+      showLater: stage !== 'details',
+      showCamPills: camOn,
+      recTop: recTop, ownerTop: ownerTop, fillTop: fillTop,
+      // Identity check: the details must be the ones the account was set up with.
+      introText: isChange ? T.introChange : (stage === 'details' ? (this.nitOnFile() ? T.introDetailsOnFile : T.introDetails) : (stage === 'scan' ? T.introScan : T.intro)),
+      // Expired ID: the notice under the title (the prop reason comes from the flow; the scan step of a registration or of a first 4.0 log in only).
+      showExpired: !isChange && stage === 'scan' && this.props.reason === 'expired',
+      showStrip: !isChange,
+      showConsentPill: isChange,
+      matchLabel: lang === 'es' ? (s.match === 'notFound' ? 'COINCIDE: NO' : 'COINCIDE: SÍ') : (s.match === 'notFound' ? 'MATCH: NOT FOUND' : 'MATCH: FOUND'),
+      fillLabel: lang === 'es' ? 'LLENAR: VÁLIDO' : 'FILL: VALID',
+      // Record-check pill: Register and first 4.0 log in only; the identity check keeps its MATCH pill.
+      showRecPill: recOn,
+      recLabel: (function (rc) { return lang === 'es' ? (rc === 'nitInUse' ? 'Registro: duplicado: NIT en uso' : (rc === 'match' ? 'Inicio de sesión: NIT + DUI coinciden' : (rc === 'duiMismatch' ? 'Inicio de sesión: NIT + DUI NO coinciden' : 'Registro: NIT sin uso'))) : (rc === 'nitInUse' ? 'Register Flow: Dupe: NIT In Use' : (rc === 'match' ? 'Login Flow: NIT + DUI Match Records' : (rc === 'duiMismatch' ? 'Login Flow: NIT + DUI DO NOT Match Records' : 'Register Flow: NIT Not In Use'))); })((s.rec && s.rec !== 'none') ? s.rec : self.recResult().rec),
+      toggleRec: function () {
+        var seq = [{ rec: 'none', recPath: null }, { rec: 'nitInUse', recPath: 'register' }, { rec: 'match', recPath: 'login' }, { rec: 'duiMismatch', recPath: 'login' }];
+        var i = 0;
+        for (var j = 0; j < seq.length; j++) if (seq[j].rec === s.rec) { i = j; break; }
+        var nxt = seq[(i + 1) % seq.length];
+        var st = { rec: nxt.rec, recPath: nxt.recPath };
+        if (s.dupOpen) st.dupOpen = nxt.rec === 'nitInUse' ? 'nit' : (nxt.rec === 'duiMismatch' ? 'mismatch' : null);
+        self.setState(st);
+      },
+      showNitDup: s.dupOpen === 'nit',
+      showMismatch: s.dupOpen === 'mismatch',
+      recClose: function () { self.setState({ dupOpen: null }); },
+      recExit: function () { self.setState({ dupOpen: null }); if (typeof self.props.exit === 'function') self.props.exit(); },
+      recLogin: function () { self.setState({ dupOpen: null }); if (typeof self.props.login === 'function') self.props.login(); },
+      // The mismatch does not block: Continue goes on to consent and the capture; Support follows up after.
+      mismatchCont: function () { if (stage === 'details') { self.setState({ dupOpen: null, checked: self.docKey() }); if (hasNext && v.payload) self.props.next(v.payload); return; } self.setState({ dupOpen: null, consentOpen: true, checked: self.docKey() }); },
+      showOwner: s.dupOpen === 'owner',
+      showOwnerPill: ownerOn,
+      ownerLabel: lang === 'es' ? ('DUEÑO: ' + (s.owner === 'other' ? 'OTRA PERSONA' : 'MISMA PERSONA')) : ('OWNER: ' + (s.owner === 'other' ? 'OTHER PERSON' : 'SAME PERSON')),
+      toggleOwner: function () { var o = s.owner === 'other' ? 'same' : 'other'; self.setState({ owner: o, dupOpen: (o === 'same' && s.dupOpen === 'owner') ? null : s.dupOpen }); },
+      fillValid: function () { self.setState({ nit: self.nitOnFile() || '11111111111111', dui: '111111111', day: '14', month: '5', year: '1990', dupOpen: null, recPath: null }); },
+      toggleMatch: function () { self.setState({ match: s.match === 'notFound' ? 'found' : 'notFound' }); },
+      scanLabel: isChange && v.noMatch ? T.returnLogin : (stage === 'details' ? T.cont : T.scan),
+      nitShown: formatNit(s.nit),
+      nitBorder: (v.nitError || v.noMatch) ? '#B3261E' : 'rgba(18,26,58,0.12)',
+      onNit: function (e) { if (self.nitOnFile()) return; self.setState({ nit: (e.target.value || '').replace(/\D/g, '').slice(0, 14) }); },
+      nitLocked: !!this.nitOnFile(), nitBg: this.nitOnFile() ? '#E3E5EE' : '#EDEEF4',
+      showNitError: !!v.nitError || v.noMatch,
+      nitError: v.noMatch ? T.noMatch : (v.nitError ? T.demoError : ''),
+      duiShown: formatDui(s.dui),
+      duiBorder: v.duiError ? '#B3261E' : 'rgba(18,26,58,0.12)',
+      onDui: function (e) { self.setState({ dui: (e.target.value || '').replace(/\D/g, '').slice(0, 9) }); },
+      showDuiError: !!v.duiError,
+      duiError: v.duiError ? T.demoError : '',
+      days: DAYS,
+      months: T.months.map(function (label, i) { return { v: String(i + 1), label: label }; }),
+      years: YEARS,
+      day: s.day, month: s.month, year: s.year,
+      dayColor: s.day ? navy : navy,
+      monthColor: s.month ? navy : navy,
+      yearColor: s.year ? navy : navy,
+      dobBorder: v.dobError ? '#B3261E' : 'rgba(18,26,58,0.12)',
+      onDay: function (e) { self.setState({ day: e.target.value }); },
+      onMonth: function (e) { self.setState({ month: e.target.value }); },
+      onYear: function (e) { self.setState({ year: e.target.value }); },
+      showDobError: !!v.dobError,
+      dobError: v.dobError === 'notReal' ? T.dobNotReal : (v.dobError === 'under' ? T.dobUnder : ''),
+      cameraDisabled: !v.ready,
+      cameraOpacity: v.ready ? 1 : 0.4,
+      back: function () { if (hasBack) self.props.back(); },
+      // Scan document opens consent; the camera step starts only from I agree.
+      // Identity check: the lookup is inverted: the company NIT must match an existing account (prototype: an all-5s NIT matches none). Consent already on file skips the consent screen; the camera permission is still checked.
+      next: function () {
+        // Identity check: the account lookup already ran as the details were entered (see derive), so Scan document goes straight to consent and the camera; in the no-match state the button reads Return to Login and leaves the flow.
+        if ((self.props.purpose || 'register') === 'phoneChange') {
+          if (v.noMatch) { if (typeof self.props.exit === 'function') self.props.exit(); return; }
+          if (!v.ready) return;
+          // Consent is asked at every selfie request (compliance): the tray always opens.
+          self.setState({ consentOpen: true });
+          return;
+        }
+        if (!v.ready) return;
+        var stage = self.stage();
+        // Scan stage with the details that already passed the check: straight to consent.
+        if (stage === 'scan' && self.docKey() === self.state.checked) { self.setState({ consentOpen: true }); return; }
+        // Record check. Register: a NIT already in use stops the attempt. First 4.0 log in: a DUI that does not match the record warns, then continues. Second account: the representative must be the phone number's owner.
+        var r = self.recResult();
+        if (r.rec === 'nitInUse') { self.setState({ dupOpen: 'nit' }); return; }
+        if (self.ownerResult() === 'other') { self.setState({ dupOpen: 'owner' }); return; }
+        if (r.rec === 'duiMismatch') { self.setState({ dupOpen: 'mismatch' }); return; }
+        if (stage === 'details') { self.setState({ checked: self.docKey() }); if (hasNext && v.payload) self.props.next(v.payload); return; }
+        self.setState({ consentOpen: true, checked: self.docKey() });
+      },
+      goOn: goOn,
+      consentOpen: s.consentOpen,
+      consentClose: function () { self.setState({ consentOpen: false }); },
+      // I agree: consent recorded, then the OS prompt. Denied: the sheet. Granted: the camera step.
+      consentAgree: function () {
+        if (self.state.perm === 'ask') { self.setState({ consentOpen: false, iosOpen: true }); return; }
+        if (self.state.perm === 'denied') { self.setState({ consentOpen: false, deniedOpen: true }); return; }
+        self.setState({ consentOpen: false }); goOn();
+      },
+      // Prototype only: the CAMERA pill sets the OS answer.
+      // ask: the OS prompt shows. granted / denied: the OS remembers, no prompt.
+      permLabel: lang === 'es' ? (s.perm === 'ask' ? 'CÁMARA: SIN PREGUNTAR' : (s.perm === 'granted' ? 'CÁMARA: PERMITIDA' : 'CÁMARA: DENEGADA')) : (s.perm === 'ask' ? 'CAMERA: NOT ASKED' : (s.perm === 'granted' ? 'CAMERA: ALLOWED' : 'CAMERA: DENIED')),
+      // Prototype only: the OS pill. Only the denied sheet's steps depend on it.
+      platformLabel: (lang === 'es' ? 'SO: ' : 'OS: ') + (s.platform === 'android' ? 'ANDROID' : 'IOS'),
+      togglePlatform: function () { self.setState({ platform: s.platform === 'android' ? 'ios' : 'android' }); },
+      deniedSteps: T.deniedSteps[s.platform] || T.deniedSteps.ios,
+      // First run only: the tray says the OS prompt follows.
+      consentBody: T.consentBody + (s.perm === 'ask' ? T.consentNext : ''),
+      // Cycling the pill closes the OS dialog and the denied sheet.
+      togglePerm: function () { self.setState({ perm: s.perm === 'ask' ? 'granted' : (s.perm === 'granted' ? 'denied' : 'ask'), iosOpen: false, deniedOpen: false }); },
+      // One flag (iosOpen) opens the iOS alert or the Android dialog.
+      showIos: s.iosOpen && s.platform !== 'android',
+      showAndroid: s.iosOpen && s.platform === 'android',
+      iosAllow: function () { self.setState({ iosOpen: false, perm: 'granted' }); goOn(); },
+      iosDeny: function () { self.setState({ iosOpen: false, perm: 'denied', deniedOpen: true }); },
+      // Android: While using the app = granted. Only this time = granted now, pill stays NOT ASKED. Don't allow = denied.
+      androidWhile: function () { self.setState({ iosOpen: false, perm: 'granted' }); goOn(); },
+      androidOnce: function () { self.setState({ iosOpen: false }); goOn(); },
+      androidDeny: function () { self.setState({ iosOpen: false, perm: 'denied', deniedOpen: true }); },
+      deniedOpen: s.deniedOpen,
+      deniedClose: function () { self.setState({ deniedOpen: false }); },
+      deniedVerifyLater: function () { self.setState({ deniedOpen: false, draftOpen: true }); },
+      draftOpen: s.draftOpen,
+      // The identity check saves no progress: its secondary button is Cancel. Registration keeps Verify later.
+      laterLabel: isChange ? (lang === 'es' ? 'Cancelar' : 'Cancel') : T.later,
+      draftTitleText: isChange ? (lang === 'es' ? '¿Salir ahora?' : 'Stop here?') : T.draftTitle,
+      exitLabel: isChange ? (lang === 'es' ? 'Salir' : 'Exit') : T.exitForNow,
+      draftBodyText: isChange ? (lang === 'es' ? 'No ha cambiado nada. Puedes empezar de nuevo cuando quieras.' : 'Nothing has changed. You can start over anytime.') : T.draftBody,
+      verifyLater: function () { self.setState({ draftOpen: true }); },
+      keepGoing: function () { self.setState({ draftOpen: false }); },
+      exitForNow: function () { self.setState({ draftOpen: false }); if (typeof self.props.exit === 'function') self.props.exit(v.payload); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+// node fig/batch.js <lang> id1 id2 ... → packs the screens' scenes into use_figma calls of at most 47 KB: fig/batch/<lang>_<n>.code.js
+const fs = require('fs'); const { execSync } = require('child_process');
+const [lang, ...ids] = process.argv.slice(2); const { names, pos } = JSON.parse(fs.readFileSync('fig/names.json', 'utf8'));
+const page = lang === 'es' ? 'Proto/Screens ES' : 'Proto/Screens EN';
+fs.mkdirSync('fig/batch', { recursive: true }); for (const f of fs.readdirSync('fig/batch')) if (f.startsWith(lang + '_')) fs.unlinkSync('fig/batch/' + f);
+const jobs = ids.map(id => { execSync(`node fig/run.js fig/scenes/${id}_${lang}.json "${page}" "${names[id].replace(/"/g, '')}" ${pos[id].x} ${pos[id].y}`); const code = fs.readFileSync(`fig/scenes/${id}_${lang}.code.js`, 'utf8'); const S = code.match(/^const S=(.*);\nconst OPTS=(.*);\n/m); return { id, S: S[1], OPTS: S[2] }; });
+const head = `const sys=figma.root.children.find(p=>p.name==='Proto/_system (do not edit)'); await sys.loadAsync(); const src=sys.findOne(n=>n.name==='__builder__').characters; const AF=Object.getPrototypeOf(async function(){}).constructor; const build=new AF('figma','S','OPTS',src);\nconst out=[]; for (const j of JOBS) { try { out.push(JSON.parse(await build(figma,j.S,j.OPTS))); } catch(e) { out.push({name:j.OPTS.name, error:String(e)}); } } return JSON.stringify(out);`;
+const LIMIT = 30000; let n = 0, cur = [], size = 0; const flush = () => { if (!cur.length) return; n++; const code = `const JOBS=[${cur.map(j => `{S:${j.S},OPTS:${j.OPTS}}`).join(',\n')}];\n` + head; fs.writeFileSync(`fig/batch/${lang}_${n}.code.js`, code); console.log(`fig/batch/${lang}_${n}.code.js`, code.length, 'bytes:', cur.map(j => j.id).join(' ')); cur = []; size = 0; };
+for (const j of jobs) { const sz = j.S.length + j.OPTS.length + 20; if (size + sz > LIMIT - head.length - 50) flush(); if (sz > LIMIT - head.length - 50) { console.log('TOO BIG for one call:', j.id, sz); continue; } cur.push(j); size += sz; }
+flush();

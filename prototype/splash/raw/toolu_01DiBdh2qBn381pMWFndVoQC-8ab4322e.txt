@@ -1,0 +1,124 @@
+const assetPathPrefix = "https://www.figma.com/api/mcp/asset/28644fe5-d882-482e-bc58-17436de23ef7";
+const imgBackgroundBorder = `${assetPathPrefix}/bab8c964086e4639.svg`;
+const imgStrokes = `${assetPathPrefix}/af7798e71f13d317.svg`;
+const imgSvgWifi = `${assetPathPrefix}/25943236e1295882.svg`;
+const imgEllipse43 = `${assetPathPrefix}/09d5729dfebfeed9.svg`;
+const imgBackgroundBorder1 = `${assetPathPrefix}/e0d27d282403702c.svg`;
+
+export default function Component03ValidatingYourId() {
+  return (
+    <div className="relative size-full" data-node-id="501:355" data-name="03_Validating Your ID">
+      <div className="absolute bg-[#eaecf5] h-[844px] left-0 rounded-[30px] top-0 w-[390px]" data-node-id="501:356" data-name="Background" />
+      <div className="absolute contents left-[46px] top-[450px]" data-node-id="501:358" data-name="Chemarks">
+        <div className="absolute bg-[#ffffffbf] h-[207px] left-[46px] rounded-[24px] shadow-[0px_1px_1px_0px_#1b275740] top-[450px] w-[298px]" data-node-id="501:359" data-name="Section">
+          <div className="absolute contents left-[2px] top-[40px]" data-node-id="501:360" data-name="01">
+            <div className="absolute h-[25px] left-[2px] right-[2px] top-[42px]" data-node-id="501:361" data-name="Container">
+              <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Articulat_CF:Medium'] h-[30px] justify-center leading-[0] left-[calc(50%-76px)] not-italic text-[#121a3a] text-[18px] top-[12px] tracking-[0.18px] w-[162px]" data-node-id="501:362">
+                <p className="leading-[normal]">Document received</p>
+              </div>
+            </div>
+            <div className="absolute right-[237px] size-[29px] top-[40px]" data-node-id="501:363" data-name="Background+Border">
+              <div className="absolute inset-[0_-3.45%_-6.9%_-3.45%]">
+                <img alt="" className="block max-w-none size-full" src={imgBackgroundBorder} />
+              </div>
+            </div>
+          </div>
+          <div className="absolute contents left-[2px] top-[89px]" data-node-id="501:365" data-name="2">
+            <div className="absolute h-[25px] left-[2px] right-[2px] top-[91px]" data-node-id="501:366" data-name="Container">
+              <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Articulat_CF:Medium'] h-[30px] justify-center leading-[0] left-[calc(50%-76px)] not-italic text-[#121a3a] text-[18px] top-[12px] tracking-[0.18px] w-[162px]" data-node-id="501:367">
+                <p className="leading-[normal]">Selfie received</p>
+              </div>
+            </div>
+            <div className="absolute right-[237px] size-[29px] top-[89px]" data-node-id="501:368" data-name="Background+Border">
+              <div className="absolute inset-[0_-3.45%_-6.9%_-3.45%]">
+                <img alt="" className="block max-w-none size-full" src={imgBackgroundBorder} />
+              </div>
+            </div>
+          </div>
+          <div className="absolute contents left-[2px] top-[138px]" data-node-id="501:370" data-name="3">
+            <div className="absolute h-[25px] left-[2px] right-[2px] top-[140px]" data-node-id="501:371" data-name="Container">
+              <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Articulat_CF:Medium'] h-[30px] justify-center leading-[0] left-[calc(50%-76px)] not-italic text-[#121a3a] text-[18px] top-[12px] tracking-[0.18px] w-[162px]" data-node-id="501:372">
+                <p className="leading-[normal]">Identity verified</p>
+              </div>
+            </div>
+            <div className="absolute right-[237px] size-[29px] top-[138px]" data-node-id="501:373" data-name="Background+Border">
+              <div className="absolute inset-[0_-3.45%_-6.9%_-3.45%]">
+                <img alt="" className="block max-w-none size-full" src={imgBackgroundBorder} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="-translate-x-1/2 absolute contents left-1/2 top-[764px]" data-node-id="501:376" data-name="CTA">
+        <div className="-translate-x-1/2 absolute bottom-[20px] h-[60px] left-1/2 pointer-events-none rounded-[12px] shadow-[0px_1px_1px_0px_#00000040] w-[350px]" data-node-id="501:377" data-name="Button - Siguiente">
+          <div aria-hidden className="absolute bg-[#f7ad29] inset-0 rounded-[12px]" />
+          <div className="absolute inset-0 rounded-[inherit] shadow-[inset_0.5px_1px_0px_0px_#ffffffbf]" />
+        </div>
+        <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Articulat_CF:Demi_Bold'] h-[60px] justify-center leading-[0] left-[calc(50%+1px)] not-italic text-[#121a3a] text-[18px] text-center text-shadow-[0px_1px_0px_#ffffff82] top-[calc(50%+372px)] w-[348px]" data-node-id="501:378">
+          <p className="leading-[normal]">Continue</p>
+        </div>
+      </div>
+      <div className="absolute contents left-0 top-0" data-node-id="501:379" data-name="Header">
+        <div className="absolute bg-[#121a3a] h-[125px] left-0 rounded-tl-[30px] rounded-tr-[30px] top-0 w-[390px]" data-node-id="501:380" data-name="panel" />
+        <div className="absolute h-0 left-[22px] top-[112.5px] w-[346px]" data-node-id="501:381" data-name="Strokes">
+          <div className="absolute inset-[-2.5px_-0.72%]">
+            <img alt="" className="block max-w-none size-full" src={imgStrokes} />
+          </div>
+        </div>
+        <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Articulat_CF:Regular'] h-[44px] leading-[normal] left-1/2 not-italic text-[28px] text-center text-white top-[52px] w-[390px]" data-node-id="501:389">
+          Validating Your Identity
+        </p>
+        <div className="absolute contents left-[36px] right-[36px] top-[19px]" data-node-id="501:393" data-name="iOS">
+          <div className="absolute h-[20px] left-[36px] right-[36px] top-[19px]" data-node-id="501:394" data-name="Container">
+            <div className="-translate-y-1/2 absolute content-stretch flex flex-col items-start left-0 top-1/2" data-node-id="501:395" data-name="Container">
+              <div className="[word-break:break-word] flex flex-col font-['SF_Pro:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[17px] text-white whitespace-nowrap" data-node-id="501:396" style={{ fontVariationSettings: '"wdth" 100' }}>
+                <p className="leading-[normal]">9:41</p>
+              </div>
+            </div>
+            <div className="-translate-y-1/2 absolute content-stretch flex gap-[7px] items-center left-[249px] top-1/2" data-node-id="501:397" data-name="Señal, wifi y batería">
+              <div className="content-stretch flex gap-[2px] h-[13px] items-end relative shrink-0" data-node-id="501:398" data-name="Container">
+                <div className="bg-white h-[4px] relative rounded-[1px] shrink-0 w-[3px]" data-node-id="501:399" data-name="Background" />
+                <div className="bg-white h-[7px] relative rounded-[1px] shrink-0 w-[3px]" data-node-id="501:400" data-name="Background" />
+                <div className="bg-white h-[10px] relative rounded-[1px] shrink-0 w-[3px]" data-node-id="501:401" data-name="Background" />
+                <div className="bg-white h-[13px] relative rounded-[1px] shrink-0 w-[3px]" data-node-id="501:402" data-name="Background" />
+              </div>
+              <div className="h-[13px] relative shrink-0 w-[15px]" data-node-id="501:403" data-name="SVG - Wifi">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgSvgWifi} />
+              </div>
+              <div className="border border-solid border-white content-stretch flex flex-col h-[12px] items-start justify-center p-px relative rounded-[3px] shrink-0 w-[22px]" data-node-id="501:406" data-name="Border">
+                <div className="bg-white flex-[1_0_0] min-h-px relative rounded-[1px] w-full" data-node-id="501:407" data-name="Background" />
+                <div className="absolute bg-white h-[5px] right-[-3px] top-[2px] w-[2px]" data-node-id="501:408" data-name="Vertical Divider" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="[word-break:break-word] absolute h-[72px] left-[20px] not-italic right-[20px] text-[#121a3a] text-center top-[348px]" data-node-id="501:409" data-name="Container">
+        <p className="-translate-x-1/2 absolute font-['Articulat_CF:Demi_Bold'] leading-[28px] left-[175px] text-[24px] top-[16px] w-[350px]" data-node-id="501:410">
+          Your identity is verified
+        </p>
+        <p className="-translate-x-1/2 absolute font-['Articulat_CF:Regular'] leading-[18px] left-[175px] text-[14px] top-[54px] tracking-[0.28px] w-[350px]" data-node-id="501:411">
+          Just a few more questions. You’re almost done.
+        </p>
+      </div>
+      <div className="absolute left-[112px] size-[152.1px] top-[174px]" data-node-id="501:412">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse43} />
+      </div>
+      <div className="absolute right-[149.6px] size-[104.4px] top-[198px]" data-node-id="501:413" data-name="Background+Border">
+        <div className="absolute inset-[0_-0.86%_-1.72%_-0.86%]">
+          <img alt="" className="block max-w-none size-full" src={imgBackgroundBorder1} />
+        </div>
+      </div>
+    </div>
+  );
+}
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+These styles are contained in the design: Blue 30: #EAECF5, Blue 100: #121A3A, white: #FFFFFF, Chivo Gold: #F7AD29, Blue 50: #A7AEC7, White: #FFFFFF.
+The generated code contains image and SVG URL constants, e.g. const image = `${assetPathPrefix}/<asset file name>`, where assetPathPrefix is declared once at the top of the code and every asset URL interpolates it. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.

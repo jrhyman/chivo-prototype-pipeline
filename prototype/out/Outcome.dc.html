@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo – Registration result</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}@font-face{font-family:'Articulat CF';font-weight:400;font-style:normal;font-display:swap;src:url(/_blob/eadd4342fbcc5a0f52847ac8069b27a9) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:500;font-style:normal;font-display:swap;src:url(/_blob/328bbdf7e3073f672966f9cd6d0c9be0) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:600;font-style:normal;font-display:swap;src:url(/_blob/f5f6552d327d9b6a3561fd185958db83) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:700;font-style:normal;font-display:swap;src:url(/_blob/b35c0b504106c56e922ca006f87dd9be) format('woff2')}[data-btn="primary"]:disabled{opacity:1 !important;background:#FCE2B4 !important;color:#717689 !important;box-shadow:none !important;text-shadow:none !important;cursor:default}input::placeholder,textarea::placeholder{color:#5C6279;opacity:1}input:focus::placeholder,textarea:focus::placeholder{color:transparent}select option{color:#121A3A}*{text-wrap:pretty}h1,h2,h3{text-wrap:balance}input[type=checkbox]:not([style*='3B6CF6']){appearance:none !important;-webkit-appearance:none !important;width:24px !important;height:24px !important;border-radius:7px !important;border:0 !important;background:rgba(255,255,255,0.92) !important;box-shadow:inset 0 1px 1px rgba(16,40,95,0.28), 0 1px 1px rgba(255,255,255,0.8) !important;cursor:pointer}input[type=checkbox]:not([style*='3B6CF6']):checked{background:#243374 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17' fill='none'><path d='M2.38 8.585L6.46 12.665L14.62 3.485' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>") center/15px 15px no-repeat !important;box-shadow:inset 0 1px 1px #121A3A, 0 1px 0.5px #FFFFFF !important}[data-check-card]{background:linear-gradient(180deg,#F2F3F7 0%,#DCDFEA 100%);box-shadow:0 1px 1px rgba(16,39,95,0.25)}button[role=radio]{border-radius:12px !important;border:0 !important;background:linear-gradient(180deg,#F2F3F7 0%,#DCDFEA 100%) !important;box-shadow:0 1px 1px rgba(16,39,95,0.25) !important}button[role=radio] > span[aria-hidden]{width:29px !important;height:29px !important;border:0 !important;background:rgba(167,174,199,0.51) !important;box-shadow:inset 0 1px 0 rgba(17,42,102,0.6), 0 1px 1px #FFFFFF !important}button[role=radio][aria-checked="true"] > span[aria-hidden]{background:#243374 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17' fill='none'><path d='M2.38 8.585L6.46 12.665L14.62 3.485' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>") center/17px 17px no-repeat !important;box-shadow:inset 0 1px 1px #121A3A, 0 1px 0.5px #FFFFFF !important}
+@keyframes chivoFade{0%,92%{opacity:1}100%{opacity:0}}
+@keyframes chivoSpin{to{transform:rotate(360deg)}}
+.chivo-spin{animation:chivoSpin 1s linear infinite;transform-origin:center}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
+/* Test-control tooltips: CSS, from data-tip / data-tip-es; data-tip-at sets where they open. */
+@keyframes chivoTip{from{opacity:0}to{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{position:absolute;top:calc(100% + 6px);right:0;bottom:auto;left:auto;z-index:1;box-sizing:border-box;width:max-content;max-width:230px;padding:7px 10px;border-radius:8px;border:1px solid #F7AD29;background:#080628;color:#FFFFFF;font:400 11px/1.4 'Articulat CF',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;visibility:visible;transition:visibility 0s 99999s;animation:chivoTip .08s ease .1s both}
+[data-tip-at~="left"]::after{left:0;right:auto}
+[data-tip-at~="center"]::after{left:50%;right:auto;transform:translateX(-50%)}
+[data-tip-at~="above"]::after{top:auto;bottom:calc(100% + 6px)}
+[data-tip-at~="side"]::after{top:0;margin-top:clamp(0px,calc((100% - 236px) * 9999),34px);right:min(calc(max(100%,var(--tip-col,0px)) + 6px),max(0px,calc((236px - 100%) * 9999)));max-width:max(min(240px,calc(366px - max(100%,var(--tip-col,0px)))),min(240px,calc((100% - 236px) * 9999)))}
+[data-tip-at~="r118"]::after{margin-top:0;right:calc(100% + 6px);max-width:min(240px,max(110px,calc(260px - 100%)))}
+[data-tip-at~="drop"]::after{margin-top:34px}
+[data-tip]:active::after{visibility:hidden;transition:visibility 0s}
+[data-tip]:focus-visible{z-index:90 !important}
+[data-tip]:focus-visible::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:focus-visible::after{content:attr(data-tip-es)}
+@media (hover:hover){
+[data-tip]:hover{z-index:90 !important}
+[data-tip]:hover::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:hover::after{content:attr(data-tip-es)}
+}
+</style>
+</helmet>
+<!-- Registration result, after the Declaration on both paths. A short submitting state, then approved (Continue opens Home) or needs review (the Support numbers are tap-to-call cards; a notification step while the phone has not been asked; Exit leaves registration). -->
+<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Articulat CF', system-ui, sans-serif; background: #EAECF5; color: {{navy}}">
+
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 125px; background: {{navy}}">
+<div style="position: relative; display: flex; align-items: center; gap: 12px; padding: 51px 20px 0">
+<h1 style="flex: 1; margin: 0; text-align: center; color: #FFFFFF; font-size: 26px; line-height: 44px; font-weight: 400; letter-spacing: 0.005em; white-space: nowrap; pointer-events: none">{{barTitle}}</h1>
+</div>
+<!-- Prototype only: switches the outcome shown (approved / needs review). In the app the backend decides. -->
+<button type="button" onClick="{{toggleResult}}" aria-label="Prototype only: switch the registration result" data-tip="Simulates the result of the registration.&#10;APPROVED: “Your account is ready”.&#10;REVIEW: “Your application is under review”." data-tip-es="Simula el resultado del registro.&#10;APROBADO: “Tu cuenta está lista”.&#10;EN REVISIÓN: “Tu solicitud está en revisión”." data-tip-at="side" style="position: absolute; right: 12px; top: 133px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{resultLabel}}</button>
+<!-- Prototype only, needs review: the phone's answer to the notification permission, and which phone draws its prompt. -->
+<sc-if value="{{showNotifPills}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleNotif}}" aria-label="Demo: toggle the notification permission answer" data-tip="Simulates this phone’s answer about push notifications.&#10;NOT ASKED: Continue opens the “Turn On Notifications” screen, then the phone asks.&#10;ALLOWED: nothing is asked.&#10;DENIED: nothing is asked." data-tip-es="Simula la respuesta de este teléfono sobre las notificaciones push.&#10;SIN PEDIR: Continuar abre la pantalla “Activa las notificaciones” y luego el teléfono pregunta.&#10;PERMITIDO: no se pregunta nada.&#10;DENEGADO: no se pregunta nada." data-tip-at="side" style="position: absolute; right: 12px; top: 167px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{notifLabel}}</button>
+<button type="button" onClick="{{togglePlatform}}" aria-label="Demo: switch the phone's operating system" data-tip="Simulates an iPhone or an Android phone. It changes the phone’s own notification prompt." data-tip-es="Simula un iPhone o un teléfono Android. Cambia el aviso de notificaciones del propio teléfono." data-tip-at="side" style="position: absolute; right: 12px; top: 201px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{platformLabel}}</button>
+</sc-if>
+<!-- The outside-El-Salvador case is simulated on Home with its REGION pill; Continue here always opens the normal Home. -->
+</div>
+
+<div style="position: absolute; top: 125px; left: 0; right: 0; bottom: 0; background: transparent; display: flex; flex-direction: column; timeline-scope: --body">
+<div style="flex: 1; overflow-y: auto; scroll-timeline-name: --body; scroll-timeline-axis: block; padding: 36px 20px 12px; display: flex; flex-direction: column; align-items: center; text-align: center">
+
+<!-- Submitting: the app sends the registration and waits for the decision. -->
+<sc-if value="{{isSending}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="width: 84px; height: 84px; border-radius: 999px; background: rgba(18,26,58,0.08); display: flex; align-items: center; justify-content: center">
+<svg class="chivo-spin" aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.6" stroke-linecap="round"><path d="M12 3a9 9 0 0 1 9 9"></path></svg>
+</div>
+<h2 style="margin: 24px 0 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: center">{{t.sendH2}}</h2>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{t.sendBody}}</p>
+</sc-if>
+
+<!-- Approved: the account is open. Continue opens Home, signed in. -->
+<sc-if value="{{isApproved}}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="width: 84px; height: 84px; border-radius: 999px; background: rgba(17,187,111,0.17); display: flex; align-items: center; justify-content: center">
+<svg width="60" height="60" viewBox="0 0 60 60" fill="none" aria-hidden="true" style="display: block; flex: none"><defs><filter id="chivoBadgeMG-c" x="-10%" y="-10%" width="120%" height="130%" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="bg"></feFlood><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="ha"></feColorMatrix><feOffset dy="1"></feOffset><feGaussianBlur stdDeviation="0.5"></feGaussianBlur><feComposite in2="ha" operator="out"></feComposite><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"></feColorMatrix><feBlend mode="soft-light" in2="bg" result="hl"></feBlend><feBlend mode="normal" in="SourceGraphic" in2="bg" result="shape"></feBlend><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="ha2"></feColorMatrix><feOffset dy="1"></feOffset><feGaussianBlur stdDeviation="0.5"></feGaussianBlur><feComposite in2="ha2" operator="arithmetic" k2="-1" k3="1"></feComposite><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"></feColorMatrix><feBlend mode="normal" in2="shape" result="inner"></feBlend><feBlend mode="normal" in="inner" in2="hl"></feBlend></filter><filter id="chivoBadgeMG-g" filterUnits="userSpaceOnUse" x="0" y="0" width="60" height="64" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="bg"></feFlood><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="ha"></feColorMatrix><feOffset dy="1"></feOffset><feGaussianBlur stdDeviation="0.5"></feGaussianBlur><feComposite in2="ha" operator="out"></feComposite><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"></feColorMatrix><feBlend mode="normal" in2="bg" result="sh"></feBlend><feBlend mode="normal" in="SourceGraphic" in2="sh"></feBlend></filter></defs><g filter="url(#chivoBadgeMG-c)"><rect x="1" width="58" height="58" rx="29" fill="#11BB6F"></rect><g filter="url(#chivoBadgeMG-g)"><path d="M17.7598 29.1697L25.9198 37.3297L42.2398 18.9697" stroke-width="6" stroke-linecap="round" stroke="#FFFFFF"></path></g></g></svg>
+</div>
+<h2 style="margin: 24px 0 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: center">{{t.okH2}}</h2>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{t.okBody}}</p>
+</sc-if>
+
+<!-- Needs review: the application is under review and Chivo will tell the user in the app and by SMS. The tap-to-call Support cards follow the body. -->
+<sc-if value="{{isReview}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="width: 84px; height: 84px; border-radius: 999px; background: rgba(217,142,0,0.17); display: flex; align-items: center; justify-content: center">
+<svg width="60" height="60" viewBox="0 0 60 60" fill="none" aria-hidden="true" style="display: block; flex: none"><defs><filter id="chivoBadgeMA-c" x="-10%" y="-10%" width="120%" height="130%" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="bg"></feFlood><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="ha"></feColorMatrix><feOffset dy="1"></feOffset><feGaussianBlur stdDeviation="0.5"></feGaussianBlur><feComposite in2="ha" operator="out"></feComposite><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"></feColorMatrix><feBlend mode="soft-light" in2="bg" result="hl"></feBlend><feBlend mode="normal" in="SourceGraphic" in2="bg" result="shape"></feBlend><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="ha2"></feColorMatrix><feOffset dy="1"></feOffset><feGaussianBlur stdDeviation="0.5"></feGaussianBlur><feComposite in2="ha2" operator="arithmetic" k2="-1" k3="1"></feComposite><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"></feColorMatrix><feBlend mode="normal" in2="shape" result="inner"></feBlend><feBlend mode="normal" in="inner" in2="hl"></feBlend></filter><filter id="chivoBadgeMA-g" filterUnits="userSpaceOnUse" x="0" y="0" width="60" height="64" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="bg"></feFlood><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="ha"></feColorMatrix><feOffset dy="1"></feOffset><feGaussianBlur stdDeviation="0.5"></feGaussianBlur><feComposite in2="ha" operator="out"></feComposite><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"></feColorMatrix><feBlend mode="normal" in2="bg" result="sh"></feBlend><feBlend mode="normal" in="SourceGraphic" in2="sh"></feBlend></filter></defs><g filter="url(#chivoBadgeMA-c)"><rect x="1" width="58" height="58" rx="29" fill="#D98E00"></rect><g filter="url(#chivoBadgeMA-g)"><path d="M30 19v0.1" stroke-width="6" stroke-linecap="round" stroke="#FFFFFF"></path><path d="M30 26V41" stroke-width="6" stroke-linecap="round" stroke="#FFFFFF"></path></g></g></svg>
+</div>
+<h2 style="margin: 24px 0 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: center">{{t.revH2}}</h2>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{t.revBody}}</p>
+<div style="width: 100%; margin-top: 22px; text-align: left">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="tel:192" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; border-radius: 12px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); text-decoration: none; color: {{navy}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.sv}}</span><span style="font-size: 14px; color: #5C6279">192</span></span>
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+</a>
+<a href="tel:+12107562362" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; border-radius: 12px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); text-decoration: none; color: {{navy}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.us}}</span><span style="font-size: 14px; color: #5C6279">+1 (210) 756-2362</span></span>
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+</a>
+<a href="tel:+50322119990" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; border-radius: 12px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); text-decoration: none; color: {{navy}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.intl}}</span><span style="font-size: 14px; color: #5C6279">+503 2211-9990</span></span>
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+</a>
+</div>
+</div>
+</sc-if>
+
+</div>
+<!-- Button bar, once the result is in: Continue (approved, or needs review while the notification step is due) or Exit (needs review). The fade above it shows only while there is more content below the fold. -->
+<sc-if value="{{isResult}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; padding: 12px 24px 24px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: -56px; height: 56px; pointer-events: none; opacity: 0; animation: chivoFade linear both; animation-timeline: --body; background: linear-gradient(180deg, rgba(234, 236, 245, 0) 0%, rgba(234, 236, 245, 0.85) 60%, #EAECF5 100%); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); -webkit-mask-image: linear-gradient(180deg, transparent, #000); mask-image: linear-gradient(180deg, transparent, #000)"></div>
+<button type="button" onClick="{{next}}" data-btn="primary" style="height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{ctaLabel}}</button>
+</div>
+</sc-if>
+</div>
+
+<!-- Notification tray, needs review only: opened by Continue while this phone has not been asked. It says why to allow and that the phone asks next. Continue goes to the phone's own prompt; Not now closes it. -->
+<sc-if value="{{notifOpen}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.close}}" onClick="{{notifClose}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="notifTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #EAECF5; border-radius: 24px 24px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
+<h2 id="notifTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{t.notifTitle}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">{{notifBody}}</p>
+<button type="button" onClick="{{notifAgree}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.cont}}</button>
+<button type="button" onClick="{{notifClose}}" style="margin-top: 12px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.notNow}}</button>
+</div>
+</sc-if>
+<!-- Simulated OS notification prompt (iOS alert, or the Android 13 dialog). All of its text is the system's, not the app's. -->
+<sc-if value="{{showIos}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: rgba(0, 0, 0, 0.4)"></div>
+<div role="alertdialog" aria-modal="true" aria-labelledby="iosTitle" style="position: absolute; left: 60px; top: 330px; width: 270px; box-sizing: border-box; border-radius: 14px; background: rgba(252, 252, 252, 0.98); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25); font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000000; overflow: hidden">
+<div style="padding: 19px 16px 18px; text-align: center">
+<p id="iosTitle" style="margin: 0 0 4px; font-size: 17px; line-height: 22px; font-weight: 600">{{t.iosTitle}}</p>
+<p style="margin: 0; font-size: 13px; line-height: 16px">{{t.iosBody}}</p>
+</div>
+<div style="display: flex; border-top: 0.5px solid rgba(60, 60, 67, 0.36)">
+<button type="button" onClick="{{osDeny}}" style="flex: 1; height: 44px; border: 0; border-right: 0.5px solid rgba(60, 60, 67, 0.36); background: transparent; color: #007AFF; font-family: inherit; font-size: 17px; font-weight: 400; cursor: pointer">{{t.iosDeny}}</button>
+<button type="button" onClick="{{osAllow}}" style="flex: 1; height: 44px; border: 0; background: transparent; color: #007AFF; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">{{t.iosAllow}}</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{showAndroid}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: rgba(0, 0, 0, 0.4)"></div>
+<div role="alertdialog" aria-modal="true" aria-labelledby="andTitle" style="position: absolute; left: 12px; bottom: 28px; width: 366px; box-sizing: border-box; border-radius: 28px; background: #F7F2FA; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); padding: 24px 16px 16px; font-family: Roboto, 'Segoe UI', system-ui, sans-serif; color: #1D1B20; display: flex; flex-direction: column; align-items: stretch">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="#1D1B20" style="align-self: center; margin-bottom: 14px"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"></path></svg>
+<p id="andTitle" style="margin: 0 0 20px; padding: 0 8px; text-align: center; font-size: 18px; line-height: 24px; font-weight: 400">{{t.andTitle}}</p>
+<button type="button" onClick="{{osAllow}}" style="height: 56px; border: 0; border-radius: 20px 20px 4px 4px; background: #E6E0E9; color: #1D1B20; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">{{t.andAllow}}</button>
+<button type="button" onClick="{{osDeny}}" style="margin-top: 2px; height: 56px; border: 0; border-radius: 4px 4px 20px 20px; background: #E6E0E9; color: #1D1B20; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">{{t.andDeny}}</button>
+</div>
+</sc-if>
+
+<!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->
+<sc-if value="{{langPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleLang}}" aria-label="Prototype only: switch language" data-tip="Switches this screen between English and Spanish." data-tip-es="Cambia esta pantalla entre inglés y español." data-tip-at="above left" style="position: absolute; left: 12px; bottom: 12px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{langLabel}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"result":{"editor":"enum","options":["approved","review"],"default":"approved","section":"Flow"},"sendMs":{"editor":"number","default":1800,"section":"Flow"},"notifications":{"editor":"enum","options":["ask","granted","denied"],"default":"ask","section":"Flow"},"platform":{"editor":"enum","options":["ios","android"],"default":"ios","section":"Flow"},"onNotifications":{"editor":null},"next":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+// Copy, both languages (Spanish is a draft).
+var STR = {
+  en: { bar: 'Submitting Application', barOk: 'Congratulations',
+    sendH2: 'Submitting your registration', sendBody: 'This takes just a moment.',
+    okH2: 'Your account is ready', okBody: 'Your identity is verified and your registration is complete. Welcome to Chivo.',
+    revH2: 'Your application is under review', revBody: 'We will let you know in the app and by SMS when we are done.',
+    sv: 'El Salvador', us: 'United States', intl: 'International',
+    notifTitle: 'Turn On Notifications', notifBody: 'We will notify you the moment your review is done, so you don’t have to keep checking the app.', notifNext: ' Allow notifications on the next screen.', notNow: 'Not Now', close: 'Close',
+    iosTitle: '“Chivo” Would Like to Send You Notifications', iosBody: 'Notifications may include alerts, sounds, and icon badges. These can be configured in Settings.', iosDeny: 'Don’t Allow', iosAllow: 'Allow',
+    andTitle: 'Allow Chivo to send you notifications?', andAllow: 'Allow', andDeny: 'Don’t allow',
+    cont: 'Continue', done: 'Exit' },
+  es: { bar: 'Enviando solicitud', barOk: 'Felicidades',
+    sendH2: 'Enviando tu registro', sendBody: 'Solo tomará un momento.',
+    okH2: 'Tu cuenta está lista', okBody: 'Tu identidad está verificada y tu registro está completo. Te damos la bienvenida a Chivo.',
+    revH2: 'Tu solicitud está en revisión', revBody: 'Te avisaremos en la app y por SMS cuando terminemos.',
+    sv: 'El Salvador', us: 'Estados Unidos', intl: 'Internacional',
+    notifTitle: 'Activa las notificaciones', notifBody: 'Te avisaremos en cuanto termine tu revisión, para que no tengas que estar revisando la app.', notifNext: ' Permite las notificaciones en la siguiente pantalla.', notNow: 'Ahora no', close: 'Cerrar',
+    iosTitle: '“Chivo” quiere enviarte notificaciones', iosBody: 'Las notificaciones pueden incluir alertas, sonidos y globos en los íconos. Puedes configurarlas en Configuración.', iosDeny: 'No permitir', iosAllow: 'Permitir',
+    andTitle: '¿Permitir que Chivo te envíe notificaciones?', andAllow: 'Permitir', andDeny: 'No permitir',
+    cont: 'Continuar', done: 'Salir' }
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // phase: sending (waiting for the backend) → result. The outcome comes from the result prop, or from the RESULT pill once flipped (resultOverride).
+    // Needs review only, the notification step. notif: the phone's answer ('ask' | 'granted' | 'denied'; the PUSH pill). asked: the tray was answered on this visit.
+    // In the flow the flow player keeps the phone's answer (prop notifications) and hears of a change (onNotifications), so that one answer holds on the ID check screen, here and on Home.
+    // notifOpen: the tray is up. osOpen: the phone's own prompt is up, drawn for state.platform ('ios' | 'android'; the OS pill).
+    this.state = { phase: 'sending', notifOpen: false, osOpen: false, asked: false, notif: (props.notifications ?? 'ask'), platform: (props.platform ?? 'ios') };
+    this.lastReport = '';
+    this.timer = null;
+  }
+  result() { return this.state.resultOverride || this.props.result || 'approved'; }
+  tell(v) { if (typeof this.props.onNotifications === 'function') this.props.onNotifications(v); }
+  payload() { return this.state.phase === 'result' ? { registro: this.result() === 'approved' ? 'aprobado' : 'en_revision' } : null; }
+  componentDidMount() {
+    var self = this;
+    this.timer = setTimeout(function () { self.setState({ phase: 'result' }); }, this.props.sendMs ?? 1800);
+    this.report();
+  }
+  componentWillUnmount() { if (this.timer) clearTimeout(this.timer); }
+  componentDidUpdate() { this.report(); }
+  report() {
+    if (typeof this.props.report !== 'function') return;
+    var s = this.state, res = this.result(), done = s.phase === 'result', secs = (this.props.sendMs ?? 1800) / 1000;
+    var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
+    var L = function (a, b) { return es ? b : a; };
+    var S = STR[es ? 'es' : 'en'];
+    var needAsk = done && res !== 'approved' && s.notif === 'ask' && !s.asked;
+    var rows = [
+      { k: L('Screen', 'Pantalla'), v: L('Registration result', 'Resultado del registro') + ' · Outcome.dc.html' + (s.notifOpen ? L(' (notification screen open)', ' (pantalla de notificaciones abierta)') : (s.osOpen ? L(' (' + (s.platform === 'android' ? 'Android' : 'iOS') + ' notification permission dialog open)', ' (diálogo de permiso de notificaciones de ' + (s.platform === 'android' ? 'Android' : 'iOS') + ' abierto)') : '')) },
+      { k: L('Rule', 'Regla'), v: L('Shows the decision on the submitted registration\nApproved → Continue → biometric offer → Home, signed in\nNeeds review → the Support numbers, the notification step when it is due (row Notifications), then Exit (prototype: → Welcome)', 'Muestra la decisión sobre el registro enviado\nAprobado → Continuar → oferta biométrica → Inicio, con sesión iniciada\nEn revisión → los números de Soporte, el paso de notificaciones cuando corresponde (fila Notificaciones) y luego Salir (prototipo: → Bienvenida)') },
+      { k: L('Region', 'Región'), v: L('A user outside El Salvador still sees this approved screen; the restriction is applied on Home', 'Una persona fuera de El Salvador igual ve esta pantalla de aprobado; la restricción se aplica en Inicio') },
+      { k: L('Submitting', 'Envío'), v: L('The submission is one request. Once the server has it, the decision is made there and does not need the app open, so the user may leave during this wait. The user cannot cancel the submission\nIf the user leaves and comes back, after the PIN: approved → this screen, then the biometric offer and Home; needs review → Application status; the request never arrived → the Declaration with the answers kept, and Continue again\nContinue on the Declaration must be safe to send twice: the server treats a repeat as the same submission and creates no duplicate\nNo push notification for this wait, because it lasts seconds. A decision after a manual review is announced by push notification and SMS, plus an email when the address is confirmed (see Notify on Application status)\nTo confirm with AlphaPoint: that the automatic decision returns within seconds. If it can take longer, this wait needs a push notification, like the ID check\nTo confirm with AlphaPoint: whether the automatic decision can decline an application outright. The prototype has two results after submission: approved and needs review', 'El envío es una sola solicitud. Una vez que el servidor la tiene, la decisión se toma ahí y no necesita la app abierta, así que la persona puede salir durante esta espera. La persona no puede cancelar el envío\nSi la persona sale y vuelve, después del PIN: aprobado → esta pantalla, luego la oferta biométrica e Inicio; en revisión → Estado de la solicitud; la solicitud nunca llegó → la Declaración con sus respuestas, y Continuar de nuevo\nContinuar en la Declaración debe poder enviarse dos veces sin riesgo: el servidor trata la repetición como el mismo envío y no crea un duplicado\nSin notificación push para esta espera, porque dura segundos. Una decisión tras revisión manual se avisa por notificación push y SMS, y además por correo cuando el correo está confirmado (ver Avisos en Estado de la solicitud)\nPor confirmar con AlphaPoint: que la decisión automática llega en segundos. Si puede tardar más, esta espera necesita una notificación push, como la verificación de identidad\nPor confirmar con AlphaPoint: si la decisión automática puede rechazar una solicitud directamente. El prototipo tiene dos resultados después del envío: aprobada y en revisión') },
+      { k: L('Goes to review', 'Pasa a revisión'), v: L('An application goes to review when any one of these is true (confirmed by Compliance, Dec 8, 2026):\n1. Netki returns any result other than approved or expired. This covers a Problem and a capture the user pushed through with Continue Anyway. An expired document is not a review case: the user scans a valid one. A check closed as “no result” (Netki did not answer) is not a review case either: the user scans again\n2. The person answered Yes to either PEP question, about themselves or about a relative or close associate\n3. The person lives outside El Salvador\n4. The registration is for a Business account: every one\n5. The person is flagged on the AML / sanctions list check\n6. No expiry date is on record for the document, a DUI or a passport (required by Compliance; added Dec 11, confirmed Dec 14, 2026). Every document on record has a date (the El Salvador ops team, Dec 20, 2026), so this is a safeguard\nDropped Dec 20, 2026 (Jeff): the two cases added Dec 15, a passport result with no DUI number (the passport API returns the holder’s DUI number whenever one exists, so no number means the holder has no DUI and there is no DUI account to find) and a first 4.0 log in with a passport whose DUI number is on another Personal account (Chivo ops: accounts from before 4.0 need no handling)\nEverything else is approved automatically. A new application after a decline is not a trigger by itself\nThe prototype opens this screen on needs review after an ID check Problem, for a Business registration, after a Yes to either PEP question, and for a user who lives outside El Salvador. For the other two (the list check, no expiry date), use the RESULT pill', 'Una solicitud pasa a revisión cuando se cumple cualquiera de estos casos (confirmado por Cumplimiento, 8 dic 2026):\n1. Netki devuelve un resultado que no es aprobado ni vencido. Incluye un Problema y una captura que la persona envió con Continuar de todos modos. Un documento vencido no es un caso de revisión: la persona escanea uno vigente. Una verificación cerrada como “sin resultado” (Netki no respondió) tampoco lo es: la persona escanea otra vez\n2. La persona respondió Sí a cualquiera de las preguntas de PEP, sobre sí misma o sobre un familiar o allegado\n3. La persona vive fuera de El Salvador\n4. El registro es de una cuenta de Negocio: todos\n5. La persona aparece marcada en la verificación de listas AML / de sanciones\n6. No hay fecha de vencimiento registrada para el documento, sea DUI o pasaporte (exigido por Cumplimiento; agregado el 11 dic, confirmado el 14 dic 2026). Todos los documentos registrados tienen fecha (equipo de operaciones de El Salvador, 20 dic 2026), así que esto es un resguardo\nRetirados el 20 dic 2026 (Jeff): los dos casos agregados el 15 dic, un resultado de pasaporte sin número de DUI (la API de pasaportes devuelve el número de DUI del titular siempre que existe, así que sin número el titular no tiene DUI y no hay cuenta de DUI que encontrar) y un primer inicio en 4.0 con un pasaporte cuyo número de DUI está en otra cuenta Personal (operaciones de Chivo: las cuentas anteriores a 4.0 no requieren manejo)\nTodo lo demás se aprueba automáticamente. Una nueva solicitud después de un rechazo no es un motivo por sí sola\nEl prototipo abre esta pantalla en revisión tras un Problema en la verificación de identidad, en un registro de Negocio, tras un Sí a cualquiera de las preguntas de PEP, y para quien vive fuera de El Salvador. Para los otros dos (la verificación de listas, sin fecha de vencimiento), usa la píldora RESULTADO') },
+      { k: L('Should', 'Requisito'), v: res === 'approved'
+        ? L('Open the account and mark it verified before this screen shows it. The user is signed in: Home opens without asking for the PIN again. Welcome message by SMS, and by email when one is on file', 'Abrir la cuenta y marcarla como verificada antes de mostrar esta pantalla. La persona ya tiene sesión: Inicio abre sin pedir el PIN de nuevo. Mensaje de bienvenida por SMS, y por correo si hay uno registrado')
+        : L('Open a case for compliance and Support with what is missing; agents must see it when the user calls. A review has no time limit, and the user cannot cancel an application that is submitted or under review', 'Abrir un caso para cumplimiento y Soporte con lo que falta; los agentes deben verlo cuando la persona llame. Una revisión no tiene límite de tiempo, y la persona no puede cancelar una solicitud enviada o en revisión') },
+      res === 'approved' ? null : { k: L('Notify', 'Avisos'), v: L('When the review status changes to approved or declined, the user must receive a push notification and an SMS, plus an email when the account has a confirmed email address. Each tells them the status of their application has changed\nThis applies to a new registration and to an old account’s verification at its first 4.0 log in\nPush notification: title “Your application has an update”, text “Open Chivo and log in to see it.”\nSMS: “Your Chivo application has an update. Open the Chivo app and log in to see it.”\nEmail (confirmed address only): subject “Your Chivo application has an update”, text “Open the Chivo app and log in to see it.”\nThe same text is sent for approved and for declined. No message says the outcome or the reason: the push and the SMS can show on a locked phone, and the email keeps to the same rule\nA push notification arrives only if the user allowed notifications on the phone. The app asks on the ID check screen, and again on Results when the application goes to review', 'Cuando el estado de la revisión cambia a aprobada o rechazada, la persona debe recibir una notificación push y un SMS, y además un correo cuando la cuenta tiene un correo electrónico confirmado. Cada uno le avisa que el estado de su solicitud cambió\nAplica a un registro nuevo y a la verificación de una cuenta antigua en su primer inicio en 4.0\nNotificación push: título “Hay novedades sobre tu solicitud”, texto “Abre Chivo y entra para verlas.”\nSMS: “Hay novedades sobre tu solicitud de Chivo. Abre la app Chivo y entra para verlas.”\nCorreo (solo con correo confirmado): asunto “Hay novedades sobre tu solicitud de Chivo”, texto “Abre la app Chivo y entra para verlas.”\nSe envía el mismo texto para aprobada y para rechazada. Ningún mensaje dice el resultado ni el motivo: la notificación push y el SMS pueden verse con el teléfono bloqueado, y el correo sigue la misma regla\nUna notificación push llega solo si la persona permitió las notificaciones en el teléfono. La app pregunta en la pantalla de verificación de identidad, y de nuevo en Resultados cuando la solicitud queda en revisión') },
+      res === 'approved' ? null : { k: L('Notifications', 'Notificaciones'), v: L('Shown on needs review, before the user leaves, when this phone has still not been asked to allow notifications. The app asks first on the ID check screen, so this is a second chance for a user who answered Not Now there or did not pass through that screen. The button then reads ', 'Se muestra en revisión, antes de que la persona salga, cuando a este teléfono todavía no se le ha pedido permitir notificaciones. La app pregunta primero en la pantalla de verificación de identidad, así que esta es una segunda oportunidad para quien respondió Ahora no allí o no pasó por esa pantalla. El botón dice entonces ') + S.cont + '\n' + S.cont + L(' → the “', ' → la pantalla “') + S.notifTitle + L('” screen, which says why to allow and that the phone asks next\n', '”, que dice por qué permitirlas y que el teléfono preguntará enseguida\n') + S.cont + L(' on that screen → the phone’s own prompt (iPhone; Android 13 or later). Allow or Don’t Allow → back here, and the button reads ', ' en esa pantalla → el aviso del propio teléfono (iPhone; Android 13 o posterior). Permitir o No permitir → vuelve aquí, y el botón dice ') + S.done + '\n' + S.notNow + L(' → back here. The phone’s prompt was not used, so the app asks again on Home, at the first tap on Send or Receive\nSkipped when the phone has already answered, and on Android 12 or earlier, where no permission is needed\nIf the user allows, register this device for push notifications on the account. The SMS is sent whatever the answer', ' → vuelve aquí. El aviso del teléfono no se usó, así que la app pregunta de nuevo en Inicio, al primer toque en Enviar o Recibir\nSe omite cuando el teléfono ya respondió, y en Android 12 o anterior, donde no se necesita permiso\nSi la persona permite, registrar este dispositivo para notificaciones push en la cuenta. El SMS se envía sea cual sea la respuesta') },
+      { k: 'Demo', v: L('The prototype shows the decision after ', 'El prototipo muestra la decisión después de ') + secs + (secs === 1 ? L(' second', ' segundo') : L(' seconds', ' segundos')) + L('. A verification problem earlier in the flow starts it on needs review', '. Un problema de verificación anterior en el flujo la inicia en revisión') + (res === 'approved' ? '' : L('\nPUSH pill: not asked / allowed / denied. OS pill: the iPhone prompt or the Android one', '\nPíldora PUSH: sin pedir / permitido / denegado. Píldora SO: el aviso de iPhone o el de Android')) },
+      { k: L('Back', 'Atrás'), v: L('None: the registration is submitted', 'Ninguno: el registro ya se envió') },
+      { k: L('Next', 'Siguiente'), v: res === 'approved' ? L('Continue → biometric offer → Home · Home.dc.html (Re-KYC’d: TRUE)', 'Continuar → oferta de biometría → Inicio · Home.dc.html (Re-KYC: VERDADERO)') : (needAsk ? L('Continue → the notification screen (row Notifications)\n', 'Continuar → la pantalla de notificaciones (fila Notificaciones)\n') : '') + L('Exit → leaves registration (prototype: → Welcome). The next log in opens Application status · ReviewStatus.dc.html', 'Salir → deja el registro (prototipo: → Bienvenida). El siguiente inicio de sesión abre Estado de la solicitud · ReviewStatus.dc.html') },
+      { k: L('Payload', 'Datos enviados'), v: done ? JSON.stringify(this.payload()) + L('  (the backend’s decision; nothing is sent by this screen)', '  (la decisión del backend; esta pantalla no envía nada)') : L('waiting on the backend', 'esperando al backend') }
+    ];
+    rows = rows.filter(function (r) { return r; });
+    var key = JSON.stringify(rows);
+    if (key === this.lastReport) return;
+    this.lastReport = key;
+    this.props.report(rows);
+  }
+  renderVals() {
+    var s = this.state, self = this;
+    var lang = s.langOverride || this.props.lang || 'en'; var T = STR[lang];
+    var navy = this.props.navy ?? '#121A3A';
+    var res = this.result(), isResult = s.phase === 'result';
+    var hasNext = typeof this.props.next === 'function';
+    // The notification step is due on needs review while the phone has not been asked (and the tray was not answered on this visit).
+    var needAsk = isResult && res === 'review' && s.notif === 'ask' && !s.asked;
+    return {
+      navy: navy,
+      t: T, lang: lang, noPill: false, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
+      toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
+      // Bar: Submitting Application while submitting and on needs review; Congratulations once the account is ready.
+      barTitle: isResult && res === 'approved' ? T.barOk : T.bar,
+      isSending: !isResult,
+      isResult: isResult,
+      isApproved: isResult && res === 'approved',
+      isReview: isResult && res === 'review',
+      ctaLabel: (res === 'approved' || needAsk) ? T.cont : T.done,
+      resultLabel: lang === 'es' ? ('RESULTADO: ' + (res === 'approved' ? 'APROBADO' : 'EN REVISIÓN')) : ('RESULT: ' + (res === 'approved' ? 'APPROVED' : 'REVIEW')),
+      toggleResult: function () { self.setState({ resultOverride: res === 'approved' ? 'review' : 'approved', asked: false, notifOpen: false, osOpen: false }); },
+      next: function () { if (self.state.phase !== 'result') return; if (needAsk) { self.setState({ notifOpen: true }); return; } if (hasNext) self.props.next(self.payload()); },
+      // Prototype only: the PUSH pill sets the phone's answer (ask: the tray and the prompt show; granted / denied: the phone remembers, nothing is asked). The OS pill picks the prompt.
+      showNotifPills: isResult && res === 'review',
+      notifLabel: 'PUSH: ' + (lang === 'es' ? (s.notif === 'ask' ? 'SIN PEDIR' : (s.notif === 'granted' ? 'PERMITIDO' : 'DENEGADO')) : (s.notif === 'ask' ? 'NOT ASKED' : (s.notif === 'granted' ? 'ALLOWED' : 'DENIED'))),
+      toggleNotif: function () { var nx = s.notif === 'ask' ? 'granted' : (s.notif === 'granted' ? 'denied' : 'ask'); self.setState({ notif: nx, asked: false, notifOpen: false, osOpen: false }); self.tell(nx); },
+      platformLabel: (lang === 'es' ? 'SO: ' : 'OS: ') + (s.platform === 'android' ? 'ANDROID' : 'IOS'),
+      togglePlatform: function () { self.setState({ platform: s.platform === 'android' ? 'ios' : 'android' }); },
+      // The tray, then the phone's own prompt. Any answer returns to the result, where the button then reads Exit.
+      notifOpen: s.notifOpen && isResult && res === 'review',
+      notifBody: T.notifBody + T.notifNext,
+      notifAgree: function () { self.setState({ notifOpen: false, osOpen: true }); },
+      notifClose: function () { self.setState({ notifOpen: false, asked: true }); },
+      showIos: s.osOpen && s.platform !== 'android',
+      showAndroid: s.osOpen && s.platform === 'android',
+      osAllow: function () { self.setState({ osOpen: false, notif: 'granted', asked: true }); self.tell('granted'); },
+      osDeny: function () { self.setState({ osOpen: false, notif: 'denied', asked: true }); self.tell('denied'); }
+    };
+  }
+}
+</script>
+</body>
+</html>

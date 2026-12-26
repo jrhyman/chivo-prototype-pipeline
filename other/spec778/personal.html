@@ -1,0 +1,599 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Source &amp; Use of Funds: Personal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the shipping step at phone width (Spanish or English, built from one bilingual spec object) beside a developer panel in English with the payload, the string file, the option lists with codes, and the rules; one column under 820px */
+:root{
+  --bg:#F4F1E9;
+  --surface:#FFFFFF;
+  --surface-2:#F8F7FC;
+  --fg:#1B1D4D;
+  --muted:#5D6089;
+  --line:#D9D7E7;
+  --accent:#2E3290;
+  --accent-fg:#FFFFFF;
+  --accent-soft:#E7E8F6;
+  --focus:#7A7EE3;
+  --shadow:0 12px 32px rgba(27,29,77,.10);
+  --font-ui:'Lato',"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#14162A; --surface:#1D1F3C; --surface-2:#23264A; --fg:#ECEBF7; --muted:#A8A9C8; --line:#363A6B;
+    --accent:#A3A7F2; --accent-fg:#14162A; --accent-soft:#2A2D58; --focus:#C0C2F8;
+    --shadow:0 12px 32px rgba(0,0,0,.45); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14162A; --surface:#1D1F3C; --surface-2:#23264A; --fg:#ECEBF7; --muted:#A8A9C8; --line:#363A6B;
+  --accent:#A3A7F2; --accent-fg:#14162A; --accent-soft:#2A2D58; --focus:#C0C2F8;
+  --shadow:0 12px 32px rgba(0,0,0,.45); color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-ui);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.app{max-width:1100px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.masthead{max-width:680px;margin-bottom:26px}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(23px,3.2vw,31px);line-height:1.15;margin:6px 0 8px;text-wrap:balance;font-weight:900}
+.lede{margin:0;color:var(--muted);max-width:62ch}
+.mast-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.dl-note{font-size:13px;margin-top:8px}
+
+.grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.left{display:grid;gap:14px;min-width:0}
+
+/* Language switch */
+.lang-controls{display:grid;gap:8px}
+.lang-label{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.segmented{display:grid;grid-template-columns:1fr 1fr;background:var(--accent-soft);border-radius:12px;padding:3px;gap:3px}
+.seg{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:14px;padding:8px 10px;border-radius:9px;cursor:pointer;min-height:38px}
+.seg.is-on{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.10)}
+.lang-note{margin:0;font-size:13px;color:var(--muted)}
+
+/* Phone card */
+.phone{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);min-width:0}
+.phone-bar{background:var(--accent);color:var(--accent-fg);padding:14px 18px;font-weight:700;font-size:17px;border-radius:21px 21px 0 0;display:flex;align-items:center;gap:12px}
+.phone-bar svg{width:26px;height:26px;flex:none}
+.phone-body{padding:18px 18px 22px;display:grid;gap:16px}
+.step{font-size:13px;font-weight:700}
+.progress{display:flex;gap:8px;margin-top:6px}
+.progress i{flex:1;height:5px;border-radius:5px;background:var(--line)}
+.progress i.done{background:var(--accent)}
+.screen-title{margin:0;font-size:24px;font-weight:900;line-height:1.15}
+
+.field{display:grid;gap:6px;min-width:0}
+.field label,.field .q{font-weight:700;font-size:15px;line-height:1.35;margin:0}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:17px;top:50%;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+select,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 44px 12px 14px;min-height:50px;appearance:none;-webkit-appearance:none;margin:0}
+input[type=text]{padding-right:14px}
+select.is-empty{color:var(--muted)}
+select:focus,input[type=text]:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--accent)}
+input::placeholder{color:var(--muted);opacity:.8}
+.help{margin:0;font-size:13px;color:var(--muted)}
+
+.err{margin:0;font-size:13px;color:#B3261E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .err{color:#F2B8B5}}
+:root[data-theme="dark"] .err{color:#F2B8B5}
+
+.radios{display:grid;gap:10px}
+.radio-card{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;cursor:pointer;font-weight:700;font-size:16px;min-height:54px}
+.radio-card input{position:absolute;opacity:0;width:1px;height:1px}
+.radio-card .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;color:var(--accent-fg)}
+.radio-card .dot svg{width:14px;height:14px;display:none}
+.radio-card.is-on{border-color:var(--accent);border-width:2px;padding:13px 15px}
+.radio-card.is-on .dot{background:var(--accent);border-color:var(--accent)}
+.radio-card.is-on .dot svg{display:block}
+.radio-card:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+
+.actions{display:grid;gap:12px;margin-top:4px}
+.primary{font:inherit;font-weight:700;font-size:16px;background:var(--accent);color:var(--accent-fg);border:0;border-radius:999px;padding:14px;cursor:pointer;min-height:52px}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.secondary{font:inherit;font-weight:700;font-size:16px;background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:999px;padding:12px;cursor:pointer;min-height:52px}
+
+/* Developer panel */
+.dev{display:grid;gap:18px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0}
+.panel h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;margin:0;color:var(--muted)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ghost{font:inherit;font-size:13px;font-weight:700;background:var(--accent-soft);color:var(--accent);border:0;border-radius:999px;padding:7px 13px;cursor:pointer}
+.code{margin:0;font-family:var(--font-mono);font-size:12.5px;line-height:1.55;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;white-space:pre}
+.panel p{margin:8px 0 0;color:var(--muted);font-size:14px}
+.panel ul{margin:10px 0 0;padding-left:18px;display:grid;gap:7px;font-size:14px}
+.panel code{font-family:var(--font-mono);font-size:12.5px;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.kv{margin:0;display:grid;font-size:14px}
+.kv div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;padding:6px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.kv div:last-child{border-bottom:0}
+.kv code{background:transparent;border:0;padding:0;color:var(--muted);font-size:12px;word-break:break-all}
+@media (max-width:480px){.kv div{grid-template-columns:minmax(0,1fr)}}
+.optlists{display:grid;gap:16px;margin-top:12px}
+.optlist h3{font-size:14px;margin:0 0 2px;font-weight:900}
+.optlist .q{margin:0 0 6px;font-size:12.5px;color:var(--muted)}
+.optlist ol{margin:0;padding:0;list-style:none;display:grid}
+.optlist li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:12px;align-items:baseline;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.optlist li:last-child{border-bottom:0}
+.optlist li .en{color:var(--muted)}
+.optlist li code{color:var(--muted);background:transparent;border:0;padding:0;font-size:12px}
+.optlist li.head{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+@media (max-width:480px){.optlist li{grid-template-columns:minmax(0,1fr) auto}.optlist li .en{grid-column:1 / -1;font-size:13px}.optlist li.head .en{display:none}}
+
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+.ghost:focus-visible,.primary:focus-visible,.secondary:focus-visible,.seg:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+
+<div class="app">
+  <header class="masthead">
+    <div class="eyebrow">KYC · Últimas preguntas · Chivo · integration build</div>
+    <h1>Source &amp; Use of Funds: Personal</h1>
+    <p class="lede">The step as it ships, in Spanish, with the English version behind the switch above the phone. The phone is rendered from one spec object that carries both languages, and the copy and download buttons export that same object, so the strings, option codes and payload on this page are the ones to integrate. Notes for the team are in English. Synced to the master prototype Dec 12, 2026 (build 777): the bar reads Last Questions over the four-segment progress strip, and the wording of the last two questions is the master’s. The activity and work-sector options are alphabetical, Other last. The master also has a Back button that keeps the answers, and Save draft opens its shared progress-saved screen; this page shows neither.</p>
+    <div class="mast-actions">
+      <button type="button" class="ghost" id="dl-spec" hidden>Download spec (chivo-paso2-spec.json)</button>
+      <button type="button" class="ghost" id="copy-spec">Copy full spec (JSON)</button>
+    </div>
+    <p class="lede dl-note">Downloads ask you to confirm the save. If your viewer does not offer them, the copy buttons carry the same content.</p>
+  </header>
+
+  <div class="grid">
+    <div class="left">
+      <div class="lang-controls">
+        <div class="lang-label">Idioma · Language</div>
+        <div class="segmented" role="group" aria-label="Idioma / Language">
+          <button type="button" class="seg is-on" data-lang="es" aria-pressed="true">Español</button>
+          <button type="button" class="seg" data-lang="en" aria-pressed="false">English</button>
+        </div>
+        <p class="lang-note">Same screen, same codes; only the labels change. The app picks the language from the device locale or a setting.</p>
+      </div>
+      <section class="phone" aria-label="Vista del formulario / Form preview">
+        <div class="phone-bar">
+          <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5 11 13l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="bar-title"></span>
+        </div>
+        <div class="phone-body" id="form"></div>
+      </section>
+    </div>
+
+    <aside class="dev" aria-label="Developer panel">
+      <section class="panel">
+        <div class="panel-head"><h2>What the backend receives</h2><button type="button" class="ghost" id="copy-payload">Copy</button></div>
+        <pre class="code" id="out" tabindex="0"></pre>
+        <p>Codes, never labels, in either language. Labels live only in the client's string file; the server validates each code against the list and rejects anything else with a 400 and a field-level error.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2 id="strings-title">Strings · es-SV</h2><button type="button" class="ghost" id="copy-strings">Copy strings JSON (both languages)</button></div>
+        <div class="kv" id="strings"></div>
+        <p>Keys are stable and identical in both languages; the table follows the language switch. Keep accents and ñ exactly as written.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Fields and option codes</h2><button type="button" class="ghost" id="copy-fields">Copy fields JSON</button></div>
+        <div class="optlists" id="optlists"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Rules</h2>
+        <ul>
+          <li>Every visible question is required. <code>Continuar</code> enables only when the visible questions are complete; <code>Guardar borrador</code> is always available and saves the partial state.</li>
+          <li>"Otro" on the activity, work-sector and business-activity questions reveals a text field: required when shown, trimmed, 1 to 60 characters. Send it as <code>&lt;campo&gt;_otro</code>; send <code>null</code> when the answer is not "Otro".</li>
+          <li>Job title, employer name and business name are free text: required when visible, trimmed, 1 to 60 characters, sent as <code>puesto_trabajo</code>, <code>nombre_empleador</code> and <code>nombre_negocio</code>. Self-employed, Informal merchant and Other answer no free-text work question.</li>
+          <li>Conditional questions (<code>visible_si</code> in the spec): <code>sector_trabajo</code> shows only when <code>actividad_economica</code> is <code>empleado</code> or <code>independiente</code>; <code>puesto_trabajo</code> and <code>nombre_empleador</code> only when it is <code>empleado</code>; <code>actividad_negocio</code> only when it is <code>dueno_negocio</code> or <code>comerciante_informal</code>; <code>nombre_negocio</code> only when it is <code>dueno_negocio</code>. For <code>estudiante</code>, <code>labores_hogar</code>, <code>jubilado</code> and <code>sin_empleo</code> no work question is shown and the step goes straight to income. A hidden question is sent as <code>null</code> and is not validated; the client keeps what the user entered in case the activity changes back.</li>
+          <li>Income and monthly activity are bands, not amounts, and share one list (<code>BANDAS</code> in the spec). Compliance confirmed a range satisfies the income declaration requirement.</li>
+          <li>Codes are ASCII snake_case, permanent, and identical in both languages. Add an option by appending a new code; never rename or reuse one, since stored records reference them.</li>
+          <li>Both languages ship in the same string file under <code>es</code> and <code>en</code>. The app selects by device locale or a user setting; Spanish is the default. Store the language the user saw with the record if compliance wants it.</li>
+          <li>Validation errors are field-level and <code>Continuar</code> stays disabled meanwhile. A field shows its error when the user leaves it empty after touching it: <code>error_requerido</code> under a picker, <code>error_texto</code> under a free-text question, <code>error_otro</code> under an "Otro" text field. The error clears when the field is filled; an untouched field shows no error. The server validates again, and its field-level errors show the same strings under the field. The app never clears typed text; only the user deletes it. The phone preview on this page plays it: tap into a field and leave it empty.</li>
+          <li>Web view: 16px input text (stops iOS zoom), 44px targets, keyboard must not cover the focused field. Native: standard picker and radio components, same strings and codes.</li>
+          <li>Scroll fade (master prototype): on the phone the content scrolls under a fixed button bar. A 56 px fade sits above the bar (gradient from transparent to the screen background, 3 px backdrop blur, no pointer events) so content dissolves instead of being cut off. It shows only while there is more content below the fold and clears at the end of the scroll; when everything fits on one screen there is no fade. The master does it in CSS alone: a scroll timeline on the scroller (<code>scroll-timeline-name</code>, scoped with <code>timeline-scope</code> on the card) drives <code>@keyframes chivoFade{0%,92%{opacity:1}100%{opacity:0}}</code> on the fade element, whose base opacity is 0, so browsers without scroll-driven animations show no fade. Native: the same visual over the scroll view, toggled by the scroll offset. The phone preview on this page grows with its content and does not scroll, so it does not show the fade.</li>
+          <li>Analytics: one event per answer with <code>{campo, codigo}</code>, and a submit event with <code>{ok, ms_since_view, idioma}</code>. Never log the <code>_otro</code> text or any free-text answer.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  // ===== The spec. The form, the lists and every copy or download button are built from this object. =====
+  // Income and monthly activity share one band list: [codigo, etiqueta es, etiqueta en]. Change it here and both fields follow.
+  // Conditional visibility: questions carrying this rule show only when the activity is Empleado or Trabajador independiente.
+  var SOLO_TRABAJO = { campo: 'actividad_economica', valores: ['empleado', 'independiente'] };
+  // Job title and employer name only for Empleado.
+  var SOLO_EMPLEADO = { campo: 'actividad_economica', valores: ['empleado'] };
+  // ...and these only when the activity is Dueño de negocio.
+  var SOLO_NEGOCIO = { campo: 'actividad_economica', valores: ['dueno_negocio'] };
+  // The business-activity picker also shows for Comerciante informal.
+  var SOLO_NEGOCIO_O_COMERCIANTE = { campo: 'actividad_economica', valores: ['dueno_negocio', 'comerciante_informal'] };
+  // ...and "¿En qué trabajas?" for Trabajador independiente, Comerciante informal and Otro. Estudiante, Labores del hogar, Jubilado and Sin empleo see no work question.
+  var BANDAS = [
+    ['cero', '$0', '$0'],
+    ['1_500', 'De $1 a $500', '$1 to $500'],
+    ['501_1000', 'De $501 a $1,000', '$501 to $1,000'],
+    ['1001_2500', 'De $1,001 a $2,500', '$1,001 to $2,500'],
+    ['2501_5000', 'De $2,501 a $5,000', '$2,501 to $5,000'],
+    ['5001_10000', 'De $5,001 a $10,000', '$5,001 to $10,000'],
+    ['gt_10000', 'Más de $10,000', 'More than $10,000']
+  ];
+  var SPEC = {
+    idioma_predeterminado: 'es',
+    strings: {
+      es: {
+        header_title: 'Últimas preguntas',
+        screen_title: 'Origen y uso de fondos: Personal',
+        q_actividad: '¿A qué te dedicas actualmente?',
+        q_actividad_ayuda: 'Tu ocupación principal o fuente de ingresos.',
+        q_sector: '¿Qué tipo de trabajo haces?',
+        q_sector_ayuda: 'Elige la opción más cercana a tu trabajo principal.',
+        q_negocio: '¿A qué se dedica tu negocio?',
+        q_negocio_ayuda: 'Elige la actividad principal.',
+        q_nombre_negocio: 'Nombre del negocio',
+        nombre_negocio_placeholder: 'Ej. Pupusería Doña Marta',
+        q_puesto: '¿Cuál es tu puesto de trabajo?',
+        puesto_placeholder: 'Ej. Cajera, motorista, vendedor',
+        q_empleador: 'Nombre del empleador',
+        empleador_placeholder: 'Ej. Taller Hernández',
+        q_ingresos: 'Ingresos mensuales',
+        q_ingresos_ayuda: '¿Cuánto dinero recibes en un mes normal? Suma todo: salario, negocio, pensión, remesas, etc.',
+        q_movimiento: 'Movimiento mensual esperado',
+        q_movimiento_ayuda: '¿Cuánto dinero esperas enviar y recibir con Chivo en un mes normal? Suma las dos cantidades.',
+        q_actua: '¿Estás llenando este formulario para ti o para alguien más, como un negocio, un amigo o un familiar?',
+        placeholder_opcion: 'Selecciona una opción',
+        placeholder_rango: 'Selecciona un rango',
+        otro_label: 'Describe brevemente lo que haces',
+        otro_placeholder_actividad: 'Ej. Vendedor en línea',
+        otro_placeholder_sector: 'Ej. Describe tu trabajo en pocas palabras',
+        otro_placeholder_negocio: 'Ej. Describe tu negocio en pocas palabras',
+        btn_continuar: 'Continuar',
+        btn_borrador: 'Guardar borrador',
+        error_requerido: 'Selecciona una opción para continuar.',
+        error_otro: 'Escribe una breve descripción.',
+        error_texto: 'Escribe una respuesta para continuar.',
+        toast_borrador: 'Borrador guardado.'
+      },
+      en: {
+        header_title: 'Last Questions',
+        screen_title: 'Source & Use of Funds: Personal',
+        q_actividad: 'What do you currently do for a living?',
+        q_actividad_ayuda: 'Your main occupation or source of income.',
+        q_sector: 'What kind of work do you do?',
+        q_sector_ayuda: 'Choose the option closest to your main work.',
+        q_negocio: 'What does your business do?',
+        q_negocio_ayuda: 'Choose the main activity.',
+        q_nombre_negocio: 'Business name',
+        nombre_negocio_placeholder: 'e.g. Pupusería Doña Marta',
+        q_puesto: 'What is your job title?',
+        puesto_placeholder: 'e.g. Cashier, driver, vendor',
+        q_empleador: 'Employer name',
+        empleador_placeholder: 'e.g. Taller Hernández',
+        q_ingresos: 'Monthly income',
+        q_ingresos_ayuda: 'How much money do you receive in a normal month? Add up everything: salary, business, pension, remittances, etc.',
+        q_movimiento: 'Expected monthly activity',
+        q_movimiento_ayuda: 'How much money do you expect to send and receive with Chivo in a normal month? Add both together.',
+        q_actua: 'Are you filling out this form for yourself or someone else, like a business, friend, or family member?',
+        placeholder_opcion: 'Select an option',
+        placeholder_rango: 'Select a range',
+        otro_label: 'Briefly describe what you do',
+        otro_placeholder_actividad: 'e.g. Online seller',
+        otro_placeholder_sector: 'e.g. Describe your work in a few words',
+        otro_placeholder_negocio: 'e.g. Describe your business in a few words',
+        btn_continuar: 'Continue',
+        btn_borrador: 'Save draft',
+        error_requerido: 'Select an option to continue.',
+        error_otro: 'Write a brief description.',
+        error_texto: 'Type an answer to continue.',
+        toast_borrador: 'Draft saved.'
+      }
+    },
+    // options: [codigo, etiqueta es, etiqueta en]
+    fields: [
+      { campo: 'actividad_economica', tipo: 'select', pregunta: 'q_actividad', ayuda: 'q_actividad_ayuda', placeholder: 'placeholder_opcion',
+        otro: { label: 'otro_label', placeholder: 'otro_placeholder_actividad', max: 60 },
+        opciones: [
+          ['dueno_negocio', 'Dueño de negocio', 'Business owner'],
+          ['empleado', 'Empleado', 'Employee'],
+          ['labores_hogar', 'Labores del hogar', 'Homemaker'],
+          ['comerciante_informal', 'Comerciante informal', 'Informal merchant'],
+          ['sin_empleo', 'Sin empleo actualmente', 'Not currently working'],
+          ['jubilado', 'Jubilado o pensionado', 'Retired or pensioner'],
+          ['independiente', 'Trabajador independiente', 'Self-employed'],
+          ['estudiante', 'Estudiante', 'Student'],
+          ['otro', 'Otro', 'Other']
+        ] },
+      { campo: 'sector_trabajo', tipo: 'select', pregunta: 'q_sector', ayuda: 'q_sector_ayuda', placeholder: 'placeholder_opcion', visible_si: SOLO_TRABAJO,
+        otro: { label: 'otro_label', placeholder: 'otro_placeholder_sector', max: 60 },
+        opciones: [
+          ['arte_deporte_medios', 'Arte, deporte o medios de comunicación', 'Arts, sport or media'],
+          ['bitcoin_activos_digitales', 'Bitcoin o activos digitales', 'Bitcoin or digital assets'],
+          ['iglesia_ong_politica', 'Iglesia, ONG, fundación, sindicato o partido político', 'Church, NGO, foundation, union or political party'],
+          ['educacion_salud', 'Educación o salud', 'Education or health'],
+          ['agro_pesca', 'Agricultura, ganadería o pesca', 'Farming, livestock or fishing'],
+          ['gobierno_seguridad', 'Gobierno, Fuerza Armada o seguridad', 'Government, Armed Forces or security'],
+          ['legal_contable', 'Abogado, notario, contador o auditor', 'Lawyer, notary, accountant or auditor'],
+          ['financiero_no_bancario', 'Préstamos, empeño, remesas, cambio de divisas o apuestas', 'Lending, pawn, remittances, currency exchange or betting'],
+          ['oficina_negocios_tecnologia', 'Oficina, negocios o tecnología', 'Office, business or technology'],
+          ['inmuebles_joyeria_oro', 'Bienes raíces, joyería u oro', 'Real estate, jewelry or gold'],
+          ['servicios_personales', 'Restaurante, belleza, limpieza o cuidado de personas', 'Restaurant, beauty, cleaning or care'],
+          ['comercio_ventas', 'Comercio, ventas o atención al cliente', 'Trade, sales or customer service'],
+          ['oficios_industria_transporte', 'Oficios, fábrica o transporte', 'Trades, factory or transport'],
+          ['otro', 'Otro', 'Other']
+        ] },
+      { campo: 'actividad_negocio', tipo: 'select', pregunta: 'q_negocio', ayuda: 'q_negocio_ayuda', placeholder: 'placeholder_opcion', visible_si: SOLO_NEGOCIO_O_COMERCIANTE,
+        otro: { label: 'otro_label', placeholder: 'otro_placeholder_negocio', max: 60 },
+        opciones: [
+          ['agro_pesca', 'Agricultura, ganadería o pesca', 'Farming, livestock or fishing'],
+          ['manufactura_mineria_energia', 'Manufactura, minería o energía', 'Manufacturing, mining or energy'],
+          ['construccion', 'Construcción', 'Construction'],
+          ['comercio', 'Comercio: tienda, mayoreo, vehículos o en línea', 'Trade: shop, wholesale, vehicles or online'],
+          ['restaurante_alimentos_hospedaje', 'Restaurante, comida o hospedaje', 'Restaurant, food or lodging'],
+          ['transporte_mensajeria', 'Transporte o mensajería', 'Transport or courier'],
+          ['servicios_profesionales', 'Servicios profesionales, tecnología, educación o salud', 'Professional services, technology, education or health'],
+          ['servicios_personales_reparaciones', 'Servicios personales, reparaciones, arte o deporte', 'Personal services, repairs, arts or sport'],
+          ['legal_contable_corporativo', 'Servicios legales, contables o corporativos', 'Legal, accounting or company services'],
+          ['inmuebles_joyeria_oro', 'Bienes raíces, joyería u oro', 'Real estate, jewelry or gold'],
+          ['financiero', 'Finanzas: préstamos, empeño, seguros, remesas o cambio de divisas', 'Finance: lending, pawn, insurance, remittances or currency exchange'],
+          ['bitcoin_activos_digitales', 'Bitcoin o activos digitales', 'Bitcoin or digital assets'],
+          ['casino_apuestas_loteria', 'Casino, apuestas o lotería', 'Casino, betting or lottery'],
+          ['iglesia_ong_asociacion_politica', 'Iglesia, ONG, fundación, asociación o partido político', 'Church, NGO, foundation, association or political party'],
+          ['otro', 'Otro', 'Other']
+        ] },
+      { campo: 'nombre_negocio', tipo: 'text', pregunta: 'q_nombre_negocio', ayuda: null, placeholder: 'nombre_negocio_placeholder', otro: null, max: 60, visible_si: SOLO_NEGOCIO },
+      { campo: 'puesto_trabajo', tipo: 'text', pregunta: 'q_puesto', ayuda: null, placeholder: 'puesto_placeholder', otro: null, max: 60, visible_si: SOLO_EMPLEADO },
+      { campo: 'nombre_empleador', tipo: 'text', pregunta: 'q_empleador', ayuda: null, placeholder: 'empleador_placeholder', otro: null, max: 60, visible_si: SOLO_EMPLEADO },
+      { campo: 'ingresos_mensuales_rango', tipo: 'select', pregunta: 'q_ingresos', ayuda: 'q_ingresos_ayuda', placeholder: 'placeholder_rango', otro: null,
+        opciones: BANDAS },
+      { campo: 'movimiento_mensual_rango', tipo: 'select', pregunta: 'q_movimiento', ayuda: 'q_movimiento_ayuda', placeholder: 'placeholder_rango', otro: null,
+        opciones: BANDAS },
+      { campo: 'actua_por', tipo: 'radio', pregunta: 'q_actua', ayuda: null, placeholder: null, otro: null,
+        opciones: [
+          ['cuenta_propia', 'Para mí', 'For myself'],
+          ['cuenta_de_otro', 'Para alguien más', 'For someone else']
+        ] }
+    ]
+  };
+  // ===== end of spec =====
+
+  // Demo-only text (not part of the product strings).
+  var DEMO = {
+    es: { continuar: 'Paso completo. Aquí la app envía las respuestas y abre la declaración de persona expuesta políticamente.' },
+    en: { continuar: 'Step complete. This is where the app sends the answers and opens the politically exposed person declaration.' }
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  function h(tag, attrs, children){
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function(k){
+      if (k === 'text') e.textContent = attrs[k];
+      else if (k === 'html') e.innerHTML = attrs[k];
+      else if (k === 'hidden') e.hidden = !!attrs[k];
+      else e.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function(c){ if (c) e.appendChild(c); });
+    return e;
+  }
+  var CHECK = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 5.5 10.5 11.5 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // ===== state =====
+  var lang = SPEC.idioma_predeterminado;
+  function S(){ return SPEC.strings[lang]; }
+  function label(o){ return lang === 'en' ? o[2] : o[1]; }
+  var state = {};
+  SPEC.fields.forEach(function(f){ state[f.campo] = ''; if (f.otro) state[f.campo + '_otro'] = ''; });
+  // Fields the user has left (blur). A touched field that is empty shows its error; the error clears when it is filled.
+  var touched = {};
+
+  // ===== build the phone from the spec, in the current language, keeping the answers =====
+  var form = $('form'), continuar = null, borrador = null;
+  function buildForm(){
+    var s = S();
+    form.innerHTML = '';
+    $('bar-title').textContent = s.header_title;
+    form.appendChild(h('div', null, [
+      h('div', { 'class': 'progress', 'aria-hidden': 'true' }, [h('i', { 'class': 'done' }), h('i', { 'class': 'done' }), h('i', { 'class': 'done' }), h('i', { 'class': 'done' })])
+    ]));
+    form.appendChild(h('h2', { 'class': 'screen-title', text: s.screen_title }));
+
+    SPEC.fields.forEach(function(f){
+      if (f.tipo === 'text'){
+        var txt = h('input', { id: 'f-' + f.campo, name: f.campo, type: 'text', maxlength: String(f.max), placeholder: s[f.placeholder], autocapitalize: 'sentences' });
+        txt.value = state[f.campo];
+        txt.addEventListener('input', function(){ state[f.campo] = this.value; render(); });
+        txt.addEventListener('blur', function(){ touched[f.campo] = true; render(); });
+        form.appendChild(h('div', { 'class': 'field', id: 'g-' + f.campo }, [
+          h('label', { 'for': 'f-' + f.campo, text: s[f.pregunta] }),
+          txt,
+          h('p', { 'class': 'err', id: 'e-' + f.campo, role: 'alert', hidden: true, text: s.error_texto }),
+          f.ayuda ? h('p', { 'class': 'help', id: 'h-' + f.campo, text: s[f.ayuda] }) : null
+        ]));
+      } else if (f.tipo === 'select'){
+        var sel = h('select', { id: 'f-' + f.campo, name: f.campo });
+        sel.appendChild(h('option', { value: '', text: s[f.placeholder] }));
+        f.opciones.forEach(function(o){ sel.appendChild(h('option', { value: o[0], text: label(o) })); });
+        sel.value = state[f.campo];
+        form.appendChild(h('div', { 'class': 'field', id: 'g-' + f.campo }, [
+          h('label', { 'for': 'f-' + f.campo, text: s[f.pregunta] }),
+          h('div', { 'class': 'select-wrap' }, [sel]),
+          h('p', { 'class': 'err', id: 'e-' + f.campo, role: 'alert', hidden: true, text: s.error_requerido }),
+          f.ayuda ? h('p', { 'class': 'help', id: 'h-' + f.campo, text: s[f.ayuda] }) : null
+        ]));
+        sel.addEventListener('change', function(){ state[f.campo] = this.value; render(); if (f.otro && this.value === 'otro') $('f-' + f.campo + '-otro').focus(); });
+        sel.addEventListener('blur', function(){ touched[f.campo] = true; render(); });
+        if (f.otro){
+          var inp = h('input', { id: 'f-' + f.campo + '-otro', type: 'text', maxlength: String(f.otro.max), placeholder: s[f.otro.placeholder], autocapitalize: 'sentences' });
+          inp.value = state[f.campo + '_otro'];
+          inp.addEventListener('input', function(){ state[f.campo + '_otro'] = this.value; render(); });
+          inp.addEventListener('blur', function(){ touched[f.campo + '_otro'] = true; render(); });
+          form.appendChild(h('div', { 'class': 'field', id: 'w-' + f.campo + '-otro', hidden: true }, [
+            h('label', { 'for': 'f-' + f.campo + '-otro', text: s[f.otro.label] }), inp,
+            h('p', { 'class': 'err', id: 'e-' + f.campo + '_otro', role: 'alert', hidden: true, text: s.error_otro })
+          ]));
+        }
+      } else {
+        var cards = f.opciones.map(function(o){
+          var input = h('input', { type: 'radio', id: 'f-' + f.campo + '-' + o[0], name: f.campo, value: o[0] });
+          input.checked = state[f.campo] === o[0];
+          input.addEventListener('change', function(){ state[f.campo] = this.value; render(); });
+          return h('label', { 'class': 'radio-card', 'for': 'f-' + f.campo + '-' + o[0] }, [
+            input, h('span', { text: label(o) }), h('span', { 'class': 'dot', html: CHECK })
+          ]);
+        });
+        form.appendChild(h('div', { 'class': 'field', id: 'g-' + f.campo, role: 'radiogroup', 'aria-labelledby': 'q-' + f.campo }, [
+          h('p', { 'class': 'q', id: 'q-' + f.campo, text: s[f.pregunta] }),
+          h('div', { 'class': 'radios' }, cards)
+        ]));
+      }
+    });
+
+    continuar = h('button', { type: 'button', 'class': 'primary', id: 'continuar', text: s.btn_continuar });
+    borrador = h('button', { type: 'button', 'class': 'secondary', id: 'borrador', text: s.btn_borrador });
+    continuar.addEventListener('click', function(){ showToast(DEMO[lang].continuar); });
+    borrador.addEventListener('click', function(){ showToast(S().toast_borrador); });
+    form.appendChild(h('div', { 'class': 'actions' }, [continuar, borrador]));
+    render();
+  }
+
+  // ===== payload, validation, render =====
+  function visible(f){ return !f.visible_si || f.visible_si.valores.indexOf(state[f.visible_si.campo]) !== -1; }
+  function payload(){
+    var p = {};
+    SPEC.fields.forEach(function(f){
+      var vis = visible(f);
+      p[f.campo] = !vis ? null : f.tipo === 'text' ? (state[f.campo].trim() || null) : (state[f.campo] || null);
+      if (f.otro) p[f.campo + '_otro'] = vis && state[f.campo] === 'otro' ? (state[f.campo + '_otro'].trim() || null) : null;
+    });
+    return p;
+  }
+  function complete(){
+    return SPEC.fields.every(function(f){
+      if (!visible(f)) return true;
+      if (!state[f.campo] || (f.tipo === 'text' && !state[f.campo].trim())) return false;
+      if (f.otro && state[f.campo] === 'otro' && !state[f.campo + '_otro'].trim()) return false;
+      return true;
+    });
+  }
+  function render(){
+    SPEC.fields.forEach(function(f){
+      var vis = visible(f);
+      $('g-' + f.campo).hidden = !vis;
+      if (f.tipo === 'select'){
+        $('f-' + f.campo).classList.toggle('is-empty', !state[f.campo]);
+        if (f.otro) $('w-' + f.campo + '-otro').hidden = !vis || state[f.campo] !== 'otro';
+      }
+      var err = $('e-' + f.campo);
+      if (err){
+        var bad = vis && !!touched[f.campo] && !(f.tipo === 'text' ? state[f.campo].trim() : state[f.campo]);
+        err.hidden = !bad;
+        var help = $('h-' + f.campo); if (help) help.hidden = bad;
+      }
+      if (f.otro) $('e-' + f.campo + '_otro').hidden = !(vis && state[f.campo] === 'otro' && touched[f.campo + '_otro'] && !state[f.campo + '_otro'].trim());
+    });
+    var cards = document.querySelectorAll('#form .radio-card');
+    for (var i = 0; i < cards.length; i++) cards[i].classList.toggle('is-on', cards[i].querySelector('input').checked);
+    if (continuar) continuar.disabled = !complete();
+    $('out').textContent = JSON.stringify(payload(), null, 2);
+  }
+
+  // ===== developer panel =====
+  function buildStrings(){
+    var s = S(), box = $('strings');
+    box.innerHTML = '';
+    Object.keys(s).forEach(function(k){ box.appendChild(h('div', null, [h('code', { text: k }), h('span', { text: s[k] })])); });
+    $('strings-title').textContent = 'Strings · ' + (lang === 'en' ? 'en' : 'es-SV');
+  }
+  SPEC.fields.forEach(function(f){
+    var ol = null;
+    if (f.opciones){
+      ol = h('ol');
+      ol.appendChild(h('li', { 'class': 'head' }, [h('span', { text: 'Español' }), h('span', { 'class': 'en', text: 'English' }), h('code', { text: 'codigo' })]));
+      f.opciones.forEach(function(o){
+        ol.appendChild(h('li', null, [h('span', { text: o[1] }), h('span', { 'class': 'en', text: o[2] }), h('code', { text: o[0] })]));
+      });
+    }
+    $('optlists').appendChild(h('div', { 'class': 'optlist' }, [
+      h('h3', { text: SPEC.strings.es[f.pregunta] }),
+      h('p', { 'class': 'q', text: SPEC.strings.en[f.pregunta] + ' · campo: ' + f.campo + ' · ' + f.tipo + (f.otro ? ' · "otro" abre texto (máx. ' + f.otro.max + ')' : '') + (f.tipo === 'text' ? ' · texto libre (máx. ' + f.max + ')' : '') + (f.visible_si ? ' · visible solo si ' + f.visible_si.campo + ' = ' + f.visible_si.valores.join(' | ') : '') }),
+      ol
+    ]));
+  });
+
+  function L(key){ return key ? { es: SPEC.strings.es[key], en: SPEC.strings.en[key] } : null; }
+  function fieldsJSON(){
+    return SPEC.fields.map(function(f){
+      return {
+        campo: f.campo, tipo: f.tipo, requerido: true, visible_si: f.visible_si || null,
+        pregunta: L(f.pregunta), ayuda: L(f.ayuda), placeholder: L(f.placeholder),
+        otro: f.otro ? { campo: f.campo + '_otro', label: L(f.otro.label), placeholder: L(f.otro.placeholder), max: f.otro.max } : null,
+        max: f.tipo === 'text' ? f.max : null,
+        opciones: f.opciones ? f.opciones.map(function(o){ return { codigo: o[0], etiqueta: { es: o[1], en: o[2] } }; }) : null
+      };
+    });
+  }
+  function specJSON(){
+    return { paso: 'tu_actividad_y_uso', idiomas: ['es-SV', 'en'], idioma_predeterminado: 'es-SV', strings: SPEC.strings, campos: fieldsJSON(), ejemplo_payload: {
+      actividad_economica: 'empleado', actividad_economica_otro: null, sector_trabajo: 'comercio_ventas', sector_trabajo_otro: null, actividad_negocio: null, actividad_negocio_otro: null, nombre_negocio: null, puesto_trabajo: 'Cajera', nombre_empleador: 'Tienda El Progreso', ingresos_mensuales_rango: '501_1000', movimiento_mensual_rango: '501_1000',
+      actua_por: 'cuenta_propia' } };
+  }
+
+  var toast = $('toast'), tt;
+  function showToast(msg){ toast.textContent = msg; toast.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('is-on'); }, 2200); }
+  function copyText(text, el){
+    var done = function(){ showToast('Copied'); };
+    var fallback = function(){
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else { if (el){ el.focus(); var sel = window.getSelection(), rg = document.createRange(); rg.selectNodeContents(el); sel.removeAllRanges(); sel.addRange(rg); } showToast('Copy is blocked here. Select the text and copy it manually.'); }
+    };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  }
+
+  $('copy-payload').addEventListener('click', function(){ copyText($('out').textContent, $('out')); });
+  $('copy-strings').addEventListener('click', function(){ copyText(JSON.stringify(SPEC.strings, null, 2), null); });
+  $('copy-fields').addEventListener('click', function(){ copyText(JSON.stringify(fieldsJSON(), null, 2), null); });
+  $('copy-spec').addEventListener('click', function(){ copyText(JSON.stringify(specJSON(), null, 2), null); });
+
+  // ===== language switch =====
+  function setLang(l){
+    lang = SPEC.strings[l] ? l : SPEC.idioma_predeterminado;
+    var segs = document.querySelectorAll('.seg');
+    for (var i = 0; i < segs.length; i++){ var on = segs[i].dataset.lang === lang; segs[i].classList.toggle('is-on', on); segs[i].setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    buildForm();
+    buildStrings();
+  }
+  var segs = document.querySelectorAll('.seg');
+  for (var si = 0; si < segs.length; si++) segs[si].addEventListener('click', function(){ setLang(this.dataset.lang); });
+
+  // ===== downloads (viewer capability; buttons stay hidden where it is absent) =====
+  var dl = null;
+  function wireDownloads(ns){ dl = ns; $('dl-spec').hidden = !ns; }
+  function saveFile(filename, data){
+    if (!dl) return;
+    dl.save({ filename: filename, data: data }).then(function(){ showToast('Saved ' + filename); }, function(err){
+      if (err && err.code === 'declined') return;
+      showToast('Download unavailable here. Use the copy button instead.');
+    });
+  }
+  $('dl-spec').addEventListener('click', function(){ saveFile('chivo-paso2-spec.json', JSON.stringify(specJSON(), null, 2) + '\n'); });
+  try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(wireDownloads, function(){ wireDownloads(null); }); } catch (e) {}
+
+  function start(saved){
+    if (saved && saved.state) Object.keys(state).forEach(function(k){ if (k in saved.state) state[k] = saved.state[k]; });
+    setLang((saved && saved.lang) || SPEC.idioma_predeterminado);
+  }
+  try { if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(function(){ return { state: state, lang: lang }; }); } catch (e) {}
+  if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start);
+  else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+})();
+</script>
+
+</body></html>

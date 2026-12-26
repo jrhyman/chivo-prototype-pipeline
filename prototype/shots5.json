@@ -1,0 +1,5 @@
+[
+ {"id":"R3","lang":"en","name":"R3_en"},{"id":"R3","lang":"es","name":"R3_es"},
+ {"id":"R4","lang":"en","name":"R4_en"},{"id":"R4","lang":"es","name":"R4_es"},
+ {"id":"R20","lang":"en","name":"R20_en","wait":7000},{"id":"R20","lang":"es","name":"R20_es","wait":7000}
+]

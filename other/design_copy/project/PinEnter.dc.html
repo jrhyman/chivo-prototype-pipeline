@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo – Log in: enter your PIN</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit}
+button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
+/* Test-control tooltips: CSS, from data-tip / data-tip-es; data-tip-at sets where they open. */
+@keyframes chivoTip{from{opacity:0}to{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{position:absolute;top:calc(100% + 6px);right:0;bottom:auto;left:auto;z-index:1;box-sizing:border-box;width:max-content;max-width:230px;padding:7px 10px;border-radius:8px;border:1px solid #F9AE00;background:#080628;color:#FFFFFF;font:400 11px/1.4 'Lato',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;visibility:visible;transition:visibility 0s 99999s;animation:chivoTip .08s ease .1s both}
+[data-tip-at~="left"]::after{left:0;right:auto}
+[data-tip-at~="center"]::after{left:50%;right:auto;transform:translateX(-50%)}
+[data-tip-at~="above"]::after{top:auto;bottom:calc(100% + 6px)}
+[data-tip-at~="side"]::after{top:0;margin-top:clamp(0px,calc((100% - 236px) * 9999),34px);right:min(calc(max(100%,var(--tip-col,0px)) + 6px),max(0px,calc((236px - 100%) * 9999)));max-width:max(min(240px,calc(366px - max(100%,var(--tip-col,0px)))),min(240px,calc((100% - 236px) * 9999)))}
+[data-tip-at~="r118"]::after{margin-top:0;right:calc(100% + 6px);max-width:min(240px,max(110px,calc(260px - 100%)))}
+[data-tip-at~="drop"]::after{margin-top:34px}
+[data-tip]:active::after{visibility:hidden;transition:visibility 0s}
+[data-tip]:focus-visible{z-index:90 !important}
+[data-tip]:focus-visible::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:focus-visible::after{content:attr(data-tip-es)}
+@media (hover:hover){
+[data-tip]:hover{z-index:90 !important}
+[data-tip]:hover::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:hover::after{content:attr(data-tip-es)}
+}
+</style>
+</helmet>
+<!-- Enter your PIN. purpose login: log in on a new device, after the SMS code; a correct PIN goes on to the biometric offer and Home. purpose rekyc: first 4.0 log in; the account's existing 6-digit PIN, then the re-verification. In-app keypad, plus a hidden input so a keyboard or a pasted PIN works. Forgot your PIN? sits under the boxes. -->
+<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Lato', system-ui, sans-serif; background: #F4F1EA; color: {{navy}}">
+
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 84px; background: {{navy}}">
+<div style="position: relative; display: flex; align-items: center; gap: 12px; padding: 20px 16px 0">
+<button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="width: 44px; height: 44px; flex: none; border-radius: 999px; border: 2px solid #FFFFFF; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
+</button>
+<h1 style="flex: 1; margin: 0; padding-right: {{titlePad}}; text-align: center; color: #FFFFFF; font-size: 20px; font-weight: 700">{{barTitle}}</h1>
+</div>
+<!-- Section progress: segment 1 of 4 (Account · Your details · Identity · Final questions). Only on purpose rekyc, where this screen is part of the verification; the plain Log in has no strip. -->
+<sc-if value="{{showStrip}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 16px; right: 16px; bottom: 7px; display: flex; gap: 5px"><span style="flex: 1; height: 3px; border-radius: 999px; background: #F9AE00"></span><span style="flex: 1; height: 3px; border-radius: 999px; background: rgba(255,255,255,0.28)"></span><span style="flex: 1; height: 3px; border-radius: 999px; background: rgba(255,255,255,0.28)"></span><span style="flex: 1; height: 3px; border-radius: 999px; background: rgba(255,255,255,0.28)"></span></div>
+</sc-if>
+</div>
+
+<div style="position: absolute; top: 84px; left: 0; right: 0; bottom: 0; background: #F4F1EA; display: flex; flex-direction: column; padding: 28px 24px 48px; box-sizing: border-box">
+<h2 style="margin: 0; font-size: 26px; font-weight: 900">{{h2}}</h2>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: #5F5C6B">{{intro}}</p>
+
+<!-- Six PIN boxes; a dot per entered digit. The real input is visually hidden: tapping the boxes focuses it. The keypad writes to the same value. -->
+<input id="pin" type="text" inputMode="numeric" autoComplete="off" aria-label="{{h2}}" value="{{digits}}" onChange="{{onType}}" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">
+<label for="pin" style="display: flex; justify-content: center; gap: 12px; margin-top: 32px; cursor: text">
+<sc-for list="{{boxes}}" as="b" hint-placeholder-count="6">
+<span style="width: 44px; height: 54px; box-sizing: border-box; border-radius: 12px; border: 2px solid {{b.border}}; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<span style="width: 14px; height: 14px; border-radius: 999px; background: {{b.dot}}"></span>
+</span>
+</sc-for>
+</label>
+<p role="status" aria-live="polite" style="margin: 14px 0 0; min-height: 20px; text-align: center; font-size: 13px; line-height: 1.45; color: {{msgColor}}">{{msg}}</p>
+<!-- Forgot your PIN?: hands off to the PIN reset. -->
+<button type="button" onClick="{{forgot}}" style="align-self: center; margin-top: 6px; padding: 8px 12px; border: 0; background: transparent; color: {{navy}}; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{t.forgot}}</button>
+
+<div style="flex: 1"></div>
+
+<!-- In-app numeric keypad. -->
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 18px; padding: 0 12px">
+<button type="button" onClick="{{k1}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">1</button>
+<button type="button" onClick="{{k2}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">2</button>
+<button type="button" onClick="{{k3}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">3</button>
+<button type="button" onClick="{{k4}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">4</button>
+<button type="button" onClick="{{k5}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">5</button>
+<button type="button" onClick="{{k6}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">6</button>
+<button type="button" onClick="{{k7}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">7</button>
+<button type="button" onClick="{{k8}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">8</button>
+<button type="button" onClick="{{k9}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">9</button>
+<div aria-hidden="true"></div>
+<button type="button" onClick="{{k0}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">0</button>
+<button type="button" onClick="{{kDel}}" aria-label="{{t.del}}" style="height: 56px; border: 0; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: {{keyCursor}}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{keyColor}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><path d="M18 9l-6 6"></path><path d="M12 9l6 6"></path></svg></button>
+</div>
+</div>
+
+<!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->
+<sc-if value="{{langPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleLang}}" aria-label="Prototype only: switch language" data-tip="Switches this screen between English and Spanish." data-tip-es="Cambia esta pantalla entre inglés y español." data-tip-at="above left" style="position: absolute; left: 12px; bottom: 12px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{langLabel}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#0A0658","#101A3C"],"default":"#0A0658","section":"Theme"},"next":{"editor":null},"back":{"editor":null},"forgot":{"editor":null},"account":{"editor":"text","default":"","section":"Flow"},"purpose":{"editor":"enum","options":["login","rekyc","add"],"default":"login","section":"Flow"},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+var PIN_LEN = 6;
+var CHECK_MS = 800;     // stand-in for the server's PIN check
+var MAX_TRIES = 5;      // after this many wrong PINs the keypad locks and the user is sent to the reset. The same in the real app (Jeff, Dec 2 and Dec 7, 2026): no expiry, per account, biometric failures not counted
+var GREEN = '#2E7D32';
+
+// Prototype rule: 000000 is the wrong PIN; any other 6 digits are accepted.
+function wrong(p) { return /^0+$/.test(p); }
+
+// Copy, both languages (Spanish is a draft).
+var STR = {
+  en: { bar: 'Log In', back: 'Back', del: 'Delete last digit', forgot: 'Forgot Your PIN?',
+    h2: 'Enter your PIN', intro: 'Enter the 6-digit PIN you use to open Chivo.', introFor: 'Enter the 6-digit PIN for {a}.',
+    barAdd: 'Create Account', introAdd: 'Enter the 6-digit PIN of your Chivo account to open another account.', introAddFor: 'Enter the 6-digit PIN for {a} to open another account.',
+    okLegacy: 'PIN confirmed.',
+    introRekyc: 'Enter your 6-digit PIN to continue your verification.', introRekycFor: 'Enter the 6-digit PIN for {a} to continue your verification.',
+    bad: 'Incorrect PIN. Try again.', badLeft: 'Incorrect PIN. 1 attempt left.', locked: 'Too many attempts. Reset your PIN to continue.', checking: 'Checking…', ok: 'Welcome back.' },
+  es: { bar: 'Iniciar sesión', back: 'Atrás', del: 'Borrar el último dígito', forgot: '¿Olvidaste tu PIN?',
+    h2: 'Ingresa tu PIN', intro: 'Ingresa el PIN de 6 dígitos con el que abres Chivo.', introFor: 'Ingresa el PIN de 6 dígitos de {a}.',
+    barAdd: 'Crear cuenta', introAdd: 'Ingresa el PIN de 6 dígitos de tu cuenta Chivo para abrir otra cuenta.', introAddFor: 'Ingresa el PIN de 6 dígitos de {a} para abrir otra cuenta.',
+    okLegacy: 'PIN confirmado.',
+    introRekyc: 'Ingresa tu PIN de 6 dígitos para continuar con tu verificación.', introRekycFor: 'Ingresa el PIN de 6 dígitos de {a} para continuar con tu verificación.',
+    bad: 'PIN incorrecto. Intenta de nuevo.', badLeft: 'PIN incorrecto. Te queda 1 intento.', locked: 'Demasiados intentos. Restablece tu PIN para continuar.', checking: 'Verificando…', ok: 'Bienvenido de nuevo.' }
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // digits: what is being typed. msg: '' | 'bad' | 'locked' | 'checking' | 'ok'. tries: wrong PINs so far.
+    this.state = { digits: '', msg: '', checking: false, tries: 0 };
+    this.timer = null;
+    this.lastReport = '';
+  }
+  rekyc() { return (this.props.purpose ?? 'login') === 'rekyc'; }
+  // add: Register, Open another account on a number that already has an account. The PIN of an existing account is asked before the new registration starts (Jeff, Dec 8, 2026).
+  add() { return (this.props.purpose ?? 'login') === 'add'; }
+  // Hardware keyboard: digits and Backspace work without a tap. The hidden input's own events are skipped.
+  componentDidMount() {
+    var self = this;
+    this.onKey = function (e) {
+      if (e.target && e.target.id === 'pin') return;
+      if (e.key && e.key.length === 1 && e.key >= '0' && e.key <= '9') { e.preventDefault(); self.setDigits(self.state.digits + e.key); }
+      else if (e.key === 'Backspace') { e.preventDefault(); self.setDigits(self.state.digits.slice(0, -1)); }
+    };
+    try { window.addEventListener('keydown', this.onKey); } catch (x) {}
+    this.report();
+  }
+  componentWillUnmount() { if (this.timer) clearTimeout(this.timer); try { window.removeEventListener('keydown', this.onKey); } catch (x) {} }
+  componentDidUpdate() { this.report(); }
+  report() {
+    if (typeof this.props.report !== 'function') return;
+    var s = this.state, rekyc = this.rekyc(), len = PIN_LEN;
+    var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
+    var L = function (a, b) { return es ? b : a; };
+    var none = L('nothing is sent until all ', 'no se envía nada hasta ingresar los ') + len + L(' digits are entered', ' dígitos');
+    var sent = L('  (sent once, over TLS, with the session token from the SMS code step)', '  (se envía una vez, por TLS, con el token de sesión del paso del código SMS)');
+    var S = STR[es ? 'es' : 'en'];
+    var lock = MAX_TRIES + L(' wrong PINs lock the keypad. After that only ', ' PIN incorrectos bloquean el teclado. Después solo funciona ') + S.forgot + L(' still works\nThe lock does not expire: it stays until the PIN is reset\nThe count is per account, kept on the server, and returns to zero after a correct PIN\nA failed or cancelled biometric check does not count', '\nEl bloqueo no vence: se mantiene hasta que se restablece el PIN\nEl conteo es por cuenta, se lleva en el servidor y vuelve a cero tras un PIN correcto\nUna verificación biométrica fallida o cancelada no cuenta');
+    var demo = { k: 'Demo', v: L('000000 is the wrong PIN; any other 6 digits pass · server check: ', '000000 es el PIN incorrecto; cualquier otro de 6 dígitos pasa · verificación del servidor: ') + CHECK_MS + L(' ms stand-in', ' ms simulados') };
+    var should = { k: L('Should', 'Requisito'), v: L('Verify server-side against the phone number just confirmed; rate-limit; lock after 5 wrong PINs; never echo whether the account exists', 'Verificar en el servidor contra el número recién confirmado; límite de frecuencia; bloqueo tras 5 PIN incorrectos; nunca revelar si la cuenta existe') };
+    var rows = rekyc ? [
+      { k: L('Screen', 'Pantalla'), v: L('Log in, not re-KYC’d · enter your PIN', 'Inicio de sesión, sin re-KYC · ingresa tu PIN') + ' · PinEnter.dc.html (purpose rekyc)' },
+      { k: L('Rule', 'Regla'), v: L('After the SMS code the user enters the account’s existing 6-digit PIN. It is submitted when the sixth digit is entered. A correct PIN starts the re-verification. ', 'Después del código SMS la persona ingresa el PIN de 6 dígitos que la cuenta ya tiene. Se envía al ingresar el sexto dígito. Un PIN correcto inicia la reverificación. ') + lock },
+      { k: L('Old account', 'Cuenta antigua'), v: L('Until it is verified in 4.0, an old account can still receive money. That also holds while its verification is under review and after a decline. The person cannot open or use the app: every log in leads into the verification, never Home\nTransactions already in progress when the user moves to 4.0 are executed\nRollout order: Huawei, then iOS, then Android. When a platform is updated, every user on it must update to 4.0 for the app to work. Platforms not yet updated keep the old app working\nTo answer (engineering): what happens when a person verifies in 4.0 on an updated platform and then opens the old app on a platform not yet updated. The same number and account are reachable from both apps until every platform is updated\nOut of scope: a deadline for old accounts to verify, and the dormant balances of people who never verify, which the call center handles', 'Hasta que se verifica en 4.0, una cuenta antigua puede seguir recibiendo dinero. También mientras su verificación está en revisión y después de un rechazo. La persona no puede abrir ni usar la app: todo inicio de sesión lleva a la verificación, nunca a Inicio\nLas transacciones que ya estaban en curso cuando la persona pasa a 4.0 se ejecutan\nOrden de despliegue: Huawei, luego iOS, luego Android. Cuando una plataforma se actualiza, todas las personas en ella deben actualizar a 4.0 para que la app funcione. Las plataformas aún no actualizadas mantienen la app antigua en funcionamiento\nPor responder (ingeniería): qué pasa cuando una persona se verifica en 4.0 en una plataforma actualizada y luego abre la app antigua en una plataforma aún no actualizada. El mismo número y la misma cuenta son accesibles desde ambas apps hasta que todas las plataformas se actualicen\nFuera de alcance: un plazo para que las cuentas antiguas se verifiquen, y los saldos inactivos de quienes nunca se verifican, que atiende el centro de llamadas') },
+      { k: L('Forgot', 'PIN olvidado'), v: S.forgot + L(' → the identity check, then a new PIN. The phone number and SMS code are not asked again within 10 minutes of the SMS code being verified; after that the reset asks for them first. The approved check counts as the document step, so the re-verification continues at Contact and address', ' → la verificación de identidad y luego un PIN nuevo. El número y el código SMS no se piden de nuevo dentro de los 10 minutos siguientes a la verificación del código SMS; después el restablecimiento los pide primero. La verificación aprobada cuenta como el paso del documento, así que la reverificación sigue en Contacto y dirección') },
+      should, demo,
+      { k: L('Back', 'Atrás'), v: L('Your phone number\nAccount picked: the account list', 'Tu número de celular\nCuenta elegida: la lista de cuentas') },
+      { k: L('Next', 'Siguiente'), v: L('Registration type · AccountType.dc.html, then ID details\nAccount picked after the SMS code: straight to ID details', 'Tipo de registro · AccountType.dc.html y luego Datos del documento\nCuenta elegida después del código SMS: directo a Datos del documento') },
+      { k: L('Payload', 'Datos enviados'), v: s.msg === 'ok' ? '{ "pin": "••••••" }' + sent : none }
+    ] : this.add() ? [
+      { k: L('Screen', 'Pantalla'), v: L('Register, another account on the number · enter your PIN', 'Registro, otra cuenta en el número · ingresa tu PIN') + ' · PinEnter.dc.html (purpose add)' },
+      { k: L('Rule', 'Regla'), v: L('Shown when the person taps Open Another Account on a number that already has an account verified in 4.0. The PIN of an existing account is asked before the new registration starts. With several accounts on the number the person picks one first; any one account’s PIN is enough. The PIN is submitted when the sixth digit is entered. ', 'Se muestra cuando la persona toca Abrir otra cuenta en un número que ya tiene una cuenta verificada en 4.0. Se pide el PIN de una cuenta existente antes de empezar el registro nuevo. Si el número tiene varias cuentas, la persona elige una primero; basta el PIN de cualquiera de ellas. El PIN se envía al ingresar el sexto dígito. ') + lock },
+      { k: L('Why', 'Motivo'), v: L('The SMS code proves the phone, not the person: a swapped SIM, a recycled number or a borrowed phone would pass it. The PIN stops those cases before the registration starts\nThe ID entered next must still belong to the same person as the existing account (see Second account on ID details)', 'El código SMS prueba el teléfono, no la persona: una SIM duplicada, un número reasignado o un teléfono prestado lo pasarían. El PIN detiene esos casos antes de que empiece el registro\nEl documento que se ingresa después debe ser de la misma persona que la cuenta existente (ver Segunda cuenta en Datos del documento)') },
+      { k: L('Forgot', 'PIN olvidado'), v: S.forgot + L(' → the normal PIN reset for that account. The person then starts again from Register', ' → el restablecimiento normal de PIN de esa cuenta. Después la persona empieza de nuevo desde Registro') },
+      should, demo,
+      { k: L('Back', 'Atrás'), v: L('Your phone number\nMore than one account connected to the phone number: Choose an account', 'Tu número de celular\nMás de una cuenta vinculada al número de celular: Elige una cuenta') },
+      { k: L('Next', 'Siguiente'), v: L('Registration type · AccountType.dc.html', 'Tipo de registro · AccountType.dc.html') },
+      { k: L('Payload', 'Datos enviados'), v: s.msg === 'ok' ? '{ "pin": "••••••" }' + sent : none }
+    ] : [
+      { k: L('Screen', 'Pantalla'), v: L('Log in on a new device or after log out · enter your PIN', 'Inicio de sesión en un dispositivo nuevo o después de cerrar sesión · ingresa tu PIN') + ' · PinEnter.dc.html' },
+      { k: L('Rule', 'Regla'), v: L('Shown after the SMS code on a new device or after log out. The PIN is submitted when the sixth digit is entered. A correct PIN makes this device known. ', 'Se muestra después del código SMS en un dispositivo nuevo o tras cerrar sesión. El PIN se envía al ingresar el sexto dígito. Un PIN correcto hace que este dispositivo sea conocido. ') + lock },
+      { k: L('Forgot', 'PIN olvidado'), v: S.forgot + L(' → the identity check for this account, then a new PIN. The phone number and SMS code are not asked again within 10 minutes of the SMS code being verified. The 10 minutes are fixed; activity does not extend them. After that, the reset asks for the phone number and a new SMS code first', ' → la verificación de identidad de esta cuenta y luego un PIN nuevo. El número y el código SMS no se piden de nuevo dentro de los 10 minutos siguientes a la verificación del código SMS. Los 10 minutos son fijos; la actividad no los extiende. Después, el restablecimiento pide primero el número y un código SMS nuevo') },
+      should, demo,
+      { k: L('Back', 'Atrás'), v: L('Your phone number\nMore than one account connected to the phone number: Choose an account', 'Tu número de celular\nMás de una cuenta vinculada al número de celular: Elige una cuenta') },
+      { k: L('Next', 'Siguiente'), v: L('Biometric offer · BiometricOffer.dc.html, then Home · Home.dc.html', 'Oferta de biometría · BiometricOffer.dc.html y luego Inicio · Home.dc.html') },
+      { k: L('Payload', 'Datos enviados'), v: s.msg === 'ok' ? '{ "pin": "••••••" }' + sent : none }
+    ];
+    var key = JSON.stringify(rows);
+    if (key === this.lastReport) return;
+    this.lastReport = key;
+    this.props.report(rows);
+  }
+  // Every input (keypad, keyboard, paste) lands here: digits only, capped at PIN_LEN, verified on the last one.
+  setDigits(raw) {
+    var s = this.state, self = this, len = PIN_LEN;
+    if (s.checking || s.msg === 'ok' || s.msg === 'locked') return;
+    var d = String(raw || '').replace(/\D/g, '').slice(0, len);
+    if (d.length < len) { this.setState({ digits: d, msg: '' }); return; }
+    this.setState({ digits: d, msg: 'checking', checking: true });
+    this.timer = setTimeout(function () {
+      self.timer = null;
+      if (wrong(d)) {
+        var tries = self.state.tries + 1;
+        self.setState({ digits: '', checking: false, tries: tries, msg: tries >= MAX_TRIES ? 'locked' : 'bad' });
+        return;
+      }
+      self.setState({ checking: false, msg: 'ok' });
+      if (typeof self.props.next === 'function') self.props.next({ pin: '••••••' });
+    }, CHECK_MS);
+  }
+  renderVals() {
+    var s = this.state, self = this;
+    var navy = this.props.navy ?? '#0A0658';
+    var lang = s.langOverride || this.props.lang || 'en'; var T = STR[lang];
+    var hasBack = typeof this.props.back === 'function';
+    var locked = s.checking || s.msg === 'ok' || s.msg === 'locked';
+    var len = PIN_LEN;
+    var boxes = [];
+    for (var i = 0; i < len; i++) {
+      var filled = i < s.digits.length;
+      var border = s.msg === 'bad' || s.msg === 'locked' ? '#B3261E' : (s.msg === 'ok' ? GREEN : (i === s.digits.length && !locked ? navy : '#ECE8DF'));
+      boxes.push({ border: border, dot: filled ? (s.msg === 'ok' ? GREEN : navy) : 'transparent' });
+    }
+    var left = MAX_TRIES - s.tries;
+    var msgText = s.msg === 'bad' ? (left === 1 ? T.badLeft : T.bad) : (s.msg === 'locked' ? T.locked : (s.msg === 'checking' ? T.checking : (s.msg === 'ok' ? ((this.rekyc() || this.add()) ? T.okLegacy : T.ok) : '')));
+    var vals = {
+      navy: navy,
+      showStrip: this.rekyc(),
+      // Bar: on purpose rekyc the user is still logging in, so the bar reads Log In; the section strip stays because the verification follows.
+      barTitle: this.rekyc() ? (lang === 'es' ? 'Iniciar sesión' : 'Log In') : (this.add() ? T.barAdd : T.bar),
+      titlePad: '56px',
+      t: T, lang: lang, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
+      toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
+      h2: T.h2,
+      // account: set when the person picked one of several accounts on the number; the screen names whose PIN this is.
+      intro: (this.rekyc() ? (this.props.account ? T.introRekycFor.replace('{a}', this.props.account) : T.introRekyc) : this.add() ? (this.props.account ? T.introAddFor.replace('{a}', this.props.account) : T.introAdd) : (this.props.account ? T.introFor.replace('{a}', this.props.account).replace(/\.\.$/, '.') : T.intro)),
+      boxes: boxes,
+      digits: s.digits,
+      onType: function (e) { self.setDigits(e.target.value); },
+      msg: msgText,
+      msgColor: s.msg === 'bad' || s.msg === 'locked' ? '#B3261E' : (s.msg === 'ok' ? GREEN : '#5F5C6B'),
+      keyColor: locked ? '#A3A4BD' : navy,
+      keyCursor: locked ? 'default' : 'pointer',
+      back: function () { if (hasBack) self.props.back(); },
+      kDel: function () { self.setDigits(self.state.digits.slice(0, -1)); },
+      // On its own the link does nothing.
+      forgot: function () { if (typeof self.props.forgot === 'function') self.props.forgot(); }
+    };
+    '0123456789'.split('').forEach(function (ch) { vals['k' + ch] = function () { self.setDigits(self.state.digits + ch); }; });
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

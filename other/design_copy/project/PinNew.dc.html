@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo – New PIN (create or reset)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit}
+button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
+/* Test-control tooltips: CSS, from data-tip / data-tip-es; data-tip-at sets where they open. */
+@keyframes chivoTip{from{opacity:0}to{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{position:absolute;top:calc(100% + 6px);right:0;bottom:auto;left:auto;z-index:1;box-sizing:border-box;width:max-content;max-width:230px;padding:7px 10px;border-radius:8px;border:1px solid #F9AE00;background:#080628;color:#FFFFFF;font:400 11px/1.4 'Lato',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;visibility:visible;transition:visibility 0s 99999s;animation:chivoTip .08s ease .1s both}
+[data-tip-at~="left"]::after{left:0;right:auto}
+[data-tip-at~="center"]::after{left:50%;right:auto;transform:translateX(-50%)}
+[data-tip-at~="above"]::after{top:auto;bottom:calc(100% + 6px)}
+[data-tip-at~="side"]::after{top:0;margin-top:clamp(0px,calc((100% - 236px) * 9999),34px);right:min(calc(max(100%,var(--tip-col,0px)) + 6px),max(0px,calc((236px - 100%) * 9999)));max-width:max(min(240px,calc(366px - max(100%,var(--tip-col,0px)))),min(240px,calc((100% - 236px) * 9999)))}
+[data-tip-at~="r118"]::after{margin-top:0;right:calc(100% + 6px);max-width:min(240px,max(110px,calc(260px - 100%)))}
+[data-tip-at~="drop"]::after{margin-top:34px}
+[data-tip]:active::after{visibility:hidden;transition:visibility 0s}
+[data-tip]:focus-visible{z-index:90 !important}
+[data-tip]:focus-visible::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:focus-visible::after{content:attr(data-tip-es)}
+@media (hover:hover){
+[data-tip]:hover{z-index:90 !important}
+[data-tip]:hover::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:hover::after{content:attr(data-tip-es)}
+}
+</style>
+</helmet>
+<!-- New PIN: the user creates a 6-digit PIN, then enters it again to confirm. In-app keypad, plus a hidden input and a keydown listener so a keyboard or a pasted PIN works. Two purposes: reset (PIN reset; bar Reset your PIN) and create (Register, after ID details; bar Create Account). -->
+<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Lato', system-ui, sans-serif; background: #F4F1EA; color: {{navy}}">
+
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 84px; background: {{navy}}">
+<div style="position: relative; display: flex; align-items: center; gap: 12px; padding: 20px 16px 0">
+<button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="width: 44px; height: 44px; flex: none; border-radius: 999px; border: 2px solid #FFFFFF; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
+</button>
+<h1 style="flex: 1; margin: 0; padding-right: 56px; text-align: center; color: #FFFFFF; font-size: 20px; font-weight: 700">{{bar}}</h1>
+</div>
+<!-- Section progress: segment 1 of 4 (Account · Your details · Identity · Final questions). Register (purpose create) only. -->
+<sc-if value="{{showStrip}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 16px; right: 16px; bottom: 7px; display: flex; gap: 5px"><span style="flex: 1; height: 3px; border-radius: 999px; background: #F9AE00"></span><span style="flex: 1; height: 3px; border-radius: 999px; background: rgba(255,255,255,0.28)"></span><span style="flex: 1; height: 3px; border-radius: 999px; background: rgba(255,255,255,0.28)"></span><span style="flex: 1; height: 3px; border-radius: 999px; background: rgba(255,255,255,0.28)"></span></div>
+</sc-if>
+</div>
+
+<div style="position: absolute; top: 84px; left: 0; right: 0; bottom: 0; background: #F4F1EA; display: flex; flex-direction: column; padding: 28px 24px 48px; box-sizing: border-box">
+<h2 style="margin: 0; font-size: 26px; font-weight: 900">{{h2}}</h2>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: #5F5C6B">{{intro}}</p>
+
+<!-- Six PIN boxes; a dot per entered digit. The real input is visually hidden: tapping the boxes focuses it. The keypad and the keydown listener write to the same value. -->
+<input id="pinNew" type="text" inputMode="numeric" autoComplete="off" aria-label="{{h2}}" value="{{digits}}" onChange="{{onType}}" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">
+<label for="pinNew" style="display: flex; justify-content: center; gap: 12px; margin-top: 32px; cursor: text">
+<sc-for list="{{boxes}}" as="b" hint-placeholder-count="6">
+<span style="width: 44px; height: 54px; box-sizing: border-box; border-radius: 12px; border: 2px solid {{b.border}}; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<span style="width: 14px; height: 14px; border-radius: 999px; background: {{b.dot}}"></span>
+</span>
+</sc-for>
+</label>
+<p role="status" aria-live="polite" style="margin: 14px 0 0; min-height: 20px; text-align: center; font-size: 13px; line-height: 1.45; color: {{msgColor}}">{{msg}}</p>
+
+<div style="flex: 1"></div>
+
+<!-- In-app numeric keypad. -->
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 18px; padding: 0 12px">
+<button type="button" onClick="{{k1}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">1</button>
+<button type="button" onClick="{{k2}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">2</button>
+<button type="button" onClick="{{k3}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">3</button>
+<button type="button" onClick="{{k4}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">4</button>
+<button type="button" onClick="{{k5}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">5</button>
+<button type="button" onClick="{{k6}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">6</button>
+<button type="button" onClick="{{k7}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">7</button>
+<button type="button" onClick="{{k8}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">8</button>
+<button type="button" onClick="{{k9}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">9</button>
+<div aria-hidden="true"></div>
+<button type="button" onClick="{{k0}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 700; cursor: {{keyCursor}}">0</button>
+<button type="button" onClick="{{kDel}}" aria-label="{{t.del}}" style="height: 56px; border: 0; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: {{keyCursor}}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{keyColor}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><path d="M18 9l-6 6"></path><path d="M12 9l6 6"></path></svg></button>
+</div>
+</div>
+
+<!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->
+<sc-if value="{{langPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleLang}}" aria-label="Prototype only: switch language" data-tip="Switches this screen between English and Spanish." data-tip-es="Cambia esta pantalla entre inglés y español." data-tip-at="above left" style="position: absolute; left: 12px; bottom: 12px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{langLabel}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#0A0658","#101A3C"],"default":"#0A0658","section":"Theme"},"purpose":{"editor":"enum","options":["reset","create"],"default":"reset","section":"Flow"},"next":{"editor":null},"back":{"editor":null},"dob":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+var PIN_LEN = 6;
+var SAVE_MS = 800;      // stand-in for saving the new PIN
+var GREEN = '#2E7D32';
+
+// The date of birth as a PIN is refused like a weak PIN, in the five forms dobPins() returns: DDMMYY, MMDDYY, YYMMDD, MMYYYY, YYYYMM. dob: 'YYYY-MM-DD' from ID details; without one, the FILL: VALID sample.
+var SAMPLE_DOB = '1990-05-14';
+function dobPins(dob) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dob || '');
+  if (!m) return [];
+  var yyyy = m[1], yy = yyyy.slice(2), mm = m[2], dd = m[3];
+  return [dd + mm + yy, mm + dd + yy, yy + mm + dd, mm + yyyy, yyyy + mm];
+}
+
+// Weak PINs, refused: one repeated digit, or a straight run up or down (123456, 654321).
+function weak(p) {
+  if (/^(\d)\1+$/.test(p)) return true;
+  var up = true, down = true;
+  for (var i = 1; i < p.length; i++) {
+    var a = +p[i - 1], b = +p[i];
+    if (b !== (a + 1) % 10) up = false;
+    if (b !== (a + 9) % 10) down = false;
+  }
+  return up || down;
+}
+
+// Copy, both languages (Spanish is a draft).
+var STR = {
+  en: { bar: 'Reset Your PIN', back: 'Back', del: 'Delete last digit',
+    h2New: 'Create a new PIN', introNew: 'Choose 6 digits you’ll remember. Avoid your birth date, repeated digits or a sequence like 123456.',
+    h2Confirm: 'Confirm your new PIN', introConfirm: 'Enter the same 6 digits again.',
+    h2Create: 'Create your PIN', introCreate: 'You’ll use this 6-digit PIN to open Chivo. Avoid your birth date, repeated digits or a sequence like 123456.',
+    h2ConfirmCreate: 'Confirm your PIN', mismatchCreate: 'The PINs don’t match. Enter your PIN again.', savingCreate: 'Saving your PIN…',
+    weak: 'That PIN is too easy to guess. Try different digits.', mismatch: 'The PINs don’t match. Enter your new PIN again.', saving: 'Saving your new PIN…', saved: 'PIN saved.' },
+  es: { bar: 'Restablece tu PIN', back: 'Atrás', del: 'Borrar el último dígito',
+    h2New: 'Crea un PIN nuevo', introNew: 'Elige 6 dígitos que recuerdes. Evita tu fecha de nacimiento, dígitos repetidos o una secuencia como 123456.',
+    h2Confirm: 'Confirma tu PIN nuevo', introConfirm: 'Ingresa los mismos 6 dígitos otra vez.',
+    h2Create: 'Crea tu PIN', introCreate: 'Usarás este PIN de 6 dígitos para abrir Chivo. Evita tu fecha de nacimiento, dígitos repetidos o una secuencia como 123456.',
+    h2ConfirmCreate: 'Confirma tu PIN', mismatchCreate: 'Los PIN no coinciden. Ingresa tu PIN otra vez.', savingCreate: 'Guardando tu PIN…',
+    weak: 'Ese PIN es muy fácil de adivinar. Prueba otros dígitos.', mismatch: 'Los PIN no coinciden. Ingresa tu PIN nuevo otra vez.', saving: 'Guardando tu PIN nuevo…', saved: 'PIN guardado.' }
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // stage: 'new' (first entry) or 'confirm'. first: the PIN typed in stage one. digits: what is being typed now. msg: '' | 'weak' | 'mismatch' | 'saving' | 'saved'
+    this.state = { stage: 'new', first: '', digits: '', msg: '', saving: false };
+    this.timer = null;
+    this.lastReport = '';
+  }
+  // Hardware keyboard: digits and Backspace work without a tap. The hidden input's own events are skipped.
+  componentDidMount() {
+    var self = this;
+    this.onKey = function (e) {
+      if (e.target && e.target.id === 'pinNew') return;
+      if (e.key && e.key.length === 1 && e.key >= '0' && e.key <= '9') { e.preventDefault(); self.setDigits(self.state.digits + e.key); }
+      else if (e.key === 'Backspace') { e.preventDefault(); self.setDigits(self.state.digits.slice(0, -1)); }
+    };
+    try { window.addEventListener('keydown', this.onKey); } catch (x) {}
+    this.report();
+  }
+  componentWillUnmount() { if (this.timer) clearTimeout(this.timer); try { window.removeEventListener('keydown', this.onKey); } catch (x) {} }
+  componentDidUpdate() { this.report(); }
+  report() {
+    if (typeof this.props.report !== 'function') return;
+    var s = this.state;
+    var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
+    var L = function (a, b) { return es ? b : a; };
+    var create = (this.props.purpose ?? 'reset') === 'create';
+    var dob = /^\d{4}-\d{2}-\d{2}$/.test(this.props.dob || '') ? this.props.dob : SAMPLE_DOB;
+    var rows = [
+      { k: L('Screen', 'Pantalla'), v: (create ? L('Register · create your PIN', 'Registro · crea tu PIN') : L('PIN reset · new PIN', 'Restablecer PIN · PIN nuevo')) + ' · PinNew.dc.html (' + (s.stage === 'new' ? L('first entry', 'primera entrada') : L('confirm', 'confirmación')) + ')' },
+      { k: L('Rule', 'Regla'), v: L('Two entries\nFirst: a weak PIN is refused and cleared. A PIN is weak when it is one repeated digit, a run like 123456 / 654321, or the date of birth from ID details written as DDMMYY, MMDDYY, YYMMDD, MMYYYY or YYYYMM\nConfirmation: must equal the first entry; a mismatch clears this entry only', 'Dos entradas\nPrimera: un PIN débil se rechaza y se borra. Un PIN es débil cuando es un solo dígito repetido, una secuencia como 123456 / 654321, o la fecha de nacimiento de los datos del documento escrita como DDMMAA, MMDDAA, AAMMDD, MMAAAA o AAAAMM\nConfirmación: debe ser igual a la primera; si no coincide, se borra solo esta entrada') },
+      create ? null : { k: L('Notify', 'Avisos'), v: L('After the save an SMS goes to the confirmed number, and an email too when a confirmed address is on file. Each says what to do if it wasn’t them. Never include the PIN', 'Después de guardar se envía un SMS al número confirmado, y también un correo si hay una dirección confirmada. Cada uno dice qué hacer si no fue la persona. Nunca incluir el PIN') },
+      { k: L('Should', 'Requisito'), v: create ? L('Hash the PIN server-side; never store or log it in clear; bind it to the registration in progress on the SMS-confirmed number (row Registration). From this point the device is known, so a user who stops can come back with the PIN and resume (on another device: phone number, SMS code and PIN)', 'Guardar el PIN con hash en el servidor; nunca almacenarlo ni registrarlo en claro; vincularlo al registro en curso en el número confirmado por SMS (fila Registro). A partir de este punto el dispositivo es conocido, así que quien se detiene puede volver con el PIN y retomar (en otro dispositivo: número, código SMS y PIN)') : L('Hash the PIN server-side; never store or log it in clear; on success invalidate the old PIN and every other session', 'Guardar el PIN con hash en el servidor; nunca almacenarlo ni registrarlo en claro; al guardar, invalidar el PIN anterior y todas las demás sesiones') },
+      create ? { k: L('Registration', 'Registro'), v: L('From the moment the PIN is created, the server holds a registration in progress. It is not an account\nIt is tied to the phone number. The user returns to it through Log in: the number, the SMS code and this PIN, on any device. A known device asks for the PIN only\nIt holds the phone number, the account type, the ID details, the PIN hash and the known device, and later the email, the document images, the selfie and the document’s expiry date\nIt is kept for 30 days from the day the PIN is created. Resuming does not restart the 30 days. The 30 days stop counting once the application is submitted\nThe phone number is held for those 30 days: nobody else can register with it\nOn approval it becomes the account\nIf it ends early (a second Personal account is found, or the 30 days run out) → it is cancelled: the PIN and details are discarded, the document images and selfie are deleted, an email confirmation link already sent stops working, the device is no longer known, and the phone number is free again\nA declined application is not cancelled: its data, including the document images and the selfie, must be kept for 15 years', 'Desde que se crea el PIN, el servidor guarda un registro en curso. No es una cuenta\nEstá ligado al número de celular. La persona vuelve a él por Iniciar sesión: el número, el código SMS y este PIN, en cualquier dispositivo. Un dispositivo conocido pide solo el PIN\nGuarda el número de celular, el tipo de cuenta, los datos del documento, el hash del PIN y el dispositivo conocido, y más adelante el correo, las imágenes del documento, la selfie y la fecha de vencimiento del documento\nSe conserva 30 días desde el día en que se crea el PIN. Retomar no reinicia los 30 días. Los 30 días dejan de contar cuando se envía la solicitud\nEl número de celular queda reservado esos 30 días: nadie más puede registrarse con él\nAl aprobarse se convierte en la cuenta\nSi termina antes (se encuentra una segunda cuenta Personal, o se cumplen los 30 días) → se cancela: el PIN y los datos se descartan, las imágenes del documento y la selfie se eliminan, un enlace de confirmación de correo ya enviado deja de funcionar, el dispositivo deja de ser conocido y el número de celular queda libre\nUna solicitud rechazada no se cancela: sus datos, incluidas las imágenes del documento y la selfie, deben conservarse durante 15 años') } : null,
+      { k: 'Demo', v: L('Save: ', 'Guardado: ') + SAVE_MS + L(' ms stand-in', ' ms simulados') + L('. Date of birth ', '. Fecha de nacimiento ') + dob.split('-').reverse().join('/') + L(': ', ': ') + dobPins(dob)[0] + L(' is refused', ' se rechaza') },
+      { k: L('Back', 'Atrás'), v: create ? L('ID details', 'Datos del documento') : L('Welcome. Nothing is saved, so the old PIN still stands; a new attempt starts the identity check again', 'Bienvenida. No se guarda nada, así que el PIN anterior sigue vigente; un nuevo intento empieza de nuevo la verificación de identidad') },
+      { k: L('Next', 'Siguiente'), v: create ? L('Contact and address · Contact.dc.html', 'Contacto y dirección · Contact.dc.html') : L('Your PIN has been reset · PinDone.dc.html', 'Tu PIN se restableció · PinDone.dc.html') },
+      { k: L('Payload', 'Datos enviados'), v: s.msg === 'saved' ? (create ? '{ "pin": "••••••" }' : '{ "new_pin": "••••••" }') + L('  (sent once, over TLS)', '  (se envía una vez, por TLS)') : L('nothing is sent until both entries match', 'no se envía nada hasta que ambas entradas coincidan') }
+    ].filter(function (r) { return r; });
+    var key = JSON.stringify(rows);
+    if (key === this.lastReport) return;
+    this.lastReport = key;
+    this.props.report(rows);
+  }
+  // Every input (keypad, keyboard, paste) lands here: digits only, capped at PIN_LEN; the last digit checks or confirms.
+  setDigits(raw) {
+    var s = this.state, self = this;
+    if (s.saving || s.msg === 'saved') return;
+    var d = String(raw || '').replace(/\D/g, '').slice(0, PIN_LEN);
+    if (d.length < PIN_LEN) { this.setState({ digits: d, msg: '' }); return; }
+    if (s.stage === 'new') {
+      if (weak(d) || dobPins(this.props.dob || SAMPLE_DOB).indexOf(d) !== -1) { this.setState({ digits: '', msg: 'weak' }); return; }
+      this.setState({ stage: 'confirm', first: d, digits: '', msg: '' });
+      return;
+    }
+    if (d !== s.first) { this.setState({ digits: '', msg: 'mismatch' }); return; }
+    this.setState({ digits: d, msg: 'saving', saving: true });
+    this.timer = setTimeout(function () {
+      self.timer = null;
+      self.setState({ saving: false, msg: 'saved' });
+      if (typeof self.props.next === 'function') self.props.next((self.props.purpose ?? 'reset') === 'create' ? { pin_set: true } : { pin_reset: true });
+    }, SAVE_MS);
+  }
+  renderVals() {
+    var s = this.state, self = this;
+    var navy = this.props.navy ?? '#0A0658';
+    var lang = s.langOverride || this.props.lang || 'en'; var T = STR[lang];
+    var hasBack = typeof this.props.back === 'function';
+    var locked = s.saving || s.msg === 'saved';
+    var isNew = s.stage === 'new';
+    var create = (this.props.purpose ?? 'reset') === 'create';
+    var boxes = [];
+    for (var i = 0; i < PIN_LEN; i++) {
+      var filled = i < s.digits.length;
+      var border = s.msg === 'mismatch' || s.msg === 'weak' ? '#B3261E' : (s.msg === 'saved' ? GREEN : (i === s.digits.length && !locked ? navy : '#ECE8DF'));
+      boxes.push({ border: border, dot: filled ? (s.msg === 'saved' ? GREEN : navy) : 'transparent' });
+    }
+    var msgText = s.msg === 'weak' ? T.weak : (s.msg === 'mismatch' ? (create ? T.mismatchCreate : T.mismatch) : (s.msg === 'saving' ? (create ? T.savingCreate : T.saving) : (s.msg === 'saved' ? T.saved : '')));
+    var vals = {
+      navy: navy,
+      t: T, lang: lang, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
+      toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
+      // On Register the bar names the section (Create Account); the heading says Create your PIN.
+      bar: create ? (lang === 'es' ? 'Crear cuenta' : 'Create Account') : T.bar,
+      showStrip: create,
+      h2: isNew ? (create ? T.h2Create : T.h2New) : (create ? T.h2ConfirmCreate : T.h2Confirm),
+      intro: isNew ? (create ? T.introCreate : T.introNew) : T.introConfirm,
+      boxes: boxes,
+      digits: s.digits,
+      onType: function (e) { self.setDigits(e.target.value); },
+      msg: msgText,
+      msgColor: s.msg === 'weak' || s.msg === 'mismatch' ? '#B3261E' : (s.msg === 'saved' ? GREEN : '#5F5C6B'),
+      keyColor: locked ? '#A3A4BD' : navy,
+      keyCursor: locked ? 'default' : 'pointer',
+      back: function () { if (hasBack) self.props.back(); },
+      kDel: function () { self.setDigits(self.state.digits.slice(0, -1)); }
+    };
+    '0123456789'.split('').forEach(function (ch) { vals['k' + ch] = function () { self.setDigits(self.state.digits + ch); }; });
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

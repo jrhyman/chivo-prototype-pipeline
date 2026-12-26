@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo – Log in on a known device (PIN or biometrics)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}@font-face{font-family:'Articulat CF';font-weight:400;font-style:normal;font-display:swap;src:url(/_blob/eadd4342fbcc5a0f52847ac8069b27a9) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:500;font-style:normal;font-display:swap;src:url(/_blob/328bbdf7e3073f672966f9cd6d0c9be0) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:600;font-style:normal;font-display:swap;src:url(/_blob/f5f6552d327d9b6a3561fd185958db83) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:700;font-style:normal;font-display:swap;src:url(/_blob/b35c0b504106c56e922ca006f87dd9be) format('woff2')}[data-btn="primary"]:disabled{opacity:1 !important;background:#FCE2B4 !important;color:#717689 !important;box-shadow:none !important;text-shadow:none !important;cursor:default}input::placeholder,textarea::placeholder{color:#5C6279;opacity:1}input:focus::placeholder,textarea:focus::placeholder{color:transparent}select option{color:#121A3A}*{text-wrap:pretty}h1,h2,h3{text-wrap:balance}input[type=checkbox]:not([style*='3B6CF6']){appearance:none !important;-webkit-appearance:none !important;width:24px !important;height:24px !important;border-radius:7px !important;border:0 !important;background:rgba(255,255,255,0.92) !important;box-shadow:inset 0 1px 1px rgba(16,40,95,0.28), 0 1px 1px rgba(255,255,255,0.8) !important;cursor:pointer}input[type=checkbox]:not([style*='3B6CF6']):checked{background:#243374 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17' fill='none'><path d='M2.38 8.585L6.46 12.665L14.62 3.485' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>") center/15px 15px no-repeat !important;box-shadow:inset 0 1px 1px #121A3A, 0 1px 0.5px #FFFFFF !important}[data-check-card]{background:linear-gradient(180deg,#F2F3F7 0%,#DCDFEA 100%);box-shadow:0 1px 1px rgba(16,39,95,0.25)}button[role=radio]{border-radius:12px !important;border:0 !important;background:linear-gradient(180deg,#F2F3F7 0%,#DCDFEA 100%) !important;box-shadow:0 1px 1px rgba(16,39,95,0.25) !important}button[role=radio] > span[aria-hidden]{width:29px !important;height:29px !important;border:0 !important;background:rgba(167,174,199,0.51) !important;box-shadow:inset 0 1px 0 rgba(17,42,102,0.6), 0 1px 1px #FFFFFF !important}button[role=radio][aria-checked="true"] > span[aria-hidden]{background:#243374 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17' fill='none'><path d='M2.38 8.585L6.46 12.665L14.62 3.485' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>") center/17px 17px no-repeat !important;box-shadow:inset 0 1px 1px #121A3A, 0 1px 0.5px #FFFFFF !important}
+button{font-family:inherit}
+button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
+/* Test-control tooltips: CSS, from data-tip / data-tip-es; data-tip-at sets where they open. */
+@keyframes chivoTip{from{opacity:0}to{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{position:absolute;top:calc(100% + 6px);right:0;bottom:auto;left:auto;z-index:1;box-sizing:border-box;width:max-content;max-width:230px;padding:7px 10px;border-radius:8px;border:1px solid #F7AD29;background:#080628;color:#FFFFFF;font:400 11px/1.4 'Articulat CF',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;visibility:visible;transition:visibility 0s 99999s;animation:chivoTip .08s ease .1s both}
+[data-tip-at~="left"]::after{left:0;right:auto}
+[data-tip-at~="center"]::after{left:50%;right:auto;transform:translateX(-50%)}
+[data-tip-at~="above"]::after{top:auto;bottom:calc(100% + 6px)}
+[data-tip-at~="side"]::after{top:0;margin-top:clamp(0px,calc((100% - 236px) * 9999),34px);right:min(calc(max(100%,var(--tip-col,0px)) + 6px),max(0px,calc((236px - 100%) * 9999)));max-width:max(min(240px,calc(366px - max(100%,var(--tip-col,0px)))),min(240px,calc((100% - 236px) * 9999)))}
+[data-tip-at~="r118"]::after{margin-top:0;right:calc(100% + 6px);max-width:min(240px,max(110px,calc(260px - 100%)))}
+[data-tip-at~="drop"]::after{margin-top:34px}
+[data-tip]:active::after{visibility:hidden;transition:visibility 0s}
+[data-tip]:focus-visible{z-index:90 !important}
+[data-tip]:focus-visible::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:focus-visible::after{content:attr(data-tip-es)}
+@media (hover:hover){
+[data-tip]:hover{z-index:90 !important}
+[data-tip]:hover::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:hover::after{content:attr(data-tip-es)}
+}
+</style>
+</helmet>
+<!-- Known device: the app opens here with the PIN of the account used last, or the OS biometric check when biometric login is enabled. No phone number, no SMS code (those are asked only on a new device or after Log out). -->
+<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Articulat CF', system-ui, sans-serif; background: #EAECF5; color: {{navy}}">
+
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 125px; background: {{navy}}">
+<div style="position: relative; display: flex; align-items: center; gap: 12px; padding: 51px 20px 0; height: 45px">
+<h1 style="flex: 1; margin: 0; text-align: center; color: #FFFFFF; font-size: 26px; line-height: 44px; font-weight: 400; letter-spacing: 0.005em; white-space: nowrap">{{barTitle}}</h1>
+</div>
+</div>
+
+<!-- Prototype only (known-device purpose): whether biometric login is enabled on this device, and which OS draws the check. -->
+<sc-if value="{{showBioPill}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{toggleBio}}" aria-label="Demo: whether biometric login is enabled on this device" data-tip="Simulates biometric log in on this phone.&#10;OFF: the user types the PIN.&#10;ON: Face ID or the fingerprint check starts when the screen opens.&#10;NO MATCH: that check fails, and the user types the PIN." data-tip-es="Simula el inicio de sesión con biometría en este teléfono.&#10;NO: el usuario escribe el PIN.&#10;SÍ: Face ID o la verificación de huella empieza al abrir la pantalla.&#10;NO COINCIDE: esa verificación falla y el usuario escribe el PIN." data-tip-at="side" style="position: absolute; right: 12px; top: 133px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{bioLabel}}</button>
+</sc-if>
+<sc-if value="{{showOsPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleOs}}" aria-label="Demo: switch the phone's operating system" data-tip="Simulates an iPhone or an Android phone.&#10;IOS: Face ID wording and the iPhone prompt.&#10;ANDROID: fingerprint or face wording and the Android prompt." data-tip-es="Simula un iPhone o un teléfono Android.&#10;IOS: texto de Face ID y el aviso del iPhone.&#10;ANDROID: texto de huella o rostro y el aviso de Android." data-tip-at="side" style="position: absolute; right: 12px; top: 167px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{osLabel}}</button>
+</sc-if>
+
+<div style="position: absolute; top: 125px; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 24px 24px 48px; display: flex; flex-direction: column">
+
+<!-- Whose account this device opens. -->
+<sc-if value="{{showWho}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px; max-width: 240px">
+<div aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 999px; background: #E2DDD1; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{initials}}</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 20px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{name}}</span><span style="font-size: 13px; line-height: 16px; color: #5C6279">{{phoneLine}}</span></div>
+</div>
+</sc-if>
+
+<h2 style="margin: 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left">{{t.h2}}</h2>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: #5C6279">{{intro}}</p>
+
+<div role="img" aria-label="{{boxesAria}}" style="display: flex; gap: 8px; margin-top: 18px">
+<sc-for list="{{boxes}}" as="b" hint-placeholder-count="6">
+<div style="flex: 1; height: 56px; box-sizing: border-box; border-radius: 12px; background: #EDEEF4; border: 2px solid {{b.border}}; box-shadow: inset 0 1px 1px rgba(16,40,95,0.22), 0 1px 1px #FFFFFF; display: flex; align-items: center; justify-content: center"><span style="width: 12px; height: 12px; border-radius: 999px; background: {{b.dot}}"></span></div>
+</sc-for>
+</div>
+<p role="status" style="margin: 8px 0 0; min-height: 20px; font-size: 13px; line-height: 20px; color: {{msgColor}}">{{msg}}</p>
+
+<div style="display: flex; align-items: center; gap: 8px; min-height: 44px">
+<button type="button" onClick="{{forgot}}" style="height: 44px; padding: 0; border: 0; background: transparent; color: {{navy}}; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{t.forgot}}</button>
+<div style="flex: 1"></div>
+<sc-if value="{{showBioButton}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{startBio}}" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{bioButton}}</button>
+</sc-if>
+</div>
+
+<div style="flex: 1"></div>
+
+<!-- In-app keypad, as on the other PIN screens; a computer keyboard works too. -->
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px">
+<button type="button" onClick="{{k1}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 600; cursor: {{keyCursor}}">1</button>
+<button type="button" onClick="{{k2}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 600; cursor: {{keyCursor}}">2</button>
+<button type="button" onClick="{{k3}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 600; cursor: {{keyCursor}}">3</button>
+<button type="button" onClick="{{k4}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 600; cursor: {{keyCursor}}">4</button>
+<button type="button" onClick="{{k5}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 600; cursor: {{keyCursor}}">5</button>
+<button type="button" onClick="{{k6}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 600; cursor: {{keyCursor}}">6</button>
+<button type="button" onClick="{{k7}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 600; cursor: {{keyCursor}}">7</button>
+<button type="button" onClick="{{k8}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 600; cursor: {{keyCursor}}">8</button>
+<button type="button" onClick="{{k9}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 600; cursor: {{keyCursor}}">9</button>
+<div aria-hidden="true"></div>
+<button type="button" onClick="{{k0}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 600; cursor: {{keyCursor}}">0</button>
+<button type="button" onClick="{{kDel}}" aria-label="{{t.del}}" style="height: 56px; border: 0; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: {{keyCursor}}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{keyColor}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><path d="M18 9l-6 6"></path><path d="M12 9l6 6"></path></svg></button>
+</div>
+
+<!-- Not you? (known device only): the way out on a shared or handed-down phone. Logging out forgets the device, so the next log in asks for the phone number and the SMS code. -->
+<sc-if value="{{showWho}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; margin-top: 4px; font-size: 14px; color: #5C6279">
+<span>{{t.notYou}}</span>
+<button type="button" onClick="{{logout}}" style="height: 44px; padding: 0 4px; border: 0; background: transparent; color: {{navy}}; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{t.logout}}</button>
+</div>
+</sc-if>
+</div>
+
+<!-- Simulated iOS Face ID scan, resolved on a timer: a match continues to Home; NO MATCH closes it and the PIN is asked for. -->
+<sc-if value="{{showIosScan}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; z-index: 20; background: rgba(0, 0, 0, 0.45)"></div>
+<div role="status" style="position: absolute; left: 125px; top: 340px; z-index: 21; width: 140px; height: 140px; border-radius: 28px; background: rgba(250, 250, 250, 0.96); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000000">
+<svg aria-hidden="true" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8"></path><path d="M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8"></path><path d="M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16"></path><path d="M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"></path><path d="M8.5 9.5v1.5"></path><path d="M15.5 9.5v1.5"></path><path d="M12 9.5v3.2a0.8 0.8 0 0 1-0.9 0.8"></path><path d="M8.6 16a4.8 4.8 0 0 0 6.8 0"></path></svg>
+<span style="font-size: 14px; font-weight: 500">Face ID</span>
+</div>
+</sc-if>
+<!-- Simulated Android BiometricPrompt: system-drawn; the app sets the title, the subtitle and the negative button (Use PIN). Tap the fingerprint to simulate the scan. -->
+<sc-if value="{{showAndroidSheet}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; z-index: 20; background: rgba(0, 0, 0, 0.4)"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="unlockAndTitle" style="position: absolute; left: 12px; bottom: 28px; z-index: 21; width: 366px; box-sizing: border-box; border-radius: 28px; background: #F7F2FA; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); padding: 24px 24px 16px; font-family: Roboto, 'Segoe UI', system-ui, sans-serif; color: #1D1B20; display: flex; flex-direction: column; align-items: center">
+<p id="unlockAndTitle" style="margin: 0 0 4px; font-size: 20px; line-height: 26px; font-weight: 500">Chivo</p>
+<p style="margin: 0 0 20px; font-size: 14px; line-height: 20px; color: #49454F; text-align: center">{{t.andSubtitle}}</p>
+<button type="button" onClick="{{androidScan}}" aria-label="Demo: simulate the fingerprint scan" data-tip="Simulates the fingerprint scan. In the app, the phone reads the sensor." data-tip-es="Simula el escaneo de huella. En la app, el teléfono lee el sensor." data-tip-at="above center" style="width: 72px; height: 72px; border-radius: 999px; border: 0; background: #E8DEF8; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#6750A4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 5.2A8 8 0 0 1 12 3a8 8 0 0 1 8 8v2.5"></path><path d="M4 9.5A8 8 0 0 0 4 11v3a8 8 0 0 0 .6 3"></path><path d="M12 6.5A4.5 4.5 0 0 0 7.5 11v3a4.5 4.5 0 0 0 1 2.9"></path><path d="M16.5 11a4.5 4.5 0 0 0-1.3-3.2"></path><path d="M16.5 14.5a4.5 4.5 0 0 1-1.8 3.6"></path><path d="M12 10a1 1 0 0 1 1 1v4a6 6 0 0 1-1.6 4.1"></path><path d="M11 13.5v1a6.5 6.5 0 0 1-.9 3.3"></path></svg>
+</button>
+<p style="margin: 12px 0 16px; font-size: 13px; line-height: 18px; color: #49454F">{{t.andHint}}</p>
+<button type="button" onClick="{{androidUsePin}}" style="align-self: flex-end; height: 40px; padding: 0 12px; border: 0; background: transparent; color: #6750A4; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{t.andUsePin}}</button>
+</div>
+</sc-if>
+
+<!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->
+<sc-if value="{{langPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleLang}}" aria-label="Prototype only: switch language" data-tip="Switches this screen between English and Spanish." data-tip-es="Cambia esta pantalla entre inglés y español." data-tip-at="above left" style="position: absolute; left: 12px; bottom: 12px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{langLabel}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"biometrics":{"editor":"enum","options":["off","on","nomatch"],"default":"off","section":"Flow"},"platform":{"editor":"enum","options":["ios","android"],"default":"ios","section":"Flow"},"name":{"editor":"text","default":"María Hernández","section":"Sample data"},"phoneEnd":{"editor":"text","default":"4567","section":"Sample data"},"next":{"editor":null},"back":{"editor":null},"forgot":{"editor":null},"logout":{"editor":null},"nextLabel":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+var PIN_LEN = 6;
+var CHECK_MS = 800;     // stand-in for the server's PIN check
+var SCAN_MS = 1100;     // stand-in for the Face ID scan
+var MAX_TRIES = 5;      // after this many wrong PINs the keypad locks and only the reset remains. The same in the real app (Jeff, Dec 2 and Dec 7, 2026): no expiry, per account, biometric failures not counted
+var GREEN = '#11BB6F';
+
+// Prototype rule: 000000 is the wrong PIN; any other 6 digits are accepted.
+function wrong(p) { return /^0+$/.test(p); }
+function initials(name) { return (name || '').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join(''); }
+
+// Copy, both languages (Spanish is a draft). The PIN strings match the log-in PIN screen.
+var STR = {
+  en: { bar: 'Log In', back: 'Back', del: 'Delete last digit', forgot: 'Forgot Your PIN?',
+    h2: 'Enter your PIN', intro: 'Enter the 6-digit PIN you use to open Chivo.',
+    phoneLine: 'Phone ending in {n}', boxes: '{n} of 6 digits entered',
+    useFace: 'Use Face ID', useBio: 'Use Fingerprint or Face',
+    bioFailIos: 'Face ID didn’t work. Enter your PIN.', bioFailAnd: 'That didn’t work. Enter your PIN.',
+    bad: 'Incorrect PIN. Try again.', badLeft: 'Incorrect PIN. 1 attempt left.', locked: 'Too many attempts. Reset your PIN to continue.', checking: 'Checking…', ok: 'Welcome back.',
+    notYou: 'Not you?', logout: 'Log Out',
+    andSubtitle: 'Log in with your fingerprint or face', andHint: 'Touch the fingerprint sensor', andUsePin: 'Use PIN' },
+  es: { bar: 'Iniciar sesión', back: 'Atrás', del: 'Borrar el último dígito', forgot: '¿Olvidaste tu PIN?',
+    h2: 'Ingresa tu PIN', intro: 'Ingresa el PIN de 6 dígitos con el que abres Chivo.',
+    phoneLine: 'Celular terminado en {n}', boxes: '{n} de 6 dígitos ingresados',
+    useFace: 'Usar Face ID', useBio: 'Usar huella o rostro',
+    bioFailIos: 'Face ID no funcionó. Ingresa tu PIN.', bioFailAnd: 'No funcionó. Ingresa tu PIN.',
+    bad: 'PIN incorrecto. Intenta de nuevo.', badLeft: 'PIN incorrecto. Te queda 1 intento.', locked: 'Demasiados intentos. Restablece tu PIN para continuar.', checking: 'Verificando…', ok: 'Bienvenido de nuevo.',
+    notYou: '¿No eres tú?', logout: 'Cerrar sesión',
+    andSubtitle: 'Entra con tu huella o tu rostro', andHint: 'Toca el sensor de huellas', andUsePin: 'Usar PIN' }
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // digits: what is being typed. msg: '' | 'bad' | 'locked' | 'checking' | 'ok' | 'bioFail'. tries: wrong PINs so far. dialog: null | 'iosScan' | 'androidSheet'.
+    this.state = { digits: '', msg: '', checking: false, tries: 0, dialog: null };
+    this.timer = null;
+    this.lastReport = '';
+  }
+  // Render order: the pill's override, else the prop, else the default.
+  bio() { return (this.state && this.state.bioOverride) || this.props.biometrics || 'off'; }
+  os() { return (this.state && this.state.osOverride) || this.props.platform || 'ios'; }
+  componentDidMount() {
+    var self = this;
+    this.onKey = function (e) {
+      if (self.state.dialog) return;
+      if (e.key && e.key.length === 1 && e.key >= '0' && e.key <= '9') { e.preventDefault(); self.setDigits(self.state.digits + e.key); }
+      else if (e.key === 'Backspace') { e.preventDefault(); self.setDigits(self.state.digits.slice(0, -1)); }
+    };
+    try { window.addEventListener('keydown', this.onKey); } catch (x) {}
+    // Biometric login enabled: the OS check starts as soon as the screen opens.
+    if (this.bio() !== 'off') this.runBio();
+    this.report();
+  }
+  componentWillUnmount() { if (this.timer) clearTimeout(this.timer); try { window.removeEventListener('keydown', this.onKey); } catch (x) {} }
+  componentDidUpdate() { this.report(); }
+  // The OS biometric check. iOS: the Face ID glyph, resolved on a timer. Android: the system sheet, resolved by tapping the fingerprint.
+  // bioNow: the value a pill tap has just set (setState may not have landed yet); omitted otherwise.
+  runBio(bioNow) {
+    var self = this;
+    var s = this.state;
+    if (!bioNow && (s.checking || s.msg === 'ok' || s.msg === 'locked')) return;
+    if ((bioNow || this.bio()) === 'off') return;
+    if (this.timer) { clearTimeout(this.timer); this.timer = null; }
+    if (this.os() === 'android') { this.setState({ dialog: 'androidSheet', msg: '' }); return; }
+    this.setState({ dialog: 'iosScan', msg: '' });
+    this.timer = setTimeout(function () { self.timer = null; self.bioResult(); }, SCAN_MS);
+  }
+  bioResult() {
+    if (this.bio() === 'nomatch') { this.setState({ dialog: null, msg: 'bioFail' }); return; }
+    this.setState({ dialog: null, msg: 'ok' });
+    if (typeof this.props.next === 'function') this.props.next({ method: 'biometric' });
+  }
+  report() {
+    if (typeof this.props.report !== 'function') return;
+    var s = this.state, bio = this.bio(), os = this.os();
+    var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
+    var L = function (a, b) { return es ? b : a; };
+    var S = STR[es ? 'es' : 'en'];
+    var rows = [
+      { k: L('Screen', 'Pantalla'), v: L('Log in on a known device · PIN or biometrics', 'Inicio de sesión en un dispositivo conocido · PIN o biometría') + ' · Unlock.dc.html' + (s.dialog === 'iosScan' ? L(' (Face ID scan)', ' (escaneo de Face ID)') : (s.dialog === 'androidSheet' ? L(' (Android biometric prompt)', ' (aviso biométrico de Android)') : '')) },
+      { k: L('Rule', 'Regla'), v: L('A known device opens on this screen, never on Welcome, and asks for no phone number or SMS code. The user enters the 6-digit PIN or, when enabled, passes the OS biometric check (it starts when the screen opens), then lands on Home in the account used last. To use another account: log out, then log in', 'Un dispositivo conocido abre en esta pantalla, nunca en Bienvenida, y no pide número de celular ni código SMS. La persona ingresa el PIN de 6 dígitos o, si está activada, pasa la verificación biométrica del sistema (inicia al abrir la pantalla) y llega a Inicio en la cuenta usada por última vez. Para usar otra cuenta: cerrar sesión e iniciar de nuevo') },
+      { k: L('Known device', 'Dispositivo conocido'), v: L('A device is known once the SMS code and the PIN have both been passed on it (at log in, in a registration that created its PIN, at the first 4.0 log in, or in a PIN reset). It is forgotten on Log Out, on reinstall, after 90 days unused, and when the PIN is reset or the phone number is changed from another device. This screen is also the lock screen after the session times out', 'Un dispositivo es conocido cuando el código SMS y el PIN se aprobaron en él (al iniciar sesión, en un registro que creó su PIN, en el primer inicio en 4.0 o en un restablecimiento de PIN). Se olvida al cerrar sesión, al reinstalar, tras 90 días sin uso y cuando el PIN se restablece o el número se cambia desde otro dispositivo. Esta pantalla es también la pantalla de bloqueo tras el tiempo límite de la sesión') },
+      { k: L('ID check', 'Verificación de ID'), v: L('A passed ID check belongs to the account, not to the device. It stays valid on any device until the PIN is reset or the phone number is changed (each runs its own identity check, which replaces it), or until Support invalidates it (the user then does the document step again)\nA document that expires before the registration is submitted also ends it, so the user scans a valid one (see ID expiry on the Declaration)', 'Una verificación de identidad aprobada pertenece a la cuenta, no al dispositivo. Sigue vigente en cualquier dispositivo hasta que se restablezca el PIN o se cambie el número de celular (cada uno hace su propia verificación de identidad, que la reemplaza), o hasta que Soporte la invalide (la persona hace entonces de nuevo el paso de documento)\nUn documento que vence antes de enviar el registro también la termina, así que la persona escanea uno vigente (ver Vigencia del documento en la Declaración)') },
+      { k: L('Biometrics', 'Biometría'), v: L('Biometrics replace typing the PIN on this screen only; step-up actions such as sending money still ask for the PIN. If the biometric check fails, is cancelled or is unavailable, the user enters the PIN; the SMS code is never the fallback\nBiometric login is set per account on each device. The stored credential belongs to one account and can open only that account\nLog out deletes the credential along with the device token. Logging in again, to the same account or another, shows the offer again\nA device holds one account at a time, so biometrics never has to choose between accounts', 'La biometría reemplaza escribir el PIN solo en esta pantalla; las acciones sensibles, como enviar dinero, siguen pidiendo el PIN. Si la verificación biométrica falla, se cancela o no está disponible, la persona ingresa el PIN; el código SMS nunca es la alternativa\nEl inicio con biometría se configura por cuenta en cada dispositivo. La credencial guardada pertenece a una cuenta y solo puede abrir esa cuenta\nCerrar sesión borra la credencial junto con el token del dispositivo. Al iniciar sesión de nuevo, en la misma cuenta o en otra, la oferta se muestra otra vez\nUn dispositivo tiene una cuenta a la vez, así que la biometría nunca tiene que elegir entre cuentas') },
+      { k: L('Forgot', 'PIN olvidado'), v: S.forgot + L(' → the full reset: phone number → SMS code → identity check for the account this device opens → new PIN. 5 wrong PINs lock the keypad', ' → el restablecimiento completo: número de celular → código SMS → verificación de identidad de la cuenta que abre este dispositivo → PIN nuevo. 5 PIN incorrectos bloquean el teclado') + L('. After that only this link still works\nThe lock does not expire: it stays until the PIN is reset\nThe count is per account, kept on the server, and returns to zero after a correct PIN\nA failed or cancelled biometric check does not count', '. Después solo funciona este enlace\nEl bloqueo no vence: se mantiene hasta que se restablece el PIN\nEl conteo es por cuenta, se lleva en el servidor y vuelve a cero tras un PIN correcto\nUna verificación biométrica fallida o cancelada no cuenta') },
+      { k: L('Log Out', 'Cerrar sesión'), v: S.notYou + ' ' + S.logout + L(' → Welcome; the device is forgotten and the biometric credential is deleted. No PIN needed', ' → Bienvenida; el dispositivo se olvida y la credencial biométrica se borra. No pide PIN') },
+      { k: L('Updated terms', 'Términos actualizados'), v: L('After the PIN or biometrics, when a version of the Privacy Policy or of the Terms & Conditions that must be accepted again is pending for the phone number → the updated-terms screen (L15) first; the log in continues from its Continue. This screen is the only place that check runs, because a known device skips the privacy notice', 'Después del PIN o la biometría, cuando el número de celular tiene pendiente una versión de la Política de Privacidad o de los Términos y Condiciones que debe aceptarse otra vez → primero la pantalla de términos actualizados (L15); el inicio de sesión continúa desde su Continuar. Esta pantalla es el único lugar donde corre esa verificación, porque un dispositivo conocido se salta el aviso de privacidad') },
+      { k: L('Should', 'Requisito'), v: L('Device token in the Keychain / Keystore, verified server-side with the PIN or the biometric-unlocked key. Rate-limit; lock after 5 wrong PINs. A person can have several known devices', 'Token del dispositivo en Keychain / Keystore, verificado en el servidor con el PIN o con la llave desbloqueada por biometría. Límite de frecuencia; bloqueo tras 5 PIN incorrectos. Una persona puede tener varios dispositivos conocidos') },
+      { k: 'Demo', v: L('000000 is the wrong PIN; any other 6 digits pass', '000000 es el PIN incorrecto; cualquier otro de 6 dígitos pasa') },
+      { k: L('Next', 'Siguiente'), v: this.props.nextLabel || L('Home · Home.dc.html (the account used last)', 'Inicio · Home.dc.html (la última cuenta usada)') },
+      { k: L('Payload', 'Datos enviados'), v: s.msg === 'ok' ? L('{ "pin": "••••••" } or the signed biometric assertion, with the device token', '{ "pin": "••••••" } o la aserción biométrica firmada, con el token del dispositivo') : L('nothing is sent until all ', 'no se envía nada hasta ingresar los ') + PIN_LEN + L(' digits are entered or the biometric check passes', ' dígitos o aprobar la verificación biométrica') }
+    ];
+    var key = JSON.stringify(rows);
+    if (key === this.lastReport) return;
+    this.lastReport = key;
+    this.props.report(rows);
+  }
+  // Every input (keypad, keyboard) lands here: digits only, capped at 6, verified on the last one.
+  setDigits(raw) {
+    var s = this.state, self = this;
+    if (s.checking || s.msg === 'ok' || s.msg === 'locked' || s.dialog) return;
+    var d = String(raw || '').replace(/\D/g, '').slice(0, PIN_LEN);
+    if (d.length < PIN_LEN) { this.setState({ digits: d, msg: '' }); return; }
+    this.setState({ digits: d, msg: 'checking', checking: true });
+    this.timer = setTimeout(function () {
+      self.timer = null;
+      if (wrong(d)) {
+        var tries = self.state.tries + 1;
+        self.setState({ digits: '', checking: false, tries: tries, msg: tries >= MAX_TRIES ? 'locked' : 'bad' });
+        return;
+      }
+      self.setState({ checking: false, msg: 'ok' });
+      if (typeof self.props.next === 'function') self.props.next({ pin: '••••••', method: 'pin' });
+    }, CHECK_MS);
+  }
+  renderVals() {
+    var s = this.state, self = this;
+    var navy = this.props.navy ?? '#121A3A';
+    var lang = s.langOverride || this.props.lang || 'en'; var T = STR[lang];
+    var bio = this.bio(), os = this.os();
+    var locked = s.checking || s.msg === 'ok' || s.msg === 'locked';
+    var name = this.props.name || 'María Hernández';
+    var boxes = [];
+    for (var i = 0; i < PIN_LEN; i++) {
+      var filled = i < s.digits.length;
+      var border = s.msg === 'bad' || s.msg === 'locked' ? '#B3261E' : (s.msg === 'ok' ? GREEN : (i === s.digits.length && !locked ? '#F7AD29' : 'rgba(18,26,58,0)'));
+      boxes.push({ border: border, dot: filled ? (s.msg === 'ok' ? GREEN : navy) : 'transparent' });
+    }
+    var left = MAX_TRIES - s.tries;
+    var msgText = s.msg === 'bad' ? (left === 1 ? T.badLeft : T.bad) : (s.msg === 'locked' ? T.locked : (s.msg === 'checking' ? T.checking : (s.msg === 'ok' ? T.ok : (s.msg === 'bioFail' ? (os === 'android' ? T.bioFailAnd : T.bioFailIos) : ''))));
+    var vals = {
+      navy: navy,
+      t: T, lang: lang, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
+      toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
+      barTitle: T.bar,
+      showWho: true,
+      name: name, initials: initials(name),
+      phoneLine: T.phoneLine.replace('{n}', this.props.phoneEnd || '4567'),
+      intro: T.intro,
+      boxes: boxes,
+      boxesAria: T.boxes.replace('{n}', String(s.digits.length)),
+      msg: msgText,
+      msgColor: s.msg === 'bad' || s.msg === 'locked' ? '#B3261E' : (s.msg === 'ok' ? GREEN : '#5C6279'),
+      keyColor: locked ? '#A3A4BD' : navy,
+      keyCursor: locked ? 'default' : 'pointer',
+      kDel: function () { self.setDigits(self.state.digits.slice(0, -1)); },
+      forgot: function () { if (typeof self.props.forgot === 'function') self.props.forgot(); },
+      logout: function () { if (typeof self.props.logout === 'function') self.props.logout(); },
+      // Biometric login: prototype pills and the button that runs the OS check again.
+      showBioPill: true,
+      bioLabel: lang === 'es' ? ('BIOMETRÍA: ' + (bio === 'on' ? 'SÍ' : (bio === 'nomatch' ? 'NO COINCIDE' : 'NO'))) : ('BIOMETRICS: ' + (bio === 'on' ? 'ON' : (bio === 'nomatch' ? 'NO MATCH' : 'OFF'))),
+      toggleBio: function () {
+        var nextBio = bio === 'off' ? 'on' : (bio === 'on' ? 'nomatch' : 'off');
+        if (self.timer) { clearTimeout(self.timer); self.timer = null; }
+        self.setState({ bioOverride: nextBio, dialog: null, msg: '', digits: '', checking: false, tries: 0 });
+        if (nextBio !== 'off') self.runBio(nextBio);
+      },
+      showOsPill: bio !== 'off',
+      osLabel: (lang === 'es' ? 'SO: ' : 'OS: ') + (os === 'android' ? 'ANDROID' : 'IOS'),
+      toggleOs: function () { if (self.timer) { clearTimeout(self.timer); self.timer = null; } self.setState({ osOverride: os === 'android' ? 'ios' : 'android', dialog: null, msg: '' }); },
+      showBioButton: bio !== 'off' && !locked,
+      bioButton: os === 'android' ? T.useBio : T.useFace,
+      startBio: function () { self.runBio(); },
+      showIosScan: s.dialog === 'iosScan',
+      showAndroidSheet: s.dialog === 'androidSheet',
+      androidScan: function () { self.bioResult(); },
+      androidUsePin: function () { self.setState({ dialog: null }); }
+    };
+    '0123456789'.split('').forEach(function (ch) { vals['k' + ch] = function () { self.setDigits(self.state.digits + ch); }; });
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

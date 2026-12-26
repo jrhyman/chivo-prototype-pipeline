@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo – Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit}
+button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
+/* Test-control tooltips: CSS, from data-tip / data-tip-es; data-tip-at sets where they open. */
+@keyframes chivoTip{from{opacity:0}to{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{position:absolute;top:calc(100% + 6px);right:0;bottom:auto;left:auto;z-index:1;box-sizing:border-box;width:max-content;max-width:230px;padding:7px 10px;border-radius:8px;border:1px solid #F9AE00;background:#080628;color:#FFFFFF;font:400 11px/1.4 'Lato',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;visibility:visible;transition:visibility 0s 99999s;animation:chivoTip .08s ease .1s both}
+[data-tip-at~="left"]::after{left:0;right:auto}
+[data-tip-at~="center"]::after{left:50%;right:auto;transform:translateX(-50%)}
+[data-tip-at~="above"]::after{top:auto;bottom:calc(100% + 6px)}
+[data-tip-at~="side"]::after{top:0;margin-top:clamp(0px,calc((100% - 236px) * 9999),34px);right:min(calc(max(100%,var(--tip-col,0px)) + 6px),max(0px,calc((236px - 100%) * 9999)));max-width:max(min(240px,calc(366px - max(100%,var(--tip-col,0px)))),min(240px,calc((100% - 236px) * 9999)))}
+[data-tip-at~="r118"]::after{margin-top:0;right:calc(100% + 6px);max-width:min(240px,max(110px,calc(260px - 100%)))}
+[data-tip-at~="drop"]::after{margin-top:34px}
+[data-tip]:active::after{visibility:hidden;transition:visibility 0s}
+[data-tip]:focus-visible{z-index:90 !important}
+[data-tip]:focus-visible::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:focus-visible::after{content:attr(data-tip-es)}
+@media (hover:hover){
+[data-tip]:hover{z-index:90 !important}
+[data-tip]:hover::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:hover::after{content:attr(data-tip-es)}
+}
+</style>
+</helmet>
+<!-- Home: greeting and avatar, scan button, balances (USD and Bitcoin), the Transactions card with Refresh / Receive / Send, and the tab bar. Reached after log in and after an approved registration. Name, balances and transactions are placeholders. Only the Profile tab, the email nudge, the abroad button and the test pills do anything; Send and Receive only open the notification step while the phone has not answered about notifications. -->
+<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Lato', system-ui, sans-serif; background: #F4F1EA; color: {{navy}}">
+
+<!-- Header: solid navy. -->
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 400px; overflow: hidden; background: {{navy}}">
+
+<!-- Greeting row -->
+<div style="position: absolute; top: 52px; left: 24px; right: 24px; display: flex; align-items: flex-start; gap: 14px">
+<div aria-hidden="true" style="width: 52px; height: 52px; flex: none; border-radius: 999px; background: #E9E4D8; border: 2px solid rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; color: #0A0658; font-size: 18px; font-weight: 900; margin-top: 10px">{{initials}}</div>
+<div style="flex: 1; min-width: 0; color: #FFFFFF">
+<!-- Greeting: one line, "Hello, First name Last name." (first name and paternal surname, mixed case). -->
+<p style="margin: 8px 0 0; font-size: 22px; line-height: 28px; font-weight: 900; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{t.hello}} {{greetName}}.</p>
+<!-- Account label: which account is open (Personal account / Business account). Not a button: there is no switching inside the app; the person logs out and logs in again to use another account. Greyed outside El Salvador. -->
+<span style="margin-top: 6px; max-width: 100%; height: 32px; padding: 0 12px; border-radius: 999px; border: 0; background: rgba(255,255,255,0.16); color: #FFFFFF; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; {{dim}}"><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{accountChip}}</span></span>
+</div>
+<button type="button" aria-label="{{t.scan}}" style="width: 50px; height: 50px; flex: none; margin-top: 12px; border-radius: 999px; border: 0; background: #171B63; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; {{dim}}">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3"></path><path d="M16 4h3a1 1 0 0 1 1 1v3"></path><path d="M20 16v3a1 1 0 0 1-1 1h-3"></path><path d="M8 20H5a1 1 0 0 1-1-1v-3"></path><path d="M7 12h10"></path></svg>
+</button>
+</div>
+
+<!-- Balances -->
+<div style="position: absolute; top: 160px; left: 0; right: 0; text-align: center; color: #FFFFFF">
+<p style="margin: 0; font-size: 15px; line-height: 20px">{{t.balances}}</p>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 20px; font-weight: 700">USD</p>
+<p style="margin: 2px 0 0; font-size: 56px; line-height: 64px; font-weight: 400">{{usd}}</p>
+<div style="display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; height: 38px; padding: 0 18px; border-radius: 999px; background: #171B63; {{dim}}">
+<span style="color: #F9AE00; font-size: 15px; font-weight: 700">₿ Bitcoin</span>
+<span style="font-size: 15px; font-weight: 700">{{btcUsd}}</span>
+<span style="font-size: 12px; color: #C9CBF0">{{btc}} BTC</span>
+</div>
+</div>
+</div>
+
+<!-- Transactions card (greyed and inert outside El Salvador). -->
+<div style="position: absolute; top: 372px; left: 0; right: 0; bottom: 70px; background: #F4F1EA; border-radius: 28px 28px 0 0; padding: 26px 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; {{dim}}">
+<!-- Confirm your email nudge: an unconfirmed address gets this dismissible line with a resend link (no account is stopped for its email). Hidden when there is no email, when it is confirmed, and outside El Salvador. -->
+<sc-if value="{{showNudge}}" hint-placeholder-val="{{ false }}">
+<div role="region" aria-label="{{t.nudgeTitle}}" style="margin: -8px 0 12px; padding: 8px 2px 4px 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #ECE8DF; display: flex; align-items: flex-start; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 700">{{t.nudgeTitle}}</span><span style="font-size: 12px; line-height: 16px; color: #5F5C6B; overflow-wrap: anywhere">{{nudgeBody}}</span>
+<div style="display: flex; align-items: center; gap: 20px">
+<button type="button" onClick="{{nudgeResend}}" disabled="{{nudgeSent}}" style="flex: none; height: 32px; padding: 0; border: 0; background: transparent; color: {{navy}}; font-family: inherit; font-size: 14px; font-weight: 700; text-decoration: {{nudgeDeco}}; text-underline-offset: 3px; cursor: pointer">{{nudgeAction}}</button>
+<button type="button" onClick="{{nudgeEdit}}" style="flex: none; height: 32px; padding: 0; border: 0; background: transparent; color: {{navy}}; font-family: inherit; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{t.nudgeEdit}}</button>
+</div>
+</div>
+<button type="button" aria-label="{{t.nudgeClose}}" onClick="{{nudgeDismiss}}" style="flex: none; width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
+</div>
+</sc-if>
+<div style="display: flex; align-items: center; gap: 12px">
+<h2 style="flex: 1; margin: 0; font-size: 24px; line-height: 1.2; font-weight: 900">{{t.transactions}}</h2>
+<button type="button" style="height: 32px; padding: 0 4px; border: 0; background: transparent; color: {{navy}}; font-size: 14px; font-weight: 700; cursor: pointer">{{t.viewAll}}</button>
+</div>
+<!-- Sample transactions: one date, four rows, sent and received, dollars and Bitcoin. Layout follows the app; icons and colors are generic and the amounts are made up. The list scrolls inside the card. -->
+<div style="flex: 1; min-height: 0; overflow-y: auto; margin: 12px 0 12px">
+<p style="margin: 0 0 4px; font-size: 13px; line-height: 18px; font-weight: 700; color: #5F5C6B">{{t.txDate}}</p>
+<ul aria-label="{{t.transactions}}" style="margin: 0; padding: 0; list-style: none">
+<sc-for list="{{txs}}" as="x" hint-placeholder-count="4">
+<li style="display: flex; align-items: center; gap: 12px; height: 44px">
+<span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 999px; background: #E2DDD1; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{x.ink}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate({{x.rot}})"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 12px; line-height: 15px; color: #5F5C6B">{{x.kind}}</span><span style="font-size: 16px; line-height: 20px; font-weight: 700">{{x.asset}}</span></span>
+<span style="flex: none; display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 14px; line-height: 20px; font-weight: 700">{{x.amount}}</span><span style="font-size: 11px; line-height: 14px; color: #5F5C6B">{{x.sub}}</span></span>
+</li>
+</sc-for>
+</ul>
+</div>
+<button type="button" style="height: 58px; border-radius: 999px; border: 2px solid {{navy}}; background: transparent; color: {{navy}}; font-size: 18px; font-weight: 700; cursor: pointer">{{t.refresh}}</button>
+<div style="display: flex; gap: 14px; margin-top: 16px">
+<button type="button" onClick="{{tapMoney}}" style="flex: 1; height: 58px; border-radius: 999px; border: 0; background: {{navy}}; color: #FFFFFF; font-size: 18px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7L7 17"></path><path d="M16 17H7V8"></path></svg>{{t.receive}}</button>
+<button type="button" onClick="{{tapMoney}}" style="flex: 1; height: 58px; border-radius: 999px; border: 0; background: {{navy}}; color: #FFFFFF; font-size: 18px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>{{t.send}}</button>
+</div>
+</div>
+
+<!-- Tab bar -->
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: #FFFFFF; border-top: 1px solid #ECE8DF; display: flex; align-items: stretch; {{dim}}">
+<button type="button" aria-current="page" style="flex: 1; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{navy}}; font-size: 12px; font-weight: 700; cursor: pointer; position: relative"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>{{t.home}}<span aria-hidden="true" style="position: absolute; bottom: 8px; width: 22px; height: 3px; border-radius: 999px; background: #F9AE00"></span></button>
+<button type="button" style="flex: 1; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #9A98A8; font-size: 12px; font-weight: 400; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A98A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14"></path><path d="M15 5l3 3-3 3"></path><path d="M20 16H6"></path><path d="M9 13l-3 3 3 3"></path></svg>{{t.convert}}</button>
+<button type="button" onClick="{{openProfile}}" style="flex: 1; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #9A98A8; font-size: 12px; font-weight: 400; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A98A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>{{t.profile}}</button>
+</nav>
+
+<!-- Outside El Salvador: the restriction message over the greyed Transactions area. Name and USD balance stay readable. The button opens chivowallet.com/abroad. -->
+<sc-if value="{{abroad}}" hint-placeholder-val="{{ false }}">
+<div role="region" aria-labelledby="abroadTitle" style="position: absolute; left: 16px; right: 16px; top: 350px; z-index: 20; box-sizing: border-box; background: #FFFFFF; border-radius: 24px; box-shadow: 0 10px 36px rgba(10, 6, 88, 0.22); padding: 22px 22px 20px; display: flex; flex-direction: column">
+<h2 id="abroadTitle" style="margin: 0 0 8px; font-size: 20px; line-height: 1.25; font-weight: 900; color: {{navy}}">{{t.abroadTitle}}</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: {{navy}}">{{t.abroadBody}}</p>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: {{navy}}">{{t.abroadBody2}}</p>
+<a href="https://www.chivowallet.com/abroad" target="_blank" rel="noopener" style="margin-top: 18px; height: 50px; border-radius: 999px; background: {{navy}}; color: #FFFFFF; font-size: 17px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center">{{t.abroadLink}}</a>
+</div>
+</sc-if>
+
+<!-- Prototype only: where the app thinks the user is. -->
+<button type="button" onClick="{{toggleRegion}}" aria-label="Demo: simulate connecting from outside El Salvador" data-tip="Simulates where the user opens the app.&#10;EL SALVADOR: the app works normally.&#10;ABROAD: the app is greyed out and says Chivo is only available in El Salvador." data-tip-es="Simula desde dónde el usuario abre la app.&#10;EL SALVADOR: la app funciona normal.&#10;EXTERIOR: la app queda en gris y dice que Chivo solo está disponible en El Salvador." data-tip-at="side drop" style="position: absolute; right: 12px; top: 12px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{regionLabel}}</button>
+<!-- Prototype only: the state of the account email. UNCONFIRMED shows the Confirm your email nudge. -->
+<button type="button" onClick="{{toggleEmail}}" aria-label="Demo: the state of the email on the account" data-tip="Simulates the state of the account’s email.&#10;UNCONFIRMED: the “Confirm your email” reminder shows.&#10;CONFIRMED: no reminder.&#10;NONE: the account has no email, so no reminder." data-tip-es="Simula el estado del correo de la cuenta.&#10;SIN CONFIRMAR: aparece el recordatorio “Confirma tu correo”.&#10;CONFIRMADO: sin recordatorio.&#10;NINGUNO: la cuenta no tiene correo, así que no hay recordatorio." data-tip-at="side" style="position: absolute; right: 12px; top: 46px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{emailLabel}}</button>
+<!-- Prototype only: the phone's answer to the notification permission, and which phone draws its prompt. Below the greeting row, clear of the scan button. -->
+<sc-if value="{{showNotifPills}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleNotif}}" aria-label="Demo: toggle the notification permission answer" data-tip="Simulates this phone’s answer about push notifications.&#10;NOT ASKED: Send or Receive opens the “Turn On Notifications” screen once per session, then the phone asks.&#10;ALLOWED: nothing is asked.&#10;DENIED: nothing is asked." data-tip-es="Simula la respuesta de este teléfono sobre las notificaciones push.&#10;SIN PEDIR: Enviar o Recibir abre la pantalla “Activa las notificaciones” una vez por sesión y luego el teléfono pregunta.&#10;PERMITIDO: no se pregunta nada.&#10;DENEGADO: no se pregunta nada." data-tip-at="side" style="position: absolute; right: 12px; top: 120px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{notifLabel}}</button>
+<button type="button" onClick="{{togglePlatform}}" aria-label="Demo: switch the phone's operating system" data-tip="Simulates an iPhone or an Android phone. It changes the phone’s own notification prompt." data-tip-es="Simula un iPhone o un teléfono Android. Cambia el aviso de notificaciones del propio teléfono." data-tip-at="side" style="position: absolute; right: 12px; top: 154px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{platformLabel}}</button>
+</sc-if>
+
+<!-- Prototype only: BACK steps to the screen that led here. -->
+<sc-if value="{{hasBack}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{back}}" aria-label="Prototype only: back to the previous screen" data-tip="Goes back to the previous screen." data-tip-es="Regresa a la pantalla anterior." data-tip-at="left" style="position: absolute; left: 12px; top: 12px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer; display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F9AE00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>{{backPill}}</button>
+</sc-if>
+
+<!-- Notification step: the first tap on Send or Receive opens the “Turn On Notifications” screen while this phone has not answered. It says why to allow and that the phone asks next. Continue goes to the phone's own prompt; Not now closes it. -->
+<sc-if value="{{notifOpen}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.close}}" onClick="{{notifClose}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="notifTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #F4F1EA; border-radius: 28px 28px 0 0; padding: 12px 24px 44px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
+<h2 id="notifTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 900">{{t.notifTitle}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">{{notifBody}}</p>
+<button type="button" onClick="{{notifAgree}}" style="margin-top: 24px; height: 50px; border-radius: 999px; border: 0; padding: 0; background: {{navy}}; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">{{t.cont}}</button>
+<button type="button" onClick="{{notifClose}}" style="margin-top: 12px; height: 50px; border-radius: 999px; border: 2px solid {{navy}}; padding: 0; background: transparent; color: {{navy}}; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">{{t.notNow}}</button>
+</div>
+</sc-if>
+<!-- Simulated OS notification prompt (iOS alert, or the Android 13 dialog). All of its text is the system's, not the app's. -->
+<sc-if value="{{showIos}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: rgba(0, 0, 0, 0.4)"></div>
+<div role="alertdialog" aria-modal="true" aria-labelledby="iosTitle" style="position: absolute; left: 60px; top: 330px; width: 270px; box-sizing: border-box; border-radius: 14px; background: rgba(252, 252, 252, 0.98); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25); font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000000; overflow: hidden">
+<div style="padding: 19px 16px 18px; text-align: center">
+<p id="iosTitle" style="margin: 0 0 4px; font-size: 17px; line-height: 22px; font-weight: 600">{{t.iosTitle}}</p>
+<p style="margin: 0; font-size: 13px; line-height: 16px">{{t.iosBody}}</p>
+</div>
+<div style="display: flex; border-top: 0.5px solid rgba(60, 60, 67, 0.36)">
+<button type="button" onClick="{{osDeny}}" style="flex: 1; height: 44px; border: 0; border-right: 0.5px solid rgba(60, 60, 67, 0.36); background: transparent; color: #007AFF; font-family: inherit; font-size: 17px; font-weight: 400; cursor: pointer">{{t.iosDeny}}</button>
+<button type="button" onClick="{{osAllow}}" style="flex: 1; height: 44px; border: 0; background: transparent; color: #007AFF; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">{{t.iosAllow}}</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{showAndroid}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: rgba(0, 0, 0, 0.4)"></div>
+<div role="alertdialog" aria-modal="true" aria-labelledby="andTitle" style="position: absolute; left: 12px; bottom: 28px; width: 366px; box-sizing: border-box; border-radius: 28px; background: #F7F2FA; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); padding: 24px 16px 16px; font-family: Roboto, 'Segoe UI', system-ui, sans-serif; color: #1D1B20; display: flex; flex-direction: column; align-items: stretch">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="#1D1B20" style="align-self: center; margin-bottom: 14px"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"></path></svg>
+<p id="andTitle" style="margin: 0 0 20px; padding: 0 8px; text-align: center; font-size: 18px; line-height: 24px; font-weight: 400">{{t.andTitle}}</p>
+<button type="button" onClick="{{osAllow}}" style="height: 56px; border: 0; border-radius: 20px 20px 4px 4px; background: #E6E0E9; color: #1D1B20; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">{{t.andAllow}}</button>
+<button type="button" onClick="{{osDeny}}" style="margin-top: 2px; height: 56px; border: 0; border-radius: 4px 4px 20px 20px; background: #E6E0E9; color: #1D1B20; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">{{t.andDeny}}</button>
+</div>
+</sc-if>
+
+<!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->
+<sc-if value="{{langPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleLang}}" aria-label="Prototype only: switch language" data-tip="Switches this screen between English and Spanish." data-tip-es="Cambia esta pantalla entre inglés y español." data-tip-at="above left" style="position: absolute; left: 12px; bottom: 82px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{langLabel}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#0A0658","#101A3C"],"default":"#0A0658","section":"Theme"},"firstName":{"editor":"text","default":"María","section":"Sample data"},"lastName":{"editor":"text","default":"Hernández","section":"Sample data"},"usd":{"editor":"text","default":"$10.35","section":"Sample data"},"usdAbroad":{"editor":"text","default":"$10.35","section":"Sample data"},"btc":{"editor":"text","default":"0.00032170","section":"Sample data"},"btcUsd":{"editor":"text","default":"$32.17","section":"Sample data"},"region":{"editor":"enum","options":["sv","abroad"],"default":"sv","section":"Flow"},"email":{"editor":"enum","options":["unconfirmed","confirmed","none"],"default":"unconfirmed","section":"Flow"},"notifications":{"editor":"enum","options":["ask","granted","denied"],"default":"ask","section":"Flow"},"platform":{"editor":"enum","options":["ios","android"],"default":"ios","section":"Flow"},"onNotifications":{"editor":null},"asked":{"editor":null},"onAsked":{"editor":null},"emailAddr":{"editor":null},"account":{"editor":"enum","options":["personal","business"],"default":"personal","section":"Flow"},"displayName":{"editor":null},"profile":{"editor":null},"editEmail":{"editor":null},"exit":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+// Copy, both languages; Spanish labels to confirm against the app's strings.
+var STR = {
+  en: { hello: 'Hello,', scan: 'Scan a QR code', balances: 'Your balances', transactions: 'Transactions', viewAll: 'View All', none: 'No transactions.', refresh: 'Refresh', receive: 'Receive', send: 'Send', home: 'Home', convert: 'Convert', profile: 'Profile', txDate: 'October 26, 2026', sent: 'You sent', received: 'You received', dollars: 'Dollars', bitcoin: 'Bitcoin', abroadTitle: 'Update', abroadBody: 'At this moment, Chivo is only available in El Salvador, but will soon return to your country.', abroadBody2: 'Your account and balance are not affected. For more information and next steps, go to ChivoWallet.com/abroad.', abroadLink: 'Go Now', nudgeTitle: 'Confirm your email', nudgeBody: 'We sent a link to {email}.', nudgeResend: 'Resend Link', nudgeDone: 'Sent', nudgeSent: 'Link sent. Check your inbox.', nudgeClose: 'Close', nudgeEdit: 'Change Email', personal: 'Personal account', business: 'Business account',
+    notifTitle: 'Turn On Notifications', notifBody: 'Get notified the moment you receive money, and get alerts that help keep your account secure.', notifNext: ' Allow notifications on the next screen.', cont: 'Continue', notNow: 'Not Now', close: 'Close',
+    iosTitle: '“Chivo” Would Like to Send You Notifications', iosBody: 'Notifications may include alerts, sounds, and icon badges. These can be configured in Settings.', iosDeny: 'Don’t Allow', iosAllow: 'Allow',
+    andTitle: 'Allow Chivo to send you notifications?', andAllow: 'Allow', andDeny: 'Don’t allow' },
+  es: { hello: 'Hola,', scan: 'Escanear un código QR', balances: 'Tus saldos', transactions: 'Transacciones', viewAll: 'Ver todo', none: 'Sin transacciones.', refresh: 'Actualizar', receive: 'Recibir', send: 'Enviar', home: 'Inicio', convert: 'Convertir', profile: 'Perfil', abroadTitle: 'Actualización', txDate: '26 de octubre de 2026', sent: 'Enviaste', received: 'Recibiste', dollars: 'Dólares', bitcoin: 'Bitcoin', abroadBody: 'En este momento, Chivo solo está disponible en El Salvador, pero pronto volverá a tu país.', abroadBody2: 'Tu cuenta y tu saldo no se ven afectados. Para más información y los próximos pasos, visita ChivoWallet.com/abroad.', abroadLink: 'Ir ahora', nudgeTitle: 'Confirma tu correo', nudgeBody: 'Enviamos un enlace a {email}.', nudgeResend: 'Reenviar enlace', nudgeDone: 'Enviado', nudgeSent: 'Enlace enviado. Revisa tu correo.', nudgeClose: 'Cerrar', nudgeEdit: 'Cambiar correo', personal: 'Cuenta Personal', business: 'Cuenta de Negocio',
+    notifTitle: 'Activa las notificaciones', notifBody: 'Recibe un aviso en cuanto te llegue dinero, y alertas que ayudan a mantener tu cuenta segura.', notifNext: ' Permite las notificaciones en la siguiente pantalla.', cont: 'Continuar', notNow: 'Ahora no', close: 'Cerrar',
+    iosTitle: '“Chivo” quiere enviarte notificaciones', iosBody: 'Las notificaciones pueden incluir alertas, sonidos y globos en los íconos. Puedes configurarlas en Configuración.', iosDeny: 'No permitir', iosAllow: 'Permitir',
+    andTitle: '¿Permitir que Chivo te envíe notificaciones?', andAllow: 'Permitir', andDeny: 'No permitir' }
+};
+function initials(name) { return (name || '').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join(''); }
+
+class Component extends DCLogic {
+  // Notification step: notifOpen: the “Turn On Notifications” screen is up (opened by the first tap on Send or Receive while this phone has not answered). osOpen: the phone's own prompt is up, drawn for state.platform ('ios' | 'android'; the OS pill).
+  // notif: the phone's answer once it changes on this screen (null: the notifications prop; the PUSH pill). asked: the screen was answered Not now in this session, so Send and Receive do not ask again until the next session. Home is mounted again after Profile, so in the flow the flow player keeps it (prop asked) and hears of a change (onAsked).
+  constructor(props) { super(props); this.state = { notif: null, platform: (props.platform ?? 'ios'), notifOpen: false, osOpen: false, asked: !!props.asked }; this.lastReport = ''; }
+  // The phone's answer about notifications: 'ask' (not asked yet) | 'granted' | 'denied'. In the flow the flow player keeps it (prop notifications) and hears of a change (onNotifications), so that one answer holds on every screen that asks.
+  notif() { return (this.state && this.state.notif) || this.props.notifications || 'ask'; }
+  setNotif(v, more) { this.setState(Object.assign({ notif: v }, more || {})); if (typeof this.props.onNotifications === 'function') this.props.onNotifications(v); }
+  tellAsked(v) { if (typeof this.props.onAsked === 'function') this.props.onAsked(v); }
+  // region: the REGION pill's override, else the region prop, else El Salvador. Read at render time.
+  region() { return (this.state && this.state.regionOverride) || this.props.region || 'sv'; }
+  // Email: the EMAIL pill's override, else the email prop, else unconfirmed (so the nudge can be reviewed). Read at render time.
+  emailState() { var e = (this.state && this.state.emailOverride) || this.props.email || 'unconfirmed'; return (e === 'none' && this.props.account === 'business') ? 'unconfirmed' : e; }   // a Business account always has an email
+  componentDidMount() { this.report(); }
+  componentDidUpdate() { this.report(); }
+  report() {
+    if (typeof this.props.report !== 'function') return;
+    var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
+    var L = function (a, b) { return es ? b : a; };
+    var s = this.state || {}, S = STR[es ? 'es' : 'en'];
+    var rows = [
+      { k: L('Screen', 'Pantalla'), v: L('Home', 'Inicio') + ' · Home.dc.html' + (this.region() === 'abroad' ? L(' (outside El Salvador: restricted)', ' (fuera de El Salvador: restringido)') : (s.notifOpen ? L(' (notification screen open)', ' (pantalla de notificaciones abierta)') : (s.osOpen ? L(' (' + (s.platform === 'android' ? 'Android' : 'iOS') + ' notification permission dialog open)', ' (diálogo de permiso de notificaciones de ' + (s.platform === 'android' ? 'Android' : 'iOS') + ' abierto)') : ''))) },
+      { k: L('Rule', 'Regla'), v: L('Placeholder of the app’s home screen. Live in the prototype: the Confirm your email nudge, the Profile tab, and the notification step on Send and Receive', 'Marcador de la pantalla de inicio de la app. En el prototipo funcionan: el aviso Confirma tu correo, la pestaña Perfil y el paso de notificaciones en Enviar y Recibir') },
+      { k: L('Account', 'Cuenta'), v: L('The label under the greeting names the open account; no switching inside the app. Greeting: the person’s name (Personal) or the company name (Business)', 'La etiqueta bajo el saludo nombra la cuenta abierta; no se cambia de cuenta dentro de la app. Saludo: nombre de la persona (Personal) o del negocio (Negocio)') },
+      { k: L('Region', 'Región'), v: L('Outside El Salvador the greeting, name and USD balance stay readable and nothing else responds. A message links to ChivoWallet.com/abroad', 'Fuera de El Salvador el saludo, el nombre y el saldo en USD siguen legibles y nada más responde. Un mensaje enlaza a ChivoWallet.com/abroad') },
+      { k: L('Email', 'Correo'), v: L('The Confirm your email nudge shows while the account’s email is unconfirmed (Personal or Business). It is hidden for a user outside El Salvador. Close hides it for this session. Change Email opens Profile in edit mode', 'El aviso Confirma tu correo se muestra mientras el correo de la cuenta esté sin confirmar (Personal o Negocio). Queda oculto para quien está fuera de El Salvador. Cerrar lo oculta durante esta sesión. Cambiar correo abre Perfil en modo edición') },
+      { k: L('Notifications', 'Notificaciones'), v: L('Asked at the first tap on Send or Receive, when this phone has still not been asked to allow notifications (a user who answered Not Now during registration, or a phone that was never asked)\nThe tap opens the “', 'Se pide al primer toque en Enviar o Recibir, cuando a este teléfono todavía no se le ha pedido permitir notificaciones (alguien que respondió Ahora no durante el registro, o un teléfono al que nunca se le preguntó)\nEl toque abre la pantalla “') + S.notifTitle + L('” screen, which says why to allow and that the phone asks next\n', '”, que dice por qué permitirlas y que el teléfono preguntará enseguida\n') + S.cont + L(' → the phone’s own prompt (iPhone; Android 13 or later). Allow or Don’t Allow → Send or Receive\n', ' → el aviso del propio teléfono (iPhone; Android 13 o posterior). Permitir o No permitir → Enviar o Recibir\n') + S.notNow + L(' → Send or Receive. The phone’s prompt was not used, so the app asks again in the next session, once per session\nSkipped when the phone has already answered, and on Android 12 or earlier, where no permission is needed\nIf the user allows, register this device for push notifications on the account\nSend and Receive are the existing wallet’s and are not part of this prototype, so here every answer returns to Home', ' → Enviar o Recibir. El aviso del teléfono no se usó, así que la app pregunta de nuevo en la siguiente sesión, una vez por sesión\nSe omite cuando el teléfono ya respondió, y en Android 12 o anterior, donde no se necesita permiso\nSi la persona permite, registrar este dispositivo para notificaciones push en la cuenta\nEnviar y Recibir son de la billetera existente y no son parte de este prototipo, así que aquí toda respuesta vuelve a Inicio') },
+      { k: L('Should', 'Requisito'), v: L('Decide the region server-side at log in and on each session refresh, from the connecting IP and the SIM / carrier country, never from GPS alone; log it. Compliance approves the list of supported regions. Not decided: what the abroad page says', 'Decidir la región en el servidor al iniciar sesión y en cada renovación de sesión, con la IP de conexión y el país de la SIM / operador, nunca solo con GPS; registrarlo. Cumplimiento aprueba la lista de regiones admitidas. Sin decidir: qué dice la página para el exterior') },
+      { k: 'Demo', v: L('Names, balances and transactions are sample data\nPUSH pill: not asked / allowed / denied. OS pill: the iPhone prompt or the Android one\nA session starts when Home opens after a registration or a log in. Returning from Profile continues it\nSetting the PUSH pill back to NOT ASKED lets Send or Receive ask again in the same session', 'Nombres, saldos y transacciones son datos de muestra\nPíldora PUSH: sin pedir / permitido / denegado. Píldora SO: el aviso de iPhone o el de Android\nUna sesión empieza cuando Inicio se abre después de un registro o de un inicio de sesión. Volver desde Perfil la continúa\nPoner la píldora PUSH de nuevo en SIN PEDIR permite que Enviar o Recibir pregunten otra vez en la misma sesión') },
+      { k: L('Not built', 'No construido'), v: L('Send, Receive and Convert are the existing wallet’s functions and are not rebuilt. This work touches them only through the notification step and the region rule\nNot decided: what other screens show abroad; whether the abroad link opens in the app or the system browser', 'Enviar, Recibir y Convertir son funciones de la billetera existente y no se reconstruyen. Este trabajo solo las toca por el paso de notificaciones y la regla de región\nSin decidir: qué muestran las demás pantallas en el exterior; si el enlace del exterior abre en la app o en el navegador del sistema') },
+      { k: L('Next', 'Siguiente'), v: L('Profile tab → Profile · Profile.dc.html\nSend or Receive → the notification screen when it is due (row Notifications). Otherwise nothing happens in the prototype: they are the existing wallet’s functions', 'Pestaña Perfil → Perfil · Profile.dc.html\nEnviar o Recibir → la pantalla de notificaciones cuando corresponde (fila Notificaciones). Si no, no pasa nada en el prototipo: son funciones de la billetera existente') },
+      { k: L('Payload', 'Datos enviados'), v: L('none; the session is already established', 'ninguno; la sesión ya está establecida') }
+    ];
+    var key = JSON.stringify(rows);
+    if (key === this.lastReport) return;
+    this.lastReport = key;
+    this.props.report(rows);
+  }
+  renderVals() {
+    var self = this;
+    var region = this.region();
+    var lang = (this.state && this.state.langOverride) || this.props.lang || 'en'; var T = STR[lang];
+    var firstName = this.props.firstName ?? 'María'; var lastName = this.props.lastName ?? 'Hernández'; var name = firstName + ' ' + lastName; var greet = this.props.displayName || name; var biz = this.props.account === 'business';
+    var btc = this.props.btc ?? '0.00032170';
+    var st = this.state || {}, notif = this.notif(), platform = st.platform || 'ios', here = region !== 'abroad';
+    return {
+      navy: this.props.navy ?? '#0A0658',
+      t: T, lang: lang, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
+      toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
+      firstName: firstName, lastName: lastName, greetName: greet, initials: initials(greet),
+      // Profile tab and Change email: live only when the flow player passes the handlers.
+      accountChip: biz ? T.business : T.personal,
+      openProfile: function () { if (typeof self.props.profile === 'function') self.props.profile(); },
+      nudgeEdit: function () { if (typeof self.props.editEmail === 'function') self.props.editEmail(); },
+      // Sample transactions: made-up rows in the app's shape. sent = arrow up and right, received = the same arrow turned round.
+      txs: [['sent', 'dollars', '-$1.00 USD', ''], ['sent', 'dollars', '-$5.00 USD', ''], ['received', 'bitcoin', '+0.00006260 BTC', '+$5.00 USD'], ['sent', 'bitcoin', '-0.00006263 BTC', '-$5.00 USD']].map(function (r) { return { kind: T[r[0]], asset: T[r[1]], amount: r[2], sub: r[3], rot: r[0] === 'sent' ? '0deg' : '180deg', ink: self.props.navy ?? '#0A0658' }; }),
+      // Abroad: the restricted Home still shows the balance (prop usdAbroad), since the message says the money is safe.
+      usd: region === 'abroad' ? (this.props.usdAbroad ?? '$10.35') : (this.props.usd || '$10.35'),
+      btc: btc,
+      btcUsd: this.props.btcUsd ?? '$32.17',
+      // Outside El Salvador the app controls are greyed and inert, name and USD balance stay, and the message card shows.
+      // Confirm your email nudge: unconfirmed address, not dismissed, not abroad. Resend swaps the line to a sent state.
+      showNudge: this.emailState() === 'unconfirmed' && !(this.state && this.state.nudgeDismissed) && region !== 'abroad',
+      nudgeBody: (this.state && this.state.nudgeSent) ? T.nudgeSent : T.nudgeBody.replace('{email}', this.props.emailAddr || 'maria.h@example.com'),
+      nudgeAction: (this.state && this.state.nudgeSent) ? T.nudgeDone : T.nudgeResend,
+      nudgeSent: !!(this.state && this.state.nudgeSent),
+      nudgeDeco: (this.state && this.state.nudgeSent) ? 'none' : 'underline',
+      nudgeResend: function () { self.setState({ nudgeSent: true }); },
+      nudgeDismiss: function () { self.setState({ nudgeDismissed: true }); },
+      emailLabel: lang === 'es' ? ('CORREO: ' + (this.emailState() === 'confirmed' ? 'CONFIRMADO' : (this.emailState() === 'none' ? 'NINGUNO' : 'SIN CONFIRMAR'))) : ('EMAIL: ' + this.emailState().toUpperCase()),
+      toggleEmail: function () { var e = self.emailState(); self.setState({ emailOverride: e === 'unconfirmed' ? 'confirmed' : (e === 'confirmed' ? (biz ? 'unconfirmed' : 'none') : 'unconfirmed'), nudgeDismissed: false, nudgeSent: false }); },
+      abroad: region === 'abroad',
+      regionLabel: lang === 'es' ? ('REGIÓN: ' + (region === 'abroad' ? 'EXTERIOR' : 'EL SALVADOR')) : ('REGION: ' + (region === 'abroad' ? 'ABROAD' : 'EL SALVADOR')),
+      backPill: lang === 'es' ? 'ATRÁS: SOLO PRUEBA' : 'BACK: TEST ONLY',
+      toggleRegion: function () { self.setState({ regionOverride: region === 'abroad' ? 'sv' : 'abroad' }); },
+      dim: region === 'abroad' ? 'opacity: 0.3; filter: grayscale(1); pointer-events: none;' : '',
+      hasExit: typeof this.props.exit === 'function',
+      exit: function () { if (typeof self.props.exit === 'function') self.props.exit(); },
+      hasBack: typeof this.props.back === 'function',
+      back: function () { if (typeof self.props.back === 'function') self.props.back(); },
+      // Send and Receive are placeholders. Their first tap opens the notification screen while this phone has not answered; outside El Salvador they are inert.
+      tapMoney: function () { if (here && notif === 'ask' && !st.asked) self.setState({ notifOpen: true }); },
+      // Prototype only: the PUSH pill sets the phone's answer; the OS pill picks the prompt.
+      showNotifPills: true,
+      notifLabel: 'PUSH: ' + (lang === 'es' ? (notif === 'ask' ? 'SIN PEDIR' : (notif === 'granted' ? 'PERMITIDO' : 'DENEGADO')) : (notif === 'ask' ? 'NOT ASKED' : (notif === 'granted' ? 'ALLOWED' : 'DENIED'))),
+      toggleNotif: function () { var nx = notif === 'ask' ? 'granted' : (notif === 'granted' ? 'denied' : 'ask'); self.setNotif(nx, { asked: false, notifOpen: false, osOpen: false }); self.tellAsked(false); },
+      platformLabel: (lang === 'es' ? 'SO: ' : 'OS: ') + (platform === 'android' ? 'ANDROID' : 'IOS'),
+      togglePlatform: function () { self.setState({ platform: platform === 'android' ? 'ios' : 'android' }); },
+      notifOpen: !!st.notifOpen && here,
+      notifBody: T.notifBody + T.notifNext,
+      notifAgree: function () { self.setState({ notifOpen: false, osOpen: true }); },
+      notifClose: function () { self.setState({ notifOpen: false, asked: true }); self.tellAsked(true); },
+      showIos: !!st.osOpen && platform !== 'android' && here,
+      showAndroid: !!st.osOpen && platform === 'android' && here,
+      osAllow: function () { self.setNotif('granted', { osOpen: false, asked: true }); },
+      osDeny: function () { self.setNotif('denied', { osOpen: false, asked: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

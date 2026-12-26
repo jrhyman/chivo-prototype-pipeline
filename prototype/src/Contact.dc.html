@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo KYC – Contact and address</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes chivoFade{0%,92%{opacity:1}100%{opacity:0}}
+a{color:#0A0658}a:hover{color:#2B2985}
+input{font-family:inherit}
+input:focus{outline:2px solid #F9AE00;outline-offset:1px}
+button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
+/* Test-control tooltips: CSS, from data-tip / data-tip-es; data-tip-at sets where they open. */
+@keyframes chivoTip{from{opacity:0}to{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{position:absolute;top:calc(100% + 6px);right:0;bottom:auto;left:auto;z-index:1;box-sizing:border-box;width:max-content;max-width:230px;padding:7px 10px;border-radius:8px;border:1px solid #F9AE00;background:#080628;color:#FFFFFF;font:400 11px/1.4 'Lato',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;visibility:visible;transition:visibility 0s 99999s;animation:chivoTip .08s ease .1s both}
+[data-tip-at~="left"]::after{left:0;right:auto}
+[data-tip-at~="center"]::after{left:50%;right:auto;transform:translateX(-50%)}
+[data-tip-at~="above"]::after{top:auto;bottom:calc(100% + 6px)}
+[data-tip-at~="side"]::after{top:0;margin-top:clamp(0px,calc((100% - 236px) * 9999),34px);right:min(calc(max(100%,var(--tip-col,0px)) + 6px),max(0px,calc((236px - 100%) * 9999)));max-width:max(min(240px,calc(366px - max(100%,var(--tip-col,0px)))),min(240px,calc((100% - 236px) * 9999)))}
+[data-tip-at~="r118"]::after{margin-top:0;right:calc(100% + 6px);max-width:min(240px,max(110px,calc(260px - 100%)))}
+[data-tip-at~="drop"]::after{margin-top:34px}
+[data-tip]:active::after{visibility:hidden;transition:visibility 0s}
+[data-tip]:focus-visible{z-index:90 !important}
+[data-tip]:focus-visible::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:focus-visible::after{content:attr(data-tip-es)}
+@media (hover:hover){
+[data-tip]:hover{z-index:90 !important}
+[data-tip]:hover::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:hover::after{content:attr(data-tip-es)}
+}
+</style>
+</helmet>
+<!-- Contact and address. Comes after Create your PIN (Register) or ID details (first 4.0 log in). The account prop sets the email rule: optional for Personal, required for Business. -->
+<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Lato', system-ui, sans-serif; background: #F4F1EA; color: {{navy}}">
+
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 84px; background: {{navy}}">
+<!-- Prototype only: FILL: VALID fills the form with passing values. -->
+<button type="button" onClick="{{fillValid}}" aria-label="Demo: fill the form with passing values" data-tip="Fills the form with valid sample values: an email, and residence outside El Salvador (United States)." data-tip-es="Llena el formulario con valores de muestra válidos: un correo y residencia fuera de El Salvador (Estados Unidos)." data-tip-at="side" style="position: absolute; right: 12px; top: 92px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{fillLabel}}</button>
+<!-- Prototype only: the account type chosen on Registration type, which sets the email rule. -->
+<button type="button" onClick="{{toggleAcct}}" aria-label="Demo: switch the account type this screen was reached with" data-tip="Simulates the type of account being registered.&#10;PERSONAL: the email is optional.&#10;BUSINESS: the email is required." data-tip-es="Simula el tipo de cuenta que se registra.&#10;PERSONAL: el correo es opcional.&#10;NEGOCIO: el correo es obligatorio." data-tip-at="side" style="position: absolute; right: 12px; top: 126px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{acctLabel}}</button>
+<div style="position: relative; display: flex; align-items: center; gap: 12px; padding: 20px 16px 0">
+<button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="width: 44px; height: 44px; flex: none; border-radius: 999px; border: 2px solid #FFFFFF; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
+</button>
+<h1 style="flex: 1; margin: 0; padding-right: 56px; text-align: center; color: #FFFFFF; font-size: 20px; font-weight: 700">{{t.bar}}</h1>
+</div>
+<!-- Section progress: segment 2 of 4. The bar title is the section name. -->
+<div aria-hidden="true" style="position: absolute; left: 16px; right: 16px; bottom: 7px; display: flex; gap: 5px"><span style="flex: 1; height: 3px; border-radius: 999px; background: #F9AE00"></span><span style="flex: 1; height: 3px; border-radius: 999px; background: #F9AE00"></span><span style="flex: 1; height: 3px; border-radius: 999px; background: rgba(255,255,255,0.28)"></span><span style="flex: 1; height: 3px; border-radius: 999px; background: rgba(255,255,255,0.28)"></span></div>
+</div>
+
+<div style="position: absolute; top: 84px; left: 0; right: 0; bottom: 0; background: #F4F1EA; display: flex; flex-direction: column; timeline-scope: --body">
+<div style="flex: 1; overflow-y: auto; scroll-timeline-name: --body; scroll-timeline-axis: block; padding: 28px 24px 12px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 900">{{t.h2}}</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="email" style="font-size: 16px; font-weight: 700">{{t.email}}</label>
+<input id="email" type="email" autoComplete="email" aria-required="{{emailRequired}}" placeholder="{{emailPlaceholder}}" value="{{email}}" onChange="{{onEmail}}" onFocus="{{onEmailFocus}}" onBlur="{{onEmailBlur}}" style="height: 56px; box-sizing: border-box; border-radius: 14px; border: 1px solid #E2DDD1; background: #FFFFFF; padding: 0 16px; font-size: 16px; color: {{navy}}">
+<!-- Email help. Personal: optional, why an email helps, a link confirms it. Business: required, a link confirms it. Neither waits on the confirmation. -->
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #5F5C6B">{{emailHelp}}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="residence" style="font-size: 16px; font-weight: 700">{{t.residence}}</label>
+<div style="position: relative">
+<select id="residence" value="{{residence}}" onChange="{{onResidence}}" style="width: 100%; height: 56px; box-sizing: border-box; appearance: none; -webkit-appearance: none; border-radius: 14px; border: 1px solid #E2DDD1; background: #FFFFFF; padding: 0 44px 0 16px; font-size: 16px; font-family: inherit; color: {{navy}}; cursor: pointer">
+<option value="sv">{{t.optYes}}</option>
+<option value="abroad">{{t.optNo}}</option>
+</select>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 16px; top: 18px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg>
+</div>
+</div>
+<sc-if value="{{isNo}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span id="countryLabel" style="font-size: 16px; font-weight: 700">{{t.countryLabel}}</span>
+<button type="button" aria-haspopup="dialog" aria-labelledby="countryLabel countryValue" onClick="{{openPicker}}" style="width: 100%; height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; border-radius: 14px; border: 1px solid #E2DDD1; background: #FFFFFF; padding: 0 16px; font-size: 16px; font-family: inherit; color: {{countryColor}}; cursor: pointer; text-align: left">
+<span id="countryValue" style="flex: 1">{{countryDisplay}}</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<sc-if value="{{hasCountry}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; gap: 10px; align-items: flex-start; padding: 2px 2px 0">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F5C6B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5v.5"></path></svg>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: #5F5C6B">{{t.abroadNote}}</p>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+<!-- Fade over content that scrolls under the buttons; shown only while the card can scroll further (scroll timeline). -->
+<div style="position: relative; padding: 12px 24px 24px; display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: -56px; height: 56px; pointer-events: none; opacity: 0; animation: chivoFade linear both; animation-timeline: --body; background: linear-gradient(180deg, rgba(244, 241, 234, 0) 0%, rgba(244, 241, 234, 0.85) 60%, #F4F1EA 100%); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); -webkit-mask-image: linear-gradient(180deg, transparent, #000); mask-image: linear-gradient(180deg, transparent, #000)"></div>
+<button type="button" disabled="{{continueDisabled}}" onClick="{{next}}" style="height: 56px; border-radius: 999px; border: 0; background: {{navy}}; color: #FFFFFF; font-size: 18px; font-weight: 700; cursor: pointer; opacity: {{continueOpacity}}">{{t.continue}}</button>
+<button type="button" onClick="{{saveDraft}}" style="height: 56px; border-radius: 999px; border: 2px solid {{navy}}; background: transparent; color: {{navy}}; font-size: 18px; font-weight: 700; cursor: pointer">{{t.saveDraft}}</button>
+</div>
+</div>
+
+<!-- Save draft: confirms, then the user keeps going or leaves (Exit for now returns to Welcome). -->
+<sc-if value="{{draftOpen}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.close}}" onClick="{{keepGoing}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="draftTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #F4F1EA; border-radius: 28px 28px 0 0; padding: 12px 24px 44px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
+<h2 id="draftTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 900">{{t.draftTitle}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">{{t.draftBody}}</p>
+<button type="button" onClick="{{keepGoing}}" style="margin-top: 24px; height: 50px; border-radius: 999px; border: 0; padding: 0; background: {{navy}}; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">{{t.keepGoing}}</button>
+<button type="button" onClick="{{exitForNow}}" style="margin-top: 12px; height: 50px; border-radius: 999px; border: 2px solid {{navy}}; padding: 0; background: transparent; color: {{navy}}; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">{{t.exitForNow}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{pickerOpen}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(12, 11, 48, 0.5)"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="pickerTitle" style="position: absolute; left: 0; right: 0; bottom: 0; height: 720px; background: #F4F1EA; border-radius: 28px 28px 0 0; display: flex; flex-direction: column; padding: 12px 24px 0; box-sizing: border-box">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
+<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px">
+<h2 id="pickerTitle" style="flex: 1; margin: 0; font-size: 22px; font-weight: 900">{{t.selectCountry}}</h2>
+<button type="button" aria-label="{{t.close}}" onClick="{{closePicker}}" style="width: 44px; height: 44px; border-radius: 999px; border: 0; background: #E9E4D8; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+</button>
+</div>
+<div style="position: relative; margin-bottom: 8px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F5C6B" stroke-width="2.2" stroke-linecap="round" style="position: absolute; left: 16px; top: 16px; pointer-events: none"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input id="countrySearch" type="search" aria-label="{{t.searchCountry}}" placeholder="{{t.searchCountry}}" autoComplete="off" autoFocus="{{ true }}" value="{{query}}" onChange="{{onQuery}}" style="width: 100%; height: 52px; box-sizing: border-box; border-radius: 14px; border: 1px solid #E2DDD1; background: #FFFFFF; padding: 0 48px 0 46px; font-size: 16px; color: {{navy}}; -webkit-appearance: none; appearance: none">
+<sc-if value="{{hasQuery}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.clearSearch}}" onClick="{{clearQuery}}" style="position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F5C6B" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+</button>
+</sc-if>
+</div>
+<div role="listbox" aria-label="{{t.countries}}" style="flex: 1; overflow-y: auto; margin: 0 -24px; padding: 0 24px 24px">
+<sc-for list="{{results}}" as="r" hint-placeholder-count="12">
+<button type="button" role="option" aria-selected="{{r.selected}}" onClick="{{r.pick}}" style="width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; border: 0; border-bottom: {{r.divider}}; background: transparent; padding: 0 4px; font-size: 16px; font-family: inherit; font-weight: {{r.weight}}; color: {{navy}}; text-align: left; cursor: pointer">
+<span style="flex: 1">{{r.name}}</span>
+<sc-if value="{{r.selected}}" hint-placeholder-val="{{ false }}">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+</sc-if>
+</button>
+</sc-for>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 24px 4px 0; font-size: 15px; line-height: 1.45; color: #5F5C6B">{{t.noResA}}“{{query}}”{{t.noResB}}</p>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+
+<!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->
+<sc-if value="{{langPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleLang}}" aria-label="Prototype only: switch language" data-tip="Switches this screen between English and Spanish." data-tip-es="Cambia esta pantalla entre inglés y español." data-tip-at="above left" style="position: absolute; left: 12px; bottom: 12px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{langLabel}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#0A0658","#101A3C"],"default":"#0A0658","section":"Theme"},"account":{"editor":"enum","options":["personal","business"],"default":"personal","section":"Flow"},"next":{"editor":null},"back":{"editor":null},"exit":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+var COUNTRIES = ["Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Burundi","Cabo Verde","Cambodia","Cameroon","Canada","Central African Republic","Chad","Chile","China","Colombia","Comoros","Congo","Costa Rica","Côte d'Ivoire","Croatia","Cuba","Cyprus","Czechia","Democratic Republic of the Congo","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia","Germany","Ghana","Greece","Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Holy See","Honduras","Hong Kong","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati","Kosovo","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Macau","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria","North Korea","North Macedonia","Norway","Oman","Pakistan","Palau","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Puerto Rico","Qatar","Romania","Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia","Saint Vincent and the Grenadines","Samoa","San Marino","São Tomé and Príncipe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Timor-Leste","Togo","Tonga","Trinidad and Tobago","Tunisia","Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","Uruguay","Uzbekistan","Vanuatu","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"].sort(function (a, b) { return a.localeCompare(b, 'en'); });
+
+// Aliases people may type (English short forms, Spanish names).
+var ALIASES = {
+"United States": ["usa", "us", "u.s.", "america", "estados unidos", "eeuu", "ee.uu."],
+"United Kingdom": ["uk", "great britain", "britain", "england", "reino unido", "inglaterra"],
+"United Arab Emirates": ["uae", "emiratos arabes unidos"],
+"Spain": ["espana"], "Germany": ["alemania"], "Italy": ["italia"], "France": ["francia"],
+"Netherlands": ["holland", "holanda", "paises bajos"], "Switzerland": ["suiza"], "Sweden": ["suecia"],
+"Norway": ["noruega"], "Denmark": ["dinamarca"], "Ireland": ["irlanda"], "Belgium": ["belgica"],
+"Japan": ["japon"], "South Korea": ["korea", "corea del sur"], "North Korea": ["corea del norte"],
+"Brazil": ["brasil"], "Dominican Republic": ["republica dominicana"], "Turkey": ["turkiye", "turquia"],
+"Russia": ["rusia"], "Czechia": ["czech republic", "republica checa"], "Côte d'Ivoire": ["ivory coast"],
+"Eswatini": ["swaziland"], "Myanmar": ["burma"], "Holy See": ["vatican"], "Cabo Verde": ["cape verde"],
+"Timor-Leste": ["east timor"], "Haiti": ["haiti"], "Peru": ["peru"]
+};
+var PINNED = "United States";
+var ES_NAMES = {"Afghanistan": "Afganistán", "Algeria": "Argelia", "Antigua and Barbuda": "Antigua y Barbuda", "Azerbaijan": "Azerbaiyán", "Bahrain": "Baréin", "Bangladesh": "Bangladés", "Belarus": "Bielorrusia", "Belgium": "Bélgica", "Belize": "Belice", "Benin": "Benín", "Bhutan": "Bután", "Bosnia and Herzegovina": "Bosnia y Herzegovina", "Botswana": "Botsuana", "Brazil": "Brasil", "Brunei": "Brunéi", "Cambodia": "Camboya", "Cameroon": "Camerún", "Canada": "Canadá", "Central African Republic": "República Centroafricana", "Comoros": "Comoras", "Côte d'Ivoire": "Costa de Marfil", "Croatia": "Croacia", "Cyprus": "Chipre", "Czechia": "Chequia", "Democratic Republic of the Congo": "República Democrática del Congo", "Denmark": "Dinamarca", "Djibouti": "Yibuti", "Dominican Republic": "República Dominicana", "Egypt": "Egipto", "Equatorial Guinea": "Guinea Ecuatorial", "Eswatini": "Esuatini", "Ethiopia": "Etiopía", "Fiji": "Fiyi", "Finland": "Finlandia", "France": "Francia", "Gabon": "Gabón", "Germany": "Alemania", "Greece": "Grecia", "Grenada": "Granada", "Guinea-Bissau": "Guinea-Bisáu", "Haiti": "Haití", "Holy See": "Santa Sede", "Hungary": "Hungría", "Iceland": "Islandia", "Iran": "Irán", "Iraq": "Irak", "Ireland": "Irlanda", "Italy": "Italia", "Japan": "Japón", "Jordan": "Jordania", "Kazakhstan": "Kazajistán", "Kenya": "Kenia", "Kyrgyzstan": "Kirguistán", "Latvia": "Letonia", "Lebanon": "Líbano", "Lesotho": "Lesoto", "Libya": "Libia", "Lithuania": "Lituania", "Luxembourg": "Luxemburgo", "Macau": "Macao", "Malawi": "Malaui", "Malaysia": "Malasia", "Maldives": "Maldivas", "Mali": "Malí", "Marshall Islands": "Islas Marshall", "Mauritius": "Mauricio", "Mexico": "México", "Moldova": "Moldavia", "Monaco": "Mónaco", "Morocco": "Marruecos", "Myanmar": "Birmania (Myanmar)", "Netherlands": "Países Bajos", "New Zealand": "Nueva Zelanda", "Niger": "Níger", "North Korea": "Corea del Norte", "North Macedonia": "Macedonia del Norte", "Norway": "Noruega", "Oman": "Omán", "Pakistan": "Pakistán", "Palau": "Palaos", "Palestine": "Palestina", "Panama": "Panamá", "Papua New Guinea": "Papúa Nueva Guinea", "Peru": "Perú", "Philippines": "Filipinas", "Poland": "Polonia", "Qatar": "Catar", "Romania": "Rumania", "Russia": "Rusia", "Rwanda": "Ruanda", "Saint Kitts and Nevis": "San Cristóbal y Nieves", "Saint Lucia": "Santa Lucía", "Saint Vincent and the Grenadines": "San Vicente y las Granadinas", "São Tomé and Príncipe": "Santo Tomé y Príncipe", "Saudi Arabia": "Arabia Saudita", "Sierra Leone": "Sierra Leona", "Singapore": "Singapur", "Slovakia": "Eslovaquia", "Slovenia": "Eslovenia", "Solomon Islands": "Islas Salomón", "South Africa": "Sudáfrica", "South Korea": "Corea del Sur", "South Sudan": "Sudán del Sur", "Spain": "España", "Sudan": "Sudán", "Suriname": "Surinam", "Sweden": "Suecia", "Switzerland": "Suiza", "Syria": "Siria", "Taiwan": "Taiwán", "Tajikistan": "Tayikistán", "Thailand": "Tailandia", "Timor-Leste": "Timor Oriental", "Trinidad and Tobago": "Trinidad y Tobago", "Tunisia": "Túnez", "Turkey": "Turquía", "Turkmenistan": "Turkmenistán", "Ukraine": "Ucrania", "United Arab Emirates": "Emiratos Árabes Unidos", "United Kingdom": "Reino Unido", "United States": "Estados Unidos", "Uzbekistan": "Uzbekistán", "Zimbabwe": "Zimbabue"};
+function nameOf(c, lang) { return lang === 'es' ? (ES_NAMES[c] || c) : c; }
+function norm(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); }
+// Rank 0: name, alias or a word in the name starts with the query. Rank 1: contains it. Alphabetical within each rank.
+function searchCountries(query, lang) {
+var q = norm(query);
+// Alphabetical in the current language; the English list is sorted on load, the Spanish one here.
+var all = lang === 'es' ? COUNTRIES.slice().sort(function (a, b) { return nameOf(a, 'es').localeCompare(nameOf(b, 'es'), 'es'); }) : COUNTRIES;
+// No search text: United States first, then alphabetical.
+if (!q) return [PINNED].concat(all.filter(function (c) { return c !== PINNED; }));
+var first = [], second = [];
+all.forEach(function (c) {
+var name = norm(c);
+var aliases = (ALIASES[c] || []).map(norm).concat(ES_NAMES[c] ? [norm(ES_NAMES[c])] : []);
+var starts = name.indexOf(q) === 0 || name.split(/[\s-]+/).some(function (w) { return w.indexOf(q) === 0; }) || aliases.some(function (a) { return a.indexOf(q) === 0; });
+if (starts) first.push(c);
+else if (name.indexOf(q) !== -1 || aliases.some(function (a) { return a.indexOf(q) !== -1; })) second.push(c);
+});
+return first.concat(second);
+}
+
+// Copy, both languages (Spanish is a draft).
+var STR = {
+  en: { bar: 'Your Information', back: 'Back', close: 'Close', h2: 'Contact and address', email: 'Email address', emailPh: 'name@example.com', emailHelp: 'Optional. Add an email for extra security and more convenience. We’ll send a confirmation link to that email. You can confirm it later.', emailHelpBiz: 'An email address is required for business accounts. We’ll email you a link to confirm it.',
+    residence: 'Do you currently live in El Salvador?', optYes: 'Yes, I live in El Salvador', optNo: 'No, I live outside El Salvador', countryLabel: 'Country where you live', selectCountry: 'Select country',
+    abroadNote: 'We need to review your residence. Please finish your identity verification. Chivo Support will contact you after you submit your application.',
+    continue: 'Continue', saveDraft: 'Save Draft', draftTitle: 'Your progress is saved', draftBody: 'Come back anytime and pick up where you left off.', keepGoing: 'Keep Going', exitForNow: 'Exit for Now',
+    searchCountry: 'Search country', clearSearch: 'Clear search', countries: 'Countries', noResA: 'No countries match ', noResB: '. Check the spelling or try the country’s name in English.' },
+  es: { bar: 'Tu información', back: 'Atrás', close: 'Cerrar', h2: 'Contacto y dirección', email: 'Correo electrónico', emailPh: 'nombre@ejemplo.com', emailHelp: 'Opcional. Agrega un correo para mayor seguridad y más comodidad. Enviaremos un enlace de confirmación a ese correo. Puedes confirmarlo después.', emailHelpBiz: 'El correo electrónico es obligatorio para las cuentas de negocio. Te enviaremos un enlace para confirmarlo.',
+    residence: '¿Vives actualmente en El Salvador?', optYes: 'Sí, vivo en El Salvador', optNo: 'No, vivo fuera de El Salvador', countryLabel: 'País donde vives', selectCountry: 'Selecciona un país',
+    abroadNote: 'Necesitamos revisar tu residencia. Por favor completa la verificación de tu identidad. Soporte Chivo te contactará después de que envíes tu solicitud.',
+    continue: 'Continuar', saveDraft: 'Guardar borrador', draftTitle: 'Tu progreso está guardado', draftBody: 'Vuelve cuando quieras y continúa donde lo dejaste.', keepGoing: 'Seguir', exitForNow: 'Salir por ahora',
+    searchCountry: 'Buscar país', clearSearch: 'Borrar búsqueda', countries: 'Países', noResA: 'Ningún país coincide con ', noResB: '. Revisa la ortografía o prueba con el nombre en inglés.' }
+};
+
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { residence: 'sv', email: '', emailFocused: false, country: '', pickerOpen: false, query: '', draftOpen: false };
+this.lastReport = '';
+}
+// Report this screen's rows to the DEV panel when they change.
+componentDidMount() { this.report(); }
+componentDidUpdate() { this.report(); }
+report() {
+if (typeof this.props.report !== 'function') return;
+var s = this.state;
+var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.email.trim());
+var hasEmail = !!s.email.trim();
+var biz = (s.acctOverride || this.props.account || 'personal') === 'business';
+var ready = (biz ? emailOk : (!hasEmail || emailOk)) && (s.residence === 'sv' || (s.residence === 'abroad' && !!s.country));
+var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
+var L = function (a, b) { return es ? b : a; };
+var rows = [
+{ k: L('Screen', 'Pantalla'), v: L('Contact and address', 'Contacto y dirección') + ' · Contact.dc.html' + (s.draftOpen ? L(' (draft saved screen open)', ' (pantalla de borrador guardado abierta)') : '') },
+{ k: L('Rule', 'Regla'), v: L('Continue disabled until the email is valid (Personal: may be empty) and residence is answered (abroad: a country chosen)', 'Continuar deshabilitado hasta que el correo sea válido (Personal: puede quedar vacío) y la residencia esté respondida (exterior: un país elegido)') },
+{ k: L('Email', 'Correo'), v: L('Personal: optional\nBusiness: required\nOn submit, a confirmation link is sent to the address. The flow continues without waiting for the user to confirm. The email tells a recipient who did not sign up to ignore it', 'Personal: opcional\nNegocio: obligatorio\nAl enviar, se manda un enlace de confirmación a la dirección. El flujo continúa sin esperar a que la persona confirme. El correo le dice a quien no se registró que lo ignore') },
+{ k: L('Residence', 'Residencia'), v: L('Defaults to Yes. A user who lives abroad picks a country (United States pinned first; search works in both languages) and skips the address step. Support reviews the residence after identity verification\nA user who lives outside El Salvador always goes to review instead of automatic approval (see Goes to review on Results)', 'Sí por defecto. Quien vive en el exterior elige un país (Estados Unidos fijo al inicio; la búsqueda funciona en ambos idiomas) y omite el paso de dirección. Soporte revisa la residencia después de la verificación de identidad\nQuien vive fuera de El Salvador siempre pasa a revisión en lugar de la aprobación automática (ver Pasa a revisión en Resultados)') },
+{ k: L('Save Draft', 'Guardar borrador'), v: L('Exit for Now saves the state and closes the app (prototype: → Welcome). Resuming lands here', 'Salir por ahora guarda el estado y cierra la app (prototipo: → Bienvenida). Al retomar se llega aquí') },
+{ k: L('Should', 'Requisito'), v: L('Verify email deliverability server-side', 'Verificar en el servidor que el correo sea entregable') },
+{ k: L('Back', 'Atrás'), v: L('Register: Create your PIN\nFirst 4.0 log in: ID details', 'Registro: Crea tu PIN\nPrimer inicio de sesión en 4.0: Datos del documento') },
+{ k: L('Next', 'Siguiente'), v: (s.residence === 'sv' ? L('Address in El Salvador · Address.dc.html', 'Dirección en El Salvador · Address.dc.html') : (biz ? L('Document verification, the scan, Business · DocumentBusiness.dc.html', 'Verificación de documento, el escaneo, Negocio · DocumentBusiness.dc.html') : L('Document verification, the scan · Document.dc.html', 'Verificación de documento, el escaneo · Document.dc.html')) + L(' (no address step for users abroad)', ' (sin paso de dirección para usuarios en el exterior)')) + L('\nDocument step already passed: Source & Use of Funds', '\nPaso de documento ya aprobado: Origen y uso de fondos') },
+{ k: L('Payload', 'Datos enviados'), v: ready ? '{ "email": ' + (s.email.trim() ? '"' + s.email.trim() + '"' : 'null') + ', "lives_in_sv": ' + (s.residence === 'sv') + ', "country": "' + (s.residence === 'sv' ? 'SV' : s.country) + '" }' : L('nothing is sent until Continue', 'no se envía nada hasta Continuar') }
+];
+var key = JSON.stringify(rows);
+if (key === this.lastReport) return;
+this.lastReport = key;
+this.props.report(rows);
+}
+renderVals() {
+var s = this.state;
+var self = this;
+var navy = this.props.navy ?? '#0A0658';
+    var lang = s.langOverride || this.props.lang || 'en'; var T = STR[lang];
+var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.email.trim());
+var hasEmail = !!s.email.trim();
+var biz = (s.acctOverride || this.props.account || 'personal') === 'business';
+var ready = (biz ? emailOk : (!hasEmail || emailOk)) && (s.residence === 'sv' || (s.residence === 'abroad' && !!s.country));
+var results = s.pickerOpen ? searchCountries(s.query, lang) : [];
+var hasBack = typeof this.props.back === 'function';
+var hasNext = typeof this.props.next === 'function';
+return {
+navy: navy,
+      t: T, lang: lang, noPill: false, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
+      toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
+email: s.email,
+// Account type: the account prop from Registration type; the ACCOUNT pill overrides it. Business requires the email.
+acctLabel: lang === 'es' ? ('CUENTA: ' + (biz ? 'NEGOCIO' : 'PERSONAL')) : ('ACCOUNT: ' + (biz ? 'BUSINESS' : 'PERSONAL')),
+fillLabel: lang === 'es' ? 'LLENAR: VÁLIDO' : 'FILL: VALID',
+toggleAcct: function () { self.setState({ acctOverride: biz ? 'personal' : 'business' }); },
+emailRequired: biz,
+
+
+emailHelp: biz ? T.emailHelpBiz : T.emailHelp,
+onEmail: function (e) { self.setState({ email: e.target.value }); },
+emailPlaceholder: s.emailFocused ? '' : T.emailPh,
+onEmailFocus: function () { self.setState({ emailFocused: true }); },
+onEmailBlur: function () { self.setState({ emailFocused: false }); },
+// FILL: VALID fills the abroad state (valid email, lives outside El Salvador, United States) so Continue is enabled.
+fillValid: function () { self.setState({ email: 'maria.h@example.com', residence: 'abroad', country: 'United States' }); },
+residence: s.residence,
+isNo: s.residence === 'abroad',
+onResidence: function (e) { self.setState({ residence: e.target.value }); },
+countryDisplay: s.country ? nameOf(s.country, lang) : T.selectCountry,
+hasCountry: !!s.country,
+countryColor: s.country ? navy : '#5F5C6B',
+pickerOpen: s.pickerOpen,
+openPicker: function () { self.setState({ pickerOpen: true, query: '' }); },
+closePicker: function () { self.setState({ pickerOpen: false, query: '' }); },
+query: s.query,
+hasQuery: s.query.length > 0,
+onQuery: function (e) { self.setState({ query: e.target.value }); },
+clearQuery: function () { self.setState({ query: '' }); var el = document.getElementById('countrySearch'); if (el) el.focus(); },
+results: results.map(function (c, i) {
+var sel = c === s.country;
+var pinnedRow = !s.query.trim() && i === 0;
+return { name: nameOf(c, lang), selected: sel, weight: sel ? 700 : 400, divider: pinnedRow ? '2px solid #CFC9BB' : '1px solid #E2DDD1', pick: function () { self.setState({ country: c, pickerOpen: false, query: '' }); } };
+}),
+noResults: results.length === 0,
+continueDisabled: !ready,
+continueOpacity: ready ? 1 : 0.4,
+back: function () { if (hasBack) self.props.back(); },
+draftOpen: s.draftOpen,
+saveDraft: function () { self.setState({ draftOpen: true, pickerOpen: false }); },
+keepGoing: function () { self.setState({ draftOpen: false }); },
+exitForNow: function () { self.setState({ draftOpen: false }); if (typeof self.props.exit === 'function') self.props.exit({ email: s.email.trim() || null, lives_in_sv: s.residence === 'sv', country: s.residence === 'sv' ? 'SV' : s.country }); },
+next: function () { if (ready && hasNext) self.props.next({ email: s.email.trim() || null, lives_in_sv: s.residence === 'sv', country: s.residence === 'sv' ? 'SV' : s.country, tipo_cuenta: biz ? 'negocio' : 'persona' }); }
+};
+}
+}
+</script>
+</body>
+</html>

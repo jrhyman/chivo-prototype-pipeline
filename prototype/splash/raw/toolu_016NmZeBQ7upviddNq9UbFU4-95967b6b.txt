@@ -1,0 +1,972 @@
+<canvas id="4:4" name="Screens · English" x="0" y="0" width="0" height="0">
+  <frame id="8:28" name="W · Welcome (log in or register)" x="0" y="0" width="390" height="844">
+    <rounded-rectangle id="8:29" name="Image · Chivo (place the logo here)" x="80" y="351" width="230" height="85" />
+    <text id="8:30" name="ES" x="32.29999923706055" y="26.799999237060547" width="14" height="15" />
+    <rounded-rectangle id="8:31" name="Shape" x="62" y="12" width="44" height="44" />
+    <text id="8:32" name="EN" x="76" y="26.799999237060547" width="17" height="15" />
+    <text id="8:33" name="Point of Sale" x="290.1000061035156" y="26.799999237060547" width="67" height="15" />
+    <rounded-rectangle id="8:34" name="Shape" x="42" y="569" width="306" height="57" />
+    <text id="8:35" name="Register" x="159.39999389648438" y="586.0999755859375" width="70" height="23" />
+    <rounded-rectangle id="8:36" name="Shape" x="42" y="649" width="306" height="58" />
+    <text id="8:37" name="Log In" x="169.6999969482422" y="666.5999755859375" width="52" height="23" />
+  </frame>
+  <frame id="8:38" name="R1 · Privacy notice" x="470" y="0" width="390" height="844">
+    <instance id="8:39" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:50" name="Hello!" x="24" y="115.5" width="64" height="29" />
+    <text id="8:51" name="To open your Chivo account, we need to v" x="24" y="175.5" width="342" height="72" />
+    <text id="8:52" name="First, let’s confirm it’s you. You’ll ne" x="24" y="263.5" width="342" height="72" />
+    <rounded-rectangle id="8:53" name="Shape" x="24" y="368" width="342" height="52" />
+    <rounded-rectangle id="8:54" name="Checkbox · off" x="41" y="383" width="22" height="22" />
+    <text id="8:55" name="I have read the Privacy Policy" x="75" y="382.5" width="182" height="22" />
+    <rounded-rectangle id="8:56" name="Shape" x="24" y="434" width="342" height="52" />
+    <rounded-rectangle id="8:57" name="Checkbox · off" x="41" y="449" width="22" height="22" />
+    <text id="8:58" name="I have read the Terms &amp; Conditions" x="75" y="448.5" width="217" height="22" />
+    <text id="8:59" name="Chivo uses your data (phone, ID document" x="24" y="513" width="342" height="99.5" />
+    <text id="8:60" name="Read our" x="24" y="632.2999877929688" width="52" height="20" />
+    <text id="8:61" name="Privacy Policy" x="77.80000305175781" y="632.2999877929688" width="81" height="20" />
+    <text id="8:62" name="and" x="159.60000610351562" y="632.2999877929688" width="21" height="20" />
+    <text id="8:63" name="Terms &amp; Conditions" x="185.6999969482422" y="632.2999877929688" width="114" height="20" />
+    <text id="8:64" name="." x="298.79998779296875" y="632.2999877929688" width="4" height="20" />
+    <instance id="8:65" name="Button · Continue" x="40" y="764" width="310" height="56" />
+  </frame>
+  <frame id="8:67" name="R2 · Phone number → SMS code" x="940" y="0" width="390" height="844">
+    <rounded-rectangle id="8:68" name="Shape" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="8:69" name="Shape" x="19" y="27" width="30" height="30" />
+    <frame id="8:70" name="Icon" x="26" y="34" width="16" height="16" />
+    <text id="8:73" name="Create Account" x="128.39999389648438" y="30.5" width="131" height="22" />
+    <rounded-rectangle id="8:74" name="Shape" x="16" y="74" width="85.80000305175781" height="3" />
+    <rounded-rectangle id="8:75" name="Shape" x="106.80000305175781" y="74" width="85.80000305175781" height="3" />
+    <rounded-rectangle id="8:76" name="Shape" x="197.5" y="74" width="85.80000305175781" height="3" />
+    <rounded-rectangle id="8:77" name="Shape" x="288.29998779296875" y="74" width="85.80000305175781" height="3" />
+    <rounded-rectangle id="8:78" name="Shape" x="0" y="84" width="390" height="732" />
+    <text id="8:79" name="Your phone number" x="39" y="112.4000015258789" width="229" height="31" />
+    <text id="8:80" name="Enter the mobile number you’ll use with " x="39" y="156" width="312" height="42" />
+    <rounded-rectangle id="8:81" name="Shape" x="39" y="222" width="92" height="56" />
+    <frame id="8:82" name="Icon" x="52" y="243" width="21" height="14" />
+    <text id="8:86" name="+" x="78" y="240.39999389648438" width="10" height="19" />
+    <text id="8:87" name="503" x="87.30000305175781" y="240.39999389648438" width="28" height="19" />
+    <rounded-rectangle id="8:88" name="Shape" x="141" y="222" width="210" height="56" />
+    <text id="8:89" name="Phone number" x="156" y="240.39999389648438" width="104" height="19" />
+    <instance id="8:90" name="Button · Next" x="39" y="738" width="312" height="50" />
+    <rounded-rectangle id="8:92" name="Shape" x="0" y="816" width="390" height="28" />
+  </frame>
+  <frame id="8:93" name="R3 · Registration type (Personal / Business)" x="1410" y="0" width="390" height="844">
+    <instance id="8:94" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:105" name="Choose the account you want to register." x="24" y="112.80000305175781" width="342" height="62.400001525878906" />
+    <rounded-rectangle id="8:106" name="Shape" x="24" y="192" width="342" height="111.5999984741211" />
+    <text id="8:107" name="Personal" x="44" y="208.3000030517578" width="66" height="20" />
+    <text id="8:108" name="For you as a person. Choose this even if" x="44" y="232.89999389648438" width="268" height="54.599998474121094" />
+    <ellipse id="8:109" name="Radio · on" x="324" y="236.8000030517578" width="22" height="22" />
+    <rounded-rectangle id="8:110" name="Shape" x="24" y="315.6000061035156" width="342" height="91.4000015258789" />
+    <text id="8:111" name="Business" x="43" y="330.8999938964844" width="67" height="20" />
+    <text id="8:112" name="For companies, associations, foundations" x="43" y="355.5" width="270" height="36.400001525878906" />
+    <ellipse id="8:113" name="Radio · off" x="325" y="350.29998779296875" width="22" height="22" />
+    <instance id="8:114" name="Button · Next" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="8:116" name="R4 · ID details (Personal)" x="1880" y="0" width="390" height="844">
+    <instance id="8:117" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:128" name="Your ID document" x="24" y="112.4000015258789" width="211" height="31" />
+    <text id="8:129" name="Enter your details exactly as they appea" x="24" y="159.3000030517578" width="342" height="40.599998474121094" />
+    <text id="8:130" name="Document type" x="24" y="216.5" width="111" height="19" />
+    <rounded-rectangle id="8:131" name="Shape" x="24" y="245.60000610351562" width="342" height="56" />
+    <text id="8:132" name="DUI" x="41" y="264" width="29" height="19" />
+    <frame id="8:133" name="Icon" x="330" y="263.6000061035156" width="20" height="20" />
+    <text id="8:135" name="Document number" x="24" y="317.5" width="134" height="19" />
+    <rounded-rectangle id="8:136" name="Shape" x="24" y="346.6000061035156" width="342" height="56" />
+    <text id="8:137" name="00000000-0" x="41" y="365" width="90" height="19" />
+    <text id="8:138" name="Date of birth" x="24" y="418.5" width="91" height="19" />
+    <rounded-rectangle id="8:139" name="Shape" x="24" y="447.6000061035156" width="93.30000305175781" height="56" />
+    <text id="8:140" name="Day" x="39" y="466" width="28" height="19" />
+    <frame id="8:141" name="Icon" x="89.30000305175781" y="466.6000061035156" width="18" height="18" />
+    <rounded-rectangle id="8:143" name="Shape" x="127.30000305175781" y="447.6000061035156" width="112" height="56" />
+    <text id="8:144" name="Month" x="142.3000030517578" y="466" width="48" height="19" />
+    <frame id="8:145" name="Icon" x="211.3000030517578" y="466.6000061035156" width="18" height="18" />
+    <rounded-rectangle id="8:147" name="Shape" x="249.3000030517578" y="447.6000061035156" width="116.69999694824219" height="56" />
+    <text id="8:148" name="Year" x="264.29998779296875" y="466" width="31" height="19" />
+    <frame id="8:149" name="Icon" x="338" y="466.6000061035156" width="18" height="18" />
+    <instance id="8:151" name="Button · Continue" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="8:153" name="R4 · ID details (Personal) · filled in" x="2350" y="0" width="390" height="844">
+    <instance id="8:154" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:165" name="Your ID document" x="24" y="112.4000015258789" width="211" height="31" />
+    <text id="8:166" name="Enter your details exactly as they appea" x="24" y="159.3000030517578" width="342" height="40.599998474121094" />
+    <text id="8:167" name="Document type" x="24" y="216.5" width="111" height="19" />
+    <rounded-rectangle id="8:168" name="Shape" x="24" y="245.60000610351562" width="342" height="56" />
+    <text id="8:169" name="DUI" x="41" y="264" width="29" height="19" />
+    <frame id="8:170" name="Icon" x="330" y="263.6000061035156" width="20" height="20" />
+    <text id="8:172" name="Document number" x="24" y="317.5" width="134" height="19" />
+    <rounded-rectangle id="8:173" name="Shape" x="24" y="346.6000061035156" width="342" height="56" />
+    <text id="8:174" name="11111111-1" x="41" y="365" width="90" height="19" />
+    <text id="8:175" name="Date of birth" x="24" y="418.5" width="91" height="19" />
+    <rounded-rectangle id="8:176" name="Shape" x="24" y="447.6000061035156" width="93.30000305175781" height="56" />
+    <text id="8:177" name="Day" x="39" y="466" width="28" height="19" />
+    <frame id="8:178" name="Icon" x="89.30000305175781" y="466.6000061035156" width="18" height="18" />
+    <rounded-rectangle id="8:180" name="Shape" x="127.30000305175781" y="447.6000061035156" width="112" height="56" />
+    <text id="8:181" name="Month" x="142.3000030517578" y="466" width="48" height="19" />
+    <frame id="8:182" name="Icon" x="211.3000030517578" y="466.6000061035156" width="18" height="18" />
+    <rounded-rectangle id="8:184" name="Shape" x="249.3000030517578" y="447.6000061035156" width="116.69999694824219" height="56" />
+    <text id="8:185" name="Year" x="264.29998779296875" y="466" width="31" height="19" />
+    <frame id="8:186" name="Icon" x="338" y="466.6000061035156" width="18" height="18" />
+    <instance id="8:188" name="Button · Continue" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="8:190" name="R5 · ID details (Business)" x="2820" y="0" width="390" height="844">
+    <instance id="8:191" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:202" name="Company details" x="24" y="112.4000015258789" width="193" height="31" />
+    <text id="8:203" name="Enter the company NIT and the legal repr" x="24" y="159.3000030517578" width="342" height="40.599998474121094" />
+    <text id="8:204" name="The legal representative will scan that " x="24" y="215.89999389648438" width="294" height="20" />
+    <text id="8:205" name="Company NIT" x="24" y="252.8000030517578" width="98" height="19" />
+    <rounded-rectangle id="8:206" name="Shape" x="24" y="281.8999938964844" width="342" height="56" />
+    <text id="8:207" name="0000-000000-000-0" x="41" y="300.29998779296875" width="148" height="19" />
+    <text id="8:208" name="Legal representative DUI" x="24" y="353.79998779296875" width="177" height="19" />
+    <rounded-rectangle id="8:209" name="Shape" x="24" y="382.8999938964844" width="342" height="56" />
+    <text id="8:210" name="00000000-0" x="41" y="401.29998779296875" width="90" height="19" />
+    <text id="8:211" name="Representative date of birth" x="24" y="454.79998779296875" width="199" height="19" />
+    <rounded-rectangle id="8:212" name="Shape" x="24" y="483.8999938964844" width="93.30000305175781" height="56" />
+    <text id="8:213" name="Day" x="39" y="502.29998779296875" width="28" height="19" />
+    <frame id="8:214" name="Icon" x="89.30000305175781" y="502.8999938964844" width="18" height="18" />
+    <rounded-rectangle id="8:216" name="Shape" x="127.30000305175781" y="483.8999938964844" width="112" height="56" />
+    <text id="8:217" name="Month" x="142.3000030517578" y="502.29998779296875" width="48" height="19" />
+    <frame id="8:218" name="Icon" x="211.3000030517578" y="502.8999938964844" width="18" height="18" />
+    <rounded-rectangle id="8:220" name="Shape" x="249.3000030517578" y="483.8999938964844" width="116.69999694824219" height="56" />
+    <text id="8:221" name="Year" x="264.29998779296875" y="502.29998779296875" width="31" height="19" />
+    <frame id="8:222" name="Icon" x="338" y="502.8999938964844" width="18" height="18" />
+    <instance id="8:224" name="Button · Continue" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="8:226" name="R6 · Create PIN" x="3290" y="0" width="390" height="844">
+    <instance id="8:227" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:238" name="Create your PIN" x="24" y="112.4000015258789" width="186" height="31" />
+    <text id="8:239" name="You’ll use this 6-digit PIN to open Chiv" x="24" y="151.3000030517578" width="342" height="40.599998474121094" />
+    <rounded-rectangle id="8:240" name="Shape" x="33" y="224.60000610351562" width="44" height="54" />
+    <rounded-rectangle id="8:241" name="Shape" x="89" y="224.60000610351562" width="44" height="54" />
+    <rounded-rectangle id="8:242" name="Shape" x="145" y="224.60000610351562" width="44" height="54" />
+    <rounded-rectangle id="8:243" name="Shape" x="201" y="224.60000610351562" width="44" height="54" />
+    <rounded-rectangle id="8:244" name="Shape" x="257" y="224.60000610351562" width="44" height="54" />
+    <rounded-rectangle id="8:245" name="Shape" x="313" y="224.60000610351562" width="44" height="54" />
+    <rounded-rectangle id="8:246" name="Shape" x="36" y="542" width="94" height="56" />
+    <text id="8:247" name="1" x="76" y="555.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="8:248" name="Shape" x="148" y="542" width="94" height="56" />
+    <text id="8:249" name="2" x="188" y="555.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="8:250" name="Shape" x="260" y="542" width="94" height="56" />
+    <text id="8:251" name="3" x="300" y="555.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="8:252" name="Shape" x="36" y="608" width="94" height="56" />
+    <text id="8:253" name="4" x="76" y="621.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="8:254" name="Shape" x="148" y="608" width="94" height="56" />
+    <text id="8:255" name="5" x="188" y="621.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="8:256" name="Shape" x="260" y="608" width="94" height="56" />
+    <text id="8:257" name="6" x="300" y="621.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="8:258" name="Shape" x="36" y="674" width="94" height="56" />
+    <text id="8:259" name="7" x="76" y="687.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="8:260" name="Shape" x="148" y="674" width="94" height="56" />
+    <text id="8:261" name="8" x="188" y="687.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="8:262" name="Shape" x="260" y="674" width="94" height="56" />
+    <text id="8:263" name="9" x="300" y="687.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="8:264" name="Shape" x="148" y="740" width="94" height="56" />
+    <text id="8:265" name="0" x="188" y="753.5999755859375" width="14" height="29" />
+    <frame id="8:266" name="Icon" x="293" y="754" width="28" height="28" />
+  </frame>
+  <frame id="8:270" name="R7 · Contact and address" x="3760" y="0" width="390" height="844">
+    <instance id="8:271" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:286" name="Contact and address" x="24" y="112.4000015258789" width="237" height="31" />
+    <text id="8:287" name="Email address" x="24" y="159.89999389648438" width="98" height="19" />
+    <rounded-rectangle id="8:288" name="Shape" x="24" y="189" width="342" height="56" />
+    <text id="8:289" name="name@example.com" x="41" y="207.39999389648438" width="145" height="19" />
+    <text id="8:290" name="Optional. Add an email for extra securit" x="24" y="254.60000610351562" width="342" height="56.599998474121094" />
+    <text id="8:291" name="Do you currently live in El Salvador?" x="24" y="327.3999938964844" width="255" height="19" />
+    <rounded-rectangle id="8:292" name="Shape" x="24" y="356.5" width="342" height="56" />
+    <text id="8:293" name="Yes, I live in El Salvador" x="41" y="374.8999938964844" width="163" height="19" />
+    <frame id="8:294" name="Icon" x="330" y="374.5" width="20" height="20" />
+    <instance id="8:296" name="Button · Continue" x="24" y="694" width="342" height="56" />
+    <instance id="8:298" name="Button · Save Draft" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="8:300" name="R7 · Contact and address · filled in" x="4230" y="0" width="390" height="844">
+    <instance id="8:301" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:316" name="Contact and address" x="24" y="112.4000015258789" width="237" height="31" />
+    <text id="8:317" name="Email address" x="24" y="159.89999389648438" width="98" height="19" />
+    <rounded-rectangle id="8:318" name="Shape" x="24" y="189" width="342" height="56" />
+    <text id="8:319" name="maria.h@example.com" x="41" y="207.39999389648438" width="157" height="19" />
+    <text id="8:320" name="Optional. Add an email for extra securit" x="24" y="254.60000610351562" width="342" height="56.599998474121094" />
+    <text id="8:321" name="Do you currently live in El Salvador?" x="24" y="327.3999938964844" width="255" height="19" />
+    <rounded-rectangle id="8:322" name="Shape" x="24" y="356.5" width="342" height="56" />
+    <text id="8:323" name="Yes, I live in El Salvador" x="41" y="374.8999938964844" width="163" height="19" />
+    <frame id="8:324" name="Icon" x="330" y="374.5" width="20" height="20" />
+    <text id="8:326" name="Country where you live" x="24" y="428.3999938964844" width="165" height="19" />
+    <rounded-rectangle id="8:327" name="Shape" x="24" y="457.5" width="342" height="56" />
+    <text id="8:328" name="United States" x="41" y="475.8999938964844" width="95" height="19" />
+    <frame id="8:329" name="Icon" x="329" y="475.5" width="20" height="20" />
+    <frame id="8:331" name="Icon" x="26" y="527.5" width="18" height="18" />
+    <text id="8:335" name="We need to review your residence. Please" x="54" y="524.9000244140625" width="310" height="60.900001525878906" />
+    <instance id="8:336" name="Button · Continue" x="24" y="694" width="342" height="56" />
+    <instance id="8:338" name="Button · Save Draft" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="8:340" name="R7 · Contact and address · Business" x="4700" y="0" width="390" height="844">
+    <instance id="8:341" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:356" name="Contact and address" x="24" y="112.4000015258789" width="237" height="31" />
+    <text id="8:357" name="Email address" x="24" y="159.89999389648438" width="98" height="19" />
+    <rounded-rectangle id="8:358" name="Shape" x="24" y="189" width="342" height="56" />
+    <text id="8:359" name="name@example.com" x="41" y="207.39999389648438" width="145" height="19" />
+    <text id="8:360" name="An email address is required for busines" x="24" y="254.60000610351562" width="342" height="37.70000076293945" />
+    <text id="8:361" name="Do you currently live in El Salvador?" x="24" y="308.6000061035156" width="255" height="19" />
+    <rounded-rectangle id="8:362" name="Shape" x="24" y="337.70001220703125" width="342" height="56" />
+    <text id="8:363" name="Yes, I live in El Salvador" x="41" y="356.1000061035156" width="163" height="19" />
+    <frame id="8:364" name="Icon" x="330" y="355.70001220703125" width="20" height="20" />
+    <instance id="8:366" name="Button · Continue" x="24" y="694" width="342" height="56" />
+    <instance id="8:368" name="Button · Save Draft" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="8:370" name="R8 · Address in El Salvador (residents)" x="5170" y="0" width="390" height="844">
+    <instance id="8:371" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:386" name="Current address" x="24" y="112.4000015258789" width="185" height="31" />
+    <text id="8:387" name="The law requires us to know our users. Y" x="24" y="159.3000030517578" width="342" height="40.599998474121094" />
+    <text id="8:388" name="Department" x="24" y="216.5" width="87" height="19" />
+    <rounded-rectangle id="8:389" name="Shape" x="24" y="245.60000610351562" width="342" height="56" />
+    <text id="8:390" name="Select a department" x="41" y="264" width="141" height="19" />
+    <frame id="8:391" name="Icon" x="330" y="263.6000061035156" width="20" height="20" />
+    <text id="8:393" name="Municipality / district" x="24" y="317.5" width="154" height="19" />
+    <rounded-rectangle id="8:394" name="Shape" x="24" y="346.6000061035156" width="342" height="56" />
+    <text id="8:395" name="Select or start typing your district" x="41" y="365" width="234" height="19" />
+    <frame id="8:396" name="Icon" x="330" y="364.6000061035156" width="20" height="20" />
+    <text id="8:398" name="You can start typing without choosing a " x="24" y="412.20001220703125" width="298" height="18" />
+    <text id="8:399" name="Current home address" x="24" y="447.29998779296875" width="158" height="19" />
+    <rounded-rectangle id="8:400" name="Shape" x="24" y="476.3999938964844" width="342" height="97.19999694824219" />
+    <text id="8:401" name="e.g. Col. Las Flores, Calle 3, house #12" x="41" y="515.4000244140625" width="457" height="19" />
+    <text id="8:402" name="0/200" x="331" y="583.7999877929688" width="37" height="16" />
+    <instance id="8:403" name="Button · Continue" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="8:405" name="R9 · Document scan (Personal)" x="5640" y="0" width="390" height="844">
+    <instance id="8:406" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:421" name="Document verification" x="24" y="112.4000015258789" width="261" height="31" />
+    <text id="8:422" name="Check that these details match your iden" x="24" y="159.3000030517578" width="342" height="60.900001525878906" />
+    <text id="8:423" name="Document type" x="24" y="236.8000030517578" width="111" height="19" />
+    <rounded-rectangle id="8:424" name="Shape" x="24" y="265.8999938964844" width="342" height="56" />
+    <text id="8:425" name="DUI" x="41" y="284.29998779296875" width="29" height="19" />
+    <frame id="8:426" name="Icon" x="330" y="283.8999938964844" width="20" height="20" />
+    <text id="8:428" name="Document number" x="24" y="337.79998779296875" width="134" height="19" />
+    <rounded-rectangle id="8:429" name="Shape" x="24" y="366.8999938964844" width="342" height="56" />
+    <text id="8:430" name="11111111-1" x="41" y="385.29998779296875" width="90" height="19" />
+    <text id="8:431" name="Date of birth" x="24" y="438.79998779296875" width="91" height="19" />
+    <rounded-rectangle id="8:432" name="Shape" x="24" y="467.8999938964844" width="93.30000305175781" height="56" />
+    <text id="8:433" name="Day" x="39" y="486.29998779296875" width="28" height="19" />
+    <frame id="8:434" name="Icon" x="89.30000305175781" y="486.8999938964844" width="18" height="18" />
+    <rounded-rectangle id="8:436" name="Shape" x="127.30000305175781" y="467.8999938964844" width="112" height="56" />
+    <text id="8:437" name="Month" x="142.3000030517578" y="486.29998779296875" width="48" height="19" />
+    <frame id="8:438" name="Icon" x="211.3000030517578" y="486.8999938964844" width="18" height="18" />
+    <rounded-rectangle id="8:440" name="Shape" x="249.3000030517578" y="467.8999938964844" width="116.69999694824219" height="56" />
+    <text id="8:441" name="Year" x="264.29998779296875" y="486.29998779296875" width="31" height="19" />
+    <frame id="8:442" name="Icon" x="338" y="486.8999938964844" width="18" height="18" />
+    <instance id="8:444" name="Button · Scan Document" x="24" y="694" width="342" height="56" />
+    <instance id="8:446" name="Button · Verify Later" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="8:448" name="R10 · Document scan (Business)" x="6110" y="0" width="390" height="844">
+    <instance id="8:449" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:464" name="Document verification" x="24" y="112.4000015258789" width="261" height="31" />
+    <text id="8:465" name="Check that these details match the legal" x="24" y="159.3000030517578" width="342" height="60.900001525878906" />
+    <text id="8:466" name="We will verify the business legal repres" x="24" y="236.1999969482422" width="342" height="40.599998474121094" />
+    <text id="8:467" name="Company NIT" x="24" y="293.3999938964844" width="98" height="19" />
+    <rounded-rectangle id="8:468" name="Shape" x="24" y="322.5" width="342" height="56" />
+    <text id="8:469" name="1111-111111-111-1" x="41" y="340.8999938964844" width="148" height="19" />
+    <text id="8:470" name="Legal representative DUI" x="24" y="394.3999938964844" width="177" height="19" />
+    <rounded-rectangle id="8:471" name="Shape" x="24" y="423.5" width="342" height="56" />
+    <text id="8:472" name="11111111-1" x="41" y="441.8999938964844" width="90" height="19" />
+    <text id="8:473" name="Representative date of birth" x="24" y="495.3999938964844" width="199" height="19" />
+    <rounded-rectangle id="8:474" name="Shape" x="24" y="524.5" width="93.30000305175781" height="56" />
+    <text id="8:475" name="Day" x="39" y="542.9000244140625" width="28" height="19" />
+    <frame id="8:476" name="Icon" x="89.30000305175781" y="543.5" width="18" height="18" />
+    <rounded-rectangle id="8:478" name="Shape" x="127.30000305175781" y="524.5" width="112" height="56" />
+    <text id="8:479" name="Month" x="142.3000030517578" y="542.9000244140625" width="48" height="19" />
+    <frame id="8:480" name="Icon" x="211.3000030517578" y="543.5" width="18" height="18" />
+    <rounded-rectangle id="8:482" name="Shape" x="249.3000030517578" y="524.5" width="116.69999694824219" height="56" />
+    <text id="8:483" name="Year" x="264.29998779296875" y="542.9000244140625" width="31" height="19" />
+    <frame id="8:484" name="Icon" x="338" y="543.5" width="18" height="18" />
+    <instance id="8:486" name="Button · Scan Document" x="24" y="694" width="342" height="56" />
+    <instance id="8:488" name="Button · Verify Later" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="8:490" name="R11 · ID scan → verifying (Personal, DUI)" x="6580" y="0" width="390" height="844">
+    <rounded-rectangle id="8:491" name="Shape" x="24" y="56" width="48" height="48" />
+    <frame id="8:492" name="Icon" x="37" y="69" width="22" height="22" />
+    <text id="8:495" name="Front of ID" x="144.60000610351562" y="66" width="97" height="24" />
+    <text id="8:496" name="Get ready to scan the front side" x="96.30000305175781" y="93.5999984741211" width="181" height="17" />
+    <rounded-rectangle id="8:497" name="Shape" x="24" y="150" width="342" height="280" />
+    <rounded-rectangle id="8:498" name="Shape" x="43" y="169" width="304" height="242" />
+    <rounded-rectangle id="8:499" name="Shape" x="78" y="206" width="30" height="30" />
+    <rounded-rectangle id="8:500" name="Shape" x="282" y="206" width="30" height="30" />
+    <rounded-rectangle id="8:501" name="Shape" x="76" y="214" width="238" height="152" />
+    <rounded-rectangle id="8:502" name="Shape" x="91" y="245" width="58" height="72" />
+    <rounded-rectangle id="8:503" name="Shape" x="163" y="249" width="110" height="7" />
+    <rounded-rectangle id="8:504" name="Shape" x="163" y="265" width="84" height="7" />
+    <rounded-rectangle id="8:505" name="Shape" x="163" y="281" width="100" height="7" />
+    <rounded-rectangle id="8:506" name="Shape" x="163" y="297" width="70" height="7" />
+    <rounded-rectangle id="8:507" name="Shape" x="91" y="337" width="208" height="14" />
+    <rounded-rectangle id="8:508" name="Shape" x="24" y="450" width="342" height="77.5" />
+    <frame id="8:509" name="Icon" x="43" y="468" width="22" height="22" />
+    <text id="8:513" name="Lay ID on a dark surface. Fit ID to fram" x="79" y="466.6000061035156" width="268" height="43.5" />
+    <rounded-rectangle id="8:514" name="Shape" x="24" y="756" width="342" height="56" />
+    <text id="8:515" name="Continue" x="157.10000610351562" y="773.7999877929688" width="70" height="20" />
+  </frame>
+  <frame id="8:516" name="R11 · ID scan → verifying (Personal, DUI) · identity check unavailable" x="7050" y="0" width="390" height="844">
+    <instance id="8:517" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="8:519" name="Shape" x="147" y="140" width="96" height="96" />
+    <rounded-rectangle id="8:520" name="Shape" x="161" y="154" width="68" height="68" />
+    <frame id="8:521" name="Icon" x="177" y="170" width="36" height="36" />
+    <text id="8:524" name="Identity check unavailable" x="38.900001525878906" y="263.3999938964844" width="303" height="31" />
+    <text id="8:525" name="Sorry, we can’t start your identity chec" x="24" y="306.8999938964844" width="342" height="45" />
+    <instance id="8:526" name="Button · Try Again" x="24" y="696" width="342" height="56" />
+    <instance id="8:528" name="Button · Exit" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="8:530" name="R12 · ID scan → verifying (Personal, passport)" x="7520" y="0" width="390" height="844">
+    <rounded-rectangle id="8:531" name="Shape" x="24" y="56" width="48" height="48" />
+    <frame id="8:532" name="Icon" x="37" y="69" width="22" height="22" />
+    <text id="8:535" name="Your passport" x="126.19999694824219" y="66" width="123" height="24" />
+    <text id="8:536" name="Get ready to scan the photo page" x="90.80000305175781" y="93.5999984741211" width="191" height="17" />
+    <rounded-rectangle id="8:537" name="Shape" x="24" y="150" width="342" height="280" />
+    <rounded-rectangle id="8:538" name="Shape" x="43" y="169" width="304" height="242" />
+    <rounded-rectangle id="8:539" name="Shape" x="78" y="206" width="30" height="30" />
+    <rounded-rectangle id="8:540" name="Shape" x="282" y="206" width="30" height="30" />
+    <rounded-rectangle id="8:541" name="Shape" x="76" y="214" width="238" height="152" />
+    <rounded-rectangle id="8:542" name="Shape" x="91" y="245" width="58" height="72" />
+    <rounded-rectangle id="8:543" name="Shape" x="163" y="249" width="110" height="7" />
+    <rounded-rectangle id="8:544" name="Shape" x="163" y="265" width="84" height="7" />
+    <rounded-rectangle id="8:545" name="Shape" x="163" y="281" width="100" height="7" />
+    <rounded-rectangle id="8:546" name="Shape" x="163" y="297" width="70" height="7" />
+    <rounded-rectangle id="8:547" name="Shape" x="91" y="337" width="208" height="14" />
+    <rounded-rectangle id="8:548" name="Shape" x="24" y="450" width="342" height="99.30000305175781" />
+    <frame id="8:549" name="Icon" x="43" y="468" width="22" height="22" />
+    <text id="8:553" name="Lay your passport open on a dark surface" x="79" y="466.6000061035156" width="268" height="65.30000305175781" />
+    <rounded-rectangle id="8:554" name="Shape" x="24" y="756" width="342" height="56" />
+    <text id="8:555" name="Continue" x="157.10000610351562" y="773.7999877929688" width="70" height="20" />
+  </frame>
+  <frame id="8:556" name="R14 · ID check outcomes (Personal)" x="7990" y="0" width="390" height="844">
+    <instance id="8:557" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="8:572" name="Shape" x="105" y="144" width="180" height="180" />
+    <frame id="8:573" name="Icon" x="136" y="175" width="118" height="118" />
+    <text id="8:578" name="We’re verifying your identity" x="60.400001525878906" y="363.8999938964844" width="266" height="26" />
+    <text id="8:579" name="We’re reviewing your document and selfie" x="24" y="408.20001220703125" width="342" height="49.29999923706055" />
+    <rounded-rectangle id="8:580" name="Shape" x="24" y="486.29998779296875" width="342" height="182" />
+    <frame id="8:581" name="Icon" x="52" y="504.29998779296875" width="26" height="26" />
+    <text id="8:583" name="Document received" x="94" y="507.1000061035156" width="146" height="21" />
+    <frame id="8:584" name="Icon" x="52" y="556.2999877929688" width="26" height="26" />
+    <text id="8:586" name="Selfie received" x="94" y="559.0999755859375" width="109" height="21" />
+    <frame id="8:587" name="Icon" x="52" y="616.2999877929688" width="26" height="26" />
+    <text id="8:589" name="Automatic verification in progress…" x="94" y="608.9000244140625" width="244" height="40.79999923706055" />
+    <text id="8:590" name="We check the status automatically. The r" x="24" y="757.5" width="342" height="46.400001525878906" />
+    <rounded-rectangle id="8:591" name="Shape" x="0" y="0" width="390" height="844" />
+    <rounded-rectangle id="8:592" name="Shape" x="0" y="531.0999755859375" width="390" height="312.8999938964844" />
+    <rounded-rectangle id="8:593" name="Shape" x="175" y="543.0999755859375" width="40" height="5" />
+    <text id="8:594" name="Turn On Notifications" x="24" y="559.4000244140625" width="214" height="26" />
+    <text id="8:595" name="We will notify you the moment the identi" x="24" y="596.2999877929688" width="342" height="67.5" />
+    <instance id="8:596" name="Button · Continue" x="24" y="688" width="342" height="50" />
+    <instance id="8:598" name="Button · Not Now" x="24" y="750" width="342" height="50" />
+  </frame>
+  <frame id="8:600" name="R14 · ID check outcomes (Personal) · identity verified" x="8460" y="0" width="390" height="844">
+    <instance id="8:601" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="8:612" name="Shape" x="105" y="144" width="180" height="180" />
+    <frame id="8:613" name="Icon" x="147" y="186" width="96" height="96" />
+    <text id="8:616" name="Your identity is verified" x="86.19999694824219" y="363.8999938964844" width="215" height="26" />
+    <text id="8:617" name="Just a few more questions. You’re almost" x="24" y="408.20001220703125" width="342" height="49.29999923706055" />
+    <rounded-rectangle id="8:618" name="Shape" x="24" y="486.29998779296875" width="342" height="166" />
+    <frame id="8:619" name="Icon" x="52" y="504.29998779296875" width="26" height="26" />
+    <text id="8:621" name="Document received" x="94" y="507.1000061035156" width="146" height="21" />
+    <frame id="8:622" name="Icon" x="52" y="556.2999877929688" width="26" height="26" />
+    <text id="8:624" name="Selfie received" x="94" y="559.0999755859375" width="109" height="21" />
+    <frame id="8:625" name="Icon" x="52" y="608.2999877929688" width="26" height="26" />
+    <text id="8:627" name="Identity verified" x="94" y="611.0999755859375" width="118" height="21" />
+    <instance id="8:628" name="Button · Continue" x="24" y="748" width="342" height="56" />
+  </frame>
+  <frame id="8:630" name="R15 · ID check outcomes (Business)" x="8930" y="0" width="390" height="844">
+    <instance id="8:631" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="8:642" name="Shape" x="105" y="144" width="180" height="180" />
+    <frame id="8:643" name="Icon" x="136" y="175" width="118" height="118" />
+    <text id="8:648" name="We’re verifying the representative’s ide" x="24" y="363.79998779296875" width="342" height="50.400001525878906" />
+    <text id="8:649" name="We’re reviewing the legal representative" x="24" y="433.20001220703125" width="342" height="49.29999923706055" />
+    <rounded-rectangle id="8:650" name="Shape" x="24" y="511.29998779296875" width="342" height="182" />
+    <frame id="8:651" name="Icon" x="52" y="529.2999877929688" width="26" height="26" />
+    <text id="8:653" name="Document received" x="94" y="532.0999755859375" width="146" height="21" />
+    <frame id="8:654" name="Icon" x="52" y="581.2999877929688" width="26" height="26" />
+    <text id="8:656" name="Selfie received" x="94" y="584.0999755859375" width="109" height="21" />
+    <frame id="8:657" name="Icon" x="52" y="641.2999877929688" width="26" height="26" />
+    <text id="8:659" name="Automatic verification in progress…" x="94" y="633.9000244140625" width="244" height="40.79999923706055" />
+    <text id="8:660" name="We check the status automatically. The r" x="24" y="757.5" width="342" height="46.400001525878906" />
+  </frame>
+  <frame id="8:661" name="R16 · Source &amp; use of funds (Personal)" x="9400" y="0" width="390" height="844">
+    <instance id="8:662" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:677" name="Source &amp; Use of Funds: Personal" x="24" y="111.0999984741211" width="342" height="57.599998474121094" />
+    <text id="8:678" name="What do you currently do for a living?" x="24" y="186.6999969482422" width="268" height="21" />
+    <rounded-rectangle id="8:679" name="Shape" x="24" y="218.39999389648438" width="342" height="56" />
+    <text id="8:680" name="Select an option" x="41" y="236.8000030517578" width="114" height="19" />
+    <frame id="8:681" name="Icon" x="330" y="236.39999389648438" width="20" height="20" />
+    <text id="8:683" name="Your main occupation or source of income" x="24" y="284" width="243" height="18" />
+    <text id="8:684" name="Monthly income" x="24" y="320.29998779296875" width="116" height="21" />
+    <rounded-rectangle id="8:685" name="Shape" x="24" y="352" width="342" height="56" />
+    <text id="8:686" name="Select a range" x="41" y="370.3999938964844" width="99" height="19" />
+    <frame id="8:687" name="Icon" x="330" y="370" width="20" height="20" />
+    <text id="8:689" name="How much money do you receive in a norma" x="24" y="417.6000061035156" width="342" height="37.70000076293945" />
+    <text id="8:690" name="Expected monthly activity" x="24" y="472.79998779296875" width="186" height="21" />
+    <rounded-rectangle id="8:691" name="Shape" x="24" y="504.5" width="342" height="56" />
+    <text id="8:692" name="Select a range" x="41" y="522.9000244140625" width="99" height="19" />
+    <frame id="8:693" name="Icon" x="330" y="522.5" width="20" height="20" />
+    <text id="8:695" name="How much money do you expect to send and" x="24" y="570.0999755859375" width="342" height="37.70000076293945" />
+    <instance id="8:696" name="Button · Continue" x="24" y="696" width="342" height="56" />
+    <instance id="8:698" name="Button · Save Draft" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="8:700" name="R17 · Source &amp; use of funds (Business)" x="9870" y="0" width="390" height="844">
+    <instance id="8:701" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:716" name="Source &amp; Use of Funds: Business" x="24" y="111.0999984741211" width="342" height="57.599998474121094" />
+    <text id="8:717" name="As the law requires, Chivo verifies the " x="24" y="186.89999389648438" width="342" height="60.900001525878906" />
+    <text id="8:718" name="What is the company’s or organization’s " x="24" y="265.6000061035156" width="342" height="41.599998474121094" />
+    <rounded-rectangle id="8:719" name="Shape" x="24" y="318.1000061035156" width="342" height="56" />
+    <text id="8:720" name="Select a range" x="41" y="336.5" width="99" height="19" />
+    <frame id="8:721" name="Icon" x="330" y="336.1000061035156" width="20" height="20" />
+    <text id="8:723" name="Include sales and service income; for as" x="24" y="383.6000061035156" width="342" height="56.599998474121094" />
+    <text id="8:724" name="Expected monthly activity" x="24" y="457.70001220703125" width="186" height="21" />
+    <rounded-rectangle id="8:725" name="Shape" x="24" y="489.3999938964844" width="342" height="56" />
+    <text id="8:726" name="Select a range" x="41" y="507.79998779296875" width="99" height="19" />
+    <frame id="8:727" name="Icon" x="330" y="507.3999938964844" width="20" height="20" />
+    <text id="8:729" name="How much money do you expect to send and" x="24" y="555" width="342" height="37.70000076293945" />
+    <instance id="8:730" name="Button · Continue" x="24" y="696" width="342" height="56" />
+    <instance id="8:732" name="Button · Save Draft" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="8:734" name="R18 · Politically exposed person" x="10340" y="0" width="390" height="844">
+    <instance id="8:735" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:750" name="Politically exposed person" x="24" y="111.0999984741211" width="280" height="29" />
+    <rounded-rectangle id="8:751" name="Shape" x="317.5" y="111.4000015258789" width="30" height="30" />
+    <frame id="8:752" name="Icon" x="319.5" y="113.4000015258789" width="26" height="26" />
+    <text id="8:755" name="Are you, or have you been in the last 5 " x="24" y="158.5" width="342" height="43.20000076293945" />
+    <rounded-rectangle id="8:756" name="Shape" x="24" y="214" width="165" height="56" />
+    <text id="8:757" name="Yes" x="43" y="232.39999389648438" width="25" height="19" />
+    <rounded-rectangle id="8:758" name="Shape" x="144" y="229" width="26" height="26" />
+    <rounded-rectangle id="8:759" name="Shape" x="201" y="214" width="165" height="56" />
+    <text id="8:760" name="No" x="220" y="232.39999389648438" width="22" height="19" />
+    <rounded-rectangle id="8:761" name="Shape" x="321" y="229" width="26" height="26" />
+    <instance id="8:762" name="Button · Continue" x="24" y="696" width="342" height="56" />
+    <instance id="8:764" name="Button · Save Draft" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="8:766" name="R19 · Declaration" x="10810" y="0" width="390" height="844">
+    <instance id="8:767" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:782" name="One last step." x="24" y="131.10000610351562" width="148" height="29" />
+    <text id="8:783" name="Please read and confirm the following." x="24" y="177.89999389648438" width="251" height="23" />
+    <rounded-rectangle id="8:784" name="Shape" x="24" y="218.5" width="342" height="198" />
+    <rounded-rectangle id="8:785" name="Checkbox · off" x="41" y="234.5" width="22" height="22" />
+    <text id="8:786" name="I declare under oath that the informatio" x="75" y="233.5" width="274" height="168" />
+    <text id="8:787" name="Optional" x="24" y="440.3999938964844" width="63" height="19" />
+    <rounded-rectangle id="8:788" name="Shape" x="24" y="471.5" width="342" height="93" />
+    <rounded-rectangle id="8:789" name="Checkbox · off" x="41" y="487.5" width="22" height="22" />
+    <text id="8:790" name="I would like to receive advance news, of" x="75" y="486.5" width="274" height="63" />
+    <text id="8:791" name="You can change this at any time in the a" x="28" y="574.2999877929688" width="338" height="34.79999923706055" />
+    <instance id="8:792" name="Button · Continue" x="24" y="696" width="342" height="56" />
+    <instance id="8:794" name="Button · Save Draft" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="8:796" name="R20 · Results" x="11280" y="0" width="390" height="844">
+    <instance id="8:797" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="8:799" name="Shape" x="153" y="116" width="84" height="84" />
+    <frame id="8:800" name="Icon" x="173" y="136" width="44" height="44" />
+    <text id="8:802" name="Submitting your registration" x="40" y="223.10000610351562" width="301" height="29" />
+    <text id="8:803" name="This takes just a moment." x="113" y="264.5" width="167" height="23" />
+  </frame>
+  <frame id="8:804" name="R20 · Results · account ready" x="11750" y="0" width="390" height="844">
+    <instance id="8:805" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="8:807" name="Shape" x="153" y="116" width="84" height="84" />
+    <rounded-rectangle id="8:808" name="Shape" x="165" y="128" width="60" height="60" />
+    <frame id="8:809" name="Icon" x="179" y="142" width="32" height="32" />
+    <text id="8:811" name="Your account is ready" x="77.9000015258789" y="223.10000610351562" width="229" height="29" />
+    <text id="8:812" name="Your identity is verified and your regis" x="24" y="264.5" width="342" height="45" />
+    <instance id="8:813" name="Button · Continue" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="8:815" name="R20 · Results · under review" x="12220" y="0" width="390" height="844">
+    <instance id="8:816" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="8:818" name="Shape" x="153" y="116" width="84" height="84" />
+    <rounded-rectangle id="8:819" name="Shape" x="165" y="128" width="60" height="60" />
+    <frame id="8:820" name="Icon" x="179" y="142" width="32" height="32" />
+    <text id="8:823" name="Your application is under review" x="24" y="223.10000610351562" width="342" height="57.599998474121094" />
+    <text id="8:824" name="We will let you know in the app and by S" x="24" y="293.29998779296875" width="342" height="45" />
+    <rounded-rectangle id="8:825" name="Shape" x="24" y="360.6000061035156" width="342" height="65" />
+    <text id="8:826" name="El Salvador" x="43" y="373.5" width="79" height="19" />
+    <text id="8:827" name="192" x="43" y="395.70001220703125" width="25" height="17" />
+    <frame id="8:828" name="Icon" x="325" y="382.1000061035156" width="22" height="22" />
+    <rounded-rectangle id="8:830" name="Shape" x="24" y="435.6000061035156" width="342" height="65" />
+    <text id="8:831" name="United States" x="43" y="448.5" width="96" height="19" />
+    <text id="8:832" name="+1 (210) 756-2362" x="43" y="470.70001220703125" width="118" height="17" />
+    <frame id="8:833" name="Icon" x="325" y="457.1000061035156" width="22" height="22" />
+    <rounded-rectangle id="8:835" name="Shape" x="24" y="510.6000061035156" width="342" height="65" />
+    <text id="8:836" name="International" x="43" y="523.5" width="92" height="19" />
+    <text id="8:837" name="+503 2211-9990" x="43" y="545.7000122070312" width="107" height="17" />
+    <frame id="8:838" name="Icon" x="325" y="532.0999755859375" width="22" height="22" />
+    <instance id="8:840" name="Button · Continue" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="8:842" name="L1 · Privacy notice (new device)" x="0" y="1060" width="390" height="844">
+    <instance id="8:843" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:849" name="Welcome back!" x="24" y="115.5" width="164" height="29" />
+    <text id="8:850" name="Chivo is under new management, and we’re" x="24" y="176" width="342" height="75" />
+    <text id="8:851" name="To continue using Chivo, let’s confirm i" x="24" y="267" width="342" height="100" />
+    <rounded-rectangle id="8:852" name="Shape" x="24" y="403" width="342" height="52" />
+    <rounded-rectangle id="8:853" name="Checkbox · off" x="41" y="418" width="22" height="22" />
+    <text id="8:854" name="I have read the Privacy Policy" x="75" y="417.5" width="182" height="22" />
+    <rounded-rectangle id="8:855" name="Shape" x="24" y="471" width="342" height="52" />
+    <rounded-rectangle id="8:856" name="Checkbox · off" x="41" y="486" width="22" height="22" />
+    <text id="8:857" name="I have read the Terms &amp; Conditions" x="75" y="485.5" width="217" height="22" />
+    <text id="8:858" name="Chivo uses your data (phone, ID document" x="24" y="554" width="342" height="99.5" />
+    <text id="8:859" name="Read our" x="24" y="673.2999877929688" width="52" height="20" />
+    <text id="8:860" name="Privacy Policy" x="77.80000305175781" y="673.2999877929688" width="81" height="20" />
+    <text id="8:861" name="and" x="159.60000610351562" y="673.2999877929688" width="21" height="20" />
+    <text id="8:862" name="Terms &amp; Conditions" x="185.6999969482422" y="673.2999877929688" width="114" height="20" />
+    <text id="8:863" name="." x="298.79998779296875" y="673.2999877929688" width="4" height="20" />
+    <instance id="8:864" name="Button · Continue" x="40" y="764" width="310" height="56" />
+  </frame>
+  <frame id="8:866" name="L2 · Phone number → SMS code (new device)" x="470" y="1060" width="390" height="844">
+    <rounded-rectangle id="8:867" name="Shape" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="8:868" name="Shape" x="19" y="27" width="30" height="30" />
+    <frame id="8:869" name="Icon" x="26" y="34" width="16" height="16" />
+    <text id="8:872" name="Log In" x="169.6999969482422" y="30.5" width="52" height="22" />
+    <rounded-rectangle id="8:873" name="Shape" x="0" y="84" width="390" height="732" />
+    <text id="8:874" name="Your phone number" x="39" y="112.4000015258789" width="229" height="31" />
+    <text id="8:875" name="Enter the mobile number on your Chivo ac" x="39" y="156" width="312" height="42" />
+    <rounded-rectangle id="8:876" name="Shape" x="39" y="222" width="92" height="56" />
+    <frame id="8:877" name="Icon" x="52" y="243" width="21" height="14" />
+    <text id="8:881" name="+" x="78" y="240.39999389648438" width="10" height="19" />
+    <text id="8:882" name="503" x="87.30000305175781" y="240.39999389648438" width="28" height="19" />
+    <rounded-rectangle id="8:883" name="Shape" x="141" y="222" width="210" height="56" />
+    <text id="8:884" name="Phone number" x="156" y="240.39999389648438" width="104" height="19" />
+    <instance id="8:885" name="Button · Next" x="39" y="654" width="312" height="50" />
+    <text id="8:887" name="Changed Your Number?" x="115.80000305175781" y="757" width="158" height="18" />
+    <rounded-rectangle id="8:888" name="Shape" x="0" y="816" width="390" height="28" />
+  </frame>
+  <frame id="8:889" name="L3 · Choose an account (more than one)" x="940" y="1060" width="390" height="844">
+    <instance id="8:890" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:896" name="Choose an account" x="24" y="127.4000015258789" width="220" height="31" />
+    <text id="8:897" name="This phone number has more than one acco" x="24" y="168.5" width="342" height="40.599998474121094" />
+    <rounded-rectangle id="8:898" name="Shape" x="24" y="229.8000030517578" width="342" height="72" />
+    <rounded-rectangle id="8:899" name="Shape" x="41" y="245.8000030517578" width="40" height="40" />
+    <text id="8:900" name="P" x="56.5" y="257.3999938964844" width="9" height="17" />
+    <text id="8:901" name="Personal account" x="93" y="256.29998779296875" width="122" height="19" />
+    <frame id="8:902" name="Icon" x="331" y="256.79998779296875" width="18" height="18" />
+    <rounded-rectangle id="8:904" name="Shape" x="24" y="313.79998779296875" width="342" height="72" />
+    <rounded-rectangle id="8:905" name="Shape" x="41" y="329.79998779296875" width="40" height="40" />
+    <text id="8:906" name="PL" x="52.900001525878906" y="341.3999938964844" width="17" height="17" />
+    <text id="8:907" name="BUSINESS" x="93" y="330.29998779296875" width="57" height="16" />
+    <text id="8:908" name="Pupusería La Ceiba, S.A. de C.V." x="93" y="348.29998779296875" width="223" height="19" />
+    <frame id="8:909" name="Icon" x="331" y="340.79998779296875" width="18" height="18" />
+    <rounded-rectangle id="8:911" name="Shape" x="24" y="397.79998779296875" width="342" height="84" />
+    <rounded-rectangle id="8:912" name="Shape" x="41" y="419.79998779296875" width="40" height="40" />
+    <text id="8:913" name="DH" x="50.5" y="431.3999938964844" width="22" height="17" />
+    <text id="8:914" name="BUSINESS" x="93" y="410.29998779296875" width="57" height="16" />
+    <text id="8:915" name="Distribuidora Hernández, S.A. de C.V." x="93" y="428.29998779296875" width="226" height="40" />
+    <frame id="8:916" name="Icon" x="331" y="430.79998779296875" width="18" height="18" />
+  </frame>
+  <frame id="8:918" name="L4 · Enter PIN (that account’s own)" x="1410" y="1060" width="390" height="844">
+    <instance id="8:919" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="8:925" name="Enter your PIN" x="24" y="112.4000015258789" width="171" height="31" />
+    <text id="8:926" name="Enter the 6-digit PIN you use to open Ch" x="24" y="151.39999389648438" width="272" height="20" />
+    <rounded-rectangle id="8:927" name="Shape" x="33" y="204.3000030517578" width="44" height="54" />
+    <rounded-rectangle id="8:928" name="Shape" x="89" y="204.3000030517578" width="44" height="54" />
+    <rounded-rectangle id="8:929" name="Shape" x="145" y="204.3000030517578" width="44" height="54" />
+    <rounded-rectangle id="8:930" name="Shape" x="201" y="204.3000030517578" width="44" height="54" />
+    <rounded-rectangle id="8:931" name="Shape" x="257" y="204.3000030517578" width="44" height="54" />
+    <rounded-rectangle id="8:932" name="Shape" x="313" y="204.3000030517578" width="44" height="54" />
+    <text id="8:933" name="Forgot Your PIN?" x="141.8000030517578" y="306.3999938964844" width="106" height="17" />
+    <rounded-rectangle id="8:934" name="Shape" x="36" y="542" width="94" height="56" />
+    <text id="8:935" name="1" x="76" y="555.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="8:936" name="Shape" x="148" y="542" width="94" height="56" />
+    <text id="8:937" name="2" x="188" y="555.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="8:938" name="Shape" x="260" y="542" width="94" height="56" />
+    <text id="8:939" name="3" x="300" y="555.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="8:940" name="Shape" x="36" y="608" width="94" height="56" />
+    <text id="8:941" name="4" x="76" y="621.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="8:942" name="Shape" x="148" y="608" width="94" height="56" />
+    <text id="8:943" name="5" x="188" y="621.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="8:944" name="Shape" x="260" y="608" width="94" height="56" />
+    <text id="8:945" name="6" x="300" y="621.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="8:946" name="Shape" x="36" y="674" width="94" height="56" />
+    <text id="8:947" name="7" x="76" y="687.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="8:948" name="Shape" x="148" y="674" width="94" height="56" />
+    <text id="8:949" name="8" x="188" y="687.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="8:950" name="Shape" x="260" y="674" width="94" height="56" />
+    <text id="8:951" name="9" x="300" y="687.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="8:952" name="Shape" x="148" y="740" width="94" height="56" />
+    <text id="8:953" name="0" x="188" y="753.5999755859375" width="14" height="29" />
+    <frame id="8:954" name="Icon" x="293" y="754" width="28" height="28" />
+  </frame>
+  <frame id="8:958" name="L5 · Biometric offer (Face ID / fingerprint)" x="1880" y="1060" width="390" height="844">
+    <instance id="8:959" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="8:961" name="Shape" x="139" y="140" width="112" height="112" />
+    <rounded-rectangle id="8:962" name="Shape" x="155" y="156" width="80" height="80" />
+    <frame id="8:963" name="Icon" x="173" y="174" width="44" height="44" />
+    <text id="8:972" name="Log in faster next time" x="63.79999923706055" y="279.3999938964844" width="261" height="31" />
+    <text id="8:973" name="Use Face ID instead of your PIN to log i" x="24" y="324.8999938964844" width="342" height="67.5" />
+    <instance id="8:974" name="Button · Enable Face ID" x="24" y="696" width="342" height="56" />
+    <instance id="8:976" name="Button · Not Now" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="9:244" name="L5 · Biometric offer (Face ID / fingerprint) · Android" x="2350" y="1060" width="390" height="844">
+    <instance id="9:245" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="9:247" name="Shape" x="139" y="140" width="112" height="112" />
+    <rounded-rectangle id="9:248" name="Shape" x="155" y="156" width="80" height="80" />
+    <frame id="9:249" name="Icon" x="173" y="174" width="44" height="44" />
+    <text id="9:257" name="Log in faster next time" x="63.79999923706055" y="279.3999938964844" width="261" height="31" />
+    <text id="9:258" name="Use your fingerprint or face instead of " x="24" y="324.8999938964844" width="342" height="67.5" />
+    <instance id="9:259" name="Button · Enable Biometric Unlock" x="24" y="696" width="342" height="56" />
+    <instance id="9:261" name="Button · Not Now" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="9:263" name="L6 · Known device: PIN or biometrics" x="2820" y="1060" width="390" height="844">
+    <instance id="9:264" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="9:266" name="Shape" x="24" y="108" width="44" height="44" />
+    <text id="9:267" name="MH" x="32.400001525878906" y="120.4000015258789" width="28" height="20" />
+    <text id="9:268" name="María Hernández" x="80" y="110.5" width="123" height="19" />
+    <text id="9:269" name="Phone ending in 4567" x="80" y="133" width="126" height="16" />
+    <text id="9:270" name="Enter your PIN" x="24" y="167.39999389648438" width="171" height="31" />
+    <text id="9:271" name="Enter the 6-digit PIN you use to open Ch" x="24" y="208.5" width="272" height="20" />
+    <rounded-rectangle id="9:272" name="Shape" x="24" y="247.5" width="50.29999923706055" height="56" />
+    <rounded-rectangle id="9:273" name="Shape" x="82.30000305175781" y="247.5" width="50.29999923706055" height="56" />
+    <rounded-rectangle id="9:274" name="Shape" x="140.6999969482422" y="247.5" width="50.29999923706055" height="56" />
+    <rounded-rectangle id="9:275" name="Shape" x="199" y="247.5" width="50.29999923706055" height="56" />
+    <rounded-rectangle id="9:276" name="Shape" x="257.29998779296875" y="247.5" width="50.29999923706055" height="56" />
+    <rounded-rectangle id="9:277" name="Shape" x="315.70001220703125" y="247.5" width="50.29999923706055" height="56" />
+    <text id="9:278" name="Forgot Your PIN?" x="24" y="344.5" width="114" height="18" />
+    <rounded-rectangle id="9:279" name="Shape" x="256.6000061035156" y="333.5" width="109.4000015258789" height="40" />
+    <text id="9:280" name="Use Face ID" x="274.6000061035156" y="345.1000061035156" width="74" height="17" />
+    <rounded-rectangle id="9:281" name="Shape" x="24" y="494" width="107.30000305175781" height="56" />
+    <text id="9:282" name="1" x="70.69999694824219" y="507.6000061035156" width="14" height="29" />
+    <rounded-rectangle id="9:283" name="Shape" x="141.3000030517578" y="494" width="107.30000305175781" height="56" />
+    <text id="9:284" name="2" x="188" y="507.6000061035156" width="14" height="29" />
+    <rounded-rectangle id="9:285" name="Shape" x="258.70001220703125" y="494" width="107.30000305175781" height="56" />
+    <text id="9:286" name="3" x="305.3999938964844" y="507.6000061035156" width="14" height="29" />
+    <rounded-rectangle id="9:287" name="Shape" x="24" y="560" width="107.30000305175781" height="56" />
+    <text id="9:288" name="4" x="70.69999694824219" y="573.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="9:289" name="Shape" x="141.3000030517578" y="560" width="107.30000305175781" height="56" />
+    <text id="9:290" name="5" x="188" y="573.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="9:291" name="Shape" x="258.70001220703125" y="560" width="107.30000305175781" height="56" />
+    <text id="9:292" name="6" x="305.3999938964844" y="573.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="9:293" name="Shape" x="24" y="626" width="107.30000305175781" height="56" />
+    <text id="9:294" name="7" x="70.69999694824219" y="639.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="9:295" name="Shape" x="141.3000030517578" y="626" width="107.30000305175781" height="56" />
+    <text id="9:296" name="8" x="188" y="639.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="9:297" name="Shape" x="258.70001220703125" y="626" width="107.30000305175781" height="56" />
+    <text id="9:298" name="9" x="305.3999938964844" y="639.5999755859375" width="14" height="29" />
+    <rounded-rectangle id="9:299" name="Shape" x="141.3000030517578" y="692" width="107.30000305175781" height="56" />
+    <text id="9:300" name="0" x="188" y="705.5999755859375" width="14" height="29" />
+    <frame id="9:301" name="Icon" x="298.29998779296875" y="706" width="28" height="28" />
+    <text id="9:305" name="Not you?" x="136.10000610351562" y="765.5999755859375" width="56" height="17" />
+    <text id="9:306" name="Log Out" x="200.5" y="765.5999755859375" width="51" height="17" />
+  </frame>
+  <frame id="9:307" name="L7 · Home" x="3290" y="1060" width="390" height="844">
+    <rounded-rectangle id="9:308" name="Shape" x="0" y="0" width="390" height="400" />
+    <rounded-rectangle id="9:309" name="Shape" x="24" y="62" width="56" height="56" />
+    <text id="9:310" name="MH" x="36.70000076293945" y="79.19999694824219" width="32" height="22" />
+    <text id="9:311" name="Hello, María Hernández." x="94" y="59.5" width="208" height="56" />
+    <rounded-rectangle id="9:312" name="Shape" x="94" y="122" width="123.9000015258789" height="32" />
+    <text id="9:313" name="Personal account" x="106" y="130.1999969482422" width="99" height="16" />
+    <rounded-rectangle id="9:314" name="Shape" x="316" y="64" width="50" height="50" />
+    <frame id="9:315" name="Icon" x="329" y="77" width="24" height="24" />
+    <text id="9:321" name="Your balances" x="149.5" y="160" width="91" height="20" />
+    <text id="9:322" name="USD" x="179.89999389648438" y="188" width="31" height="20" />
+    <text id="9:323" name="$10.35" x="107.9000015258789" y="209.5" width="176" height="64" />
+    <rounded-rectangle id="9:324" name="Shape" x="68.19999694824219" y="284" width="253.60000610351562" height="38" />
+    <text id="9:325" name="₿ Bitcoin" x="85.19999694824219" y="293.5" width="60" height="18" />
+    <text id="9:326" name="$32.17" x="156.89999389648438" y="294" width="48" height="18" />
+    <text id="9:327" name="0.00032170 BTC" x="213.8000030517578" y="295.79998779296875" width="91" height="15" />
+    <rounded-rectangle id="9:328" name="Shape" x="0" y="372" width="390" height="402" />
+    <text id="9:329" name="Transactions" x="24" y="398.70001220703125" width="136" height="29" />
+    <text id="9:330" name="View All" x="309.5" y="405.6000061035156" width="52" height="17" />
+    <text id="9:331" name="October 26, 2026" x="24" y="442" width="103" height="18" />
+    <rounded-rectangle id="9:332" name="Shape" x="24" y="468" width="36" height="36" />
+    <frame id="9:333" name="Icon" x="34" y="478" width="16" height="16" />
+    <text id="9:336" name="You sent" x="72" y="468.5" width="46" height="15" />
+    <text id="9:337" name="Dollars" x="72" y="483" width="51" height="19" />
+    <text id="9:338" name="-$1.00 USD" x="294.5" y="475.5" width="74" height="20" />
+    <rounded-rectangle id="9:339" name="Shape" x="24" y="512" width="36" height="36" />
+    <frame id="9:340" name="Icon" x="34" y="522" width="16" height="16" />
+    <text id="9:343" name="You sent" x="72" y="512.5" width="46" height="15" />
+    <text id="9:344" name="Dollars" x="72" y="527" width="51" height="19" />
+    <text id="9:345" name="-$5.00 USD" x="294.5" y="519.5" width="74" height="20" />
+    <rounded-rectangle id="9:346" name="Shape" x="24" y="556" width="36" height="36" />
+    <frame id="9:347" name="Icon" x="34" y="566" width="16" height="16" />
+    <text id="9:350" name="You received" x="72" y="556.5" width="68" height="15" />
+    <text id="9:351" name="Bitcoin" x="72" y="571" width="51" height="19" />
+    <text id="9:352" name="+0.00006260 BTC" x="252.6999969482422" y="556.5" width="115" height="20" />
+    <text id="9:353" name="+$5.00 USD" x="307.5" y="576.5" width="60" height="14" />
+    <rounded-rectangle id="9:354" name="Shape" x="24" y="700" width="164" height="58" />
+    <frame id="9:355" name="Icon" x="60.29999923706055" y="720" width="18" height="18" />
+    <text id="9:358" name="Receive" x="88.30000305175781" y="718.2000122070312" width="63" height="22" />
+    <rounded-rectangle id="9:359" name="Shape" x="202" y="700" width="164" height="58" />
+    <frame id="9:360" name="Icon" x="250.10000610351562" y="720" width="18" height="18" />
+    <text id="9:363" name="Send" x="278.1000061035156" y="718.2000122070312" width="40" height="22" />
+    <rounded-rectangle id="9:364" name="Shape" x="0" y="773" width="390" height="71" />
+    <frame id="9:365" name="Icon" x="54" y="788.5" width="22" height="22" />
+    <text id="9:369" name="Home" x="48.79999923706055" y="814.7999877929688" width="33" height="15" />
+    <rounded-rectangle id="9:370" name="Shape" x="54" y="833" width="22" height="3" />
+    <frame id="9:371" name="Icon" x="184" y="788.5" width="22" height="22" />
+    <text id="9:376" name="Convert" x="173.5" y="814.7999877929688" width="43" height="15" />
+    <frame id="9:377" name="Icon" x="314" y="788.5" width="22" height="22" />
+    <text id="9:380" name="Profile" x="307.5" y="814.7999877929688" width="34" height="15" />
+  </frame>
+  <frame id="9:381" name="L9 ↳ First 4.0 log in: which account (two or more old accounts)" x="3760" y="1060" width="390" height="844">
+    <instance id="9:382" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="9:388" name="Which account do you want to verify?" x="24" y="127.4000015258789" width="342" height="62.400001525878906" />
+    <text id="9:389" name="This phone number has a Personal account" x="24" y="199.6999969482422" width="342" height="40.599998474121094" />
+    <text id="9:390" name="Please select the account you want to ve" x="24" y="250.3000030517578" width="342" height="40.599998474121094" />
+    <rounded-rectangle id="9:391" name="Shape" x="24" y="311.6000061035156" width="342" height="72" />
+    <rounded-rectangle id="9:392" name="Shape" x="41" y="327.6000061035156" width="40" height="40" />
+    <text id="9:393" name="P" x="56.5" y="339.20001220703125" width="9" height="17" />
+    <text id="9:394" name="Personal account" x="93" y="338.1000061035156" width="122" height="19" />
+    <frame id="9:395" name="Icon" x="331" y="338.6000061035156" width="18" height="18" />
+    <rounded-rectangle id="9:397" name="Shape" x="24" y="395.6000061035156" width="342" height="72" />
+    <rounded-rectangle id="9:398" name="Shape" x="41" y="411.6000061035156" width="40" height="40" />
+    <text id="9:399" name="B" x="56.400001525878906" y="423.20001220703125" width="10" height="17" />
+    <text id="9:400" name="Business account" x="93" y="422.1000061035156" width="123" height="19" />
+    <frame id="9:401" name="Icon" x="331" y="422.6000061035156" width="18" height="18" />
+  </frame>
+  <frame id="9:403" name="L13 ↳ Some accounts verified: choose an account" x="4230" y="1060" width="390" height="844">
+    <instance id="9:404" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="9:410" name="Choose an account" x="24" y="127.4000015258789" width="220" height="31" />
+    <text id="9:411" name="This phone number has more than one acco" x="24" y="168.5" width="342" height="40.599998474121094" />
+    <text id="9:412" name="An account must be verified before you c" x="24" y="219.10000610351562" width="307" height="20" />
+    <rounded-rectangle id="9:413" name="Shape" x="24" y="260.1000061035156" width="342" height="72" />
+    <rounded-rectangle id="9:414" name="Shape" x="41" y="276.1000061035156" width="40" height="40" />
+    <text id="9:415" name="P" x="56.5" y="287.70001220703125" width="9" height="17" />
+    <text id="9:416" name="Personal account" x="93" y="276.6000061035156" width="122" height="19" />
+    <text id="9:417" name="Verified" x="93" y="299.1000061035156" width="46" height="18" />
+    <frame id="9:418" name="Icon" x="331" y="287.1000061035156" width="18" height="18" />
+    <rounded-rectangle id="9:420" name="Shape" x="24" y="344.1000061035156" width="342" height="84" />
+    <rounded-rectangle id="9:421" name="Shape" x="41" y="366.1000061035156" width="40" height="40" />
+    <text id="9:422" name="PL" x="52.900001525878906" y="377.70001220703125" width="17" height="17" />
+    <text id="9:423" name="BUSINESS" x="93" y="356.6000061035156" width="57" height="16" />
+    <text id="9:424" name="Pupusería La Ceiba, S.A. de C.V." x="93" y="374.6000061035156" width="223" height="19" />
+    <text id="9:425" name="Not verified yet" x="93" y="397.1000061035156" width="90" height="18" />
+    <frame id="9:426" name="Icon" x="331" y="377.1000061035156" width="18" height="18" />
+  </frame>
+  <frame id="9:428" name="L14 · Application under review / declined" x="4700" y="1060" width="390" height="844">
+    <instance id="9:429" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="9:431" name="Shape" x="153" y="116" width="84" height="84" />
+    <rounded-rectangle id="9:432" name="Shape" x="165" y="128" width="60" height="60" />
+    <frame id="9:433" name="Icon" x="179" y="142" width="32" height="32" />
+    <text id="9:436" name="Your application is under review" x="24" y="223.10000610351562" width="342" height="57.599998474121094" />
+    <text id="9:437" name="We will let you know in the app and by S" x="24" y="293.29998779296875" width="342" height="45" />
+    <rounded-rectangle id="9:438" name="Shape" x="24" y="360.6000061035156" width="342" height="65" />
+    <text id="9:439" name="El Salvador" x="43" y="373.5" width="79" height="19" />
+    <text id="9:440" name="192" x="43" y="395.70001220703125" width="25" height="17" />
+    <frame id="9:441" name="Icon" x="325" y="382.1000061035156" width="22" height="22" />
+    <rounded-rectangle id="9:443" name="Shape" x="24" y="435.6000061035156" width="342" height="65" />
+    <text id="9:444" name="United States" x="43" y="448.5" width="96" height="19" />
+    <text id="9:445" name="+1 (210) 756-2362" x="43" y="470.70001220703125" width="118" height="17" />
+    <frame id="9:446" name="Icon" x="325" y="457.1000061035156" width="22" height="22" />
+    <rounded-rectangle id="9:448" name="Shape" x="24" y="510.6000061035156" width="342" height="65" />
+    <text id="9:449" name="International" x="43" y="523.5" width="92" height="19" />
+    <text id="9:450" name="+503 2211-9990" x="43" y="545.7000122070312" width="107" height="17" />
+    <frame id="9:451" name="Icon" x="325" y="532.0999755859375" width="22" height="22" />
+    <instance id="9:453" name="Button · Log Out" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="9:455" name="L14 · Application under review / declined · declined" x="5170" y="1060" width="390" height="844">
+    <instance id="9:456" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="9:458" name="Shape" x="153" y="116" width="84" height="84" />
+    <rounded-rectangle id="9:459" name="Shape" x="165" y="128" width="60" height="60" />
+    <frame id="9:460" name="Icon" x="179" y="142" width="32" height="32" />
+    <text id="9:463" name="We cannot open your account at this time" x="24" y="223.10000610351562" width="342" height="57.599998474121094" />
+    <text id="9:464" name="If you have questions or would like us t" x="24" y="293.29998779296875" width="342" height="45" />
+    <rounded-rectangle id="9:465" name="Shape" x="24" y="360.6000061035156" width="342" height="65" />
+    <text id="9:466" name="El Salvador" x="43" y="373.5" width="79" height="19" />
+    <text id="9:467" name="192" x="43" y="395.70001220703125" width="25" height="17" />
+    <frame id="9:468" name="Icon" x="325" y="382.1000061035156" width="22" height="22" />
+    <rounded-rectangle id="9:470" name="Shape" x="24" y="435.6000061035156" width="342" height="65" />
+    <text id="9:471" name="United States" x="43" y="448.5" width="96" height="19" />
+    <text id="9:472" name="+1 (210) 756-2362" x="43" y="470.70001220703125" width="118" height="17" />
+    <frame id="9:473" name="Icon" x="325" y="457.1000061035156" width="22" height="22" />
+    <rounded-rectangle id="9:475" name="Shape" x="24" y="510.6000061035156" width="342" height="65" />
+    <text id="9:476" name="International" x="43" y="523.5" width="92" height="19" />
+    <text id="9:477" name="+503 2211-9990" x="43" y="545.7000122070312" width="107" height="17" />
+    <frame id="9:478" name="Icon" x="325" y="532.0999755859375" width="22" height="22" />
+    <instance id="9:480" name="Button · Log Out" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="9:482" name="L15 · Updated Privacy Policy / Terms (known device)" x="5640" y="1060" width="390" height="844">
+    <instance id="9:483" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="9:485" name="We’ve updated our terms" x="24" y="115.5" width="270" height="29" />
+    <text id="9:486" name="Please review the changes to keep using " x="24" y="160" width="330" height="24" />
+    <rounded-rectangle id="9:487" name="Shape" x="24" y="221" width="342" height="52" />
+    <rounded-rectangle id="9:488" name="Checkbox · off" x="41" y="236" width="22" height="22" />
+    <text id="9:489" name="I have read the Privacy Policy" x="75" y="235.5" width="182" height="22" />
+    <rounded-rectangle id="9:490" name="Shape" x="24" y="289" width="342" height="52" />
+    <rounded-rectangle id="9:491" name="Checkbox · off" x="41" y="304" width="22" height="22" />
+    <text id="9:492" name="I have read the Terms &amp; Conditions" x="75" y="303.5" width="217" height="22" />
+    <text id="9:493" name="Read our" x="24" y="372.1000061035156" width="52" height="20" />
+    <text id="9:494" name="Privacy Policy" x="77.80000305175781" y="372.1000061035156" width="81" height="20" />
+    <text id="9:495" name="and" x="159.60000610351562" y="372.1000061035156" width="21" height="20" />
+    <text id="9:496" name="Terms &amp; Conditions" x="185.6999969482422" y="372.1000061035156" width="114" height="20" />
+    <text id="9:497" name="." x="298.79998779296875" y="372.1000061035156" width="4" height="20" />
+    <instance id="9:498" name="Button · Continue" x="40" y="694" width="310" height="56" />
+    <instance id="9:500" name="Button · Log Out" x="40" y="764" width="310" height="56" />
+  </frame>
+  <frame id="9:502" name="A1 · Profile: email and log out" x="0" y="2120" width="390" height="844">
+    <instance id="9:503" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="9:505" name="Shape" x="24" y="128" width="52" height="52" />
+    <text id="9:506" name="MH" x="34.70000076293945" y="143.1999969482422" width="32" height="22" />
+    <text id="9:507" name="María Hernández" x="90" y="133" width="155" height="24" />
+    <text id="9:508" name="Personal account" x="90" y="159" width="98" height="16" />
+    <rounded-rectangle id="9:509" name="Shape" x="24" y="196" width="342" height="58" />
+    <text id="9:510" name="Phone number" x="41" y="216" width="97" height="18" />
+    <text id="9:511" name="Ending in 4567" x="249.8000030517578" y="216" width="101" height="18" />
+    <rounded-rectangle id="9:512" name="Shape" x="24" y="270" width="342" height="177.6999969482422" />
+    <text id="9:513" name="Email address" x="41" y="288" width="90" height="18" />
+    <rounded-rectangle id="9:514" name="Shape" x="251.3000030517578" y="285" width="97.69999694824219" height="24" />
+    <text id="9:515" name="Not confirmed" x="261.29998779296875" y="289.79998779296875" width="78" height="15" />
+    <text id="9:516" name="maria.h@example.com" x="41" y="314.5" width="160" height="22" />
+    <text id="9:517" name="We sent a confirmation link to this addr" x="41" y="342.6000061035156" width="308" height="37.70000076293945" />
+    <text id="9:518" name="Edit" x="41" y="401.70001220703125" width="27" height="18" />
+    <text id="9:519" name="Resend Link" x="90" y="401.70001220703125" width="81" height="18" />
+    <instance id="9:520" name="Button · Log Out" x="24" y="698" width="342" height="56" />
+    <rounded-rectangle id="9:522" name="Shape" x="0" y="773" width="390" height="71" />
+    <frame id="9:523" name="Icon" x="54" y="788.5" width="22" height="22" />
+    <text id="9:527" name="Home" x="49" y="814.7999877929688" width="32" height="15" />
+    <frame id="9:528" name="Icon" x="184" y="788.5" width="22" height="22" />
+    <text id="9:533" name="Convert" x="173.5" y="814.7999877929688" width="43" height="15" />
+    <frame id="9:534" name="Icon" x="314" y="788.5" width="22" height="22" />
+    <text id="9:537" name="Profile" x="306.8999938964844" y="814.7999877929688" width="35" height="15" />
+    <rounded-rectangle id="9:538" name="Shape" x="314" y="833" width="22" height="3" />
+  </frame>
+  <frame id="9:539" name="A1 · Profile: email and log out · no email" x="470" y="2120" width="390" height="844">
+    <instance id="9:540" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="9:542" name="Shape" x="24" y="128" width="52" height="52" />
+    <text id="9:543" name="MH" x="34.70000076293945" y="143.1999969482422" width="32" height="22" />
+    <text id="9:544" name="María Hernández" x="90" y="133" width="155" height="24" />
+    <text id="9:545" name="Personal account" x="90" y="159" width="98" height="16" />
+    <rounded-rectangle id="9:546" name="Shape" x="24" y="196" width="342" height="58" />
+    <text id="9:547" name="Phone number" x="41" y="216" width="97" height="18" />
+    <text id="9:548" name="Ending in 4567" x="249.8000030517578" y="216" width="101" height="18" />
+    <rounded-rectangle id="9:549" name="Shape" x="24" y="270" width="342" height="128" />
+    <text id="9:550" name="Email address" x="41" y="285" width="90" height="18" />
+    <text id="9:551" name="No email added" x="41" y="308.5" width="112" height="22" />
+    <text id="9:552" name="Add an Email" x="41" y="352" width="87" height="18" />
+    <instance id="9:553" name="Button · Log Out" x="24" y="698" width="342" height="56" />
+    <rounded-rectangle id="9:555" name="Shape" x="0" y="773" width="390" height="71" />
+    <frame id="9:556" name="Icon" x="54" y="788.5" width="22" height="22" />
+    <text id="9:560" name="Home" x="49" y="814.7999877929688" width="32" height="15" />
+    <frame id="9:561" name="Icon" x="184" y="788.5" width="22" height="22" />
+    <text id="9:566" name="Convert" x="173.5" y="814.7999877929688" width="43" height="15" />
+    <frame id="9:567" name="Icon" x="314" y="788.5" width="22" height="22" />
+    <text id="9:570" name="Profile" x="306.8999938964844" y="814.7999877929688" width="35" height="15" />
+    <rounded-rectangle id="9:571" name="Shape" x="314" y="833" width="22" height="3" />
+  </frame>
+  <frame id="9:572" name="P2 · Identity check: intro" x="0" y="3180" width="390" height="844">
+    <instance id="9:573" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="9:579" name="First, let’s verify your identity" x="24" y="112.80000305175781" width="342" height="62.400001525878906" />
+    <text id="9:580" name="To keep your money and your information " x="24" y="189.8000030517578" width="342" height="45" />
+    <text id="9:581" name="You’ll need your DUI." x="24" y="248.8000030517578" width="139" height="23" />
+    <text id="9:582" name="The process takes about 3 minutes." x="24" y="285.29998779296875" width="232" height="23" />
+    <instance id="9:583" name="Button · Continue" x="24" y="694" width="342" height="56" />
+    <instance id="9:585" name="Button · Cancel" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="9:587" name="P4 · Identity check: ID check outcomes" x="470" y="3180" width="390" height="844">
+    <instance id="9:588" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="9:599" name="Shape" x="105" y="144" width="180" height="180" />
+    <frame id="9:600" name="Icon" x="136" y="175" width="118" height="118" />
+    <text id="9:605" name="We’re verifying your identity" x="60.400001525878906" y="363.8999938964844" width="266" height="26" />
+    <text id="9:606" name="We’re reviewing your document and selfie" x="24" y="408.20001220703125" width="342" height="49.29999923706055" />
+    <rounded-rectangle id="9:607" name="Shape" x="24" y="486.29998779296875" width="342" height="182" />
+    <frame id="9:608" name="Icon" x="52" y="504.29998779296875" width="26" height="26" />
+    <text id="9:610" name="Document received" x="94" y="507.1000061035156" width="146" height="21" />
+    <frame id="9:611" name="Icon" x="52" y="556.2999877929688" width="26" height="26" />
+    <text id="9:613" name="Selfie received" x="94" y="559.0999755859375" width="109" height="21" />
+    <frame id="9:614" name="Icon" x="52" y="616.2999877929688" width="26" height="26" />
+    <text id="9:616" name="Automatic verification in progress…" x="94" y="608.9000244140625" width="244" height="40.79999923706055" />
+    <text id="9:617" name="We check the status automatically. The r" x="24" y="757.5" width="342" height="46.400001525878906" />
+  </frame>
+  <frame id="9:618" name="P4 · Identity check: ID check outcomes · could not verify" x="940" y="3180" width="390" height="844">
+    <instance id="9:619" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="9:630" name="Shape" x="105" y="144" width="180" height="180" />
+    <rounded-rectangle id="9:631" name="Shape" x="135" y="174" width="120" height="120" />
+    <frame id="9:632" name="Icon" x="163" y="202" width="64" height="64" />
+    <text id="9:635" name="We could not verify your identity" x="40.599998474121094" y="363.8999938964844" width="307" height="26" />
+    <text id="9:636" name="Please contact Chivo Support to reset yo" x="24" y="408.20001220703125" width="342" height="49.29999923706055" />
+    <rounded-rectangle id="9:637" name="Shape" x="24" y="486.29998779296875" width="342" height="166" />
+    <frame id="9:638" name="Icon" x="52" y="504.29998779296875" width="26" height="26" />
+    <text id="9:640" name="Document received" x="94" y="507.1000061035156" width="146" height="21" />
+    <frame id="9:641" name="Icon" x="52" y="556.2999877929688" width="26" height="26" />
+    <text id="9:643" name="Selfie received" x="94" y="559.0999755859375" width="109" height="21" />
+    <frame id="9:644" name="Icon" x="52" y="608.2999877929688" width="26" height="26" />
+    <text id="9:648" name="Identity verification pending" x="94" y="611.0999755859375" width="210" height="21" />
+    <instance id="9:649" name="Button · Continue" x="24" y="748" width="342" height="56" />
+  </frame>
+  <frame id="9:651" name="P4 · Identity check: ID check outcomes · ID expired" x="1410" y="3180" width="390" height="844">
+    <instance id="9:652" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="9:663" name="Shape" x="105" y="144" width="180" height="180" />
+    <rounded-rectangle id="9:664" name="Shape" x="135" y="174" width="120" height="120" />
+    <frame id="9:665" name="Icon" x="163" y="202" width="64" height="64" />
+    <text id="9:668" name="Your ID has expired" x="103.80000305175781" y="363.8999938964844" width="182" height="26" />
+    <text id="9:669" name="Renew your ID and try again, or contact " x="24" y="408.20001220703125" width="342" height="49.29999923706055" />
+    <instance id="9:670" name="Button · Continue" x="24" y="748" width="342" height="56" />
+  </frame>
+  <frame id="9:672" name="P6 · Done → Welcome" x="1880" y="3180" width="390" height="844">
+    <instance id="9:673" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="9:675" name="Shape" x="147" y="148" width="96" height="96" />
+    <rounded-rectangle id="9:676" name="Shape" x="161" y="162" width="68" height="68" />
+    <frame id="9:677" name="Icon" x="177" y="178" width="36" height="36" />
+    <text id="9:679" name="Your PIN has been reset" x="54.5" y="271.3999938964844" width="278" height="31" />
+    <text id="9:680" name="We have sent a text message confirming t" x="32" y="314.8999938964844" width="326" height="45" />
+    <instance id="9:681" name="Button · Continue" x="32" y="764" width="326" height="56" />
+  </frame>
+  <frame id="9:683" name="P7 · Identity check: limit of failed checks" x="2350" y="3180" width="390" height="844">
+    <instance id="9:684" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="9:690" name="Shape" x="147" y="140" width="96" height="96" />
+    <rounded-rectangle id="9:691" name="Shape" x="161" y="154" width="68" height="68" />
+    <frame id="9:692" name="Icon" x="177" y="170" width="36" height="36" />
+    <text id="9:695" name="We could not verify your identity" x="24" y="263.3999938964844" width="342" height="62.400001525878906" />
+    <text id="9:696" name="You have reached the limit of identity c" x="24" y="338.1000061035156" width="342" height="67.5" />
+    <rounded-rectangle id="9:697" name="Shape" x="24" y="427.8999938964844" width="342" height="65" />
+    <text id="9:698" name="El Salvador" x="43" y="440.79998779296875" width="79" height="19" />
+    <text id="9:699" name="192" x="43" y="463" width="25" height="17" />
+    <frame id="9:700" name="Icon" x="325" y="449.3999938964844" width="22" height="22" />
+    <rounded-rectangle id="9:702" name="Shape" x="24" y="502.8999938964844" width="342" height="65" />
+    <text id="9:703" name="United States" x="43" y="515.7999877929688" width="96" height="19" />
+    <text id="9:704" name="+1 (210) 756-2362" x="43" y="538" width="118" height="17" />
+    <frame id="9:705" name="Icon" x="325" y="524.4000244140625" width="22" height="22" />
+    <rounded-rectangle id="9:707" name="Shape" x="24" y="577.9000244140625" width="342" height="65" />
+    <text id="9:708" name="International" x="43" y="590.7999877929688" width="92" height="19" />
+    <text id="9:709" name="+503 2211-9990" x="43" y="613" width="107" height="17" />
+    <frame id="9:710" name="Icon" x="325" y="599.4000244140625" width="22" height="22" />
+    <instance id="9:712" name="Button · Exit" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="9:714" name="C1 · Intro" x="0" y="4240" width="390" height="844">
+    <instance id="9:715" name="Header bar" x="0" y="0" width="390" height="84" />
+    <text id="9:721" name="First, let’s verify your identity" x="24" y="112.80000305175781" width="342" height="62.400001525878906" />
+    <text id="9:722" name="To keep your money and your information " x="24" y="189.8000030517578" width="342" height="45" />
+    <text id="9:723" name="For a personal account you’ll need your " x="24" y="248.8000030517578" width="342" height="45" />
+    <text id="9:724" name="For a business account you’ll also need " x="24" y="307.79998779296875" width="342" height="45" />
+    <text id="9:725" name="The process takes about 3 minutes." x="24" y="366.79998779296875" width="232" height="23" />
+    <instance id="9:726" name="Button · Continue" x="24" y="694" width="342" height="56" />
+    <instance id="9:728" name="Button · Cancel" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="9:730" name="C5 · Done" x="470" y="4240" width="390" height="844">
+    <instance id="9:731" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="9:733" name="Shape" x="147" y="140" width="96" height="96" />
+    <rounded-rectangle id="9:734" name="Shape" x="161" y="154" width="68" height="68" />
+    <frame id="9:735" name="Icon" x="177" y="170" width="36" height="36" />
+    <text id="9:737" name="Your phone number has been updated" x="24" y="263.3999938964844" width="342" height="62.400001525878906" />
+    <text id="9:738" name="From now on, use this number to log in t" x="24" y="338.1000061035156" width="342" height="67.5" />
+    <instance id="9:739" name="Button · Continue" x="24" y="764" width="342" height="56" />
+  </frame>
+  <frame id="9:741" name="C5 · Done · failed" x="940" y="4240" width="390" height="844">
+    <instance id="9:742" name="Header bar" x="0" y="0" width="390" height="84" />
+    <rounded-rectangle id="9:744" name="Shape" x="147" y="140" width="96" height="96" />
+    <rounded-rectangle id="9:745" name="Shape" x="161" y="154" width="68" height="68" />
+    <frame id="9:746" name="Icon" x="177" y="170" width="36" height="36" />
+    <text id="9:749" name="We could not verify your identity" x="24" y="263.3999938964844" width="342" height="62.400001525878906" />
+    <text id="9:750" name="Please contact Chivo Support to help cha" x="24" y="338.1000061035156" width="342" height="45" />
+    <rounded-rectangle id="9:751" name="Shape" x="24" y="405.3999938964844" width="342" height="65" />
+    <text id="9:752" name="El Salvador" x="43" y="418.29998779296875" width="79" height="19" />
+    <text id="9:753" name="192" x="43" y="440.5" width="25" height="17" />
+    <frame id="9:754" name="Icon" x="325" y="426.8999938964844" width="22" height="22" />
+    <rounded-rectangle id="9:756" name="Shape" x="24" y="480.3999938964844" width="342" height="65" />
+    <text id="9:757" name="United States" x="43" y="493.29998779296875" width="96" height="19" />
+    <text id="9:758" name="+1 (210) 756-2362" x="43" y="515.5" width="118" height="17" />
+    <frame id="9:759" name="Icon" x="325" y="501.8999938964844" width="22" height="22" />
+    <rounded-rectangle id="9:761" name="Shape" x="24" y="555.4000244140625" width="342" height="65" />
+    <text id="9:762" name="International" x="43" y="568.2999877929688" width="92" height="19" />
+    <text id="9:763" name="+503 2211-9990" x="43" y="590.5" width="107" height="17" />
+    <frame id="9:764" name="Icon" x="325" y="576.9000244140625" width="22" height="22" />
+    <instance id="9:766" name="Button · Exit" x="24" y="764" width="342" height="56" />
+  </frame>
+  <text id="9:768" name="Row title · Welcome and Register (W, R1 to R20)" x="0" y="-140" width="737" height="53" />
+  <text id="9:769" name="Row note" x="0" y="-78" width="1367" height="26" />
+  <text id="9:770" name="Row title · Log in (L1 to L15)" x="0" y="920" width="338" height="53" />
+  <text id="9:771" name="Row note" x="0" y="982" width="1086" height="26" />
+  <text id="9:772" name="Row title · Account (A1)" x="0" y="1980" width="256" height="53" />
+  <text id="9:773" name="Row note" x="0" y="2042" width="244" height="26" />
+  <text id="9:774" name="Row title · PIN reset (P2 to P7)" x="0" y="3040" width="389" height="53" />
+  <text id="9:775" name="Row note" x="0" y="3102" width="501" height="26" />
+  <text id="9:776" name="Row title · Change phone number (C1 to C6)" x="0" y="4100" width="651" height="53" />
+  <text id="9:777" name="Row note" x="0" y="4162" width="624" height="26" />
+</canvas>
+IMPORTANT: After you call this tool, you MUST call get_design_context if trying to implement the design, since this tool only returns metadata. If you do not call get_design_context, the agent will not be able to implement the design.

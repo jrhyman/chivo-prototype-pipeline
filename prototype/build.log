@@ -1,0 +1,976 @@
+AbroadWeb            Google Fonts link removed                                    1
+AbroadWeb            font faces + theme css                                       1
+AbroadWeb            font family                                                  2
+AbroadWeb            navy                                                         4
+AbroadWeb            gold                                                         4
+AbroadWeb            cream -> screen background                                   4
+AbroadWeb            muted text                                                   4
+AbroadWeb            weight 700 -> 600                                            2
+AbroadWeb            weight 900 -> 700                                            1
+AccountType          Google Fonts link removed                                    1
+AccountType          font faces + theme css                                       1
+AccountType          font family                                                  2
+AccountType          navy                                                         4
+AccountType          link hover                                                   1
+AccountType          gold                                                         13
+AccountType          cream -> screen background                                   3
+AccountType          scroll fade                                                  1
+AccountType          scroll fade                                                  1
+AccountType          muted text                                                   2
+AccountType          weight 700 -> 600                                            7
+AccountType          weight 900 -> 700                                            1
+AccountType          header height                                                1
+AccountType          header row                                                   1
+AccountType          back button                                                  1
+AccountType          header title                                                 1
+AccountType          pill top 92px                                                2
+AccountType          body panel                                                   1
+AccountType          content padding (var)                                        1
+AccountType          bodyPadTop values                                            1
+AccountType          button bar                                                   1
+AccountType          primary button                                               1
+AccountType          h2                                                           1
+AccountType          progress strip                                               1
+AccountType          strip segments                                               4
+AccountType          strip dim segment                                            3
+AccountType          form title left                                              1
+AccountType          personal card                                                1
+AccountType          business card                                                1
+AccountType          card css                                                     1
+AccountType          old border vars                                              1
+AccountType          card vals                                                    1
+AccountType          title gap, card gap                                          1
+AccountType          card bottom padding                                          2
+AccountType          bar: Change Number                                           1
+AccountType          accounts illustration                                        1
+Accounts             Google Fonts link removed                                    1
+Accounts             font faces + theme css                                       1
+Accounts             font family                                                  2
+Accounts             navy                                                         3
+Accounts             gold                                                         6
+Accounts             cream -> screen background                                   1
+Accounts             muted text                                                   5
+Accounts             weight 700 -> 600                                            12
+Accounts             weight 900 -> 700                                            4
+Accounts             header height                                                1
+Accounts             header row                                                   1
+Accounts             back button                                                  1
+Accounts             header title                                                 1
+Accounts             titlePad                                                     1
+Accounts             pill top 92px                                                1
+Accounts             other top 84                                                 1
+Accounts             h2                                                           1
+Accounts             form title left                                              1
+Accounts             accounts illustration                                        1
+Address              Google Fonts link removed                                    1
+Address              font faces + theme css                                       1
+Address              font family                                                  2
+Address              navy                                                         4
+Address              link hover                                                   1
+Address              gold                                                         9
+Address              cream -> screen background                                   3
+Address              scroll fade                                                  1
+Address              scroll fade                                                  1
+Address              muted text                                                   9
+Address              weight 700 -> 600                                            8
+Address              weight 900 -> 700                                            1
+Address              header height                                                1
+Address              header row                                                   1
+Address              back button                                                  1
+Address              header title                                                 1
+Address              body panel                                                   1
+Address              content padding                                              1
+Address              field group gap                                              4
+Address              button bar                                                   1
+Address              primary button                                               1
+Address              h2                                                           1
+Address              intro                                                        1
+Address              select                                                       2
+Address              select chevron                                               3
+Address              field border (js)                                            1
+Address              empty dropdown label colour                                  2
+Address              light border                                                 4
+Address              field label                                                  4
+Address              progress strip                                               1
+Address              strip segments                                               4
+Address              strip dim segment                                            2
+Address              remaining fields                                             2
+Address              form title left                                              1
+Address              form intro left                                              1
+BiometricOffer       Google Fonts link removed                                    1
+BiometricOffer       font faces + theme css                                       1
+BiometricOffer       font family                                                  2
+BiometricOffer       navy                                                         3
+BiometricOffer       gold                                                         8
+BiometricOffer       cream -> screen background                                   1
+BiometricOffer       muted text                                                   1
+BiometricOffer       weight 700 -> 600                                            6
+BiometricOffer       weight 900 -> 700                                            1
+BiometricOffer       header height                                                1
+BiometricOffer       header row                                                   1
+BiometricOffer       header title (centered)                                      1
+BiometricOffer       pill top 92px                                                1
+BiometricOffer       pill top 126px                                               1
+BiometricOffer       other top 84                                                 1
+BiometricOffer       primary button                                               1
+BiometricOffer       secondary button                                             1
+BiometricOffer       h2                                                           1
+BiometricOffer       offer disc                                                   1
+Contact              Google Fonts link removed                                    1
+Contact              font faces + theme css                                       1
+Contact              font family                                                  2
+Contact              navy                                                         4
+Contact              link hover                                                   1
+Contact              gold                                                         11
+Contact              cream -> screen background                                   5
+Contact              scroll fade                                                  1
+Contact              scroll fade                                                  1
+Contact              muted text                                                   7
+Contact              weight 700 -> 600                                            11
+Contact              weight 900 -> 700                                            3
+Contact              header height                                                1
+Contact              header row                                                   1
+Contact              back button                                                  1
+Contact              header title                                                 1
+Contact              pill top 92px                                                1
+Contact              pill top 126px                                               1
+Contact              body panel                                                   1
+Contact              content padding                                              1
+Contact              field group gap                                              3
+Contact              button bar                                                   1
+Contact              primary button                                               1
+Contact              secondary button                                             1
+Contact              h2                                                           1
+Contact              intro                                                        1
+Contact              select chevron                                               1
+Contact              text input                                                   1
+Contact              empty dropdown label colour                                  1
+Contact              light border                                                 4
+Contact              field label                                                  3
+Contact              progress strip                                               1
+Contact              strip segments                                               4
+Contact              strip dim segment                                            2
+Contact              sheet primary button                                         1
+Contact              sheet secondary button                                       1
+Contact              sheet container                                              1
+Contact              sheet container                                              1
+Contact              remaining fields                                             2
+Contact              form title left                                              1
+Contact              form intro left                                              1
+Declaration          Google Fonts link removed                                    1
+Declaration          font faces + theme css                                       1
+Declaration          font family                                                  2
+Declaration          old grey placeholder rule                                    1
+Declaration          navy                                                         3
+Declaration          gold                                                         11
+Declaration          cream -> screen background                                   4
+Declaration          scroll fade                                                  1
+Declaration          scroll fade                                                  1
+Declaration          muted text                                                   1
+Declaration          weight 700 -> 600                                            8
+Declaration          weight 900 -> 700                                            2
+Declaration          header height                                                1
+Declaration          header row                                                   1
+Declaration          back button                                                  1
+Declaration          header title                                                 1
+Declaration          titlePad                                                     1
+Declaration          pill top 92px                                                1
+Declaration          body panel                                                   1
+Declaration          bodyPadTop values                                            1
+Declaration          primary button                                               1
+Declaration          secondary button                                             1
+Declaration          h2                                                           1
+Declaration          progress strip                                               1
+Declaration          strip segments                                               4
+Declaration          sheet primary button                                         1
+Declaration          sheet secondary button                                       1
+Declaration          sheet container                                              1
+Declaration          consent cards                                                2
+Declaration          consent card border (js)                                     1
+Declaration          form title left                                              1
+Declaration          oath card border                                             1
+Declaration          expiry: source EN                                            1
+Declaration          expiry: source ES                                            1
+Declaration          expiry: safeguard EN                                         1
+Declaration          expiry: safeguard ES                                         1
+Declaration          expiry: confirmed EN                                         1
+Declaration          expiry: confirmed ES                                         1
+Document             Google Fonts link removed                                    1
+Document             font faces + theme css                                       1
+Document             font family                                                  2
+Document             navy                                                         4
+Document             link hover                                                   1
+Document             gold                                                         22
+Document             cream -> screen background                                   8
+Document             scroll fade                                                  1
+Document             scroll fade                                                  1
+Document             muted text                                                   5
+Document             muted text                                                   6
+Document             weight 700 -> 600                                            29
+Document             weight 900 -> 700                                            6
+Document             header height                                                1
+Document             header row                                                   1
+Document             back button                                                  1
+Document             header title                                                 1
+Document             pill top 92px                                                1
+Document             pill top 126px                                               1
+Document             pill top 160px                                               1
+Document             pill slots                                                   1
+Document             body panel                                                   1
+Document             content padding                                              1
+Document             field group gap                                              3
+Document             button bar                                                   1
+Document             primary button                                               1
+Document             secondary button                                             1
+Document             h2                                                           1
+Document             intro                                                        1
+Document             select                                                       1
+Document             select (narrow)                                              3
+Document             select chevron                                               1
+Document             select chevron (narrow)                                      3
+Document             text input                                                   1
+Document             field border (js)                                            2
+Document             empty dropdown label colour                                  3
+Document             light border                                                 1
+Document             field label                                                  3
+Document             progress strip                                               1
+Document             strip segments                                               4
+Document             strip dim segment                                            2
+Document             sheet primary button                                         4
+Document             sheet secondary button                                       5
+Document             sheet container                                              5
+Document             white cards                                                  6
+Document             form title left                                              1
+Document             form intro left                                              1
+Document             dob month width                                              1
+Document             dob year width                                               1
+Document             bar: Change Number                                           1
+Document             bar: Identity Check                                          1
+Document             bar: Verificación (bar)                                      1
+Document             passport DUI: renewed row EN                                 1
+Document             passport DUI: renewed row ES                                 1
+Document             passport DUI: repeat scan row EN                             1
+Document             passport DUI: repeat scan row ES                             1
+Document             passport QA: ID details EN                                   1
+Document             passport QA: ID details ES                                   1
+DocumentBusiness     Google Fonts link removed                                    1
+DocumentBusiness     font faces + theme css                                       1
+DocumentBusiness     font family                                                  2
+DocumentBusiness     navy                                                         4
+DocumentBusiness     link hover                                                   1
+DocumentBusiness     gold                                                         22
+DocumentBusiness     cream -> screen background                                   9
+DocumentBusiness     scroll fade                                                  1
+DocumentBusiness     scroll fade                                                  1
+DocumentBusiness     muted text                                                   7
+DocumentBusiness     muted text                                                   6
+DocumentBusiness     weight 700 -> 600                                            30
+DocumentBusiness     weight 900 -> 700                                            7
+DocumentBusiness     header height                                                1
+DocumentBusiness     header row                                                   1
+DocumentBusiness     back button                                                  1
+DocumentBusiness     header title                                                 1
+DocumentBusiness     pill top 92px                                                1
+DocumentBusiness     pill top 126px                                               1
+DocumentBusiness     pill top 160px                                               1
+DocumentBusiness     pill slots                                                   1
+DocumentBusiness     body panel                                                   1
+DocumentBusiness     content padding                                              1
+DocumentBusiness     field group gap                                              3
+DocumentBusiness     button bar                                                   1
+DocumentBusiness     primary button                                               1
+DocumentBusiness     secondary button                                             1
+DocumentBusiness     h2                                                           1
+DocumentBusiness     intro                                                        2
+DocumentBusiness     select (narrow)                                              3
+DocumentBusiness     select chevron (narrow)                                      3
+DocumentBusiness     text input                                                   1
+DocumentBusiness     field border (js)                                            3
+DocumentBusiness     empty dropdown label colour                                  3
+DocumentBusiness     field label                                                  3
+DocumentBusiness     progress strip                                               1
+DocumentBusiness     strip segments                                               4
+DocumentBusiness     strip dim segment                                            2
+DocumentBusiness     sheet primary button                                         5
+DocumentBusiness     sheet secondary button                                       5
+DocumentBusiness     sheet container                                              6
+DocumentBusiness     remaining fields                                             1
+DocumentBusiness     nit field background                                         1
+DocumentBusiness     white cards                                                  6
+DocumentBusiness     form title left                                              1
+DocumentBusiness     form intro left                                              2
+DocumentBusiness     bar: Change Number                                           1
+DocumentBusiness     bar: Identity Check                                          1
+DocumentBusiness     bar: Verificación (bar)                                      1
+DocumentBusiness     102: representative EN                                       1
+DocumentBusiness     102: representative ES                                       1
+FundsBusiness        Google Fonts link removed                                    1
+FundsBusiness        font faces + theme css                                       1
+FundsBusiness        font family                                                  2
+FundsBusiness        old grey placeholder rule                                    1
+FundsBusiness        navy                                                         3
+FundsBusiness        gold                                                         10
+FundsBusiness        cream -> screen background                                   4
+FundsBusiness        scroll fade                                                  1
+FundsBusiness        scroll fade                                                  1
+FundsBusiness        muted text                                                   5
+FundsBusiness        weight 700 -> 600                                            10
+FundsBusiness        weight 900 -> 700                                            2
+FundsBusiness        header height                                                1
+FundsBusiness        header row                                                   1
+FundsBusiness        back button                                                  1
+FundsBusiness        header title                                                 1
+FundsBusiness        titlePad                                                     1
+FundsBusiness        body panel                                                   1
+FundsBusiness        field group gap                                              4
+FundsBusiness        primary button                                               1
+FundsBusiness        secondary button                                             1
+FundsBusiness        h2                                                           1
+FundsBusiness        intro                                                        1
+FundsBusiness        select                                                       3
+FundsBusiness        select chevron                                               3
+FundsBusiness        text input                                                   1
+FundsBusiness        empty dropdown label colour                                  1
+FundsBusiness        light border                                                 4
+FundsBusiness        field label                                                  1
+FundsBusiness        progress strip                                               1
+FundsBusiness        strip segments                                               4
+FundsBusiness        sheet primary button                                         1
+FundsBusiness        sheet secondary button                                       1
+FundsBusiness        sheet container                                              1
+FundsBusiness        form title left                                              1
+FundsBusiness        form intro left                                              1
+FundsBusiness        funds title tie EN                                           1
+FundsBusiness        funds title tie ES                                           1
+FundsPersonal        Google Fonts link removed                                    1
+FundsPersonal        font faces + theme css                                       1
+FundsPersonal        font family                                                  2
+FundsPersonal        old grey placeholder rule                                    1
+FundsPersonal        navy                                                         3
+FundsPersonal        gold                                                         10
+FundsPersonal        cream -> screen background                                   4
+FundsPersonal        scroll fade                                                  1
+FundsPersonal        scroll fade                                                  1
+FundsPersonal        muted text                                                   6
+FundsPersonal        weight 700 -> 600                                            20
+FundsPersonal        weight 900 -> 700                                            2
+FundsPersonal        header height                                                1
+FundsPersonal        header row                                                   1
+FundsPersonal        back button                                                  1
+FundsPersonal        header title                                                 1
+FundsPersonal        titlePad                                                     1
+FundsPersonal        body panel                                                   1
+FundsPersonal        field group gap                                              12
+FundsPersonal        primary button                                               1
+FundsPersonal        secondary button                                             1
+FundsPersonal        h2                                                           1
+FundsPersonal        select                                                       5
+FundsPersonal        select chevron                                               5
+FundsPersonal        text input                                                   6
+FundsPersonal        empty dropdown label colour                                  1
+FundsPersonal        light border                                                 11
+FundsPersonal        field label                                                  3
+FundsPersonal        progress strip                                               1
+FundsPersonal        strip segments                                               4
+FundsPersonal        sheet primary button                                         1
+FundsPersonal        sheet secondary button                                       1
+FundsPersonal        sheet container                                              1
+FundsPersonal        form title left                                              1
+FundsPersonal        funds title tie EN                                           1
+FundsPersonal        funds title tie ES                                           1
+Home                 Google Fonts link removed                                    1
+Home                 font faces + theme css                                       1
+Home                 font family                                                  2
+Home                 navy                                                         5
+Home                 gold                                                         17
+Home                 cream -> screen background                                   3
+Home                 muted text                                                   4
+Home                 weight 700 -> 600                                            24
+Home                 weight 900 -> 700                                            5
+Home                 sheet primary button                                         1
+Home                 sheet secondary button                                       1
+Home                 link styled as primary                                       1
+Home                 sheet container                                              1
+Home                 white cards                                                  1
+Home                 white cards radius                                           1
+Main                 Google Fonts link removed                                    1
+Main                 font faces + theme css                                       1
+Main                 font family                                                  4
+Main                 navy                                                         7
+Main                 gold                                                         48
+Main                 cream -> screen background                                   1
+Main                 weight 700 -> 600                                            34
+Main                 consent cards                                                2
+Main                 privacy root                                                 1
+Main                 privacy header                                               1
+Main                 privacy header row                                           1
+Main                 privacy title                                                1
+Main                 privacy body (scrolling)                                     1
+Main                 privacy scroll padding                                       1
+Main                 privacy button bar                                           1
+Main                 privacy h1                                                   1
+Main                 privacy body text                                            1
+Main                 privacy fine print                                           1
+Main                 privacy continue                                             1
+Main                 privacy log out                                              1
+Main                 form title left                                              1
+Main                 root                                                         1
+Main                 welcome art                                                  1
+Main                 master label                                                 1
+Main                 build line                                                   1
+Main                 welcome buttons Register                                     1
+Main                 welcome buttons Registrarse                                  1
+Main                 point of sale Point of Sale                                  1
+Main                 point of sale Punto de venta                                 1
+Main                 language switch                                              1
+Main                 language switch colors                                       1
+Main                 pills-off rule                                               1
+Main                 pills-off comment                                            1
+Main                 PILLS tooltip                                                1
+Main                 tour seen-key                                                1
+Main                 guide card 8 EN                                              1
+Main                 guide card 8 ES                                              1
+Main                 card 8 highlights PILLS                                      1
+Main                 hlTour comment                                               1
+Main                 pills-back markup                                            1
+Main                 pillsToast state                                             1
+Main                 jumpClosed gate                                              1
+Main                 devClosed gate                                               1
+Main                 logClosed gate                                               1
+Main                 togglePills / showPills                                      1
+Main                 footer: company name on Welcome                              1
+Main                 footer: position by pills state                              1
+Main                 bar: Change Number                                           2
+Netki                font faces + theme css                                       1
+Netki                font family                                                  2
+Netki                navy                                                         3
+Netki                gold                                                         9
+Netki                cream -> screen background                                   2
+Netki                muted text                                                   1
+Netki                weight 700 -> 600                                            17
+Netki                weight 900 -> 700                                            1
+Netki                header height                                                1
+Netki                header row                                                   1
+Netki                header title (centered)                                      1
+Netki                body panel                                                   1
+Netki                primary button                                               1
+Netki                secondary button                                             1
+Netki                h2                                                           1
+Netki                pale amber                                                   1
+Netki                badge M amber (96 disc)                                      1
+Netki                bar: Identity Check                                          1
+Netki                bar: Verificación (outBar)                                   1
+Otp                  Google Fonts link removed                                    1
+Otp                  font faces + theme css                                       1
+Otp                  font family                                                  2
+Otp                  navy                                                         4
+Otp                  gold                                                         10
+Otp                  cream -> screen background                                   2
+Otp                  muted text                                                   2
+Otp                  weight 700 -> 600                                            25
+Otp                  weight 900 -> 700                                            1
+Otp                  header height                                                1
+Otp                  pill top 92px                                                1
+Otp                  pill top 126px                                               1
+Otp                  pill top 160px                                               1
+Otp                  other top 84                                                 1
+Otp                  h2                                                           1
+Otp                  progress strip                                               1
+Otp                  strip segments                                               4
+Otp                  strip dim segment                                            3
+Otp                  field focus border (js)                                      1
+Otp                  green (js)                                                   1
+Otp                  green                                                        1
+Otp                  code boxes                                                   6
+Otp                  back button (phone)                                          1
+Otp                  header title (phone)                                         1
+Otp                  phone body panel                                             1
+Otp                  form title left                                              1
+Otp                  code sent-to left                                            1
+Otp                  code number left                                             1
+Outcome              Google Fonts link removed                                    1
+Outcome              font faces + theme css                                       1
+Outcome              font family                                                  2
+Outcome              navy                                                         3
+Outcome              gold                                                         10
+Outcome              cream -> screen background                                   4
+Outcome              scroll fade                                                  1
+Outcome              scroll fade                                                  1
+Outcome              60%, #EAECF5 100%)                                           1
+Outcome              muted text                                                   3
+Outcome              muted text                                                   3
+Outcome              weight 700 -> 600                                            11
+Outcome              weight 900 -> 700                                            4
+Outcome              header height                                                1
+Outcome              header row                                                   1
+Outcome              header title                                                 1
+Outcome              pill top 92px                                                1
+Outcome              pill top 126px                                               1
+Outcome              pill top 160px                                               1
+Outcome              body (no panel)                                              1
+Outcome              primary button                                               1
+Outcome              h2                                                           3
+Outcome              field label                                                  3
+Outcome              sheet primary button                                         1
+Outcome              sheet secondary button                                       1
+Outcome              sheet container                                              1
+Outcome              white cards                                                  3
+Outcome              white cards radius                                           3
+Outcome              green                                                        1
+Outcome              pale green                                                   1
+Outcome              pale amber                                                   1
+Outcome              approved badge                                               1
+Outcome              review badge                                                 1
+Outcome              sending disc                                                 1
+Outcome              result body                                                  3
+Outcome              column padding                                               1
+Outcome              badge M green                                                1
+Outcome              badge M amber                                                1
+Outcome              expiry: case 6 EN                                            1
+Outcome              expiry: case 6 ES                                            1
+Outcome              passport QA: case 7 EN                                       1
+Outcome              passport QA: case 7 ES                                       1
+Outcome              later DUI: case 7 EN                                         1
+Outcome              later DUI: case 7 ES                                         1
+Outcome              cases 7 and 8 EN                                             1
+Outcome              cases 7 and 8 ES                                             1
+Outcome              other four → two EN                                          1
+Outcome              other four → two ES                                          1
+Pep                  Google Fonts link removed                                    1
+Pep                  font faces + theme css                                       1
+Pep                  font family                                                  2
+Pep                  old grey placeholder rule                                    1
+Pep                  navy                                                         3
+Pep                  gold                                                         11
+Pep                  cream -> screen background                                   5
+Pep                  scroll fade                                                  1
+Pep                  scroll fade                                                  1
+Pep                  muted text                                                   4
+Pep                  weight 700 -> 600                                            17
+Pep                  weight 900 -> 700                                            3
+Pep                  header height                                                1
+Pep                  header row                                                   1
+Pep                  back button                                                  1
+Pep                  header title                                                 1
+Pep                  titlePad                                                     1
+Pep                  pill top 92px                                                1
+Pep                  body panel                                                   1
+Pep                  field group gap                                              4
+Pep                  primary button                                               1
+Pep                  secondary button                                             1
+Pep                  h2                                                           1
+Pep                  text input                                                   3
+Pep                  empty dropdown label colour                                  1
+Pep                  light border                                                 6
+Pep                  field label                                                  4
+Pep                  progress strip                                               1
+Pep                  strip segments                                               4
+Pep                  sheet primary button                                         1
+Pep                  sheet secondary button                                       1
+Pep                  sheet container                                              1
+Pep                  sheet container                                              1
+Pep                  remaining fields                                             1
+Pep                  form title left                                              1
+Pep                  pep title widow                                              1
+Phone                Google Fonts link removed                                    1
+Phone                font faces + theme css                                       1
+Phone                font family                                                  2
+Phone                phone placeholder                                            1
+Phone                navy                                                         6
+Phone                gold                                                         14
+Phone                cream -> screen background                                   5
+Phone                muted text                                                   5
+Phone                weight 700 -> 600                                            20
+Phone                weight 900 -> 700                                            4
+Phone                header height                                                1
+Phone                pill top 92px                                                2
+Phone                pill top 126px                                               1
+Phone                pill top 160px                                               1
+Phone                other top 84                                                 1
+Phone                h2                                                           1
+Phone                field label                                                  3
+Phone                progress strip                                               1
+Phone                strip segments                                               4
+Phone                strip dim segment                                            3
+Phone                sheet primary button                                         4
+Phone                sheet secondary button                                       5
+Phone                sheet container                                              3
+Phone                white cards                                                  3
+Phone                white cards radius                                           3
+Phone                field focus border (js)                                      2
+Phone                back button (phone)                                          1
+Phone                header title (phone)                                         1
+Phone                phone body panel                                             1
+Phone                phone intro                                                  2
+Phone                country code field                                           1
+Phone                phone number field                                           1
+Phone                phone number input                                           1
+Phone                country code input                                           1
+Phone                plus sign                                                    1
+Phone                form title left                                              1
+Phone                phone intro left                                             2
+PhoneChange          Google Fonts link removed                                    1
+PhoneChange          font faces + theme css                                       1
+PhoneChange          font family                                                  2
+PhoneChange          navy                                                         3
+PhoneChange          gold                                                         4
+PhoneChange          cream -> screen background                                   2
+PhoneChange          weight 700 -> 600                                            5
+PhoneChange          weight 900 -> 700                                            1
+PhoneChange          header height                                                1
+PhoneChange          header row                                                   1
+PhoneChange          back button                                                  1
+PhoneChange          header title                                                 1
+PhoneChange          body panel                                                   1
+PhoneChange          primary button                                               1
+PhoneChange          secondary button                                             1
+PhoneChange          h2                                                           1
+PhoneChange          form title left                                              1
+PhoneChange          bar: Change Number                                           1
+PhoneChangeResult    Google Fonts link removed                                    1
+PhoneChangeResult    font faces + theme css                                       1
+PhoneChangeResult    font family                                                  2
+PhoneChangeResult    navy                                                         3
+PhoneChangeResult    gold                                                         6
+PhoneChangeResult    cream -> screen background                                   2
+PhoneChangeResult    muted text                                                   3
+PhoneChangeResult    muted text                                                   3
+PhoneChangeResult    weight 700 -> 600                                            7
+PhoneChangeResult    weight 900 -> 700                                            2
+PhoneChangeResult    header height                                                1
+PhoneChangeResult    header row                                                   1
+PhoneChangeResult    header title (centered)                                      1
+PhoneChangeResult    pill top 92px                                                1
+PhoneChangeResult    body (no panel)                                              1
+PhoneChangeResult    primary button                                               1
+PhoneChangeResult    h2                                                           2
+PhoneChangeResult    field label                                                  3
+PhoneChangeResult    white cards                                                  3
+PhoneChangeResult    white cards radius                                           3
+PhoneChangeResult    green                                                        1
+PhoneChangeResult    pale green                                                   1
+PhoneChangeResult    pale amber                                                   1
+PhoneChangeResult    back button (result)                                         1
+PhoneChangeResult    badge M green (96 disc)                                      1
+PhoneChangeResult    badge M amber (96 disc)                                      1
+PhoneChangeResult    bar: Change Number                                           1
+PhoneChangeResult    P-16 line EN                                                 1
+PhoneChangeResult    P-16 line ES                                                 1
+PinDone              Google Fonts link removed                                    1
+PinDone              font faces + theme css                                       1
+PinDone              font family                                                  2
+PinDone              navy                                                         3
+PinDone              gold                                                         4
+PinDone              cream -> screen background                                   2
+PinDone              muted text                                                   1
+PinDone              weight 700 -> 600                                            3
+PinDone              weight 900 -> 700                                            1
+PinDone              header height                                                1
+PinDone              header row                                                   1
+PinDone              header title (centered)                                      1
+PinDone              body (no panel)                                              1
+PinDone              primary button                                               1
+PinDone              h2                                                           1
+PinDone              green                                                        1
+PinDone              pale green                                                   1
+PinDone              badge M green (96 disc)                                      1
+PinEnter             Google Fonts link removed                                    1
+PinEnter             font faces + theme css                                       1
+PinEnter             font family                                                  2
+PinEnter             navy                                                         3
+PinEnter             gold                                                         5
+PinEnter             cream -> screen background                                   2
+PinEnter             muted text                                                   2
+PinEnter             weight 700 -> 600                                            13
+PinEnter             weight 900 -> 700                                            1
+PinEnter             header height                                                1
+PinEnter             header row                                                   1
+PinEnter             back button                                                  1
+PinEnter             header title                                                 1
+PinEnter             titlePad                                                     1
+PinEnter             body panel                                                   1
+PinEnter             h2                                                           1
+PinEnter             progress strip                                               1
+PinEnter             strip segments                                               4
+PinEnter             strip dim segment                                            3
+PinEnter             field focus border (js)                                      1
+PinEnter             green (js)                                                   1
+PinEnter             pin boxes                                                    1
+PinEnter             form title left                                              1
+PinNew               Google Fonts link removed                                    1
+PinNew               font faces + theme css                                       1
+PinNew               font family                                                  2
+PinNew               navy                                                         3
+PinNew               gold                                                         5
+PinNew               cream -> screen background                                   2
+PinNew               muted text                                                   2
+PinNew               weight 700 -> 600                                            12
+PinNew               weight 900 -> 700                                            1
+PinNew               header height                                                1
+PinNew               header row                                                   1
+PinNew               back button                                                  1
+PinNew               header title                                                 1
+PinNew               body panel                                                   1
+PinNew               h2                                                           1
+PinNew               progress strip                                               1
+PinNew               strip segments                                               4
+PinNew               strip dim segment                                            3
+PinNew               field focus border (js)                                      1
+PinNew               green (js)                                                   1
+PinNew               pin boxes                                                    1
+PinNew               form title left                                              1
+PinNew               new PIN intro ES                                             1
+PinNew               middleware line EN                                           1
+PinNew               middleware line ES                                           1
+PrivacyLogin         Google Fonts link removed                                    1
+PrivacyLogin         font faces + theme css                                       1
+PrivacyLogin         font family                                                  1
+PrivacyLogin         navy                                                         4
+PrivacyLogin         cream -> screen background                                   1
+PrivacyLogin         weight 700 -> 600                                            7
+PrivacyLogin         consent cards                                                2
+PrivacyLogin         privacy root                                                 1
+PrivacyLogin         privacy header                                               1
+PrivacyLogin         privacy header row                                           1
+PrivacyLogin         privacy back button                                          1
+PrivacyLogin         privacy back link                                            1
+PrivacyLogin         privacy title                                                1
+PrivacyLogin         privacy body (scrolling)                                     1
+PrivacyLogin         privacy scroll padding                                       1
+PrivacyLogin         privacy button bar                                           1
+PrivacyLogin         privacy h1                                                   1
+PrivacyLogin         privacy body text                                            1
+PrivacyLogin         privacy fine print                                           1
+PrivacyLogin         privacy continue                                             1
+PrivacyLogin         form title left                                              1
+PrivacyLoginEs       Google Fonts link removed                                    1
+PrivacyLoginEs       font faces + theme css                                       1
+PrivacyLoginEs       font family                                                  1
+PrivacyLoginEs       navy                                                         4
+PrivacyLoginEs       cream -> screen background                                   1
+PrivacyLoginEs       weight 700 -> 600                                            7
+PrivacyLoginEs       consent cards                                                2
+PrivacyLoginEs       privacy root                                                 1
+PrivacyLoginEs       privacy header                                               1
+PrivacyLoginEs       privacy header row                                           1
+PrivacyLoginEs       privacy back button                                          1
+PrivacyLoginEs       privacy back link                                            1
+PrivacyLoginEs       privacy title                                                1
+PrivacyLoginEs       privacy body (scrolling)                                     1
+PrivacyLoginEs       privacy scroll padding                                       1
+PrivacyLoginEs       privacy button bar                                           1
+PrivacyLoginEs       privacy h1                                                   1
+PrivacyLoginEs       privacy body text                                            1
+PrivacyLoginEs       privacy fine print                                           1
+PrivacyLoginEs       privacy continue                                             1
+PrivacyLoginEs       form title left                                              1
+PrivacyRegister      Google Fonts link removed                                    1
+PrivacyRegister      font faces + theme css                                       1
+PrivacyRegister      font family                                                  1
+PrivacyRegister      navy                                                         4
+PrivacyRegister      gold                                                         1
+PrivacyRegister      cream -> screen background                                   1
+PrivacyRegister      weight 700 -> 600                                            7
+PrivacyRegister      progress strip                                               1
+PrivacyRegister      strip segments                                               4
+PrivacyRegister      strip dim segment                                            3
+PrivacyRegister      consent cards                                                2
+PrivacyRegister      privacy root                                                 1
+PrivacyRegister      privacy header                                               1
+PrivacyRegister      privacy header row                                           1
+PrivacyRegister      privacy back button                                          1
+PrivacyRegister      privacy back link                                            1
+PrivacyRegister      privacy title                                                1
+PrivacyRegister      privacy body                                                 1
+PrivacyRegister      privacy h1                                                   1
+PrivacyRegister      privacy body text                                            1
+PrivacyRegister      privacy fine print                                           1
+PrivacyRegister      privacy continue                                             1
+PrivacyRegister      form title left                                              1
+PrivacyRegisterEs    Google Fonts link removed                                    1
+PrivacyRegisterEs    font faces + theme css                                       1
+PrivacyRegisterEs    font family                                                  1
+PrivacyRegisterEs    navy                                                         4
+PrivacyRegisterEs    gold                                                         1
+PrivacyRegisterEs    cream -> screen background                                   1
+PrivacyRegisterEs    weight 700 -> 600                                            7
+PrivacyRegisterEs    progress strip                                               1
+PrivacyRegisterEs    strip segments                                               4
+PrivacyRegisterEs    strip dim segment                                            3
+PrivacyRegisterEs    consent cards                                                2
+PrivacyRegisterEs    privacy root                                                 1
+PrivacyRegisterEs    privacy header                                               1
+PrivacyRegisterEs    privacy header row                                           1
+PrivacyRegisterEs    privacy back button                                          1
+PrivacyRegisterEs    privacy back link                                            1
+PrivacyRegisterEs    privacy title                                                1
+PrivacyRegisterEs    privacy body                                                 1
+PrivacyRegisterEs    privacy h1                                                   1
+PrivacyRegisterEs    privacy body text                                            1
+PrivacyRegisterEs    privacy fine print                                           1
+PrivacyRegisterEs    privacy continue                                             1
+PrivacyRegisterEs    form title left                                              1
+Profile              Google Fonts link removed                                    1
+Profile              font faces + theme css                                       1
+Profile              font family                                                  2
+Profile              navy                                                         3
+Profile              gold                                                         8
+Profile              cream -> screen background                                   1
+Profile              muted text                                                   5
+Profile              weight 700 -> 600                                            14
+Profile              weight 900 -> 700                                            2
+Profile              header height                                                1
+Profile              header row                                                   1
+Profile              header title (centered)                                      1
+Profile              pill top 92px                                                1
+Profile              other top 84                                                 1
+Profile              secondary button                                             1
+Profile              text input                                                   1
+Profile              field border (js)                                            1
+Profile              field label                                                  1
+Profile              profile save button                                          1
+Profile              white cards                                                  2
+Profile              white cards radius                                           2
+Profile              pale green                                                   1
+ReviewStatus         Google Fonts link removed                                    1
+ReviewStatus         font faces + theme css                                       1
+ReviewStatus         font family                                                  2
+ReviewStatus         navy                                                         3
+ReviewStatus         gold                                                         6
+ReviewStatus         cream -> screen background                                   2
+ReviewStatus         muted text                                                   1
+ReviewStatus         muted text                                                   3
+ReviewStatus         weight 700 -> 600                                            7
+ReviewStatus         weight 900 -> 700                                            1
+ReviewStatus         header height                                                1
+ReviewStatus         header row                                                   1
+ReviewStatus         header title                                                 1
+ReviewStatus         pill top 92px                                                1
+ReviewStatus         body (no panel)                                              1
+ReviewStatus         primary button                                               1
+ReviewStatus         h2                                                           1
+ReviewStatus         field label                                                  3
+ReviewStatus         white cards                                                  3
+ReviewStatus         white cards radius                                           3
+ReviewStatus         pale amber                                                   1
+ReviewStatus         badge M amber (review status)                                1
+Unlock               Google Fonts link removed                                    1
+Unlock               font faces + theme css                                       1
+Unlock               font family                                                  2
+Unlock               navy                                                         3
+Unlock               gold                                                         8
+Unlock               cream -> screen background                                   1
+Unlock               muted text                                                   4
+Unlock               weight 700 -> 600                                            18
+Unlock               weight 900 -> 700                                            2
+Unlock               header height                                                1
+Unlock               header row                                                   1
+Unlock               header title                                                 1
+Unlock               pill top 92px                                                1
+Unlock               pill top 126px                                               1
+Unlock               other top 84                                                 1
+Unlock               h2                                                           1
+Unlock               small secondary button                                       1
+Unlock               field focus border (js)                                      1
+Unlock               green (js)                                                   1
+Unlock               pin boxes (unlock)                                           1
+Unlock               form title left                                              1
+Verifying            Google Fonts link removed                                    1
+Verifying            font faces + theme css                                       1
+Verifying            font family                                                  2
+Verifying            navy                                                         3
+Verifying            gold                                                         18
+Verifying            cream -> screen background                                   2
+Verifying            cream -> screen background                                   2
+Verifying            muted text                                                   5
+Verifying            muted text                                                   3
+Verifying            weight 700 -> 600                                            22
+Verifying            weight 900 -> 700                                            2
+Verifying            header height                                                1
+Verifying            header row                                                   1
+Verifying            header title                                                 1
+Verifying            pill top 92px                                                2
+Verifying            pill top 126px                                               2
+Verifying            pill top js 126px                                            1
+Verifying            pill top js 160px                                            1
+Verifying            body (no panel)                                              1
+Verifying            primary button                                               3
+Verifying            secondary button                                             1
+Verifying            h2                                                           4
+Verifying            progress strip                                               1
+Verifying            strip segments                                               4
+Verifying            strip dim segment                                            1
+Verifying            sheet primary button                                         2
+Verifying            sheet secondary button                                       2
+Verifying            sheet container                                              1
+Verifying            sheet container                                              1
+Verifying            white cards                                                  3
+Verifying            pale amber                                                   2
+Verifying            success badge                                                1
+Verifying            checking disc                                                1
+Verifying            checking icon                                                1
+Verifying            problem badge                                                2
+Verifying            result h2                                                    4
+Verifying            result body                                                  4
+Verifying            checklist card                                               3
+Verifying            checklist rows (done)                                        7
+Verifying            checklist row (in progress)                                  1
+Verifying            checklist row (pending)                                      1
+Verifying            result button bottom                                         3
+Verifying            expired button gap                                           1
+Verifying            checking footer                                              1
+Verifying            result column padding                                        1
+Verifying            badge L green                                                1
+Verifying            badge L amber                                                2
+Verifying            badge S green                                                7
+Verifying            badge S amber                                                1
+Verifying            badge S in progress                                          1
+Verifying            bar: Identity Check                                          1
+Verifying            bar: Verificación (title)                                    1
+Verifying            expiry: result row EN                                        1
+Verifying            expiry: result row ES                                        1
+Verifying            passport DUI: who runs the check EN                          1
+Verifying            passport DUI: who runs the check ES                          1
+Verifying            passport DUI: duplicate row EN                               1
+Verifying            passport DUI: duplicate row ES                               1
+Verifying            passport DUI: result row EN                                  1
+Verifying            passport DUI: result row ES                                  1
+Verifying            passport QA: who runs the check EN                           1
+Verifying            passport QA: who runs the check ES                           1
+Verifying            passport QA: duplicate line EN                               1
+Verifying            passport QA: duplicate line ES                               1
+Verifying            passport QA: later DUI EN                                    1
+Verifying            passport QA: later DUI ES                                    1
+Verifying            later DUI: EN                                                1
+Verifying            later DUI: ES                                                1
+Verifying            102: who runs the check EN                                   1
+Verifying            102: who runs the check ES                                   1
+Verifying            102: message EN                                              1
+Verifying            102: message ES                                              1
+Verifying            pre-4.0 passport accounts EN                                 1
+Verifying            pre-4.0 passport accounts ES                                 1
+Verifying            case 7 duplicate EN                                          1
+Verifying            case 7 duplicate ES                                          1
+Verifying            case 7 confirmed line EN                                     1
+Verifying            case 7 confirmed line ES                                     1
+Verifying            case 8 pre-4.0 line EN                                       1
+Verifying            case 8 pre-4.0 line ES                                       1
+Verifying            case 8 login paragraph EN                                    1
+Verifying            case 8 login paragraph ES                                    1
+Main                 build line                                                   1
+Main                 change log entries                                           1
+Main                 CHANGED_IN                                                   1
+Main                 copy data                                                    1
+Main                 copy state                                                   1
+Main                 copy pill dot                                                1
+Main                 copy pill tooltip                                            1
+Main                 copy bindings                                                1
+Main                 copy panel aria                                              1
+Main                 copy panel header                                            1
+Main                 copy panel body                                              1
+Main                 guide card 6 EN                                              1
+Main                 guide card 6 ES                                              1
+Main (eng)           eng build line                                               1
+Main (eng)           eng change log entry                                         1
+Main (eng)           eng build lines                                              1
+Main (eng)           eng build vals                                               1

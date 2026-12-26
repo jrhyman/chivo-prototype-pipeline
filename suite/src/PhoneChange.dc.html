@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo – Change your phone number: verify your identity first</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}@font-face{font-family:'Articulat CF';font-weight:400;font-style:normal;font-display:swap;src:url(/_blob/eadd4342fbcc5a0f52847ac8069b27a9) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:500;font-style:normal;font-display:swap;src:url(/_blob/328bbdf7e3073f672966f9cd6d0c9be0) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:600;font-style:normal;font-display:swap;src:url(/_blob/f5f6552d327d9b6a3561fd185958db83) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:700;font-style:normal;font-display:swap;src:url(/_blob/b35c0b504106c56e922ca006f87dd9be) format('woff2')}[data-btn="primary"]:disabled{opacity:1 !important;background:#FCE2B4 !important;color:#717689 !important;box-shadow:none !important;text-shadow:none !important;cursor:default}input::placeholder,textarea::placeholder{color:#5C6279;opacity:1}input:focus::placeholder,textarea:focus::placeholder{color:transparent}select option{color:#121A3A}*{text-wrap:pretty}h1,h2,h3{text-wrap:balance}input[type=checkbox]:not([style*='3B6CF6']){appearance:none !important;-webkit-appearance:none !important;width:24px !important;height:24px !important;border-radius:7px !important;border:0 !important;background:rgba(255,255,255,0.92) !important;box-shadow:inset 0 1px 1px rgba(16,40,95,0.28), 0 1px 1px rgba(255,255,255,0.8) !important;cursor:pointer}input[type=checkbox]:not([style*='3B6CF6']):checked{background:#243374 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17' fill='none'><path d='M2.38 8.585L6.46 12.665L14.62 3.485' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>") center/15px 15px no-repeat !important;box-shadow:inset 0 1px 1px #121A3A, 0 1px 0.5px #FFFFFF !important}[data-check-card]{background:linear-gradient(180deg,#F2F3F7 0%,#DCDFEA 100%);box-shadow:0 1px 1px rgba(16,39,95,0.25)}button[role=radio]{border-radius:12px !important;border:0 !important;background:linear-gradient(180deg,#F2F3F7 0%,#DCDFEA 100%) !important;box-shadow:0 1px 1px rgba(16,39,95,0.25) !important}button[role=radio] > span[aria-hidden]{width:29px !important;height:29px !important;border:0 !important;background:rgba(167,174,199,0.51) !important;box-shadow:inset 0 1px 0 rgba(17,42,102,0.6), 0 1px 1px #FFFFFF !important}button[role=radio][aria-checked="true"] > span[aria-hidden]{background:#243374 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17' fill='none'><path d='M2.38 8.585L6.46 12.665L14.62 3.485' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>") center/17px 17px no-repeat !important;box-shadow:inset 0 1px 1px #121A3A, 0 1px 0.5px #FFFFFF !important}
+button{font-family:inherit}
+button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
+/* Test-control tooltips: CSS, from data-tip / data-tip-es; data-tip-at sets where they open. */
+@keyframes chivoTip{from{opacity:0}to{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{position:absolute;top:calc(100% + 6px);right:0;bottom:auto;left:auto;z-index:1;box-sizing:border-box;width:max-content;max-width:230px;padding:7px 10px;border-radius:8px;border:1px solid #F7AD29;background:#080628;color:#FFFFFF;font:400 11px/1.4 'Articulat CF',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;visibility:visible;transition:visibility 0s 99999s;animation:chivoTip .08s ease .1s both}
+[data-tip-at~="left"]::after{left:0;right:auto}
+[data-tip-at~="center"]::after{left:50%;right:auto;transform:translateX(-50%)}
+[data-tip-at~="above"]::after{top:auto;bottom:calc(100% + 6px)}
+[data-tip-at~="side"]::after{top:0;margin-top:clamp(0px,calc((100% - 236px) * 9999),34px);right:min(calc(max(100%,var(--tip-col,0px)) + 6px),max(0px,calc((236px - 100%) * 9999)));max-width:max(min(240px,calc(366px - max(100%,var(--tip-col,0px)))),min(240px,calc((100% - 236px) * 9999)))}
+[data-tip-at~="r118"]::after{margin-top:0;right:calc(100% + 6px);max-width:min(240px,max(110px,calc(260px - 100%)))}
+[data-tip-at~="drop"]::after{margin-top:34px}
+[data-tip]:active::after{visibility:hidden;transition:visibility 0s}
+[data-tip]:focus-visible{z-index:90 !important}
+[data-tip]:focus-visible::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:focus-visible::after{content:attr(data-tip-es)}
+@media (hover:hover){
+[data-tip]:hover{z-index:90 !important}
+[data-tip]:hover::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:hover::after{content:attr(data-tip-es)}
+}
+</style>
+</helmet>
+<!-- Change phone number, step 1: says the change needs an identity check (ID details, biometric consent, Netki capture). Continue goes to Account type, or to ID details when the account type is known. Back and Cancel return to the screen the flow started from. -->
+<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Articulat CF', system-ui, sans-serif; background: #EAECF5; color: {{navy}}">
+
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 125px; background: {{navy}}">
+<div style="position: relative; display: flex; align-items: center; gap: 12px; padding: 51px 20px 0">
+<button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="width: 45px; height: 45px; flex: none; border-radius: 12px; border: 0; background: rgba(255,255,255,0.12); box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg aria-hidden="true" width="27" height="27" viewBox="0 0 27 27" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg>
+</button>
+<h1 style="flex: 1; margin: 0; padding-right: 57px; text-align: center; color: #FFFFFF; font-size: 26px; line-height: 44px; font-weight: 400; letter-spacing: 0.005em; white-space: nowrap">{{barTitle}}</h1>
+</div>
+</div>
+
+<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; padding: 28px 24px 24px; box-sizing: border-box">
+<h2 style="margin: 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left">{{t.h2}}</h2>
+<sc-if value="{{showAcct}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.5; font-weight: 600; color: {{navy}}">{{acctLine}}</p>
+</sc-if>
+<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: #343852">{{t.body1}}</p>
+<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: #343852">{{b2}}</p>
+<sc-if value="{{showB3}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: #343852">{{t.body3}}</p>
+</sc-if>
+<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: #343852">{{t.body4}}</p>
+<div style="flex: 1"></div>
+<button type="button" onClick="{{next}}" data-btn="primary" style="height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.cont}}</button>
+<button type="button" onClick="{{back}}" style="margin-top: 14px; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.cancel}}</button>
+</div>
+
+<!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->
+<sc-if value="{{langPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleLang}}" aria-label="Prototype only: switch language" data-tip="Switches this screen between English and Spanish." data-tip-es="Cambia esta pantalla entre inglés y español." data-tip-at="above left" style="position: absolute; left: 12px; bottom: 12px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{langLabel}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"goal":{"editor":"enum","options":["phone","pin"],"default":"phone","section":"Flow"},"account":{"editor":"enum","options":["unknown","personal","business"],"default":"unknown","section":"Flow"},"docOnFile":{"editor":"enum","options":["dui","passport"],"default":"dui","section":"Flow"},"acctName":{"editor":"text","default":"","section":"Flow"},"newPhone":{"editor":"text","default":"","section":"Flow"},"barLabel":{"editor":null},"next":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+// Copy, both languages (Spanish is a draft).
+var STR = {
+  en: { bar: 'Change Phone Number', back: 'Back', h2: 'First, let’s verify your identity',
+    body1: 'To keep your money and your information safe, we need to first verify your identity.',
+    body2: 'For a personal account you’ll need your identity document (your DUI or passport).',
+    body3: 'For a business account you’ll also need the company NIT and the legal representative’s DUI.',
+    body4: 'The process takes about 3 minutes.',
+    onlyDui: 'You’ll need your DUI.', onlyPassport: 'You’ll need your passport.',
+    onlyBusiness: 'You’ll need the company NIT and the legal representative’s DUI.',
+    pinFor: 'You’re resetting the PIN for {a}.',
+    newNum: 'Your new number will be {n}, the one you just confirmed.',
+
+    cont: 'Continue', cancel: 'Cancel' },
+  es: { bar: 'Cambia tu número', back: 'Atrás', h2: 'Primero, verifiquemos tu identidad',
+    body1: 'Para proteger tu dinero y tu información, primero necesitamos verificar tu identidad.',
+    body2: 'Para una cuenta personal necesitarás tu documento de identidad (tu DUI o pasaporte).',
+    body3: 'Para una cuenta de negocio también necesitarás el NIT de la empresa y el DUI del representante legal.',
+    body4: 'El proceso toma unos 3 minutos.',
+    onlyDui: 'Necesitarás tu DUI.', onlyPassport: 'Necesitarás tu pasaporte.',
+    onlyBusiness: 'Necesitarás el NIT de la empresa y el DUI del representante legal.',
+    pinFor: 'Vas a restablecer el PIN de {a}.',
+    newNum: 'Tu nuevo número será el {n}, el que acabas de confirmar.',
+
+    cont: 'Continuar', cancel: 'Cancelar' }
+};
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; this.lastReport = ''; }
+  componentDidMount() { this.report(); }
+  componentDidUpdate() { this.report(); }
+  report() {
+    if (typeof this.props.report !== 'function') return;
+    var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
+    var L = function (a, b) { return es ? b : a; };
+    var pin = this.props.goal === 'pin';
+    var known = this.props.account === 'personal' || this.props.account === 'business';
+    var rows = [
+      { k: L('Screen', 'Pantalla'), v: (pin ? L('PIN reset', 'Restablecer PIN') : L('Change phone number', 'Cambiar número')) + L(' · identity check intro', ' · introducción a la verificación de identidad') + ' · PhoneChange.dc.html' },
+      { k: L('Rule', 'Regla'), v: pin ? L('A reset covers one account and uses that account’s own identity check\nPersonal: the document the account was opened with\nBusiness: the company NIT and the legal representative’s DUI\nThe account type is not asked. If the person is not verified → could not verify, contact Support', 'Un restablecimiento cubre una sola cuenta y usa la verificación de identidad propia de esa cuenta\nPersonal: el documento con que se abrió la cuenta\nNegocio: el NIT de la empresa y el DUI del representante legal\nNo se pregunta el tipo de cuenta. Si la persona no queda verificada → no se pudo verificar, contactar a Soporte') : L('A change covers one account at a time. The account type is asked only when the person is not yet identified. The PIN is not part of this flow. The flow ends with the new number and its SMS code, unless Log in already confirmed the number (when the change was started from its no-account screen)', 'Un cambio cubre una cuenta a la vez. El tipo de cuenta se pregunta solo si la persona aún no está identificada. El PIN no es parte de este flujo. El flujo termina con el número nuevo y su código SMS, salvo que Iniciar sesión ya haya confirmado el número (cuando el cambio se inició desde su pantalla de cuenta no encontrada)') },
+      { k: L('Should', 'Requisito'), v: L('Rate-limit starts of this flow per document and per device; log every attempt as a security event\nAt most 3 failed ID checks per account in 24 hours in this flow. PIN reset and Change phone are counted separately: a failed check in one does not count in the other\nA failed ID check is a completed check that Netki does not approve, an expired document included. Retakes and Netki’s own 3 processing tries inside one check do not count\nAfter the third → no new check starts in this flow for the next 24 hours; the could-not-verify screen shows with the limit text. The other flow is not affected\n', 'Limitar los inicios de este flujo por documento y por dispositivo; registrar cada intento como evento de seguridad\nMáximo 3 verificaciones de ID fallidas por cuenta en 24 horas en este flujo. Restablecer PIN y Cambio de número se cuentan por separado: una verificación fallida en uno no cuenta en el otro\nUna verificación de ID fallida es una verificación completada que Netki no aprueba, incluido un documento vencido. Las repeticiones y los 3 intentos propios de procesamiento de Netki dentro de una verificación no cuentan\nDespués de la tercera → no empieza ninguna verificación nueva en este flujo durante las siguientes 24 horas; la pantalla de no se pudo verificar se muestra con el texto de límite. El otro flujo no se ve afectado\n') + (pin ? L('The server gives the answer when Continue is tapped on this screen', 'El servidor da la respuesta cuando se toca Continuar en esta pantalla') : L('The server gives the answer with the document lookup, when the account is found', 'El servidor da la respuesta con la búsqueda del documento, cuando se encuentra la cuenta')) },
+      { k: L('Back', 'Atrás'), v: pin ? L('The step the reset was started from', 'El paso desde el que se inició el restablecimiento') : L('The phone number screen the change was started from', 'La pantalla del número de celular desde la que se inició el cambio') },
+      { k: L('Next', 'Siguiente'), v: (known ? L('Continue → document details · ', 'Continuar → datos del documento · ') + (this.props.account === 'business' ? 'DocumentBusiness.dc.html' : 'Document.dc.html') + L(' (purpose phoneChange). The account type is known and not asked', ' (propósito phoneChange). El tipo de cuenta ya se conoce y no se pregunta') : L('Continue → Account type · AccountType.dc.html (purpose phoneChange)', 'Continuar → Tipo de cuenta · AccountType.dc.html (propósito phoneChange)')) + (pin ? L('\nLimit of failed ID checks reached → could not verify, limit text · PhoneChangeResult.dc.html', '\nLímite de verificaciones de ID fallidas alcanzado → no se pudo verificar, texto de límite · PhoneChangeResult.dc.html') : '') },
+      { k: L('Payload', 'Datos enviados'), v: L('none', 'ninguno') }
+    ];
+    rows = rows.filter(function (r) { return r; });
+    var key = JSON.stringify(rows);
+    if (key === this.lastReport) return;
+    this.lastReport = key;
+    this.props.report(rows);
+  }
+  renderVals() {
+    var self = this;
+    var lang = (this.state && this.state.langOverride) || this.props.lang || 'en'; var T = STR[lang];
+    return {
+      navy: this.props.navy ?? '#121A3A',
+      // The PIN reset opens its identity check with this intro: the flow passes barLabel (Reset Your PIN) and goal "pin".
+      barTitle: this.props.barLabel || (this.props.goal === 'pin' ? (lang === 'es' ? 'Restablece tu PIN' : 'Reset Your PIN') : T.bar),
+      // account: 'personal' or 'business' when the account type is known (PIN reset: the phone number is verified). The screen then names only that person's documents and Continue goes to ID details. Otherwise both lines show and Continue goes to Account type.
+      // docOnFile: the document the Personal account was opened with. The person must use it, so the screen names it.
+      b2: this.props.account === 'personal' ? (this.props.docOnFile === 'passport' ? T.onlyPassport : T.onlyDui) : (this.props.account === 'business' ? T.onlyBusiness : T.body2),
+      showB3: this.props.account !== 'personal' && this.props.account !== 'business',
+      // acctName: a PIN reset for one of several accounts names that account.
+      // newPhone: a phone change started from Log in's no-account screen carries the number confirmed there; the screen names it.
+      showAcct: this.props.goal === 'pin' ? !!this.props.acctName : !!this.props.newPhone,
+      acctLine: this.props.goal === 'pin' ? (this.props.acctName ? T.pinFor.replace('{a}', this.props.acctName).replace(/\.\.$/, '.') : '') : (this.props.newPhone ? T.newNum.replace('{n}', this.props.newPhone) : ''),
+
+      t: T, lang: lang, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
+      toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
+      next: function () { if (typeof self.props.next === 'function') self.props.next(); },
+      back: function () { if (typeof self.props.back === 'function') self.props.back(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

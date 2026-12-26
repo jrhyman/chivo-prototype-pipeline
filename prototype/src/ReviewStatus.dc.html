@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo – Application status</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
+/* Test-control tooltips: CSS, from data-tip / data-tip-es; data-tip-at sets where they open. */
+@keyframes chivoTip{from{opacity:0}to{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{position:absolute;top:calc(100% + 6px);right:0;bottom:auto;left:auto;z-index:1;box-sizing:border-box;width:max-content;max-width:230px;padding:7px 10px;border-radius:8px;border:1px solid #F9AE00;background:#080628;color:#FFFFFF;font:400 11px/1.4 'Lato',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;visibility:visible;transition:visibility 0s 99999s;animation:chivoTip .08s ease .1s both}
+[data-tip-at~="left"]::after{left:0;right:auto}
+[data-tip-at~="center"]::after{left:50%;right:auto;transform:translateX(-50%)}
+[data-tip-at~="above"]::after{top:auto;bottom:calc(100% + 6px)}
+[data-tip-at~="side"]::after{top:0;margin-top:clamp(0px,calc((100% - 236px) * 9999),34px);right:min(calc(max(100%,var(--tip-col,0px)) + 6px),max(0px,calc((236px - 100%) * 9999)));max-width:max(min(240px,calc(366px - max(100%,var(--tip-col,0px)))),min(240px,calc((100% - 236px) * 9999)))}
+[data-tip-at~="r118"]::after{margin-top:0;right:calc(100% + 6px);max-width:min(240px,max(110px,calc(260px - 100%)))}
+[data-tip-at~="drop"]::after{margin-top:34px}
+[data-tip]:active::after{visibility:hidden;transition:visibility 0s}
+[data-tip]:focus-visible{z-index:90 !important}
+[data-tip]:focus-visible::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:focus-visible::after{content:attr(data-tip-es)}
+@media (hover:hover){
+[data-tip]:hover{z-index:90 !important}
+[data-tip]:hover::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:hover::after{content:attr(data-tip-es)}
+}
+</style>
+</helmet>
+<!-- Application status: shown after a correct PIN while the registration is under review, or once it was declined. Support numbers and Log out; nothing else is reachable. -->
+<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Lato', system-ui, sans-serif; background: #F4F1EA; color: {{navy}}">
+
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 84px; background: {{navy}}">
+<div style="position: relative; display: flex; align-items: center; gap: 12px; padding: 20px 16px 0">
+<h1 style="flex: 1; margin: 0; text-align: center; color: #FFFFFF; font-size: 20px; font-weight: 700; pointer-events: none">{{t.bar}}</h1>
+</div>
+<!-- Prototype only: flips the review state. In the app it comes from the server. -->
+<button type="button" onClick="{{toggleStatus}}" aria-label="Prototype only: switch the state of the review" data-tip="Simulates the state of the review.&#10;PENDING: “Your application is under review”.&#10;DECLINED: a new registration, “We cannot open your account at this time”.&#10;DECLINED · OLD ACCOUNT: an account from the old app, “There was a problem validating your account”." data-tip-es="Simula el estado de la revisión.&#10;PENDIENTE: “Tu solicitud está en revisión”.&#10;RECHAZADA: un registro nuevo, “No podemos abrir tu cuenta en este momento”.&#10;RECHAZADA · CUENTA ANTIGUA: una cuenta de la app anterior, “Hubo un problema al validar tu cuenta”." data-tip-at="side" style="position: absolute; right: 12px; top: 92px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{pillLabel}}</button>
+</div>
+
+<div style="position: absolute; top: 84px; left: 0; right: 0; bottom: 0; background: #F4F1EA; display: flex; flex-direction: column">
+<div style="flex: 1; overflow-y: auto; padding: 32px 24px 12px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<div aria-hidden="true" style="width: 84px; height: 84px; flex: none; border-radius: 999px; background: #FBE9C4; display: flex; align-items: center; justify-content: center">
+<div style="width: 60px; height: 60px; border-radius: 999px; background: #D98E00; display: flex; align-items: center; justify-content: center">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v6"></path><path d="M12 7.2v.1"></path></svg>
+</div>
+</div>
+<h2 style="margin: 24px 0 0; font-size: 24px; line-height: 1.2; font-weight: 900">{{h2}}</h2>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: #5F5C6B">{{body}}</p>
+<!-- Support numbers: tap-to-call cards. -->
+<div style="width: 100%; margin-top: 22px; text-align: left">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="tel:192" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; border-radius: 16px; background: #FFFFFF; border: 1px solid #ECE8DF; text-decoration: none; color: {{navy}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 700">{{t.sv}}</span><span style="font-size: 14px; color: #67688A">192</span></span>
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+</a>
+<a href="tel:+12107562362" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; border-radius: 16px; background: #FFFFFF; border: 1px solid #ECE8DF; text-decoration: none; color: {{navy}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 700">{{t.us}}</span><span style="font-size: 14px; color: #67688A">+1 (210) 756-2362</span></span>
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+</a>
+<a href="tel:+50322119990" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; border-radius: 16px; background: #FFFFFF; border: 1px solid #ECE8DF; text-decoration: none; color: {{navy}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 700">{{t.intl}}</span><span style="font-size: 14px; color: #67688A">+503 2211-9990</span></span>
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+</a>
+</div>
+</div>
+</div>
+<div style="padding: 12px 24px 24px; display: flex; flex-direction: column">
+<button type="button" onClick="{{logout}}" style="height: 56px; border-radius: 999px; border: 0; background: {{navy}}; color: #FFFFFF; font-size: 18px; font-weight: 700; cursor: pointer">{{t.logout}}</button>
+</div>
+</div>
+
+<!-- Prototype only: language pill (hidden in the flow player). -->
+<sc-if value="{{langPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleLang}}" aria-label="Prototype only: switch language" data-tip="Switches this screen between English and Spanish." data-tip-es="Cambia esta pantalla entre inglés y español." data-tip-at="above left" style="position: absolute; left: 12px; bottom: 12px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{langLabel}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#0A0658","#101A3C"],"default":"#0A0658","section":"Theme"},"status":{"editor":"enum","options":["pending","declined","declinedOld"],"default":"pending","section":"Flow"},"toggle":{"editor":null},"logout":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+// Copy, both languages (drafts).
+var STR = {
+  en: { bar: 'Your Application',
+    pendH2: 'Your application is under review', pendBody: 'We will let you know in the app and by SMS when we are done.',
+    decH2: 'We cannot open your account at this time', decBody: 'If you have questions or would like us to review your case:',
+    oldH2: 'There was a problem validating your account', oldBody: 'Chivo Support will reach out to you.',
+    sv: 'El Salvador', us: 'United States', intl: 'International', logout: 'Log Out' },
+  es: { bar: 'Tu solicitud',
+    pendH2: 'Tu solicitud está en revisión', pendBody: 'Te avisaremos en la app y por SMS cuando terminemos.',
+    decH2: 'No podemos abrir tu cuenta en este momento', decBody: 'Si tienes preguntas o quieres que revisemos tu caso:',
+    oldH2: 'Hubo un problema al validar tu cuenta', oldBody: 'Soporte Chivo se pondrá en contacto contigo.',
+    sv: 'El Salvador', us: 'Estados Unidos', intl: 'Internacional', logout: 'Cerrar sesión' }
+};
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; this.lastReport = ''; }
+  // status: the pill's override on this board alone, else the status prop (the flow player keeps it and passes toggle).
+  // pending: under review. declined: a new registration was declined. declinedOld: the 4.0 verification of an account from the old app was declined.
+  status() { var v = (this.state && this.state.over) || this.props.status; return (v === 'declined' || v === 'declinedOld') ? v : 'pending'; }
+  componentDidMount() { this.report(); }
+  componentDidUpdate() { this.report(); }
+  report() {
+    if (typeof this.props.report !== 'function') return;
+    var st = this.status(), dec = st !== 'pending', old = st === 'declinedOld';
+    var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
+    var L = function (a, b) { return es ? b : a; };
+    var S = STR[es ? 'es' : 'en'];
+    var rows = [
+      { k: L('Screen', 'Pantalla'), v: L('Application status', 'Estado de la solicitud') + ' · ReviewStatus.dc.html (' + (old ? L('declined, old account', 'rechazada, cuenta antigua') : (dec ? L('declined', 'rechazada') : L('under review', 'en revisión'))) + ')' },
+      { k: L('Rule', 'Regla'), v: L('While a registration or an old account’s verification is under review, or once it was declined, a correct PIN or biometric check opens this screen instead of Home. Nothing else in the app can be reached', 'Mientras un registro o la verificación de una cuenta antigua está en revisión, o después de un rechazo, un PIN correcto o la biometría abre esta pantalla en lugar de Inicio. No se puede llegar a nada más en la app') },
+      { k: L('Decision', 'Decisión'), v: L('Approved → the next log in opens Home\nDeclined, new registration → “', 'Aprobada → el siguiente inicio de sesión abre Inicio\nRechazada, registro nuevo → “') + S.decH2 + L('”, with the Support call buttons\nDeclined, old account → “', '”, con los botones para llamar a Soporte\nRechazada, cuenta antigua → “') + S.oldH2 + L('”. Chivo Support must contact the user\nThe screen never says why', '”. Soporte Chivo debe contactar a la persona\nLa pantalla nunca dice por qué') },
+      { k: L('Notify', 'Avisos'), v: L('When the review status changes to approved or declined, the user must receive a push notification and an SMS, plus an email when the account has a confirmed email address. Each tells them the status of their application has changed\nThis applies to a new registration and to an old account’s verification at its first 4.0 log in\nPush notification: title “Your application has an update”, text “Open Chivo and log in to see it.”\nSMS: “Your Chivo application has an update. Open the Chivo app and log in to see it.”\nEmail (confirmed address only): subject “Your Chivo application has an update”, text “Open the Chivo app and log in to see it.”\nThe same text is sent for approved and for declined. No message says the outcome or the reason: the push and the SMS can show on a locked phone, and the email keeps to the same rule\nA push notification arrives only if the user allowed notifications on the phone. The app asks on the ID check screen, and again on Results when the application goes to review (R20)', 'Cuando el estado de la revisión cambia a aprobada o rechazada, la persona debe recibir una notificación push y un SMS, y además un correo cuando la cuenta tiene un correo electrónico confirmado. Cada uno le avisa que el estado de su solicitud cambió\nAplica a un registro nuevo y a la verificación de una cuenta antigua en su primer inicio en 4.0\nNotificación push: título “Hay novedades sobre tu solicitud”, texto “Abre Chivo y entra para verlas.”\nSMS: “Hay novedades sobre tu solicitud de Chivo. Abre la app Chivo y entra para verlas.”\nCorreo (solo con correo confirmado): asunto “Hay novedades sobre tu solicitud de Chivo”, texto “Abre la app Chivo y entra para verlas.”\nSe envía el mismo texto para aprobada y para rechazada. Ningún mensaje dice el resultado ni el motivo: la notificación push y el SMS pueden verse con el teléfono bloqueado, y el correo sigue la misma regla\nUna notificación push llega solo si la persona permitió las notificaciones en el teléfono. La app pregunta en la pantalla de verificación de identidad, y de nuevo en Resultados cuando la solicitud queda en revisión (R20)') },
+      { k: L('Should', 'Requisito'), v: L('Check the review state server-side at every log in. Support agents see the case when the user calls', 'Revisar el estado de la revisión en el servidor en cada inicio de sesión. Los agentes de Soporte ven el caso cuando la persona llama') },
+      { k: L('Limits', 'Límites'), v: L('A review has no time limit\nThe user cannot cancel an application that is submitted or under review\nA person whose new registration was declined can apply again. It starts from Register, like a new registration, and can use the same phone number and the same document. There is no waiting period and no limit on attempts. The new application may be declined again\nA declined old account can also apply again. It does so on the same account, never through a new registration, because its balance and its document are on that account: the Chivo Customer Support team sets the account back to not verified in the back office, and the next log in runs the verification again with the existing PIN, like a first 4.0 log in. No new screen\nThe earlier decline stays on record and must be visible in the back office, where the Chivo Customer Support team manages it\nA new application after a decline is decided like any other. It is not sent to review automatically because of the earlier decline\nOnce the new registration’s PIN is created, a log in with the number leads to the new registration, not to this screen. Until then a log in still opens this screen', 'Una revisión no tiene límite de tiempo\nLa persona no puede cancelar una solicitud enviada o en revisión\nUna persona cuyo registro nuevo fue rechazado puede volver a solicitar. Empieza desde Registro, como un registro nuevo, y puede usar el mismo número de celular y el mismo documento. No hay periodo de espera ni límite de intentos. La nueva solicitud puede ser rechazada otra vez\nUna cuenta antigua rechazada también puede volver a solicitar. Lo hace en la misma cuenta, nunca con un registro nuevo, porque su saldo y su documento están en esa cuenta: el equipo de Atención al Cliente de Chivo devuelve la cuenta a sin verificar en el back office, y el siguiente inicio de sesión ejecuta la verificación otra vez con el PIN existente, como un primer inicio en 4.0. Sin pantalla nueva\nEl rechazo anterior queda registrado y debe verse en el back office, donde lo gestiona el equipo de Atención al Cliente de Chivo\nUna nueva solicitud después de un rechazo se decide como cualquier otra. No pasa a revisión automáticamente por el rechazo anterior\nCuando se crea el PIN del registro nuevo, un inicio de sesión con el número lleva al registro nuevo, no a esta pantalla. Hasta entonces, un inicio de sesión sigue abriendo esta pantalla') },
+      { k: L('Out of scope', 'Fuera de alcance'), v: L('What the holder of a declined old account can do with its balance. It is handled case by case', 'Qué puede hacer con su saldo quien tiene una cuenta antigua rechazada. Se atiende caso por caso') },
+      { k: L('Old account', 'Cuenta antigua'), v: L('An old account can still receive money while its verification is under review and after a decline. The person still cannot reach Home', 'Una cuenta antigua puede seguir recibiendo dinero mientras su verificación está en revisión y después de un rechazo. La persona sigue sin poder llegar a Inicio') },
+      { k: 'Demo', v: L('REVIEW pill: pending / declined / declined (old account). Reached by finishing a registration with RESULT: REVIEW, exiting and logging in again', 'Píldora REVISIÓN: pendiente / rechazada / rechazada (cuenta antigua). Se llega al terminar un registro con RESULTADO: EN REVISIÓN, salir e iniciar sesión de nuevo') },
+      { k: L('Back', 'Atrás'), v: L('None', 'Ninguno') },
+      { k: L('Next', 'Siguiente'), v: S.logout + L(' → Welcome. The device is forgotten: the next log in asks for the phone number and the SMS code', ' → Bienvenida. El dispositivo se olvida: el siguiente inicio de sesión pide el número y el código SMS') },
+      { k: L('Payload', 'Datos enviados'), v: L('nothing is sent; the state comes from the server: ', 'no se envía nada; el estado viene del servidor: ') + JSON.stringify({ registro: dec ? 'rechazado' : 'en_revision' }) }
+    ];
+    var key = JSON.stringify(rows);
+    if (key === this.lastReport) return;
+    this.lastReport = key;
+    this.props.report(rows);
+  }
+  renderVals() {
+    var s = this.state, self = this;
+    var lang = s.langOverride || this.props.lang || 'en'; var T = STR[lang];
+    var st = this.status(), dec = st !== 'pending', old = st === 'declinedOld';
+    return {
+      navy: this.props.navy ?? '#0A0658',
+      t: T, lang: lang, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
+      toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
+      h2: old ? T.oldH2 : (dec ? T.decH2 : T.pendH2),
+      body: old ? T.oldBody : (dec ? T.decBody : T.pendBody),
+      pillLabel: lang === 'es' ? ('REVISIÓN: ' + (old ? 'RECHAZADA · CUENTA ANTIGUA' : (dec ? 'RECHAZADA' : 'PENDIENTE'))) : ('REVIEW: ' + (old ? 'DECLINED · OLD ACCOUNT' : (dec ? 'DECLINED' : 'PENDING'))),
+      toggleStatus: function () { var n = st === 'pending' ? 'declined' : (st === 'declined' ? 'declinedOld' : 'pending'); if (typeof self.props.toggle === 'function') self.props.toggle(n); else self.setState({ over: n }); },
+      logout: function () { if (typeof self.props.logout === 'function') self.props.logout(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

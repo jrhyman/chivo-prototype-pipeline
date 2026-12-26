@@ -1,0 +1,78 @@
+const assetPathPrefix = "https://www.figma.com/api/mcp/asset/97bde66b-5c15-4271-aa47-4effb3c9be29";
+const imgSvgWifi = `${assetPathPrefix}/25943236e1295882.svg`;
+const imgEllipse43 = `${assetPathPrefix}/2ebcc398b5d87db6.svg`;
+const imgBackgroundBorder = `${assetPathPrefix}/6736e846f0855b5c.svg`;
+
+export default function Component04Congratulations() {
+  return (
+    <div className="relative size-full" data-node-id="501:313" data-name="04_Congratulations">
+      <div className="absolute bg-[#eaecf5] h-[844px] left-0 rounded-[30px] top-0 w-[390px]" data-node-id="501:314" data-name="Background" />
+      <div className="-translate-x-1/2 absolute contents left-1/2 top-[764px]" data-node-id="501:316" data-name="CTA">
+        <div className="-translate-x-1/2 absolute bottom-[20px] h-[60px] left-1/2 pointer-events-none rounded-[12px] shadow-[0px_1px_1px_0px_#00000040] w-[350px]" data-node-id="501:317" data-name="Button - Siguiente">
+          <div aria-hidden className="absolute bg-[#f7ad29] inset-0 rounded-[12px]" />
+          <div className="absolute inset-0 rounded-[inherit] shadow-[inset_0.5px_1px_0px_0px_#ffffffbf]" />
+        </div>
+        <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Articulat_CF:Demi_Bold'] h-[60px] justify-center leading-[0] left-[calc(50%+1px)] not-italic text-[#121a3a] text-[18px] text-center text-shadow-[0px_1px_0px_#ffffff82] top-[calc(50%+372px)] w-[348px]" data-node-id="501:318">
+          <p className="leading-[normal]">Continue</p>
+        </div>
+      </div>
+      <div className="absolute contents left-0 top-0" data-node-id="501:319" data-name="Header">
+        <div className="absolute bg-[#121a3a] h-[125px] left-0 rounded-tl-[30px] rounded-tr-[30px] top-0 w-[390px]" data-node-id="501:320" data-name="panel" />
+        <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Articulat_CF:Regular'] h-[44px] leading-[normal] left-1/2 not-italic text-[28px] text-center text-white top-[52px] w-[390px]" data-node-id="501:329">
+          Congratulations
+        </p>
+        <div className="absolute contents left-[36px] right-[36px] top-[19px]" data-node-id="501:333" data-name="iOS">
+          <div className="absolute h-[20px] left-[36px] right-[36px] top-[19px]" data-node-id="501:334" data-name="Container">
+            <div className="-translate-y-1/2 absolute content-stretch flex flex-col items-start left-0 top-1/2" data-node-id="501:335" data-name="Container">
+              <div className="[word-break:break-word] flex flex-col font-['SF_Pro:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[17px] text-white whitespace-nowrap" data-node-id="501:336" style={{ fontVariationSettings: '"wdth" 100' }}>
+                <p className="leading-[normal]">9:41</p>
+              </div>
+            </div>
+            <div className="-translate-y-1/2 absolute content-stretch flex gap-[7px] items-center left-[249px] top-1/2" data-node-id="501:337" data-name="Señal, wifi y batería">
+              <div className="content-stretch flex gap-[2px] h-[13px] items-end relative shrink-0" data-node-id="501:338" data-name="Container">
+                <div className="bg-white h-[4px] relative rounded-[1px] shrink-0 w-[3px]" data-node-id="501:339" data-name="Background" />
+                <div className="bg-white h-[7px] relative rounded-[1px] shrink-0 w-[3px]" data-node-id="501:340" data-name="Background" />
+                <div className="bg-white h-[10px] relative rounded-[1px] shrink-0 w-[3px]" data-node-id="501:341" data-name="Background" />
+                <div className="bg-white h-[13px] relative rounded-[1px] shrink-0 w-[3px]" data-node-id="501:342" data-name="Background" />
+              </div>
+              <div className="h-[13px] relative shrink-0 w-[15px]" data-node-id="501:343" data-name="SVG - Wifi">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgSvgWifi} />
+              </div>
+              <div className="border border-solid border-white content-stretch flex flex-col h-[12px] items-start justify-center p-px relative rounded-[3px] shrink-0 w-[22px]" data-node-id="501:346" data-name="Border">
+                <div className="bg-white flex-[1_0_0] min-h-px relative rounded-[1px] w-full" data-node-id="501:347" data-name="Background" />
+                <div className="absolute bg-white h-[5px] right-[-3px] top-[2px] w-[2px]" data-node-id="501:348" data-name="Vertical Divider" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="absolute h-[72px] left-[20px] right-[20px] top-[253px]" data-node-id="501:349" data-name="Container">
+        <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Articulat_CF:Demi_Bold'] leading-[28px] left-[175px] not-italic text-[#121a3a] text-[24px] text-center top-[16px] w-[350px]" data-node-id="501:350">
+          Your account is ready
+        </p>
+      </div>
+      <div className="-translate-x-1/2 [word-break:break-word] absolute font-['Articulat_CF:Regular'] leading-[0] left-[195px] not-italic text-[#121a3a] text-[14px] text-center top-[307px] tracking-[0.28px] w-[350px]" data-node-id="501:351">
+        <p className="leading-[18px] mb-0">Your identity is verified and registration is complete.</p>
+        <p className="leading-[18px]">Welcome to Chivo.</p>
+      </div>
+      <div className="absolute inset-[19.08%_39.06%_71.01%_39.49%]" data-node-id="501:352">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse43} />
+      </div>
+      <div className="-translate-x-1/2 absolute left-[calc(50%+1px)] size-[58px] top-[174px]" data-node-id="501:353" data-name="Background+Border">
+        <div className="absolute inset-[0_-1.72%_-3.45%_-1.72%]">
+          <img alt="" className="block max-w-none size-full" src={imgBackgroundBorder} />
+        </div>
+      </div>
+    </div>
+  );
+}
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+These styles are contained in the design: Blue 30: #EAECF5, Chivo Gold: #F7AD29, Blue 100: #121A3A, White: #FFFFFF, white: #FFFFFF.
+The generated code contains image and SVG URL constants, e.g. const image = `${assetPathPrefix}/<asset file name>`, where assetPathPrefix is declared once at the top of the code and every asset URL interpolates it. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.
