@@ -742,7 +742,7 @@ def middleware_notes(t, b):
                 "\\nUna solicitud rechazada no se cancela: sus datos, incluidas las imágenes del documento y la selfie, deben conservarse durante 15 años\\nEl registro es de Chivo y se guarda en el middleware (el servicio auxiliar ligado a la sesión de AlphaPoint, como ya se guardan las respuestas de KYC), no en APEX de AlphaPoint: APEX no fija un primer PIN en el registro, no guarda imágenes ni selfie y no tiene una llamada documentada para cancelar, vencer o liberar un usuario o su número (ingeniería, 15 dic 2026; dirección fijada el 22 dic 2026, ticket P-02). Lo nuevo va en el middleware; lo que APEX hace hoy con las cuentas verificadas se queda ahí\\nEl usuario de APEX se crea lo más tarde posible, al aprobarse, si AlphaPoint permite crear y confirmar un usuario sin su propio paso de SMS; así un registro cancelado o abandonado nunca llega a APEX y el número queda libre por definición. Si no, el usuario se crea al inicio como hoy y el middleware reutiliza ese usuario sin verificar cuando el mismo número se registra de nuevo (pendiente con AlphaPoint)\\nAl rechazarse, Chivo trae las imágenes del documento y la selfie desde Netki a su propio archivo por los 15 años; al cancelarse se eliminan en Netki (retención y recuperación en Netki: pendiente)') } : null,", b, 'middleware line ES', n=1)
     return t
 
-ILLUS_ACCOUNTS = '6f80528d1223212919622e390cef1064'  # accounts_illustration_3x_alpha.png, 1074 × 1020 (the 358 × 340 slot at 3x), transparent background (the screens are not white), uploaded to the master Dec 26, 2026; the white-background upload 4bf848d5… is unused
+ILLUS_ACCOUNTS = '8eb02897db1b04e33a7bc31e8db489b7'  # build 815: accounts_illustration_tight_3x_alpha.png, 1074 × 738, the drawing cropped to its own bounds (3% padding), transparent; uploaded to the master Dec 26, 2026. Earlier uploads 4bf848d5… (white background) and 6f80528d… (358 × 340 slot framing, build 814) are unused
 def accounts_illus(t, b):
     """Build 814 (Jeff, Dec 26, 2026: "I like Accounts · D4b can you drop that into the prototype so we can see how it looks and works").
     The Accounts illustration of the agency brief (slot 358 × 340, the same image on L3, L13, L9 and R3): direction 4b, the tienda
@@ -760,7 +760,29 @@ def accounts_illus(t, b):
                 '<div style="flex: 1; min-height: 24px"></div>\n<!-- Build 814: the Accounts illustration (agency brief, slot 1), at the bottom of the open band; shrinks when the list leaves less room. -->\n' + (img % (ILLUS_ACCOUNTS, '0')) + '\n</div>', b, 'accounts illustration', n=1)
     if b == 'AccountType':
         t = rep(t, '</fieldset>\n</div>',
-                '</fieldset>\n<!-- Build 814: the Accounts illustration (agency brief, slot 1), above the Next button; shrinks when the cards leave less room. -->\n' + (img % (ILLUS_ACCOUNTS, 'auto')) + '\n</div>', b, 'accounts illustration', n=1)
+                '</fieldset>\n<!-- Build 814: the Accounts illustration (agency brief, slot 1), between the cards and the Next button; shrinks when the cards leave less room. Build 816 (Jeff): centred in that space (32px gap above from the body, 8px margin + 12px body padding + 12px button padding below). -->\n' + (img % (ILLUS_ACCOUNTS, 'auto')).replace('margin: auto -8px 0;', 'margin: 0 -8px 8px;').replace('object-position: center bottom', 'object-position: center center') + '\n</div>', b, 'accounts illustration', n=1)
+    return t
+
+RADIO_OFF_BG = 'rgba(255,255,255,0.92)'  # build 816: the unselected radio takes the checkbox's unselected look (white, inset shadow) instead of the grey fill
+RADIO_OFF_SHADOW = 'inset 0 1px 1px rgba(16,40,95,0.28), 0 1px 1px rgba(255,255,255,0.8)'
+RADIO_DOT = 'radial-gradient(circle at center, #FFFFFF 0 5.75px, rgba(0,0,0,0) 6.4px)'  # an 11.5px white dot in the 29px navy circle
+def radio_dot(t, b):
+    """Build 816 (Jeff, Dec 26, 2026: "yes lets do that"). Shapes keep their meaning (square = an independent yes/no, circle = one of a set),
+    but a chosen circle no longer shows the checkbox's check mark: it shows a filled dot, so a selected radio cannot be read as a ticked box.
+    The unselected circle takes the checkbox's unselected treatment (white with the inset shadow) instead of the grey fill, so the two
+    controls differ by shape and glyph only. Screens: R3 (the two cards, a styled <input type=radio>), R16 and R18 (button[role=radio]
+    option buttons, the shared CSS). Departs from the designer's Figma radio component (check glyph, grey unselected): to tell the designer."""
+    # the shared option-button rules (every board carries the shared CSS)
+    t = rep(t, 'button[role=radio] > span[aria-hidden]{width:29px !important;height:29px !important;border:0 !important;background:rgba(167,174,199,0.51) !important;box-shadow:inset 0 1px 0 rgba(17,42,102,0.6), 0 1px 1px #FFFFFF !important}',
+            'button[role=radio] > span[aria-hidden]{width:29px !important;height:29px !important;border:0 !important;background:%s !important;box-shadow:%s !important}' % (RADIO_OFF_BG, RADIO_OFF_SHADOW), b, 'radio off look', n=1)
+    t = rx(t, r'button\[role=radio\]\[aria-checked="true"\] > span\[aria-hidden\]\{background:#243374 url\("data:image/svg\+xml;utf8,[^"]*"\) center/17px 17px no-repeat !important;',
+           lambda m: 'button[role=radio][aria-checked="true"] > span[aria-hidden]{background:%s, #243374 !important;' % RADIO_DOT, b, 'radio dot', n=1)
+    if b == 'AccountType':
+        t = rx(t, r'label\[data-card="on"\] input\[type=radio\]\{background-image:url\("data:image/svg\+xml;utf8,[^"]*"\) !important;background-repeat:no-repeat !important;background-position:center !important;background-size:17px 17px !important\}',
+               lambda m: 'label[data-card="on"] input[type=radio]{background-image:%s !important;background-repeat:no-repeat !important;background-position:center !important;background-size:100%% 100%% !important}' % RADIO_DOT, b, 'card radio dot', n=1)
+        t = rep(t, "personaRadioBg: tipo === 'persona' ? '#243374' : 'rgba(167,174,199,0.51)', negocioRadioBg: tipo === 'negocio' ? '#243374' : 'rgba(167,174,199,0.51)',",
+                "personaRadioBg: tipo === 'persona' ? '#243374' : '%s', negocioRadioBg: tipo === 'negocio' ? '#243374' : '%s'," % (RADIO_OFF_BG, RADIO_OFF_BG), b, 'card radio off bg', n=1)
+        t = rep(t, "'inset 0 1px 0 rgba(17,42,102,0.6), 0 1px 1px #FFFFFF'", "'%s'" % RADIO_OFF_SHADOW, b, 'card radio off shadow', n=2)
     return t
 
 def declaration(t, b):
@@ -802,6 +824,7 @@ def main():
         t = p16_notes(t, b)
         t = middleware_notes(t, b)
         t = accounts_illus(t, b)
+        t = radio_dot(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -810,8 +833,8 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 814
-STAMP = 'Dec 26, 2026 · 1:45 PM PT · 21:45 GMT'
+BUILD = 816
+STAMP = 'Dec 26, 2026 · 2:30 PM PT · 22:30 GMT'
 SYNC_EN = 'Dec 26, 2026'
 SYNC_ES = '26 dic 2026'
 SPLASH = False  # the build 803 opening animation: off since 805
@@ -832,6 +855,10 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
+LOG_816_EN = ("b816 · Circles and boxes, told apart: a chosen circle (Registration type R3, For myself / For someone else R16, Yes / No on the PEP questions R18) now shows a filled dot instead of the check mark, which stays the checkbox’s; the unselected circle takes the same white, inset look as an unticked box. The rule is unchanged: a square is an independent yes / no (privacy notices, updated terms, the declaration, the retake acknowledgement), a circle is one choice of a set. Departs from the Figma radio (check glyph, grey fill): for the designer. Also R3: the Accounts illustration is centred in the space between the cards and the Next button.")
+LOG_816_ES = ("b816 · Círculos y casillas, distinguibles: un círculo elegido (Tipo de registro R3, Por cuenta propia / Por cuenta de otro R16, Sí / No en las preguntas PEP R18) muestra ahora un punto relleno en lugar de la palomita, que queda para las casillas; el círculo sin elegir toma el mismo aspecto blanco con sombra interior que una casilla sin marcar. La regla no cambia: una casilla cuadrada es un sí / no independiente (avisos de privacidad, términos actualizados, declaración, aviso de repetir la foto), un círculo es una opción de un conjunto. Se aparta del radio del Figma (palomita, relleno gris): para el diseñador. Además, R3: la ilustración de Cuentas queda centrada en el espacio entre las tarjetas y el botón Siguiente.")
+LOG_815_EN = ("b815 · The Accounts illustration (L3, L13, L9, R3) now fills the room it has: the image file is cropped to the drawing itself instead of the brief’s 358 × 340 frame, which carried white space above and below the buildings. Where the band is short the drawing is about half as tall again (Registration type: 187px of drawing instead of 121px; Choose an account with three accounts: 231px instead of 161px). Same image, same placement rule.")
+LOG_815_ES = ("b815 · La ilustración de Cuentas (L3, L13, L9, R3) ahora ocupa el espacio que tiene: el archivo está recortado al dibujo mismo en lugar del marco de 358 × 340 del brief, que llevaba espacio en blanco arriba y abajo de los edificios. Donde el espacio es corto, el dibujo se ve cerca de una mitad más alto (Tipo de registro: 187 px de dibujo en lugar de 121; Elegir una cuenta con tres cuentas: 231 px en lugar de 161). Misma imagen, misma regla de colocación.")
 LOG_814_EN = ("b814 · First illustration in the prototype, for the agency brief’s slot 1 (Accounts, 358 × 340): a tienda and a house side by side in the new halftone style (two inks, navy and gold; the shop’s sign and the house’s door in gold), at the bottom of Choose an account (L3, L13) and Which account to verify (L9), and above the Next button on Registration type (R3). The same image on the four screens. It shrinks when the list or the cards leave less than 340px of room, so it never covers content. Direction 4b of the Dec 26 explorations (Figma, Proto/Illustrations · Accounts), chosen by Jeff to see it in place.")
 LOG_814_ES = ("b814 · Primera ilustración en el prototipo, para el espacio 1 del brief de la agencia (Cuentas, 358 × 340): una tienda y una casa lado a lado en el nuevo estilo de semitonos (dos tintas, azul marino y dorado; el letrero de la tienda y la puerta de la casa en dorado), al pie de Elegir una cuenta (L3, L13) y Qué cuenta verificar (L9), y sobre el botón Siguiente en Tipo de registro (R3). La misma imagen en las cuatro pantallas. Se reduce cuando la lista o las tarjetas dejan menos de 340 px de espacio, así que nunca tapa el contenido. Dirección 4b de las exploraciones del 26 dic (Figma, Proto/Illustrations · Accounts), elegida por Jeff para verla en su lugar.")
 LOG_813_EN = ("b813 · NEW COPY, the list for the translation check: the CHANGE LOG panel has a second tab, NEW COPY, that lists every text added or changed since build 812 in both languages (the English and the Spanish side by side, which of the two changed, the build, and a button to each screen the text is on), plus COPY LIST, which copies the whole list as a table for a ticket. A dot on the CHANGE LOG pill means the list is not empty. The list is generated at build time from the prototype’s own text tables, so it cannot go stale; the copy review sheet of build 780 is retired. Also, DEV notes: Change phone done (C5), row Old number: the AlphaPoint check is confirmed (one number can hold a Personal and a Business account; one account’s number can be changed on its own), closing ClickUp P-16; one point stays with P-02. Create your PIN (R6), row Registration: the registration in progress is Chivo’s record in the middleware, not in AlphaPoint’s APEX; the APEX user is created at approval if AlphaPoint allows it, else reused; declined applicants’ images are pulled into Chivo’s archive (direction of Dec 22, ClickUp P-02). Testing guide card 6 and the pill’s tooltip mention the new tab.")
@@ -873,6 +900,8 @@ LOG_797_EN = ("b797 · Text fields: the placeholder disappears when you tap into
 LOG_797_ES = ("b797 · Campos de texto: el texto de ejemplo desaparece al tocar el campo y vuelve si lo dejas vacío. El del número de teléfono usa ahora el mismo azul secundario que los demás campos (era azul marino), y los campos de Declaración, Origen de fondos y PEP dejan su gris anterior. "
               "PÍLDORAS: NO ahora oculta todas las píldoras, incluida la fila de abajo (IR A, PANTALLA, PÍLDORAS, CAMBIOS, DEV), para ver cualquier pantalla limpia. Toca la esquina inferior derecha de la pantalla para verlas de nuevo; recargar la página también las devuelve. La guía de pruebas y la descripción de la píldora lo indican.")
 LOG_796_ES = ("b796 · Los campos se ven seleccionables: los textos de ejemplo usan el azul secundario en lugar de gris claro, las listas desplegables vacías muestran su etiqueta en azul marino (como en el Figma) y los campos de texto en píldora llevan un borde fino para destacar sobre el panel blanco.")
+ROWS_816 = {'account', 'fundsPersonal', 'pep'}  # build 816: radio dot and unselected look (R3, R16, R18); R3 illustration centred
+ROWS_815 = {'accounts', 'acctMixed', 'rekycPick', 'account'}  # build 815: the Accounts illustration cropped to its drawing (larger where the band is short)
 ROWS_814 = {'accounts', 'acctMixed', 'rekycPick', 'account'}  # build 814: the Accounts illustration on L3, L13, L9 and R3
 ROWS_813 = {'pcResult', 'pinCreate'}  # build 813: P-16 confirmation on the Old number row; middleware lines on the Registration row
 ROWS_812 = {'pinNew'}  # build 812: Spanish new-PIN intro
@@ -889,7 +918,7 @@ ENG_IDS = {  # master asset id -> engineering copy asset id
     'eadd4342fbcc5a0f52847ac8069b27a9': 'e6a3ef54ef9c29e89b2068d18f047405', '328bbdf7e3073f672966f9cd6d0c9be0': 'a8b7c4b5bb5c9d764b5b992752b6d072',
     'f5f6552d327d9b6a3561fd185958db83': 'c70d27e4d7ac5681ec8b92807314c0f2', 'b35c0b504106c56e922ca006f87dd9be': '9ef8e8c14a01ba4f482fd8bb31e14960',
     'dba2d46a80c6c54bbecd336d65111c4b': 'de781817caa6ed373d37e457a80f9fac', '1f18c26276d643b5bdffeb27dfb67688': 'f43d60887534cca07c5e75293360b36e',
-    '6c03ff43e622ec0d674b7aa0e916436c': 'aa3d9351c5a3cd91c1e57496b8f1d808', '5a99ecce35b1e2e129a9ca838c8c6c8a': '393e307e60d2a4bc43fef7b424c42dcf', '6f80528d1223212919622e390cef1064': '7aef85c59ee14156288a505d18cec933',
+    '6c03ff43e622ec0d674b7aa0e916436c': 'aa3d9351c5a3cd91c1e57496b8f1d808', '5a99ecce35b1e2e129a9ca838c8c6c8a': '393e307e60d2a4bc43fef7b424c42dcf', '8eb02897db1b04e33a7bc31e8db489b7': '4ba59c59a0981fd74c40d57e241332ee',
 }
 
 # ---- new copy since build 812: the list for the translation check (build 813) ----------------------
@@ -995,11 +1024,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):
