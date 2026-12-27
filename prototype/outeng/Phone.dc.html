@@ -106,7 +106,13 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <p role="alert" style="margin: 10px 2px 0; font-size: 13px; line-height: 1.4; color: #B3261E; white-space: pre-line">{{errorText}}</p>
 </sc-if>
 
+<!-- Build 817: the Phone number illustration (agency brief, slot 4), Register and Log in only; centred between the field and the button, shrinks when there is less room. -->
+<sc-if value="{{showIllus}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1 1 0; min-height: 0; box-sizing: border-box; margin: 0 -4px; padding: 24px 0; display: flex; align-items: center; justify-content: center"><img src="/_blob/9fac05ffba36d7f454b39d54a11724bc" alt="" aria-hidden="true" data-illus="phone" style="display: block; width: 100%; max-width: 358px; height: 100%; max-height: 340px; object-fit: contain; object-position: center center; pointer-events: none"></div>
+</sc-if>
+<sc-if value="{{hideIllus}}" hint-placeholder-val="{{ false }}">
 <div style="flex: 1"></div>
+</sc-if>
 
 <button type="button" disabled="{{nextDisabled}}" onClick="{{goOtp}}" data-btn="primary" style="padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.next}}</button>
 <!-- "Changed your number?": shown on the Log in path, hidden on Register. -->
@@ -191,7 +197,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"path":{"editor":"enum","options":["login","register","phoneChange"],"default":"login","section":"Flow"},"taken":{"editor":"enum","options":["no","yes"],"default":"no","section":"Flow"},"found":{"editor":"enum","options":["yes","no"],"default":"yes","section":"Flow"},"legacy":{"editor":null},"toggleLegacy":{"editor":null},"verified":{"editor":null},"toggleVerified":{"editor":null},"register":{"editor":null},"nextLabel":{"editor":null},"backLabel":{"editor":null},"barLabel":{"editor":null},"exit":{"editor":null},"addAccount":{"editor":null},"login":{"editor":null},"resume":{"editor":null},"canAdd":{"editor":null},"changePhone":{"editor":null},"next":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"path":{"editor":"enum","options":["login","register","phoneChange"],"default":"login","section":"Flow"},"taken":{"editor":"enum","options":["no","yes"],"default":"no","section":"Flow"},"found":{"editor":"enum","options":["yes","no"],"default":"yes","section":"Flow"},"legacy":{"editor":null},"toggleLegacy":{"editor":null},"verified":{"editor":null},"toggleVerified":{"editor":null},"register":{"editor":null},"nextLabel":{"editor":null},"backLabel":{"editor":null},"barLabel":{"editor":null},"exit":{"editor":null},"addAccount":{"editor":null},"login":{"editor":null},"resume":{"editor":null},"canAdd":{"editor":null},"changePhone":{"editor":null},"illus":{"editor":null},"next":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
 // Country calling codes: [ISO 3166-1 alpha-2, name, code]. Used to recognize a typed code.
 // The real app should do all of this with libphonenumber (default region SV); none of these tables should ship.
 var COUNTRIES = [
@@ -401,6 +407,7 @@ class Component extends DCLogic {
     return {
       navy: navy,
       showChanged: (this.props.path ?? 'login') === 'login',
+      showIllus: (this.props.path ?? 'login') !== 'phoneChange' && this.props.illus !== false, hideIllus: (this.props.path ?? 'login') === 'phoneChange' || this.props.illus === false,
       isLogin: (this.props.path ?? 'login') !== 'register',
       isRegisterPath: (this.props.path ?? 'login') === 'register',
       // The code screen shows the same segment 1 strip on Register; '' hides it on Log in and the PIN reset.
