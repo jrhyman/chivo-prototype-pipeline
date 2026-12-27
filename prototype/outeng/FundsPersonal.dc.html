@@ -218,8 +218,8 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
 <h2 id="draftTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{t.draftTitle}}</h2>
 <p style="margin: 0; font-size: 15px; line-height: 1.5">{{t.draftBody}}</p>
-<button type="button" onClick="{{keepGoing}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.keepGoing}}</button>
-<button type="button" onClick="{{exitForNow}}" style="margin-top: 12px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.exitForNow}}</button>
+<button type="button" onClick="{{keepGoing}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.keepGoing}}</button>
+<button type="button" onClick="{{exitForNow}}" style="margin-top: 12px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.exitForNow}}</button>
 </div>
 </sc-if>
 
@@ -237,7 +237,7 @@ function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
 // Copy, both languages (the spec build's strings).
 var STR = {
-  en: { err_req: 'Select an option to continue.', err_texto: 'Type an answer to continue.', err_otro: 'Write a brief description.', bar: 'Last Questions', back: 'Back', h2: 'Source & Use of Funds: Personal', phOpt: 'Select an option', phRange: 'Select a range', close: 'Close',
+  en: { err_req: 'Select an option to continue.', err_texto: 'Type an answer to continue.', err_otro: 'Write a brief description.', bar: 'Last Questions', back: 'Back', h2: 'Source and Use of Funds', phOpt: 'Select an option', phRange: 'Select a range', close: 'Close',
     q_movimiento: 'Expected monthly activity', q_movimiento_ayuda: 'How much money do you expect to send and receive with Chivo in a normal month? Add both together.',
     q_negocio_ayuda: 'Choose the main activity.', q_actua: 'Are you filling out this form for yourself or someone else, like a business, friend, or family member?', cuentaPropia: 'For myself', cuentaDeOtro: 'For someone else',
     cont: 'Continue', saveDraft: 'Save Draft', draftTitle: 'Your Progress Is Saved', draftBody: 'Come back anytime and pick up where you left off.', keepGoing: 'Keep Going', exitForNow: 'Exit for Now',
@@ -245,7 +245,7 @@ var STR = {
     q_negocio: 'What does your business do?', q_nombre_negocio: 'Business name', nombre_negocio_ph: 'e.g. Pupusería Doña Marta', q_puesto: 'What is your job title?', puesto_ph: 'e.g. Cashier, driver, vendor', q_empleador: 'Employer name', empleador_ph: 'e.g. Taller Hernández',
     q_ingresos: 'Monthly income', q_ingresos_ayuda: 'How much money do you receive in a normal month? Add up everything: salary, business, pension, remittances, etc.',
     otro_label: 'Briefly describe what you do', otro_ph_actividad: 'e.g. Online seller', otro_ph_sector: 'e.g. Describe your work in a few words', otro_ph_negocio: 'e.g. Describe your business in a few words' },
-  es: { err_req: 'Selecciona una opción para continuar.', err_texto: 'Escribe una respuesta para continuar.', err_otro: 'Escribe una breve descripción.', bar: 'Últimas preguntas', back: 'Atrás', h2: 'Origen y uso de fondos: Personal', phOpt: 'Selecciona una opción', phRange: 'Selecciona un rango', close: 'Cerrar',
+  es: { err_req: 'Selecciona una opción para continuar.', err_texto: 'Escribe una respuesta para continuar.', err_otro: 'Escribe una breve descripción.', bar: 'Últimas preguntas', back: 'Atrás', h2: 'Origen y uso de fondos', phOpt: 'Selecciona una opción', phRange: 'Selecciona un rango', close: 'Cerrar',
     q_movimiento: 'Movimiento mensual esperado', q_movimiento_ayuda: '¿Cuánto dinero esperas enviar y recibir con Chivo en un mes normal? Suma las dos cantidades.',
     q_negocio_ayuda: 'Elige la actividad principal.', q_actua: '¿Estás llenando este formulario para ti o para alguien más, como un negocio, un amigo o un familiar?', cuentaPropia: 'Para mí', cuentaDeOtro: 'Para alguien más',
     cont: 'Continuar', saveDraft: 'Guardar borrador', draftTitle: 'Tu progreso está guardado', draftBody: 'Vuelve cuando quieras y continúa donde lo dejaste.', keepGoing: 'Seguir', exitForNow: 'Salir por ahora',

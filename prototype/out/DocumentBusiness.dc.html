@@ -153,8 +153,8 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
 <h2 id="draftTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{draftTitleText}}</h2>
 <p style="margin: 0; font-size: 15px; line-height: 1.5">{{draftBodyText}}</p>
-<button type="button" onClick="{{keepGoing}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.keepGoing}}</button>
-<button type="button" onClick="{{exitForNow}}" style="margin-top: 12px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{exitLabel}}</button>
+<button type="button" onClick="{{keepGoing}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.keepGoing}}</button>
+<button type="button" onClick="{{exitForNow}}" style="margin-top: 12px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{exitLabel}}</button>
 </div>
 </sc-if>
 <!-- NIT already in use (Register): the company NIT already belongs to a Chivo account; the attempt stops, like the Personal duplicate sheet. Close & Exit leaves the registration. -->
@@ -179,8 +179,8 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 </a>
 </div>
 <!-- Log in: for the company's own representative, who already has this Business account. In the flow player it returns to Welcome; on its own the sheet just closes. -->
-<button type="button" onClick="{{recLogin}}" data-btn="primary" style="margin-top: 20px; padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.nitLogin}}</button>
-<button type="button" onClick="{{recExit}}" style="margin-top: 12px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.dupClose}}</button>
+<button type="button" onClick="{{recLogin}}" data-btn="primary" style="margin-top: 20px; padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.nitLogin}}</button>
+<button type="button" onClick="{{recExit}}" style="margin-top: 12px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.dupClose}}</button>
 </div>
 </sc-if>
 
@@ -205,7 +205,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
 </a>
 </div>
-<button type="button" onClick="{{recExit}}" style="margin-top: 20px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.dupClose}}</button>
+<button type="button" onClick="{{recExit}}" style="margin-top: 20px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.dupClose}}</button>
 </div>
 </sc-if>
 
@@ -216,7 +216,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
 <h2 id="mismatchTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{t.mismatchTitle}}</h2>
 <p style="margin: 0; font-size: 15px; line-height: 1.5">{{t.mismatchBody}}</p>
-<button type="button" onClick="{{mismatchCont}}" data-btn="primary" style="margin-top: 20px; padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.mismatchCont}}</button>
+<button type="button" onClick="{{mismatchCont}}" data-btn="primary" style="margin-top: 20px; padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.mismatchCont}}</button>
 </div>
 </sc-if>
 
@@ -228,8 +228,8 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <h2 id="consentTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{t.consentTitle}}</h2>
 <p style="margin: 0; font-size: 15px; line-height: 1.5">{{consentBody}}</p>
 <p style="margin: 12px 0 0; font-size: 12px; line-height: 1.45; color: #5C6279">{{t.consentLegal}}</p>
-<button type="button" onClick="{{consentAgree}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.agree}}</button>
-<button type="button" onClick="{{consentClose}}" style="margin-top: 12px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.notNow}}</button>
+<button type="button" onClick="{{consentAgree}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.agree}}</button>
+<button type="button" onClick="{{consentClose}}" style="margin-top: 12px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.notNow}}</button>
 </div>
 </sc-if>
 <!-- Camera denied sheet: shown when the OS has refused the camera (its prompt cannot be restyled or repeated). The steps differ for iOS and Android. -->
@@ -240,8 +240,8 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <h2 id="deniedTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{t.deniedTitle}}</h2>
 <p style="margin: 0; font-size: 15px; line-height: 1.5">{{t.deniedNeed}}</p>
 <p style="margin: 12px 0 0; font-size: 15px; line-height: 1.5">{{deniedSteps}}</p>
-<button type="button" onClick="{{deniedClose}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.openSettings}}</button>
-<button type="button" onClick="{{deniedVerifyLater}}" style="margin-top: 12px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{laterLabel}}</button>
+<button type="button" onClick="{{deniedClose}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.openSettings}}</button>
+<button type="button" onClick="{{deniedVerifyLater}}" style="margin-top: 12px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{laterLabel}}</button>
 </div>
 </sc-if>
 <!-- Simulated OS camera prompt (iOS alert or Android dialog). Only the iOS purpose line is the app's text. -->

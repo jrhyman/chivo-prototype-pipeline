@@ -167,11 +167,23 @@
   "xx": null,
   "build": 822
  },
+ "FundsBusiness.h2": {
+  "en": "Source and Use of Funds",
+  "es": "Origen y uso de fondos",
+  "xx": null,
+  "build": 828
+ },
  "FundsPersonal.draftTitle": {
   "en": "Your Progress Is Saved",
   "es": "Tu progreso está guardado",
   "xx": null,
   "build": 822
+ },
+ "FundsPersonal.h2": {
+  "en": "Source and Use of Funds",
+  "es": "Origen y uso de fondos",
+  "xx": null,
+  "build": 828
  },
  "Main.L:duH1:We’ve Updated Our Terms": {
   "en": "We’ve Updated Our Terms",
