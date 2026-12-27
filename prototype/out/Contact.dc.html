@@ -48,7 +48,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="width: 45px; height: 45px; flex: none; border-radius: 12px; border: 0; background: rgba(255,255,255,0.12); box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
 <svg aria-hidden="true" width="27" height="27" viewBox="0 0 27 27" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg>
 </button>
-<h1 style="flex: 1; margin: 0; padding-right: 57px; text-align: center; color: #FFFFFF; font-size: 26px; line-height: 44px; font-weight: 400; letter-spacing: 0.005em; white-space: nowrap">{{t.bar}}</h1>
+<h1 style="flex: 1; margin: 0; padding-right: 57px; text-align: center; color: #FFFFFF; font-size: 20px; line-height: 44px; font-weight: 400; letter-spacing: 0.01em; white-space: nowrap">{{t.bar}}</h1>
 </div>
 <!-- Section progress: segment 2 of 4. The bar title is the section name. -->
 <div aria-hidden="true" style="position: absolute; left: 22px; right: 22px; bottom: 10px; display: flex; gap: 14px"><span style="flex: 1; height: 5px; border-radius: 999px; background: #F7AD29"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: #F7AD29"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.18)"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.18)"></span></div>
@@ -114,7 +114,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <div role="dialog" aria-modal="true" aria-labelledby="pickerTitle" style="position: absolute; left: 0; right: 0; bottom: 0; height: 720px; background: #EAECF5; border-radius: 24px 24px 0 0; display: flex; flex-direction: column; padding: 12px 20px 0; box-sizing: border-box">
 <div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
 <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px">
-<h2 id="pickerTitle" style="flex: 1; margin: 0; font-size: 22px; font-weight: 700">{{t.selectCountry}}</h2>
+<h2 id="pickerTitle" style="flex: 1; margin: 0; font-size: 22px; font-weight: 700">{{t.selectCountryTitle}}</h2>
 <button type="button" aria-label="{{t.close}}" onClick="{{closePicker}}" style="width: 44px; height: 44px; border-radius: 999px; border: 0; background: #E9E4D8; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
 </button>
@@ -192,13 +192,13 @@ return first.concat(second);
 
 // Copy, both languages (Spanish is a draft).
 var STR = {
-  en: { bar: 'Your Information', back: 'Back', close: 'Close', h2: 'Contact and address', email: 'Email address', emailPh: 'name@example.com', emailHelp: 'Optional. Add an email for extra security and more convenience. We’ll send a confirmation link to that email. You can confirm it later.', emailHelpBiz: 'An email address is required for business accounts. We’ll email you a link to confirm it.',
-    residence: 'Do you currently live in El Salvador?', optYes: 'Yes, I live in El Salvador', optNo: 'No, I live outside El Salvador', countryLabel: 'Country where you live', selectCountry: 'Select country',
+  en: { bar: 'Your Information', back: 'Back', close: 'Close', h2: 'Contact and Address', email: 'Email address', emailPh: 'name@example.com', emailHelp: 'Optional. Add an email for extra security and more convenience. We’ll send a confirmation link to that email. You can confirm it later.', emailHelpBiz: 'An email address is required for business accounts. We’ll email you a link to confirm it.',
+    residence: 'Do you currently live in El Salvador?', optYes: 'Yes, I live in El Salvador', optNo: 'No, I live outside El Salvador', countryLabel: 'Country where you live', selectCountry: 'Select country', selectCountryTitle: 'Select Country',
     abroadNote: 'We need to review your residence. Please finish your identity verification. Chivo Support will contact you after you submit your application.',
-    continue: 'Continue', saveDraft: 'Save Draft', draftTitle: 'Your progress is saved', draftBody: 'Come back anytime and pick up where you left off.', keepGoing: 'Keep Going', exitForNow: 'Exit for Now',
+    continue: 'Continue', saveDraft: 'Save Draft', draftTitle: 'Your Progress Is Saved', draftBody: 'Come back anytime and pick up where you left off.', keepGoing: 'Keep Going', exitForNow: 'Exit for Now',
     searchCountry: 'Search country', clearSearch: 'Clear search', countries: 'Countries', noResA: 'No countries match ', noResB: '. Check the spelling or try the country’s name in English.' },
   es: { bar: 'Tu información', back: 'Atrás', close: 'Cerrar', h2: 'Contacto y dirección', email: 'Correo electrónico', emailPh: 'nombre@ejemplo.com', emailHelp: 'Opcional. Agrega un correo para mayor seguridad y más comodidad. Enviaremos un enlace de confirmación a ese correo. Puedes confirmarlo después.', emailHelpBiz: 'El correo electrónico es obligatorio para las cuentas de negocio. Te enviaremos un enlace para confirmarlo.',
-    residence: '¿Vives actualmente en El Salvador?', optYes: 'Sí, vivo en El Salvador', optNo: 'No, vivo fuera de El Salvador', countryLabel: 'País donde vives', selectCountry: 'Selecciona un país',
+    residence: '¿Vives actualmente en El Salvador?', optYes: 'Sí, vivo en El Salvador', optNo: 'No, vivo fuera de El Salvador', countryLabel: 'País donde vives', selectCountry: 'Selecciona un país', selectCountryTitle: 'Selecciona un país',
     abroadNote: 'Necesitamos revisar tu residencia. Por favor completa la verificación de tu identidad. Soporte Chivo te contactará después de que envíes tu solicitud.',
     continue: 'Continuar', saveDraft: 'Guardar borrador', draftTitle: 'Tu progreso está guardado', draftBody: 'Vuelve cuando quieras y continúa donde lo dejaste.', keepGoing: 'Seguir', exitForNow: 'Salir por ahora',
     searchCountry: 'Buscar país', clearSearch: 'Borrar búsqueda', countries: 'Países', noResA: 'Ningún país coincide con ', noResB: '. Revisa la ortografía o prueba con el nombre en inglés.' }

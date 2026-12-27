@@ -11,6 +11,8 @@ AbroadWeb            radio off look                                             
 AbroadWeb            radio dot                                                    1
 AbroadWeb            gold ring: ticked box and chosen circle                      2
 AbroadWeb            gold ring: none on an unticked box                           1
+AbroadWeb            headline: To Use This Website You Must Be on a Mobile        1
+AbroadWeb            headline: Para usar este sitio web debes estar en un d       1
 AccountType          Google Fonts link removed                                    1
 AccountType          font faces + theme css                                       1
 AccountType          font family                                                  2
@@ -55,6 +57,15 @@ AccountType          card radio off shadow                                      
 AccountType          gold ring: ticked box and chosen circle                      2
 AccountType          gold ring: none on an unticked box                           1
 AccountType          gold ring: chosen card radio                                 1
+AccountType          bar title 20px                                               1
+AccountType          headline: Choose the Account You Want to Register            1
+AccountType          headline: Elige el tipo de cuenta que quieres registra       1
+AccountType          headline: You’re Verifying Your Business Account             1
+AccountType          headline: Estás verificando tu cuenta de Negocio             1
+AccountType          headline: You’re Verifying Your Personal Account             1
+AccountType          headline: Estás verificando tu cuenta Personal               1
+AccountType          headline: 'What Type of Account Do You Have'                 1
+AccountType          headline: 'Qué tipo de cuenta tienes'                        1
 Accounts             Google Fonts link removed                                    1
 Accounts             font faces + theme css                                       1
 Accounts             font family                                                  2
@@ -78,6 +89,17 @@ Accounts             radio off look                                             
 Accounts             radio dot                                                    1
 Accounts             gold ring: ticked box and chosen circle                      2
 Accounts             gold ring: none on an unticked box                           1
+Accounts             panel                                                        1
+Accounts             panel: intro and note                                        2
+Accounts             panel: row gap                                               1
+Accounts             panel: account row 1                                         1
+Accounts             panel: account row 2                                         1
+Accounts             panel: account row 3                                         1
+Accounts             panel: initials disc                                         3
+Accounts             bar title 20px                                               1
+Accounts             headline: Choose an Account                                  1
+Accounts             headline: Which Account Do You Want to Verify                1
+Accounts             headline: Qué cuenta quieres verificar                       1
 Address              Google Fonts link removed                                    1
 Address              font faces + theme css                                       1
 Address              font family                                                  2
@@ -117,6 +139,8 @@ Address              radio off look                                             
 Address              radio dot                                                    1
 Address              gold ring: ticked box and chosen circle                      2
 Address              gold ring: none on an unticked box                           1
+Address              bar title 20px                                               1
+Address              headline: Current Address                                    1
 BiometricOffer       Google Fonts link removed                                    1
 BiometricOffer       font faces + theme css                                       1
 BiometricOffer       font family                                                  2
@@ -140,6 +164,10 @@ BiometricOffer       radio off look                                             
 BiometricOffer       radio dot                                                    1
 BiometricOffer       gold ring: ticked box and chosen circle                      2
 BiometricOffer       gold ring: none on an unticked box                           1
+BiometricOffer       panel                                                        1
+BiometricOffer       panel: body text                                             1
+BiometricOffer       bar title 20px                                               1
+BiometricOffer       headline: Log In Faster Next Time                            1
 Contact              Google Fonts link removed                                    1
 Contact              font faces + theme css                                       1
 Contact              font family                                                  2
@@ -185,6 +213,12 @@ Contact              radio off look                                             
 Contact              radio dot                                                    1
 Contact              gold ring: ticked box and chosen circle                      2
 Contact              gold ring: none on an unticked box                           1
+Contact              bar title 20px                                               1
+Contact              headline: picker title key                                   1
+Contact              headline: picker title key                                   1
+Contact              headline: picker title key                                   1
+Contact              headline: Contact and Address                                1
+Contact              headline: Your Progress Is Saved                             1
 Declaration          Google Fonts link removed                                    1
 Declaration          font faces + theme css                                       1
 Declaration          font family                                                  2
@@ -227,6 +261,10 @@ Declaration          radio off look                                             
 Declaration          radio dot                                                    1
 Declaration          gold ring: ticked box and chosen circle                      2
 Declaration          gold ring: none on an unticked box                           1
+Declaration          bar title 20px                                               1
+Declaration          headline: One Last Step                                      1
+Declaration          headline: Un último paso                                     1
+Declaration          headline: Your Progress Is Saved                             1
 Document             Google Fonts link removed                                    1
 Document             font faces + theme css                                       1
 Document             font family                                                  2
@@ -289,6 +327,18 @@ Document             radio off look                                             
 Document             radio dot                                                    1
 Document             gold ring: ticked box and chosen circle                      2
 Document             gold ring: none on an unticked box                           1
+Document             bar title 20px                                               1
+Document             headline: Document Verification                              1
+Document             headline: Your ID Document                                   1
+Document             headline: Your Progress Is Saved                             1
+Document             headline: This ID Is Already in Use                          1
+Document             headline: You Already Have a Chivo Account                   1
+Document             headline: This Phone Number Belongs to Someone Else          1
+Document             headline: Camera Access Is Needed                            1
+Document             headline quoted: This ID Is Already in Use                   1
+Document             headline quoted: You Already Have a Chivo Account            1
+Document             headline quoted: This Phone Number Belongs to Someone        1
+Document             headline quoted: Camera Access Is Needed                     1
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -344,6 +394,16 @@ DocumentBusiness     radio off look                                             
 DocumentBusiness     radio dot                                                    1
 DocumentBusiness     gold ring: ticked box and chosen circle                      2
 DocumentBusiness     gold ring: none on an unticked box                           1
+DocumentBusiness     bar title 20px                                               1
+DocumentBusiness     headline: Document Verification                              1
+DocumentBusiness     headline: Company Details                                    1
+DocumentBusiness     headline: Your Progress Is Saved                             1
+DocumentBusiness     headline: This NIT Is Already in Use                         1
+DocumentBusiness     headline: This Phone Number Belongs to Someone Else          1
+DocumentBusiness     headline: Your Information Does Not Match Our Records        1
+DocumentBusiness     headline: Camera Access Is Needed                            1
+DocumentBusiness     headline quoted: This Phone Number Belongs to Someone        1
+DocumentBusiness     headline quoted: Camera Access Is Needed                     1
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -386,6 +446,8 @@ FundsBusiness        radio off look                                             
 FundsBusiness        radio dot                                                    1
 FundsBusiness        gold ring: ticked box and chosen circle                      2
 FundsBusiness        gold ring: none on an unticked box                           1
+FundsBusiness        bar title 20px                                               1
+FundsBusiness        headline: Your Progress Is Saved                             1
 FundsPersonal        Google Fonts link removed                                    1
 FundsPersonal        font faces + theme css                                       1
 FundsPersonal        font family                                                  2
@@ -426,6 +488,8 @@ FundsPersonal        radio off look                                             
 FundsPersonal        radio dot                                                    1
 FundsPersonal        gold ring: ticked box and chosen circle                      2
 FundsPersonal        gold ring: none on an unticked box                           1
+FundsPersonal        bar title 20px                                               1
+FundsPersonal        headline: Your Progress Is Saved                             1
 Home                 Google Fonts link removed                                    1
 Home                 font faces + theme css                                       1
 Home                 font family                                                  2
@@ -501,6 +565,11 @@ Main                 coast illustration                                         
 Main                 updated terms: gap above the boxes                           1
 Main                 updated terms: gap above the links line                      1
 Main                 updated terms: gap above the boxes (terms only)              1
+Main                 bar title 20px                                               1
+Main                 headline: duH1: L('We’ve Updated Our Terms',                 1
+Main                 headline quoted: Which Account Do You Want to Verify         1
+Main                 headline quoted: Qué cuenta quieres verificar                1
+Main                 headline quoted: We Couldn’t Find a Chivo Account Wit        1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
@@ -524,6 +593,12 @@ Netki                radio off look                                             
 Netki                radio dot                                                    1
 Netki                gold ring: ticked box and chosen circle                      2
 Netki                gold ring: none on an unticked box                           1
+Netki                panel: content                                               1
+Netki                panel: title gap                                             1
+Netki                panel: body text                                             1
+Netki                panel: comment                                               1
+Netki                bar title 20px                                               1
+Netki                headline: Identity Check Unavailable                         1
 Otp                  Google Fonts link removed                                    1
 Otp                  font faces + theme css                                       1
 Otp                  font family                                                  2
@@ -557,6 +632,9 @@ Otp                  radio dot                                                  
 Otp                  gold ring: ticked box and chosen circle                      2
 Otp                  gold ring: none on an unticked box                           1
 Otp                  bottom strip removed                                         1
+Otp                  bar title 20px                                               1
+Otp                  headline: comment                                            1
+Otp                  headline: Verification Code                                  1
 Outcome              Google Fonts link removed                                    1
 Outcome              font faces + theme css                                       1
 Outcome              font family                                                  2
@@ -609,6 +687,17 @@ Outcome              radio off look                                             
 Outcome              radio dot                                                    1
 Outcome              gold ring: ticked box and chosen circle                      2
 Outcome              gold ring: none on an unticked box                           1
+Outcome              panel                                                        1
+Outcome              panel: content top                                           1
+Outcome              panel: button bar                                            1
+Outcome              panel: fade to white                                         1
+Outcome              panel: support cards                                         3
+Outcome              bar title 20px                                               1
+Outcome              headline: Submitting Your Registration                       1
+Outcome              headline: Your Account Is Ready                              1
+Outcome              headline: Your Application Is Under Review                   1
+Outcome              headline quoted: Your Account Is Ready                       1
+Outcome              headline quoted: Your Application Is Under Review            1
 Pep                  Google Fonts link removed                                    1
 Pep                  font faces + theme css                                       1
 Pep                  font family                                                  2
@@ -651,6 +740,13 @@ Pep                  gold ring: ticked box and chosen circle                    
 Pep                  gold ring: none on an unticked box                           1
 Pep                  coast illustration                                           1
 Pep                  coast illustration: shown until the first answer             1
+Pep                  bar title 20px                                               1
+Pep                  info dot 20px                                                1
+Pep                  headline: picker title key                                   1
+Pep                  headline: picker title key                                   1
+Pep                  headline: picker title key                                   1
+Pep                  headline: Politically Exposed Person                         1
+Pep                  headline: Your Progress Is Saved                             1
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2
@@ -694,6 +790,15 @@ Phone                radio dot                                                  
 Phone                gold ring: ticked box and chosen circle                      2
 Phone                gold ring: none on an unticked box                           1
 Phone                bottom strip removed                                         1
+Phone                bar title 20px                                               1
+Phone                headline: Your Phone Number                                  1
+Phone                headline: Phone Number Already in Use                        1
+Phone                headline: This Number Already Has a Chivo Account            1
+Phone                headline: You Have a Registration in Progress                1
+Phone                headline: We Couldn’t Find a Chivo Account With This N       1
+Phone                headline quoted: This Number Already Has a Chivo Acco        1
+Phone                headline quoted: You Have a Registration in Progress         1
+Phone                headline quoted: We Couldn’t Find a Chivo Account Wit        1
 PhoneChange          Google Fonts link removed                                    1
 PhoneChange          font faces + theme css                                       1
 PhoneChange          font family                                                  2
@@ -716,6 +821,9 @@ PhoneChange          radio off look                                             
 PhoneChange          radio dot                                                    1
 PhoneChange          gold ring: ticked box and chosen circle                      2
 PhoneChange          gold ring: none on an unticked box                           1
+PhoneChange          bar title 20px                                               1
+PhoneChange          headline: First Let’s Verify Your Identity                   1
+PhoneChange          headline: Primero verifiquemos tu identidad                  1
 PhoneChangeResult    Google Fonts link removed                                    1
 PhoneChangeResult    font faces + theme css                                       1
 PhoneChangeResult    font family                                                  2
@@ -749,6 +857,15 @@ PhoneChangeResult    radio off look                                             
 PhoneChangeResult    radio dot                                                    1
 PhoneChangeResult    gold ring: ticked box and chosen circle                      2
 PhoneChangeResult    gold ring: none on an unticked box                           1
+PhoneChangeResult    panel                                                        1
+PhoneChangeResult    panel: title gap                                             2
+PhoneChangeResult    panel: body text                                             3
+PhoneChangeResult    panel: support cards                                         3
+PhoneChangeResult    bar title 20px                                               1
+PhoneChangeResult    headline: Your Phone Number Has Been Updated                 1
+PhoneChangeResult    headline: We Could Not Verify Your Identity                  1
+PhoneChangeResult    headline quoted: Your Phone Number Has Been Updated          1
+PhoneChangeResult    headline quoted: We Could Not Verify Your Identity           1
 PinDone              Google Fonts link removed                                    1
 PinDone              font faces + theme css                                       1
 PinDone              font family                                                  2
@@ -771,6 +888,11 @@ PinDone              radio off look                                             
 PinDone              radio dot                                                    1
 PinDone              gold ring: ticked box and chosen circle                      2
 PinDone              gold ring: none on an unticked box                           1
+PinDone              panel                                                        1
+PinDone              panel: title gap                                             1
+PinDone              panel: body text                                             1
+PinDone              bar title 20px                                               1
+PinDone              headline: Your PIN Has Been Reset                            1
 PinEnter             Google Fonts link removed                                    1
 PinEnter             font faces + theme css                                       1
 PinEnter             font family                                                  2
@@ -798,6 +920,8 @@ PinEnter             radio off look                                             
 PinEnter             radio dot                                                    1
 PinEnter             gold ring: ticked box and chosen circle                      2
 PinEnter             gold ring: none on an unticked box                           1
+PinEnter             bar title 20px                                               1
+PinEnter             headline: Enter Your PIN                                     1
 PinNew               Google Fonts link removed                                    1
 PinNew               font faces + theme css                                       1
 PinNew               font family                                                  2
@@ -827,6 +951,11 @@ PinNew               radio off look                                             
 PinNew               radio dot                                                    1
 PinNew               gold ring: ticked box and chosen circle                      2
 PinNew               gold ring: none on an unticked box                           1
+PinNew               bar title 20px                                               1
+PinNew               headline: Confirm Your New PIN                               1
+PinNew               headline: Confirm Your PIN                                   1
+PinNew               headline: Create Your PIN                                    1
+PinNew               headline: Create a New PIN                                   1
 PrivacyLogin         Google Fonts link removed                                    1
 PrivacyLogin         font faces + theme css                                       1
 PrivacyLogin         font family                                                  1
@@ -852,6 +981,8 @@ PrivacyLogin         radio off look                                             
 PrivacyLogin         radio dot                                                    1
 PrivacyLogin         gold ring: ticked box and chosen circle                      2
 PrivacyLogin         gold ring: none on an unticked box                           1
+PrivacyLogin         bar title 20px                                               1
+PrivacyLogin         headline: >Welcome Back</h1>                                 1
 PrivacyLoginEs       Google Fonts link removed                                    1
 PrivacyLoginEs       font faces + theme css                                       1
 PrivacyLoginEs       font family                                                  1
@@ -877,6 +1008,8 @@ PrivacyLoginEs       radio off look                                             
 PrivacyLoginEs       radio dot                                                    1
 PrivacyLoginEs       gold ring: ticked box and chosen circle                      2
 PrivacyLoginEs       gold ring: none on an unticked box                           1
+PrivacyLoginEs       bar title 20px                                               1
+PrivacyLoginEs       headline: >Hola de nuevo</h1>                                1
 PrivacyRegister      Google Fonts link removed                                    1
 PrivacyRegister      font faces + theme css                                       1
 PrivacyRegister      font family                                                  1
@@ -904,6 +1037,8 @@ PrivacyRegister      radio off look                                             
 PrivacyRegister      radio dot                                                    1
 PrivacyRegister      gold ring: ticked box and chosen circle                      2
 PrivacyRegister      gold ring: none on an unticked box                           1
+PrivacyRegister      bar title 20px                                               1
+PrivacyRegister      headline: >Hello</h1>                                        1
 PrivacyRegisterEs    Google Fonts link removed                                    1
 PrivacyRegisterEs    font faces + theme css                                       1
 PrivacyRegisterEs    font family                                                  1
@@ -931,6 +1066,8 @@ PrivacyRegisterEs    radio off look                                             
 PrivacyRegisterEs    radio dot                                                    1
 PrivacyRegisterEs    gold ring: ticked box and chosen circle                      2
 PrivacyRegisterEs    gold ring: none on an unticked box                           1
+PrivacyRegisterEs    bar title 20px                                               1
+PrivacyRegisterEs    headline: >Hola</h1>                                         1
 Profile              Google Fonts link removed                                    1
 Profile              font faces + theme css                                       1
 Profile              font family                                                  2
@@ -957,6 +1094,7 @@ Profile              radio off look                                             
 Profile              radio dot                                                    1
 Profile              gold ring: ticked box and chosen circle                      2
 Profile              gold ring: none on an unticked box                           1
+Profile              bar title 20px                                               1
 ReviewStatus         Google Fonts link removed                                    1
 ReviewStatus         font faces + theme css                                       1
 ReviewStatus         font family                                                  2
@@ -983,6 +1121,18 @@ ReviewStatus         radio off look                                             
 ReviewStatus         radio dot                                                    1
 ReviewStatus         gold ring: ticked box and chosen circle                      2
 ReviewStatus         gold ring: none on an unticked box                           1
+ReviewStatus         panel                                                        1
+ReviewStatus         panel: content                                               1
+ReviewStatus         panel: body text                                             1
+ReviewStatus         panel: button bar                                            1
+ReviewStatus         panel: support cards                                         3
+ReviewStatus         bar title 20px                                               1
+ReviewStatus         headline: We Cannot Open Your Account at This Time           1
+ReviewStatus         headline: There Was a Problem Validating Your Account        1
+ReviewStatus         headline: Your Application Is Under Review                   1
+ReviewStatus         headline quoted: Your Application Is Under Review            1
+ReviewStatus         headline quoted: We Cannot Open Your Account at This         1
+ReviewStatus         headline quoted: There Was a Problem Validating Your         1
 Unlock               Google Fonts link removed                                    1
 Unlock               font faces + theme css                                       1
 Unlock               font family                                                  2
@@ -1008,6 +1158,14 @@ Unlock               radio off look                                             
 Unlock               radio dot                                                    1
 Unlock               gold ring: ticked box and chosen circle                      2
 Unlock               gold ring: none on an unticked box                           1
+Unlock               panel                                                        1
+Unlock               panel: initials disc                                         1
+Unlock               panel: PIN boxes row                                         1
+Unlock               panel: PIN box                                               1
+Unlock               panel: PIN dot                                               1
+Unlock               panel: keypad                                                1
+Unlock               bar title 20px                                               1
+Unlock               headline: Enter Your PIN                                     1
 Verifying            Google Fonts link removed                                    1
 Verifying            font faces + theme css                                       1
 Verifying            font family                                                  2
@@ -1094,6 +1252,21 @@ Verifying            radio off look                                             
 Verifying            radio dot                                                    1
 Verifying            gold ring: ticked box and chosen circle                      2
 Verifying            gold ring: none on an unticked box                           1
+Verifying            panel                                                        1
+Verifying            panel: badge top                                             4
+Verifying            panel: checklist card                                        3
+Verifying            bar title 20px                                               1
+Verifying            headline: We’re Verifying Your Identity                      1
+Verifying            headline: We’re Verifying the Representative’s Identit       1
+Verifying            headline: Your Identity Is Verified                          1
+Verifying            headline: The Representative’s Identity Is Verified          1
+Verifying            headline: There Was a Problem Verifying Your Documents       1
+Verifying            headline: Your ID Has Expired                                1
+Verifying            headline: The Representative’s DUI Has Expired               1
+Verifying            headline: 'We Could Not Verify Your Identity'                1
+Verifying            headline: You Already Have a Chivo Account                   1
+Verifying            headline quoted: You Already Have a Chivo Account            2
+Verifying            headline quoted: We Could Not Verify Your Identity           1
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1

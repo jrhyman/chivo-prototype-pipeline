@@ -46,7 +46,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="width: 45px; height: 45px; flex: none; border-radius: 12px; border: 0; background: rgba(255,255,255,0.12); box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
 <svg aria-hidden="true" width="27" height="27" viewBox="0 0 27 27" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg>
 </button>
-<h1 style="flex: 1; margin: 0; padding-right: 57px; text-align: center; color: #FFFFFF; font-size: 26px; line-height: 44px; font-weight: 400; letter-spacing: 0.005em; white-space: nowrap">{{barTitle}}</h1>
+<h1 style="flex: 1; margin: 0; padding-right: 57px; text-align: center; color: #FFFFFF; font-size: 20px; line-height: 44px; font-weight: 400; letter-spacing: 0.01em; white-space: nowrap">{{barTitle}}</h1>
 </div>
 <!-- Section progress, four segments (Account · Your details · Identity · Final questions). Register: segment 1, bar Create Account. First 4.0 log in: segment 2, bar Your Information (section "info"). Hidden on the identity check (purpose phoneChange). -->
 <sc-if value="{{showStrip}}" hint-placeholder-val="{{ true }}">
@@ -97,14 +97,14 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 // One field, tipo_cuenta: persona / negocio. persona is preselected; the shipped app does the same (decided Dec 2, 2026). The "preselect" tweak turns it off.
 // Copy, both languages.
 var STR = {
-  en: { bar: 'Your Information', back: 'Back', intro: 'Choose the account you want to register.', persona: 'Personal', personaHelp: 'For you as a person. Choose this even if you have your own business, unless the business is a legally registered company.', negocio: 'Business', negocioHelp: 'For companies, associations, foundations and other legal entities.', next: 'Next',
+  en: { bar: 'Your Information', back: 'Back', intro: 'Choose the Account You Want to Register', persona: 'Personal', personaHelp: 'For you as a person. Choose this even if you have your own business, unless the business is a legally registered company.', negocio: 'Business', negocioHelp: 'For companies, associations, foundations and other legal entities.', next: 'Next',
     personaTaken: 'You already have a Personal account.',
-    lockH2Persona: 'You’re verifying your Personal account.', lockH2Negocio: 'You’re verifying your Business account.',
+    lockH2Persona: 'You’re Verifying Your Personal Account', lockH2Negocio: 'You’re Verifying Your Business Account',
     lockOtherNegocio: 'To open a Business account too, finish verifying this account first. Then register it with this same phone number.',
     lockOtherPersona: 'To open a Personal account too, finish verifying this account first. Then register it with this same phone number.', barAccount: 'Create Account' },
-  es: { bar: 'Tu información', back: 'Atrás', intro: 'Elige el tipo de cuenta que quieres registrar.', persona: 'Personal', personaHelp: 'Para ti como persona. Elige esta opción aunque tengas tu propio negocio, a menos que esté constituido como empresa (sociedad).', negocio: 'Negocio', negocioHelp: 'Para empresas, asociaciones, fundaciones y otras personas jurídicas.', next: 'Siguiente',
+  es: { bar: 'Tu información', back: 'Atrás', intro: 'Elige el tipo de cuenta que quieres registrar', persona: 'Personal', personaHelp: 'Para ti como persona. Elige esta opción aunque tengas tu propio negocio, a menos que esté constituido como empresa (sociedad).', negocio: 'Negocio', negocioHelp: 'Para empresas, asociaciones, fundaciones y otras personas jurídicas.', next: 'Siguiente',
     personaTaken: 'Ya tienes una cuenta Personal.',
-    lockH2Persona: 'Estás verificando tu cuenta Personal.', lockH2Negocio: 'Estás verificando tu cuenta de Negocio.',
+    lockH2Persona: 'Estás verificando tu cuenta Personal', lockH2Negocio: 'Estás verificando tu cuenta de Negocio',
     lockOtherNegocio: 'Para abrir también una cuenta de Negocio, primero termina de verificar esta cuenta. Luego regístrala con este mismo número de teléfono.',
     lockOtherPersona: 'Para abrir también una cuenta Personal, primero termina de verificar esta cuenta. Luego regístrala con este mismo número de teléfono.', barAccount: 'Crear cuenta' }
 };
@@ -164,7 +164,7 @@ class Component extends DCLogic {
       barTitle: this.props.barLabel || (pur === 'phoneChange' ? (lang === 'es' ? 'Cambia tu número' : 'Change Number') : (this.props.section === 'info' ? T.bar : T.barAccount)),
       seg2: this.props.section === 'info' ? '#F7AD29' : 'rgba(255,255,255,0.18)',
       // Outside registration the heading only asks which type of account the person has.
-      introText: pur !== 'register' ? (lang === 'es' ? '¿Qué tipo de cuenta tienes?' : 'What type of account do you have?') : (lock ? (lock === 'negocio' ? T.lockH2Negocio : T.lockH2Persona) : T.intro),
+      introText: pur !== 'register' ? (lang === 'es' ? 'Qué tipo de cuenta tienes' : 'What Type of Account Do You Have') : (lock ? (lock === 'negocio' ? T.lockH2Negocio : T.lockH2Persona) : T.intro),
       showStrip: pur === 'register',
       // An unavailable option is dimmed, its radio disabled, and its help line says why.
       personaOff: offP, negocioOff: offN,

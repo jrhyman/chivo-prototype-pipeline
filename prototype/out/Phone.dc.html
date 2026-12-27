@@ -47,18 +47,18 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="position: absolute; left: 20px; top: 51px; width: 45px; height: 45px; padding: 0; border: 0; border-radius: 12px; background: rgba(255,255,255,0.12); box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer">
 <svg aria-hidden="true" width="27" height="27" viewBox="0 0 27 27" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg>
 </button>
-<h1 style="position: absolute; left: 70px; right: 70px; top: 52px; margin: 0; text-align: center; color: #FFFFFF; font-size: 26px; line-height: 44px; font-weight: 400; letter-spacing: 0.005em; white-space: nowrap; pointer-events: none">{{barTitle}}</h1>
+<h1 style="position: absolute; left: 70px; right: 70px; top: 52px; margin: 0; text-align: center; color: #FFFFFF; font-size: 20px; line-height: 44px; font-weight: 400; letter-spacing: 0.01em; white-space: nowrap; pointer-events: none">{{barTitle}}</h1>
 <!-- Section progress: segment 1 of 4 (Account · Your details · Identity · Final questions). Register only. -->
 <sc-if value="{{isRegisterPath}}" hint-placeholder-val="{{ false }}">
 <div aria-hidden="true" style="position: absolute; left: 22px; right: 22px; bottom: 10px; display: flex; gap: 14px"><span style="flex: 1; height: 5px; border-radius: 999px; background: #F7AD29"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.18)"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.18)"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.18)"></span></div>
 </sc-if>
 <!-- Prototype only (Register): simulates a number that already belongs to another Chivo account. -->
 <sc-if value="{{showTakenPill}}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{toggleTaken}}" aria-label="Prototype only: simulate a phone number that already belongs to another account" data-tip="Simulates that this phone number already has a Chivo account.&#10;NO: registration continues.&#10;YES: after the SMS code, the “This number already has a Chivo account” screen appears.&#10;DRAFT (Register only): the number has a registration in progress. After the SMS code, the “You have a registration in progress” screen appears." data-tip-es="Simula que este número de celular ya tiene una cuenta Chivo.&#10;NO: el registro continúa.&#10;SÍ: después del código SMS aparece la pantalla “Este número ya tiene una cuenta Chivo”.&#10;EN CURSO (solo Registro): el número tiene un registro en curso. Después del código SMS aparece la pantalla “Tienes un registro en curso”." data-tip-at="side" style="position: absolute; right: 12px; top: 133px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-family: inherit; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{takenLabel}}</button>
+<button type="button" onClick="{{toggleTaken}}" aria-label="Prototype only: simulate a phone number that already belongs to another account" data-tip="Simulates that this phone number already has a Chivo account.&#10;NO: registration continues.&#10;YES: after the SMS code, the “This Number Already Has a Chivo Account” screen appears.&#10;DRAFT (Register only): the number has a registration in progress. After the SMS code, the “You Have a Registration in Progress” screen appears." data-tip-es="Simula que este número de celular ya tiene una cuenta Chivo.&#10;NO: el registro continúa.&#10;SÍ: después del código SMS aparece la pantalla “Este número ya tiene una cuenta Chivo”.&#10;EN CURSO (solo Registro): el número tiene un registro en curso. Después del código SMS aparece la pantalla “Tienes un registro en curso”." data-tip-at="side" style="position: absolute; right: 12px; top: 133px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-family: inherit; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{takenLabel}}</button>
 </sc-if>
 <!-- Prototype only (Log in and PIN reset): whether the number has a Chivo account. Checked after the SMS code, like PHONE IN USE on Register. -->
 <sc-if value="{{showFoundPill}}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{toggleFound}}" aria-label="Demo: whether this phone number has a Chivo account" data-tip="Simulates whether this phone number has a Chivo account.&#10;YES: Log in continues after the SMS code.&#10;NO: after the SMS code, the “We couldn’t find a Chivo account with this number” screen appears. The LEGACY and VERIFIED pills are hidden, because no account means no old accounts.&#10;DRAFT: the number has a registration in progress, not an account. After the SMS code, Log in asks for its PIN and continues the registration." data-tip-es="Simula si este número de celular tiene una cuenta Chivo.&#10;SÍ: el inicio de sesión continúa después del código SMS.&#10;NO: después del código SMS aparece la pantalla “No encontramos una cuenta Chivo con este número”. Las píldoras ANTERIORES y VERIFICADAS se ocultan, porque sin cuenta no hay cuentas anteriores.&#10;EN CURSO: el número tiene un registro en curso, no una cuenta. Después del código SMS, Iniciar sesión pide su PIN y continúa el registro." data-tip-at="side" style="position: absolute; right: 12px; top: 133px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-family: inherit; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{foundLabel}}</button>
+<button type="button" onClick="{{toggleFound}}" aria-label="Demo: whether this phone number has a Chivo account" data-tip="Simulates whether this phone number has a Chivo account.&#10;YES: Log in continues after the SMS code.&#10;NO: after the SMS code, the “We Couldn’t Find a Chivo Account With This Number” screen appears. The LEGACY and VERIFIED pills are hidden, because no account means no old accounts.&#10;DRAFT: the number has a registration in progress, not an account. After the SMS code, Log in asks for its PIN and continues the registration." data-tip-es="Simula si este número de celular tiene una cuenta Chivo.&#10;SÍ: el inicio de sesión continúa después del código SMS.&#10;NO: después del código SMS aparece la pantalla “No encontramos una cuenta Chivo con este número”. Las píldoras ANTERIORES y VERIFICADAS se ocultan, porque sin cuenta no hay cuentas anteriores.&#10;EN CURSO: el número tiene un registro en curso, no una cuenta. Después del código SMS, Iniciar sesión pide su PIN y continúa el registro." data-tip-at="side" style="position: absolute; right: 12px; top: 133px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-family: inherit; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{foundLabel}}</button>
 </sc-if>
 <!-- Prototype only (first 4.0 log in): what the old app has on this number: one account, a Personal and one or two Business accounts, or Business accounts only. The app learns this once the number is entered. The flow player owns the state. -->
 <sc-if value="{{showLegacyPill}}" hint-placeholder-val="{{ false }}">
@@ -296,21 +296,21 @@ function focusLater(id, selectAll) {
 // Copy, both languages (Spanish is a draft).
 var STR = {
   en: {
-    title: 'Your phone number', back: 'Back',
+    title: 'Your Phone Number', back: 'Back',
     introLogin: 'Enter the mobile number on your Chivo account. We’ll text you a code to confirm it’s you.',
     introRegister: 'Enter the mobile number you’ll use with Chivo. We’ll text you a code to confirm it.',
     codeAria: 'Country code', phoneField: 'Phone number', next: 'Next', changed: 'Changed Your Number?',
     us: 'United States', intl: 'International',
     svHint: 'Salvadoran mobile numbers have 8 digits and start with 6 or 7.\n\nFrom another country?\n\nTap +503 to change the country code.',
     codeHint: 'We don’t recognize that country code.',
-    takenTitle: 'Phone number already in use',
+    takenTitle: 'Phone Number Already in Use',
     takenBody: 'This phone number is already linked to another Chivo account. Please contact Chivo Support to help resolve this issue.',
-    takenTitleAdd: 'This number already has a Chivo account',
+    takenTitleAdd: 'This Number Already Has a Chivo Account',
     takenBodyAdd: 'If it’s yours, log in or open another account. If it’s not, contact Chivo Support.',
     takenBodyLogin: 'If it’s yours, log in. If it’s not, contact Chivo Support.',
     takenLogin: 'Log In', takenPin: 'Open Another Account',
-    draftTitle: 'You have a registration in progress', draftBody: 'Log in with this number to continue where you left off.',
-    nfTitle: 'We couldn’t find a Chivo account with this number', nfBody: 'Check the number and try again. New to Chivo? Register with this number.', nfRetry: 'Try Another Number', nfRegister: 'Register',
+    draftTitle: 'You Have a Registration in Progress', draftBody: 'Log in with this number to continue where you left off.',
+    nfTitle: 'We Couldn’t Find a Chivo Account With This Number', nfBody: 'Check the number and try again. New to Chivo? Register with this number.', nfRetry: 'Try Another Number', nfRegister: 'Register',
     support: 'Chivo Support', closeExit: 'Close & Exit'
   },
   es: {

@@ -41,7 +41,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="width: 45px; height: 45px; flex: none; border-radius: 12px; border: 0; background: rgba(255,255,255,0.12); box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
 <svg aria-hidden="true" width="27" height="27" viewBox="0 0 27 27" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg>
 </button>
-<h1 style="flex: 1; margin: 0; padding-right: {{titlePad}}; text-align: center; color: #FFFFFF; font-size: 26px; line-height: 44px; font-weight: 400; letter-spacing: 0.005em; white-space: nowrap">{{barTitle}}</h1>
+<h1 style="flex: 1; margin: 0; padding-right: {{titlePad}}; text-align: center; color: #FFFFFF; font-size: 20px; line-height: 44px; font-weight: 400; letter-spacing: 0.01em; white-space: nowrap">{{barTitle}}</h1>
 </div>
 <!-- Section progress: segment 1 of 4 (Account · Your details · Identity · Final questions). Only on purpose rekyc, where this screen is part of the verification; the plain Log in has no strip. -->
 <sc-if value="{{showStrip}}" hint-placeholder-val="{{ false }}">
@@ -103,7 +103,7 @@ function wrong(p) { return /^0+$/.test(p); }
 // Copy, both languages (Spanish is a draft).
 var STR = {
   en: { bar: 'Log In', back: 'Back', del: 'Delete last digit', forgot: 'Forgot Your PIN?',
-    h2: 'Enter your PIN', intro: 'Enter the 6-digit PIN you use to open Chivo.', introFor: 'Enter the 6-digit PIN for {a}.',
+    h2: 'Enter Your PIN', intro: 'Enter the 6-digit PIN you use to open Chivo.', introFor: 'Enter the 6-digit PIN for {a}.',
     barAdd: 'Create Account', introAdd: 'Enter the 6-digit PIN of your Chivo account to open another account.', introAddFor: 'Enter the 6-digit PIN for {a} to open another account.',
     okLegacy: 'PIN confirmed.',
     introRekyc: 'Enter your 6-digit PIN to continue your verification.', introRekycFor: 'Enter the 6-digit PIN for {a} to continue your verification.',
