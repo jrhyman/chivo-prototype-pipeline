@@ -11,5 +11,5 @@ rows={288:[416,452],325:[391,430,468],362:[370,409,449,486],400:[391,430,469,503
 c=(8,18,62)
 for y,xs in rows.items():
     for i,x in enumerate(xs):
-        r=8.5 if i==len(xs)-1 else 6.8;X,Y=T(x,y);R=r*k*U;d.rounded_rectangle((X-R,Y-R,X+R,Y+R),R*.7,fill=c)
+        r=6.3 if i==len(xs)-1 else 5.2;X,Y=T(x,y);R=r*k*U;d.rounded_rectangle((X-R,Y-R,X+R,Y+R),R*.7,fill=c)
 a.paste(p.resize((x1-x0,y1-y0),Image.LANCZOS),(x0,y0));a.save(sys.argv[2])

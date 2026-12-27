@@ -48,21 +48,21 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <button type="button" onClick="{{toggleEmail}}" aria-label="Demo: the state of the email on the account" data-tip="Simulates the state of the account’s email.&#10;UNCONFIRMED: “Resend link” shows.&#10;CONFIRMED: the email is confirmed.&#10;NONE: the account has no email." data-tip-es="Simula el estado del correo de la cuenta.&#10;SIN CONFIRMAR: aparece “Reenviar enlace”.&#10;CONFIRMADO: el correo está confirmado.&#10;NINGUNO: la cuenta no tiene correo." data-tip-at="side" style="position: absolute; right: 12px; top: 133px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{emailPillLabel}}</button>
 </sc-if>
 
-<div style="position: absolute; top: 125px; left: 0; right: 0; bottom: 70px; box-sizing: border-box; padding: 44px 24px 20px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto">
+<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 70px; background: #FFFFFF; border-radius: 30px 30px 0 0; box-sizing: border-box; padding: 35px 20px 20px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto">
 
 <div style="display: flex; align-items: center; gap: 14px">
-<div aria-hidden="true" style="width: 52px; height: 52px; flex: none; border-radius: 999px; background: #E2DDD1; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700">{{initials}}</div>
+<div aria-hidden="true" style="width: 52px; height: 52px; flex: none; border-radius: 999px; background: #EAECF5; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700">{{initials}}</div>
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 20px; line-height: 24px; font-weight: 700; overflow-wrap: anywhere">{{name}}</span><span style="font-size: 13px; line-height: 16px; color: #5C6279">{{typeLine}}</span></div>
 </div>
 
 <!-- Placeholder rows, not tappable. -->
-<div style="border-radius: 12px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); padding: 4px 16px">
+<div style="border-radius: 12px; background: #EAECF5; border: 0; padding: 4px 16px">
 <div style="display: flex; align-items: center; gap: 12px; min-height: 48px"><span style="flex: 1; font-size: 15px; color: #5C6279">{{t.phoneLabel}}</span><span style="font-size: 15px; font-weight: 600">{{phoneValue}}</span></div>
 </div>
 
 <!-- Email card: view mode. -->
 <sc-if value="{{viewMode}}" hint-placeholder-val="{{ true }}">
-<div style="border-radius: 12px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="border-radius: 12px; background: #EAECF5; border: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; align-items: center; gap: 10px">
 <span style="flex: 1; font-size: 15px; color: #5C6279">{{t.emailLabel}}</span>
 <sc-if value="{{hasEmail}}" hint-placeholder-val="{{ true }}">

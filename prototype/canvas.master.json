@@ -1,0 +1,342 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "AbroadWeb.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "radius": 12,
+      "title": "chivowallet.com/abroad on a desktop browser (mobile-only warning; the restricted Home links to this address; Nov 12)",
+      "w": 1280,
+      "x": 10810,
+      "y": 0
+    },
+    "Accounts.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Accounts: Choose an account after the SMS code, before its PIN (log in); Choose an Account to Verify (first 4.0 log in); the same list with a status on each row (some accounts verified)",
+      "w": 390,
+      "x": 14050,
+      "y": 0
+    },
+    "AccountType.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Registration type (Personal / Business; right after the SMS code on Register, then ID details; locked to the type on file on a first 4.0 log in)",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "Address.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Address in El Salvador (residents only)",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "BiometricOffer.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Biometric login offer (after Congratulations and after the log-in PIN; Face ID / fingerprint; Nov 13)",
+      "w": 390,
+      "x": 13110,
+      "y": 0
+    },
+    "Contact.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Contact and address (email optional for Personal, required for Business, confirmed by link; Do you live in El Salvador?)",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "Declaration.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Declaration (both paths)",
+      "w": 390,
+      "x": 7050,
+      "y": 0
+    },
+    "Document.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Document verification, Personal: ID details (stage \"details\"), the scan (stage \"scan\"), and the identity check for Change phone and PIN reset",
+      "w": 390,
+      "x": 3760,
+      "y": 0
+    },
+    "DocumentBusiness.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Document verification, Business: ID details (stage \"details\"), the scan (stage \"scan\"), and the identity check for Change phone and PIN reset",
+      "w": 390,
+      "x": 4230,
+      "y": 0
+    },
+    "FundsBusiness.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Source & Use of Funds: Business",
+      "w": 390,
+      "x": 6110,
+      "y": 0
+    },
+    "FundsPersonal.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Source & Use of Funds: Personal",
+      "w": 390,
+      "x": 5640,
+      "y": 0
+    },
+    "Home.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Home (after Log in with Re-KYC’d TRUE, and after an approved registration)",
+      "w": 390,
+      "x": 7520,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Welcome (plays the whole flow)",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Netki.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Netki document capture (DUI: front → back → selfie)",
+      "w": 390,
+      "x": 4700,
+      "y": 0
+    },
+    "Otp.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Verification code (the SMS code; verifies on the 6th digit)",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "Outcome.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Registration result (approved → Home / needs review → support, Exit)",
+      "w": 390,
+      "x": 9870,
+      "y": 0
+    },
+    "Pep.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Politically exposed person (both paths)",
+      "w": 390,
+      "x": 6580,
+      "y": 0
+    },
+    "Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Your phone number (plays phone → SMS code)",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "PhoneChange.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Identity check intro, for Change phone and for the PIN reset (abridged KYC)",
+      "w": 390,
+      "x": 12170,
+      "y": 0
+    },
+    "PhoneChangeResult.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Change phone number: result (updated → log in with the new number / could not verify → support)",
+      "w": 390,
+      "x": 12640,
+      "y": 0
+    },
+    "PinDone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "PIN reset done → Welcome (log in with the new PIN)",
+      "w": 390,
+      "x": 8930,
+      "y": 0
+    },
+    "PinEnter.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Enter your PIN (Log in → Home; the first 4.0 log in enters the existing PIN here)",
+      "w": 390,
+      "x": 9400,
+      "y": 0
+    },
+    "PinNew.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "New PIN → confirm (Register: create your PIN, after ID details; PIN reset: new PIN)",
+      "w": 390,
+      "x": 8460,
+      "y": 0
+    },
+    "PrivacyLogin.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Privacy – after Log in (EN)",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "PrivacyLoginEs.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Privacy – after Log in (ES)",
+      "w": 390,
+      "x": 940,
+      "y": 964
+    },
+    "PrivacyRegister.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Privacy – after Register (EN)",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "PrivacyRegisterEs.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Privacy – after Register (ES)",
+      "w": 390,
+      "x": 470,
+      "y": 964
+    },
+    "Profile.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Profile: the email on the account (status, edit, resend link) and Log out (Nov 25)",
+      "w": 390,
+      "x": 14520,
+      "y": 0
+    },
+    "ReviewStatus.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Application status after the PIN: under review, or declined (Support numbers, Log out)",
+      "w": 390,
+      "x": 14990,
+      "y": 0
+    },
+    "Unlock.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Log in on a known device: PIN or biometrics, no phone number or SMS code",
+      "w": 390,
+      "x": 13580,
+      "y": 0
+    },
+    "Verifying.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 28,
+      "title": "Verifying your identity → verified (Continue), a problem, an expired document, or the person already has an account (Personal registration)",
+      "w": 390,
+      "x": 5170,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-04T01:20:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "file": "Main.dc.html",
+    "view": "focused"
+  },
+  "noteOrder": [
+    "flow"
+  ],
+  "notes": {
+    "flow": {
+      "kind": "title1",
+      "maxW": 8000,
+      "text": "Onboarding. Register: Welcome → Privacy → Phone → SMS code → Registration type → ID details (document type, number, date of birth; the duplicate check on the document number runs here) → Create your PIN → Contact and address (email optional for Personal, required for Business; confirmed later by link, nothing waits on it) → (El Salvador residents: Address) → Document verification, the scan (details filled in) → consent + camera permission → Netki capture (DUI: front, back, selfie; passport: photo page, selfie) → verifying (Personal: Chivo then checks that the person has no Personal account under another ID; a match ends the registration with “You already have a Chivo account”) → Source & Use of Funds (Personal or Business) → Politically exposed person declaration → Declaration (sworn statement, marketing opt-in) → Registration result: approved → biometric offer → Home, or needs review (support numbers) → Exit. While the review is open, and if the application is declined, a log in ends on Application status after the PIN; the decision arrives by SMS.   Log in, Re-KYC’d TRUE, on a device that is not known (a new device, or after log out): Privacy → Phone → SMS code → (Choose an account, when the number has more than one) → that account’s PIN → biometric offer → Home. Known device: PIN or biometrics → Home. No username or password anywhere.   Accounts: one person (one phone number, one DUI) can hold a Personal account and one or more Business accounts, one per NIT. Every account has its own PIN. No switching inside the app: log out and log in again. A second account is opened from Register with the same phone number; ID details checks that the document belongs to the person who owns the number.   Profile (from Home): the email on the account (add, edit, resend the confirmation link; a Personal account can remove it) and Log out.   Log in, Re-KYC’d FALSE (first 4.0 log in): Privacy → Phone → SMS code → (Choose an Account to Verify, when the number holds more than one account from the old app) → the existing PIN → Registration type (the type on file, locked; skipped when an account was picked) → ID details → Contact and address → the scan and the KYC screens. A number where only some accounts are verified shows one list with a status on each row.   Forgot my PIN: “Forgot your PIN?” on a PIN screen inside Log in, where the account is already chosen (known device: Phone → SMS code first) → the identity check for that account (intro → document details → consent → Netki capture and selfie → verifying) → New PIN → Done → Welcome (log in with the new PIN). Started on the first 4.0 log in, the approved check counts as the document step and the flow continues at Contact and address.   Change phone: “Changed your number?” on the Log in phone number screen or on “We couldn’t find a Chivo account with this number” → the same identity check → new number + SMS code → Done. Started from that second screen, the number the SMS code confirmed there is used and the new-number step is skipped. One account at a time. Welcome has no recovery link: both recoveries start inside Log in.   This ID is already in use (ID details): the attempt stops; Support numbers, Log in, Close & Exit. A person who no longer has that account’s number changes it from “Changed your number?” on the Log in phone screen. This NIT is already in use: Support numbers, Log in, Close & Exit.",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "PrivacyRegister.dc.html",
+    "PrivacyLogin.dc.html",
+    "Phone.dc.html",
+    "Otp.dc.html",
+    "Contact.dc.html",
+    "Address.dc.html",
+    "AccountType.dc.html",
+    "Document.dc.html",
+    "DocumentBusiness.dc.html",
+    "Netki.dc.html",
+    "Verifying.dc.html",
+    "FundsPersonal.dc.html",
+    "FundsBusiness.dc.html",
+    "Pep.dc.html",
+    "Declaration.dc.html",
+    "Home.dc.html",
+    "PinNew.dc.html",
+    "PinDone.dc.html",
+    "PinEnter.dc.html",
+    "Outcome.dc.html",
+    "AbroadWeb.dc.html",
+    "PhoneChange.dc.html",
+    "PhoneChangeResult.dc.html",
+    "BiometricOffer.dc.html",
+    "Unlock.dc.html",
+    "Accounts.dc.html",
+    "Profile.dc.html",
+    "ReviewStatus.dc.html",
+    "PrivacyRegisterEs.dc.html",
+    "PrivacyLoginEs.dc.html"
+  ],
+  "pages": [],
+  "title": "Chivo – Onboarding flow prototype"
+}
