@@ -964,6 +964,7 @@ PinDone              panel: body text                                           
 PinDone              bar title 20px                                               1
 PinDone              headline: Your PIN Has Been Reset                            1
 PinDone              icon: success                                                1
+PinDone              PIN reset illustration                                       1
 PinEnter             Google Fonts link removed                                    1
 PinEnter             font faces + theme css                                       1
 PinEnter             font family                                                  2
