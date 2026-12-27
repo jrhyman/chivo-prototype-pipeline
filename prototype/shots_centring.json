@@ -1,0 +1,142 @@
+[
+ {
+  "id": "R11",
+  "lang": "en",
+  "name": "R11_outage_en",
+  "pills": [
+   "SDK: OK",
+   "SDK: CAN’T START"
+  ],
+  "wait": 1500
+ },
+ {
+  "id": "R11",
+  "lang": "es",
+  "name": "R11_outage_es",
+  "pills": [
+   "SDK: OK",
+   "SDK: NO INICIA"
+  ],
+  "wait": 1500
+ },
+ {
+  "id": "P4",
+  "lang": "en",
+  "name": "P4_expired_en",
+  "steps": [
+   6500,
+   "NETKI: SUCCESS",
+   400,
+   "NETKI: PROBLEM",
+   800
+  ]
+ },
+ {
+  "id": "C3",
+  "lang": "es",
+  "name": "C3_expired_es",
+  "steps": [
+   6500,
+   "NETKI: ÉXITO",
+   400,
+   "NETKI: PROBLEMA",
+   800
+  ]
+ },
+ {
+  "id": "R14",
+  "lang": "en",
+  "name": "R14_expired_en",
+  "steps": [
+   1500,
+   "Not Now",
+   6500,
+   "NETKI: SUCCESS",
+   400,
+   "NETKI: PROBLEM",
+   800
+  ]
+ },
+ {
+  "id": "R14",
+  "lang": "es",
+  "name": "R14_expired_es",
+  "steps": [
+   1500,
+   "Ahora no",
+   6500,
+   "NETKI: ÉXITO",
+   400,
+   "NETKI: PROBLEMA",
+   800
+  ]
+ },
+ {
+  "id": "R15",
+  "lang": "en",
+  "name": "R15_expired_en",
+  "steps": [
+   1500,
+   "Not Now",
+   6500,
+   "NETKI: SUCCESS",
+   400,
+   "NETKI: PROBLEM",
+   800
+  ]
+ },
+ {
+  "id": "R15",
+  "lang": "es",
+  "name": "R15_expired_es",
+  "steps": [
+   1500,
+   "Ahora no",
+   6500,
+   "NETKI: ÉXITO",
+   400,
+   "NETKI: PROBLEMA",
+   800
+  ]
+ },
+ {
+  "id": "L5",
+  "lang": "en",
+  "name": "L5_android_en",
+  "pills": [
+   "OS: ANDROID"
+  ]
+ },
+ {
+  "id": "P4",
+  "lang": "en",
+  "name": "P4_verified_en",
+  "wait": 9000
+ },
+ {
+  "id": "R15",
+  "lang": "es",
+  "name": "R15_verified_es",
+  "steps": [
+   "Ahora no",
+   500
+  ],
+  "wait": 9000
+ },
+ {
+  "id": "P4",
+  "lang": "en",
+  "name": "P4_checking_en",
+  "wait": 500
+ },
+ {
+  "id": "P4",
+  "lang": "en",
+  "name": "P4_pending_en",
+  "steps": [
+   6500,
+   "NETKI: SUCCESS",
+   800
+  ]
+ }
+]
