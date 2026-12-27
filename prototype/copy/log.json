@@ -6,10 +6,10 @@
   "build": 825
  },
  "AccountType.intro": {
-  "en": "Choose the Account You Want to Register",
-  "es": "Elige el tipo de cuenta que quieres registrar",
+  "en": "Choose an Account Type",
+  "es": "Elige un tipo de cuenta",
   "xx": null,
-  "build": 822
+  "build": 835
  },
  "AccountType.lockH2Negocio": {
   "en": "You’re Verifying Your Business Account",

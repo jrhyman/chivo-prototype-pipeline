@@ -1367,7 +1367,23 @@ def legal_832(t, b):
         t = rep(t, '<p style="margin: 12px 0 0; ' + LEGAL_832, '<p data-legal style="margin: 12px 0 0; ' + LEGAL_832, b, '832 legal marker', n=1)
     return t
 
-# ---- build 834 (Jeff, Dec 27, 2026): centring by weight, room in the ID forms, one headline, one icon family -------------------------
+# ---- build 834: the Identity verified illustration ---------------------------------------------------------------------------
+ILLUS_VERIFIED = '9704200e7c8aa20e4639ab3a96d1cb24'  # verified_illus_alpha_tight@3x.png, 261 x 138 at 3x, transparent; uploaded to the master Dec 27, 2026
+def verified_illus_834(t, b):
+    """Jeff, Dec 27, 2026: "yes i think P4 acn C3 need one", "use B and but fix the person outline. and make the id white and the checkmark gold",
+    "there is some blurring in the face profile fix that and get it into the protottype". A white ID card with a gold check mark and the rubber
+    stamp, on the verified result of the identity check. One screen serves P4, C3, R14 and R15, so all four show it. The padding above equals the
+    height of the faint reflection, so the card and stamp on their ground line are centred between the checklist and Continue."""
+    if b == 'Verifying':
+        i = t.index('<sc-if value="{{isSuccess}}"'); j = t.index('</sc-if>', i); part = t[i:j]
+        part = rep(part, '</div>\n<div style="flex: 1"></div>\n<button', '</div>\n<!-- The identity verified illustration; shrinks when there is less room. -->\n'
+                   '<div style="flex: 1 1 0; min-height: 0; width: 100%; box-sizing: border-box; padding: 43px 0 0; display: flex; align-items: center; justify-content: center">'
+                   '<img src="/_blob/' + ILLUS_VERIFIED + '" alt="" aria-hidden="true" data-illus="identity-verified" style="display: block; width: 100%; max-width: 261px; height: 100%; '
+                   'max-height: 138px; object-fit: contain; object-position: center center; pointer-events: none"></div>\n<button', b, '834 identity verified illustration', n=1)
+        t = t[:i] + part + t[j:]
+    return t
+
+# ---- build 835 (Jeff, Dec 27, 2026; built as 834 until the illustrations chat took that number at 22:41 UTC): centring by weight, room in the ID forms, one headline, one icon family -------------------------
 # 1. "The illustration is not optically centered between the bussiness module and the button. i feel like this is happening in a bunch of
 #    places. please review and fix". Measured on every screen with an illustration, both languages (illus/centre.py): the element above, the
 #    ink of the drawing, the element below. A drawing is centred by its weight (the darkness-weighted middle of its ink), not by its picture
@@ -1376,48 +1392,48 @@ def legal_832(t, b):
 #    the drawing (the account lists, Submitting).
 # 2. "I thought we shortened the headline copy here" (R3): "Choose an Account Type" / "Elige un tipo de cuenta" ("yes i agree make the change").
 # 3. "This feels top heavy and we could open up some breathing room" (Your ID Document, Company Details): the room a short form leaves is
-#    shared out; each gap between groups takes up to AIR_834 px more, the rest stays above the button. A form that fills the screen is unchanged.
+#    shared out; each gap between groups takes up to AIR_835 px more, the rest stays above the button. A form that fills the screen is unchanged.
 # 4. "Don't you think the check mark icons shoudl be consistent i.e. the 3 icons below use the same design direction as the top?": the small
 #    icons of the identity check's list are the icon set's, soft ring included; the disc keeps its size and place (the ring overhangs).
-WRAP_834 = 'min-height: 0; width: 100%%; box-sizing: border-box; padding: %s; display: flex; align-items: center; justify-content: center">'
-PAD_834 = {'PhoneChange': ('16px 0', '38px 0 16px'), 'BiometricOffer': ('12px 0', '16px 0 8px'), 'PhoneChangeResult': ('16px 0', '37px 0 8px'),
+WRAP_835 = 'min-height: 0; width: 100%%; box-sizing: border-box; padding: %s; display: flex; align-items: center; justify-content: center">'
+PAD_835 = {'PhoneChange': ('16px 0', '38px 0 16px'), 'BiometricOffer': ('12px 0', '16px 0 8px'), 'PhoneChangeResult': ('16px 0', '37px 0 8px'),
            'PinDone': ('12px 0', '68px 0 8px')}
 # The Error drawing (outage on R11 to R13, expired ID on R14, R15, P4, C3) sits in bands of very different height: 405px with one button,
 # 287 to 333 with two. A fixed offset shrank it 14 to 18% in the short ones. Here the offset is a share of the room instead:
 # an empty block above the drawing takes D parts and the drawing M parts (its largest height), so the two shrink together; with room to
 # spare the block stops at D + bottom gap and the drawing stays at its largest size. (old padding, D, M, bottom gap)
-FLEX_834 = {'Netki': ('16px 0 12px', 58, 280, 8), 'Verifying': ('16px 0 12px', 58, 280, 8)}
-AIR_834 = 20
-SMALL_834 = '<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; margin: -5.5px; display: flex">%s</span>'
-def look_834(t, b):
-    if b in PAD_834:
-        a, z = PAD_834[b]
-        t = rep(t, WRAP_834 % a, WRAP_834 % z, b, '834 illustration centred by its weight', n=1)
-    if b in FLEX_834:
-        pad, d, m, pb = FLEX_834[b]
-        t = rx(t, r'<div style="flex: 1 1 0; ' + re.escape(WRAP_834 % pad) + r'(<img [^>]*data-illus="error"[^>]*>)</div>',
+FLEX_835 = {'Netki': ('16px 0 12px', 58, 280, 8), 'Verifying': ('16px 0 12px', 58, 280, 8)}
+AIR_835 = 20
+SMALL_835 = '<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; margin: -5.5px; display: flex">%s</span>'
+def look_835(t, b):
+    if b in PAD_835:
+        a, z = PAD_835[b]
+        t = rep(t, WRAP_835 % a, WRAP_835 % z, b, '835 illustration centred by its weight', n=1)
+    if b in FLEX_835:
+        pad, d, m, pb = FLEX_835[b]
+        t = rx(t, r'<div style="flex: 1 1 0; ' + re.escape(WRAP_835 % pad) + r'(<img [^>]*data-illus="error"[^>]*>)</div>',
                lambda mm: ('<div style="flex: 1 1 0; min-height: 0; width: 100%%; box-sizing: border-box; padding: 0 0 %dpx; display: flex; flex-direction: column; align-items: center">' % pb)
                           + ('<div aria-hidden="true" style="flex: %d 1 %dpx; max-height: %dpx"></div>' % (d, pb, d + pb))
                           + ('<div style="flex: %d 1 0; min-height: 0; width: 100%%; display: flex; align-items: center; justify-content: center">' % m) + mm.group(1) + '</div></div>',
-               b, '834 Error drawing: its offset is a share of the room, centred by its weight', n=1)
+               b, '835 Error drawing: its offset is a share of the room, centred by its weight', n=1)
     if b == 'AccountType':
-        t = rep(t, "intro: 'Choose the Account You Want to Register'", "intro: 'Choose an Account Type'", b, '834 title: Choose an Account Type', n=1)
-        t = rep(t, "intro: 'Elige el tipo de cuenta que quieres registrar'", "intro: 'Elige un tipo de cuenta'", b, '834 title (ES)', n=1)
+        t = rep(t, "intro: 'Choose the Account You Want to Register'", "intro: 'Choose an Account Type'", b, '835 title: Choose an Account Type', n=1)
+        t = rep(t, "intro: 'Elige el tipo de cuenta que quieres registrar'", "intro: 'Elige un tipo de cuenta'", b, '835 title (ES)', n=1)
         t = rx(t, r'(<img [^>]*data-illus="accounts" style=")display: block; flex: 0 1 auto; min-height: 0; width: calc\(100% \+ 16px\); max-width: 358px; height: auto; max-height: 340px; margin: 0 -8px 8px; align-self: center; object-fit: contain; object-position: center center; pointer-events: none(">)',
                lambda m: '<div style="flex: 1 1 0; min-height: 0; box-sizing: border-box; margin: 0 -8px; padding: 21px 0 0; display: flex; align-items: center; justify-content: center">' + m.group(1)
                + 'display: block; width: 100%; max-width: 358px; height: 100%; max-height: 191px; object-fit: contain; object-position: center center; pointer-events: none' + m.group(2) + '</div>',
-               b, '834 illustration in a flexible band, centred by its weight', n=1)
+               b, '835 illustration in a flexible band, centred by its weight', n=1)
     if b == 'Verifying':
         from icons import icon
         old = '<span aria-hidden="true" style="flex: none; width: 31px; height: 31px; margin: -1px; display: flex">'
-        t = rep(t, old + badge_svg('S') + '</span>', SMALL_834 % icon('success', 40), b, '834 checklist check: the icon set', n=7)
-        t = rep(t, old + icon('review', 31, ring=False) + '</span>', SMALL_834 % icon('review', 40), b, '834 checklist clock: with the ring', n=1)
+        t = rep(t, old + badge_svg('S') + '</span>', SMALL_835 % icon('success', 40), b, '835 checklist check: the icon set', n=7)
+        t = rep(t, old + icon('review', 31, ring=False) + '</span>', SMALL_835 % icon('review', 40), b, '835 checklist clock: with the ring', n=1)
         t = rep(t, '<span aria-hidden="true" style="flex: none; width: 29px; height: 29px; border-radius: 999px; background: rgba(18,26,58,0.08); box-shadow: inset 0 -1px 1px rgba(18,26,58,0.12); display: flex; align-items: center; justify-content: center">'
                    '<svg class="chivo-spin" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="3" stroke-linecap="round"><path d="M12 3a9 9 0 0 1 9 9"></path></svg></span>',
-                SMALL_834 % icon('progress', 40), b, '834 checklist spinner: the icon set', n=1)
+                SMALL_835 % icon('progress', 40), b, '835 checklist spinner: the icon set', n=1)
     if b in ('Document', 'DocumentBusiness'):
         head = '<div style="flex: 1; overflow-y: auto; scroll-timeline-name: --body; scroll-timeline-axis: block; padding: 35px 20px 12px; display: flex; flex-direction: column; gap: 32px">'
-        if t.count(head) != 1: raise SystemExit('%s: 834 form container: found %d' % (b, t.count(head)))
+        if t.count(head) != 1: raise SystemExit('%s: 835 form container: found %d' % (b, t.count(head)))
         a = t.index(head) + len(head); e = t.index('<!-- Fade over content that scrolls under the buttons', a)
         seg = t[a:e]
         group = '<div style="display: flex; flex-direction: column; gap: 8px">'
@@ -1428,23 +1444,23 @@ def look_834(t, b):
             else:
                 if depth == 0 and m.group(0) == group: at.append(m.start())
                 depth += 1
-        if len(at) != 3 or depth != -1: raise SystemExit('%s: 834 form groups: found %d at depth 0 (depth ends %d)' % (b, len(at), depth))
-        sp = lambda base: '<div data-air aria-hidden="true" style="flex: 1 0 %dpx; max-height: %dpx"></div>\n' % (base, base + AIR_834)
+        if len(at) != 3 or depth != -1: raise SystemExit('%s: 835 form groups: found %d at depth 0 (depth ends %d)' % (b, len(at), depth))
+        sp = lambda base: '<div data-air aria-hidden="true" style="flex: 1 0 %dpx; max-height: %dpx"></div>\n' % (base, base + AIR_835)
         # Company form: its two intro paragraphs now sit 10px apart (the page pattern) instead of 5. Where the screen has no room to
         # spare (R10 fitted with 1px left), the gap under the intro gives those 5px back, so nothing runs under the buttons.
-        sp_first = (lambda: '<div data-air aria-hidden="true" style="flex: 1 1 27px; min-height: 22px; max-height: %dpx"></div>\n' % (27 + AIR_834)) if b == 'DocumentBusiness' else (lambda: sp(27))
+        sp_first = (lambda: '<div data-air aria-hidden="true" style="flex: 1 1 27px; min-height: 22px; max-height: %dpx"></div>\n' % (27 + AIR_835)) if b == 'DocumentBusiness' else (lambda: sp(27))
         end = seg.rindex('</div>')
         seg = seg[:end] + '<div data-air aria-hidden="true" style="flex: 2 0 0px"></div>\n' + seg[end:]
         for i, pos in reversed(list(enumerate(at))):
             seg = seg[:pos] + (sp_first() if i == 0 else sp(32)) + seg[pos:]
         p_old = '<p style="margin: -22px 0 -5px; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; text-align: left; color: #121A3A">'
         np_ = seg.count(p_old)
-        if np_ != (2 if b == 'DocumentBusiness' else 1): raise SystemExit('%s: 834 intro paragraphs: found %d' % (b, np_))
+        if np_ != (2 if b == 'DocumentBusiness' else 1): raise SystemExit('%s: 835 intro paragraphs: found %d' % (b, np_))
         seg = seg.replace(p_old, p_old.replace('margin: -22px 0 -5px', 'margin: 10px 0 0'))
         seg, c = re.subn(r'(<sc-if value="\{\{showExpired\}\}" hint-placeholder-val="\{\{ false \}\}">\s*<div role="alert" style=")', r'\1margin-top: 32px; ', seg)
-        if c != 1: raise SystemExit('%s: 834 expired notice: found %d' % (b, c))
+        if c != 1: raise SystemExit('%s: 835 expired notice: found %d' % (b, c))
         t = t[:a - len(head)] + head.replace('gap: 32px', 'gap: 0') + seg + t[e:]
-        note(b, '834 form: flexible gaps between groups (up to +%dpx)' % AIR_834, 4)
+        note(b, '835 form: flexible gaps between groups (up to +%dpx)' % AIR_835, 4)
     return t
 
 def main():
@@ -1487,7 +1503,8 @@ def main():
         t = idcheck_ready_illus(t, b)
         t = account_icons_831(t, b)
         t = legal_832(t, b)
-        t = look_834(t, b)
+        t = verified_illus_834(t, b)
+        t = look_835(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -1496,8 +1513,8 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 834
-STAMP = 'Dec 27, 2026 · 2:25 PM PT · 22:25 GMT'
+BUILD = 835
+STAMP = 'Dec 27, 2026 · 3:06 PM PT · 23:06 GMT'
 SYNC_EN = 'Dec 27, 2026'
 SYNC_ES = '27 dic 2026'
 SPLASH26 = True  # the 00D26 opening animation, prototype/splash26 (replaces SPLASH, the build 803 attempt)
@@ -1519,8 +1536,10 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
-LOG_834_EN = ("b834 · Drawings are centred between the text above them and the button below by their visual weight, not by their picture box (the reflection under a drawing fades and weighs little, so a drawing centred by its box sits high): Registration type (R3), the identity check intro (P2, C1), the biometric offer (L5), Your Phone Number Has Been Updated (C5, the drawing about 4% smaller) and Your PIN Has Been Reset (P6, about 13% smaller, it sat 14px under the text). On Identity Check Unavailable (R11 to R13) and Your ID Has Expired (R14, R15, P4, C3) the drawing’s offset is a share of the room, so it stays balanced on screens with one button and with two; with two buttons it is 6 to 14% smaller than before. The headline on Registration type reads “Choose an Account Type” (it was “Choose the Account You Want to Register”). On Your ID Document and Company Details (R4, R5; the same form on R9, R10, P3, C2) the fields spread out when the screen has room, up to 20px more between groups, and the two intro paragraphs of the company form sit 10px apart like every other screen (they sat 5px apart). The small icons in the list of the identity check (R14, R15, P4, C3) are the icons of the large set, soft ring included.")
-LOG_834_ES = ("b834 · Los dibujos se centran entre el texto de arriba y el botón de abajo por su peso visual, no por la caja de la imagen (el reflejo bajo un dibujo se desvanece y pesa poco, así que un dibujo centrado por su caja queda alto): Tipo de registro (R3), la introducción a la verificación de identidad (P2, C1), la oferta biométrica (L5), Tu número de celular se actualizó (C5, el dibujo cerca de un 4% más pequeño) y Tu PIN se restableció (P6, cerca de un 13% más pequeño; quedaba a 14 px del texto). En Verificación de identidad no disponible (R11 a R13) y Tu documento está vencido (R14, R15, P4, C3) el desplazamiento del dibujo es una parte del espacio disponible, así que queda equilibrado en pantallas con un botón y con dos; con dos botones es entre 6 y 14% más pequeño que antes. El título de Tipo de registro dice “Elige un tipo de cuenta” (antes “Elige el tipo de cuenta que quieres registrar”). En Tu documento de identidad y Datos de la empresa (R4, R5; el mismo formulario en R9, R10, P3, C2) los campos se separan cuando la pantalla tiene espacio, hasta 20 px más entre grupos, y los dos párrafos de introducción del formulario de empresa quedan a 10 px entre sí, como en las demás pantallas (estaban a 5 px). Los íconos pequeños de la lista de la verificación de identidad (R14, R15, P4, C3) son los íconos del juego grande, con su aro suave.")
+LOG_835_EN = ("b835 · Drawings are centred between the text above them and the button below by their visual weight, not by their picture box (the reflection under a drawing fades and weighs little, so a drawing centred by its box sits high): Registration type (R3), the identity check intro (P2, C1), the biometric offer (L5), Your Phone Number Has Been Updated (C5, the drawing about 4% smaller) and Your PIN Has Been Reset (P6, about 13% smaller, it sat 14px under the text). On Identity Check Unavailable (R11 to R13) and Your ID Has Expired (R14, R15, P4, C3) the drawing’s offset is a share of the room, so it stays balanced on screens with one button and with two; with two buttons it is 6 to 14% smaller than before. The headline on Registration type reads “Choose an Account Type” (it was “Choose the Account You Want to Register”). On Your ID Document and Company Details (R4, R5; the same form on R9, R10, P3, C2) the fields spread out when the screen has room, up to 20px more between groups, and the two intro paragraphs of the company form sit 10px apart like every other screen (they sat 5px apart). The small icons in the list of the identity check (R14, R15, P4, C3) are the icons of the large set, soft ring included.")
+LOG_835_ES = ("b835 · Los dibujos se centran entre el texto de arriba y el botón de abajo por su peso visual, no por la caja de la imagen (el reflejo bajo un dibujo se desvanece y pesa poco, así que un dibujo centrado por su caja queda alto): Tipo de registro (R3), la introducción a la verificación de identidad (P2, C1), la oferta biométrica (L5), Tu número de celular se actualizó (C5, el dibujo cerca de un 4% más pequeño) y Tu PIN se restableció (P6, cerca de un 13% más pequeño; quedaba a 14 px del texto). En Verificación de identidad no disponible (R11 a R13) y Tu documento está vencido (R14, R15, P4, C3) el desplazamiento del dibujo es una parte del espacio disponible, así que queda equilibrado en pantallas con un botón y con dos; con dos botones es entre 6 y 14% más pequeño que antes. El título de Tipo de registro dice “Elige un tipo de cuenta” (antes “Elige el tipo de cuenta que quieres registrar”). En Tu documento de identidad y Datos de la empresa (R4, R5; el mismo formulario en R9, R10, P3, C2) los campos se separan cuando la pantalla tiene espacio, hasta 20 px más entre grupos, y los dos párrafos de introducción del formulario de empresa quedan a 10 px entre sí, como en las demás pantallas (estaban a 5 px). Los íconos pequeños de la lista de la verificación de identidad (R14, R15, P4, C3) son los íconos del juego grande, con su aro suave.")
+LOG_834_EN = "b834 · Your Identity Is Verified (P4, C3, R14, R15): a new illustration in the space above Continue, a white ID card with a gold check mark beside a rubber stamp. It shows only on the verified result. No wording changed."
+LOG_834_ES = "b834 · Tu identidad está verificada (P4, C3, R14, R15): una ilustración nueva en el espacio sobre Continuar, una tarjeta de identidad blanca con una marca dorada junto a un sello. Solo aparece en el resultado verificado. Ningún texto cambió."
 LOG_833_EN = ("b833 · The ID check icon on Verifying Your Identity (R14, R15, P4, C3): the person inside the magnifying glass is now drawn like the Personal account icon of the account lists (build 831), an outlined head and open shoulders. It was a filled head and shoulders. Same size, same place, nothing else on the icon changes. No copy changed.")
 LOG_833_ES = ("b833 · El ícono de verificación de identidad en Verificando tu identidad (R14, R15, P4, C3): la persona dentro de la lupa se dibuja ahora como el ícono de cuenta Personal de las listas de cuentas (compilación 831), una cabeza en contorno y hombros abiertos. Antes era una cabeza y unos hombros rellenos. Mismo tamaño, mismo lugar, nada más cambia en el ícono. Ningún texto cambió.")
 LOG_832_EN = "b832 · Legal copy is now 9px wherever it appears: the data notice on Hello and Welcome Back (R1, L1, was 13px), the links line on updated terms (L15, was 13px) and the authorization text on the selfie consent sheet (R9, R10, L12, P3, C2, was 12px). The links keep a larger tap area than the text. On R1 the notice moves down to just above Continue, and the gold ID card with the magnifying glass takes the room above it. No wording changed."
@@ -1612,7 +1631,8 @@ ROWS_825 = {'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycIntro
 ROWS_826 = {'register', 'phone', 'account', 'idDetails', 'idDetailsBusiness', 'pinCreate', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'rekycLogin', 'loginPhone', 'loginPin', 'unlock', 'rekycPin', 'rekycResume', 'rekycRescan', 'docsUpdate', 'pinPhone', 'pinKycIntro', 'pinKycDoc', 'pinNew', 'pcIntro', 'pcDoc', 'pcPhone'}  # build 826: the alignment pass (titles at one height, PIN screens, 14px body text, the fade in white)
 ROWS_827 = {'loginPin', 'rekycPin', 'pinCreate', 'pinNew'}  # build 827: Forgot Your PIN? left-aligned on L4 and L10; the status line left on the PIN screens
 ROWS_828 = {'register', 'rekycLogin', 'docsUpdate', 'fundsPersonal', 'fundsBusiness', 'contact', 'declaration', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'home', 'homeAbroad', 'outcome', 'pep', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'profile', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 828: the Funds title, 60px buttons in sheets, 14px text on Privacy and updated terms
-ROWS_834 = {'account', 'pinKycIntro', 'pcIntro', 'bioOffer', 'netkiDui', 'netkiPassport', 'netkiBusiness', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying', 'pcResult', 'pinDone', 'idDetails', 'idDetailsBusiness', 'document', 'documentBusiness', 'pinKycDoc', 'pcDoc'}  # build 834: centring by weight, room in the ID forms, the R3 headline, the checklist icons
+ROWS_835 = {'account', 'pinKycIntro', 'pcIntro', 'bioOffer', 'netkiDui', 'netkiPassport', 'netkiBusiness', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying', 'pcResult', 'pinDone', 'idDetails', 'idDetailsBusiness', 'document', 'documentBusiness', 'pinKycDoc', 'pcDoc'}  # build 835: centring by weight, room in the ID forms, the R3 headline, the checklist icons
+ROWS_834 = {'pinKycVerifying', 'pcVerifying', 'verifying', 'verifyingBiz'}  # build 834: the identity verified illustration
 ROWS_833 = {'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 833: the person in the ID check icon matches the Personal account icon
 ROWS_832 = {'register', 'rekycLogin', 'docsUpdate', 'document', 'documentBusiness', 'rekycRescan', 'pinKycDoc', 'pcDoc'}  # build 832: the screens with legal copy
 ROWS_831 = {'accounts', 'rekycPick', 'acctMixed'}  # build 831: the account type icons on the three account lists
@@ -1654,6 +1674,7 @@ ENG_IDS = {  # master asset id -> engineering copy asset id
     'c932375c14ae3a277bc77f21bed61fd5': '007d6f9ca284972989b8caf1b3496319',
     'fbf93d40747b0df14d3d7971741c485e': '2fca87173331e9ed722cdfffef8eb725',
     '35095e9bd484924c46de3b2288965fae': '859b4a4f8157e75c3acc7492f1d9c455',
+    '9704200e7c8aa20e4639ab3a96d1cb24': '742325b98027838da42ee5e627ef59e1',
     '8bec8892c87a4b19f01db5ac3ec2e1a2': 'b1f8d4210a3ce820971985f43341e7e8',
 }
 
@@ -1760,11 +1781,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):

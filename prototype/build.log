@@ -72,6 +72,9 @@ AccountType          headline: 'Qué tipo de cuenta tienes'                     
 AccountType          826 fade: ends in white                                      1
 AccountType          826 title at y 179 (no extra room for the test pill)         1
 AccountType          826 title: Your Account Type                                 1
+AccountType          835 title: Choose an Account Type                            1
+AccountType          835 title (ES)                                               1
+AccountType          835 illustration in a flexible band, centred by its weight   1
 Accounts             Google Fonts link removed                                    1
 Accounts             font faces + theme css                                       1
 Accounts             font family                                                  2
@@ -188,6 +191,7 @@ BiometricOffer       headline: Log In Faster Next Time                          
 BiometricOffer       icons: Face ID and fingerprint                               1
 BiometricOffer       biometric illustration                                       1
 BiometricOffer       title height like the other result screens                   1
+BiometricOffer       835 illustration centred by its weight                       1
 Contact              Google Fonts link removed                                    1
 Contact              font faces + theme css                                       1
 Contact              font family                                                  2
@@ -372,6 +376,7 @@ Document             826 fade: ends in white                                    
 Document             828 buttons 60px tall                                        9
 Document             832 consent legal copy 9px                                   1
 Document             832 legal marker                                             1
+Document             835 form: flexible gaps between groups (up to +20px)         4
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -442,6 +447,7 @@ DocumentBusiness     826 fade: ends in white                                    
 DocumentBusiness     828 buttons 60px tall                                        10
 DocumentBusiness     832 consent legal copy 9px                                   1
 DocumentBusiness     832 legal marker                                             1
+DocumentBusiness     835 form: flexible gaps between groups (up to +20px)         4
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -663,6 +669,7 @@ Netki                headline: Identity Check Unavailable                       
 Netki                icon: alert                                                  1
 Netki                comment                                                      1
 Netki                error illustration                                           1
+Netki                835 Error drawing: its offset is a share of the room, centred by its weight 1
 Otp                  Google Fonts link removed                                    1
 Otp                  font faces + theme css                                       1
 Otp                  font family                                                  2
@@ -908,6 +915,7 @@ PhoneChange          825 pattern: gap between the two buttons                   
 PhoneChange          826 body text 14 / 18                                        1
 PhoneChange          826 body text 14 / 18                                        4
 PhoneChange          identity check illustration                                  1
+PhoneChange          835 illustration centred by its weight                       1
 PhoneChangeResult    Google Fonts link removed                                    1
 PhoneChangeResult    font faces + theme css                                       1
 PhoneChangeResult    font family                                                  2
@@ -953,6 +961,7 @@ PhoneChangeResult    headline quoted: We Could Not Verify Your Identity         
 PhoneChangeResult    icon: success                                                1
 PhoneChangeResult    icon: alert                                                  1
 PhoneChangeResult    phone number updated illustration                            1
+PhoneChangeResult    835 illustration centred by its weight                       1
 PinDone              Google Fonts link removed                                    1
 PinDone              font faces + theme css                                       1
 PinDone              font family                                                  2
@@ -982,6 +991,7 @@ PinDone              bar title 20px                                             
 PinDone              headline: Your PIN Has Been Reset                            1
 PinDone              icon: success                                                1
 PinDone              PIN reset illustration                                       1
+PinDone              835 illustration centred by its weight                       1
 PinEnter             Google Fonts link removed                                    1
 PinEnter             font faces + theme css                                       1
 PinEnter             font family                                                  2
@@ -1409,6 +1419,11 @@ Verifying            icon: alert                                                
 Verifying            title gap under the 84 px icon                               4
 Verifying            icon: pending checklist row                                  1
 Verifying            error illustration                                           1
+Verifying            834 identity verified illustration                           1
+Verifying            835 Error drawing: its offset is a share of the room, centred by its weight 1
+Verifying            835 checklist check: the icon set                            7
+Verifying            835 checklist clock: with the ring                           1
+Verifying            835 checklist spinner: the icon set                          1
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1
