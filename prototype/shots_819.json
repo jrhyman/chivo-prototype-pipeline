@@ -1,0 +1,5 @@
+[{"id":"R2","lang":"en","name":"R2_en"},{"id":"L2","lang":"en","name":"L2_en"},{"id":"P1","lang":"en","name":"P1_en"},{"id":"C4","lang":"en","name":"C4_en"},
+ {"id":"R2","lang":"es","name":"R2_es"},{"id":"L2","lang":"es","name":"L2_es"},{"id":"P1","lang":"es","name":"P1_es"},{"id":"C4","lang":"es","name":"C4_es"},
+ {"id":"R2","lang":"en","name":"R2_otp_en","steps":[["t","Phone number","70001234"],"Next",300]},
+ {"id":"L2","lang":"es","name":"L2_otp_es","steps":[["t","Número de celular","70001234"],"Siguiente",300]},
+ {"id":"R2","lang":"en","name":"R2_filled_en","steps":[["t","Phone number","70001234"]]}]

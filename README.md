@@ -21,7 +21,7 @@ are on claude.ai; this repository holds the sources and tools that produce them.
 | `prototype/` | The build pipeline for the master prototype (Design artifact `56538118-0422-4284-a4b1-fa709c5c24f6`) and its engineering copy (`a6055b49-55ca-41fc-8724-dc70b0308c97`). `src/` = the 31 boards at build 792, `build.py` applies every pass from 793 to the current build and writes `out/` (master) and `outeng/` (engineering copy). `copy/` = the NEW COPY registry (base 812, log, per-build registries). `splash/` = the Welcome opening animation data and generator (designer's 1,248-dot timing, prototype dots, hand-off CSVs). `illus/` = snap.py, check.py, screen.py (retired) and the Dec 25 sources. `fig/` = the Figma export builder. `render.js` renders screens with Playwright. | `python3 build.py all`; constants at the top of build.py (`BUILD`, `STAMP`, `SPLASH`, `COPY_BASE`, `SUITE`); `node render.js shots.json outdir` (renders `out/`) |
 | `suite/` | The test rig: journeys, JUMP coverage, English-on-Spanish, the 748 suite, static checks, fuzz, the copy registry extractor and the board-to-JUMP map. It tests `prototype/out` unless told otherwise; see "Testing" below. | `node s_journeys.js` and the other four suites; `node copy_registry.js` |
 | `agency-board/` | The tooling that produced the agency brief "Chivo 4.0: screens with space for illustrations" (`21d57156-108e-49cb-8402-118787e91c8a`): captures, measurements, board builders. | `build13.py` |
-| `illustrations/` | The Añil y Oro halftone set. `masters/` = crisp-upscaled, ink-snapped delivery masters (C1, C4, C5 at 2766×4096; the P1 lock L2 and the Accounts 4b scene at 4096×4096; `accounts_illus_alpha_tight@3x.png` is the file placed in the prototype since build 815; the Phone number scene G2 at 4096×4096, `PHONE_G2_up_snap.png` and the transparent `PHONE_G2_up_alpha.png`, with `phone_illus_alpha_tight@3x.png` the file placed in the prototype since build 817). `production-1024/` = the release set at 1024 px wide as placed in Figma (F4, C1 to C5, P1; `C4_1024.png` is the chosen C4, option 1, and `C4_option2_G7_1024.png` the one not chosen, Dec 27, 2026; `PHONE_G2_1024.png` is the Phone number scene; `P1_stipple_superseded_1024.png` is the replaced lock). `originals-as-generated/` = the seven Figma originals before any change. `figure-candidates/`, `lock-candidates/`, `accounts-explorations/`, `phone-explorations/` = the Recraft outputs (full files) behind the choices. | Procedure: the Claude Doc "Chivo 4.0 illustration production workflow" (https://claude.ai/artifact/TmwexS5D7JVEhXBG2CzyqJ); scripts in `prototype/illus/` |
+| `illustrations/` | The Añil y Oro halftone set. `masters/` = crisp-upscaled, ink-snapped delivery masters (C1, C4, C5 at 2766×4096; the P1 lock L2 and the Accounts 4b scene at 4096×4096; `accounts_illus_alpha_tight@3x.png` is the file placed in the prototype since build 815; the Phone number scene G2 at 4096×4096, `PHONE_G2_up_snap.png` and the transparent `PHONE_G2_up_alpha.png`, with `phone_illus_alpha_tight@3x.png` the file placed in the prototype since build 817 (R2, L2) and build 819 (P1, C4)). `production-1024/` = the release set at 1024 px wide as placed in Figma (F4, C1 to C5, P1; `C4_1024.png` is the chosen C4, option 1, and `C4_option2_G7_1024.png` the one not chosen, Dec 27, 2026; `PHONE_G2_1024.png` is the Phone number scene; `P1_stipple_superseded_1024.png` is the replaced lock). `originals-as-generated/` = the seven Figma originals before any change. `figure-candidates/`, `lock-candidates/`, `accounts-explorations/`, `phone-explorations/` = the Recraft outputs (full files) behind the choices. | Procedure: the Claude Doc "Chivo 4.0 illustration production workflow" (https://claude.ai/artifact/TmwexS5D7JVEhXBG2CzyqJ); scripts in `prototype/illus/` |
 | `other/` | Smaller supporting folders: `design_copy` (Design Team copy tooling), `figdesign`, `netki`, `oq` (open questions tooling), `rigpub`, `spec778`, `fonts_in` (Articulat CF: the four WOFF2 files that `render.js` and `rlib.js` load, and the OTF family; licensed, keep the repository private). | |
 
 Not included: rendered screenshot folders (`prototype/p797/` is ignored; regenerable with `render.js`), `node_modules` (`setup_links.sh` installs the rig's dependency; Playwright is preinstalled in the Claude environment), and the Recraft/Figma preview files.
@@ -31,18 +31,18 @@ Not included: rendered screenshot folders (`prototype/p797/` is ignored; regener
 In `suite/`: `node s_journeys.js`, `node s_jump.js`, `node s_748.js`, `node s_static.js`, `node s_fuzz.js`.
 
 Every suite tests `prototype/out`, the boards `build.py` just wrote, and says which build it is testing
-(`rig: testing build 818 · …`, on stderr). `CHIVO_SRC=<folder>` tests another folder of boards, for example
+(`rig: testing build 819 · …`, on stderr). `CHIVO_SRC=<folder>` tests another folder of boards, for example
 `CHIVO_SRC=../prototype/outeng` or `CHIVO_SRC=../prototype/copy/boards_812`. The default is set in one place, `suite/rt.js`.
 
-| Suite | Must hold | Counts at build 818 |
+| Suite | Must hold | Counts at build 819 |
 | --- | --- | --- |
-| Journeys | 0 with failures | 75 journeys, 649 checks. The check count rises by one with every build, because one journey checks that the change log names every build since 739. |
+| Journeys | 0 with failures | 75 journeys, 650 checks. The check count rises by one with every build, because one journey checks that the change log names every build since 739. |
 | JUMP | 0 failures, and `English left on Spanish screens: 0` | 50 rows in 2 languages, 1,945 checks |
 | 748 suite | 0 failures | 54 checks |
 | Static | exactly 384 distinct failures, all known: buttons with no action on Home, Profile and Main (Point of Sale), and two DEV rows with the same name on the Document board | 31 boards, 684 variants, 36,795 checks |
 | Fuzz | 0 distinct problems | 300 runs, 24,000 actions |
 
-`python3 build.py all` prints `new copy since 812: 0 entries` at build 818.
+`python3 build.py all` prints `new copy since 812: 0 entries` at build 819.
 
 The counts change only when a build is made or journeys, boards or checks are added; update this table in the
 same commit as such a change. On the engineering copy (`outeng`) one journey fails by design: the change-log check.

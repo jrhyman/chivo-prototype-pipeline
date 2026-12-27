@@ -493,8 +493,6 @@ Main                 togglePills / showPills                                    
 Main                 footer: company name on Welcome                              1
 Main                 footer: position by pills state                              1
 Main                 bar: Change Number                                           2
-Main                 phone illustration prop                                      1
-Main                 phone illustration binding                                   1
 Main                 radio off look                                               1
 Main                 radio dot                                                    1
 Main                 gold ring: ticked box and chosen circle                      2
@@ -554,6 +552,7 @@ Otp                  radio off look                                             
 Otp                  radio dot                                                    1
 Otp                  gold ring: ticked box and chosen circle                      2
 Otp                  gold ring: none on an unticked box                           1
+Otp                  bottom strip removed                                         1
 Outcome              Google Fonts link removed                                    1
 Outcome              font faces + theme css                                       1
 Outcome              font family                                                  2
@@ -684,12 +683,11 @@ Phone                plus sign                                                  
 Phone                form title left                                              1
 Phone                phone intro left                                             2
 Phone                phone illustration                                           1
-Phone                phone illustration flag                                      1
-Phone                phone illustration prop                                      1
 Phone                radio off look                                               1
 Phone                radio dot                                                    1
 Phone                gold ring: ticked box and chosen circle                      2
 Phone                gold ring: none on an unticked box                           1
+Phone                bottom strip removed                                         1
 PhoneChange          Google Fonts link removed                                    1
 PhoneChange          font faces + theme css                                       1
 PhoneChange          font family                                                  2

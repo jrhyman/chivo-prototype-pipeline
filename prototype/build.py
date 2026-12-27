@@ -765,25 +765,29 @@ def accounts_illus(t, b):
 
 ILLUS_PHONE = '5d40c2f9f1116303b80fa2caa7c16059'  # build 817: phone_illus_alpha_tight@3x.png, 1074 × 1000, the drawing cropped to its own bounds (3% padding), transparent; uploaded to the master Dec 27, 2026
 def phone_illus(t, b):
-    """Build 817 (Jeff, Dec 27, 2026: "Lets use G2"). The Phone number illustration of the agency brief (slot 4, the same image on R2 and L2):
-    production candidate G2 of direction 1c, the businessman, the young woman, the mother and her son, and the tienda owner, each adult with a
-    gold phone. Centred in the space between the number field and the Next button (as R3 since build 816), 24px clear of both; it shrinks when
-    an error line or a longer text leaves less room. Register and Log in only: PIN reset (P1) and Change phone (C4) use the same board but are
-    not in the brief, so Main passes illus=false for the reset and the board hides it on the phoneChange path. No text in the image."""
+    """Build 817 (Jeff, Dec 27, 2026: "Lets use G2"). The Phone number illustration of the agency brief (slot 4): production candidate G2 of
+    direction 1c, the businessman, the young woman, the mother and her son, and the tienda owner, each adult with a gold phone. Centred in the
+    space between the number field and the Next button (as R3 since build 816), 24px clear of both; it shrinks when an error line or a longer
+    text leaves less room. No text in the image.
+    Build 819 (Jeff, Dec 27, 2026: "Let's implement them there too"): on every path of the board, so also on PIN reset (P1) and Change phone
+    (C4), not only on Register (R2) and Log in (L2) as in 817 and in the brief. The switch that hid it there (showIllus, the illus prop, Main's
+    authPhoneIllus) is gone."""
     if b == 'Phone':
         spacer = '<div style="flex: 1"></div>\n\n<button type="button" disabled="{{nextDisabled}}" onClick="{{goOtp}}"'
         t = rep(t, spacer,
-                '<!-- Build 817: the Phone number illustration (agency brief, slot 4), Register and Log in only; centred between the field and the button, shrinks when there is less room. -->\n'
-                '<sc-if value="{{showIllus}}" hint-placeholder-val="{{ true }}">\n'
-                '<div style="flex: 1 1 0; min-height: 0; box-sizing: border-box; margin: 0 -4px; padding: 24px 0; display: flex; align-items: center; justify-content: center"><img src="/_blob/' + ILLUS_PHONE + '" alt="" aria-hidden="true" data-illus="phone" style="display: block; width: 100%; max-width: 358px; height: 100%; max-height: 340px; object-fit: contain; object-position: center center; pointer-events: none"></div>\n'
-                '</sc-if>\n<sc-if value="{{hideIllus}}" hint-placeholder-val="{{ false }}">\n<div style="flex: 1"></div>\n</sc-if>\n\n' + spacer.split('\n\n')[1], b, 'phone illustration', n=1)
-        t = rep(t, "      showChanged: (this.props.path ?? 'login') === 'login',\n",
-                "      showChanged: (this.props.path ?? 'login') === 'login',\n"
-                "      showIllus: (this.props.path ?? 'login') !== 'phoneChange' && this.props.illus !== false, hideIllus: (this.props.path ?? 'login') === 'phoneChange' || this.props.illus === false,\n", b, 'phone illustration flag', n=1)
-        t = rep(t, '"changePhone":{"editor":null},', '"changePhone":{"editor":null},"illus":{"editor":null},', b, 'phone illustration prop', n=1)
-    if b == 'Main':
-        t = rep(t, 'path="login" barLabel="{{authPhoneBar}}"', 'path="login" illus="{{authPhoneIllus}}" barLabel="{{authPhoneBar}}"', b, 'phone illustration prop', n=1)
-        t = rep(t, "      authPhoneBar: s.auth === 'reset'", "      authPhoneIllus: s.auth !== 'reset',\n      authPhoneBar: s.auth === 'reset'", b, 'phone illustration binding', n=1)
+                '<!-- Builds 817 and 819: the Phone number illustration (agency brief, slot 4) on Register, Log in, PIN reset and Change phone; centred between the field and the button, shrinks when there is less room. -->\n'
+                '<div style="flex: 1 1 0; min-height: 0; box-sizing: border-box; margin: 0 -4px; padding: 24px 0; display: flex; align-items: center; justify-content: center"><img src="/_blob/' + ILLUS_PHONE + '" alt="" aria-hidden="true" data-illus="phone" style="display: block; width: 100%; max-width: 358px; height: 100%; max-height: 340px; object-fit: contain; object-position: center center; pointer-events: none"></div>\n\n' + spacer.split('\n\n')[1], b, 'phone illustration', n=1)
+    return t
+
+def bottom_strip(t, b):
+    """Build 819 (Jeff, Dec 27, 2026: "Fix", on "the bottom 8 px of the Next button sits under the navy strip at the bottom of the screen").
+    The Phone and Otp boards kept a 28px navy strip along the bottom edge from the old look, where their body panel ended above it
+    (bottom: 28px). Since the new look (793) the white panel runs to the bottom edge with 20px padding, as on every other board and in the
+    designer's frames (Panel 144 to 844, CTA at 764), so the strip lay over the panel's last 28px: it covered the lower 8px of the Next button
+    (R2, C4), of the Changed Your Number? link (L2, P1) and of the keypad's last row on the SMS code screens. The strip is removed; nothing
+    moves, and the screens end in white like the rest."""
+    if b in ('Phone', 'Otp'):
+        t = rep(t, '<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: #121A3A"></div>\n', '', b, 'bottom strip removed', n=1)
     return t
 
 RADIO_OFF_BG = 'rgba(255,255,255,0.92)'  # build 816: the unselected radio takes the checkbox's unselected look (white, inset shadow) instead of the grey fill
@@ -864,6 +868,7 @@ def main():
         t = phone_illus(t, b)
         t = radio_dot(t, b)
         t = gold_ring(t, b)
+        t = bottom_strip(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -872,8 +877,8 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 818
-STAMP = 'Dec 27, 2026 · 8:34 AM PT · 16:34 GMT'
+BUILD = 819
+STAMP = 'Dec 27, 2026 · 9:23 AM PT · 17:23 GMT'
 SYNC_EN = 'Dec 27, 2026'
 SYNC_ES = '27 dic 2026'
 SPLASH = False  # the build 803 opening animation: off since 805
@@ -894,6 +899,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
+LOG_819_EN = ("b819 · The Phone number illustration now also shows on the phone number screen of PIN reset (P1) and of Change phone (C4), the same image in the same place as on Register (R2) and Log in (L2). On those four screens and on the SMS code screens that follow them, the dark strip along the bottom edge is gone: it covered the lower 8px of the Next button (R2, C4) and of the “Changed Your Number?” link (L2, P1). The white panel now runs to the bottom of the screen, as on every other screen. Nothing else moves.")
+LOG_819_ES = ("b819 · La ilustración de Número de celular ahora también aparece en la pantalla del número de celular de Restablecer PIN (P1) y de Cambio de número (C4), la misma imagen en el mismo lugar que en Registro (R2) e Iniciar sesión (L2). En esas cuatro pantallas y en las del código SMS que les siguen ya no está la franja oscura del borde inferior: tapaba los 8 px inferiores del botón Siguiente (R2, C4) y del enlace “¿Cambiaste de número?” (L2, P1). El panel blanco llega ahora hasta el borde inferior de la pantalla, como en las demás pantallas. Nada más se mueve.")
 LOG_818_EN = ("b818 · A ticked box and a chosen circle now keep their gold ring for as long as they are ticked or chosen. Before, the ring was only a focus mark: it showed on the control tapped last. Screens: the privacy notices (R1, L1), updated terms (L15), the Declaration (R19), Registration type (R3), For myself / For someone else (R16) and Yes / No on the PEP questions (R18). The fill stays navy; the ring is the 2px gold outline the text fields show while you type. An unticked box shows no ring. Departs from the Figma checkbox and radio: for the designer.")
 LOG_818_ES = ("b818 · Una casilla marcada y un círculo elegido conservan ahora su aro dorado mientras estén marcados o elegidos. Antes el aro era solo una marca de foco: aparecía en el último control tocado. Pantallas: los avisos de privacidad (R1, L1), los términos actualizados (L15), la Declaración (R19), Tipo de registro (R3), Por cuenta propia / Por cuenta de otro (R16) y Sí / No en las preguntas PEP (R18). El relleno sigue azul marino; el aro es el contorno dorado de 2 px que muestran los campos de texto al escribir. Una casilla sin marcar no muestra aro. Se aparta de la casilla y el radio del Figma: para el diseñador.")
 LOG_817_EN = ("b817 · The second illustration in the prototype, for the agency brief’s slot 4 (Phone number): a businessman, a young woman, a mother with her son and a tienda owner in a row, each adult with a gold phone. On the phone number screen of Register (R2) and of Log in (L2), centred between the number field and the Next button. It shrinks when an error message takes room, so it never covers content. PIN reset (P1) and Change phone (C4) use the same screen without the illustration, as in the brief. Production candidate G2, chosen by Jeff (Figma, Proto/Illustrations · Phone number).")
@@ -943,6 +950,7 @@ LOG_797_EN = ("b797 · Text fields: the placeholder disappears when you tap into
 LOG_797_ES = ("b797 · Campos de texto: el texto de ejemplo desaparece al tocar el campo y vuelve si lo dejas vacío. El del número de teléfono usa ahora el mismo azul secundario que los demás campos (era azul marino), y los campos de Declaración, Origen de fondos y PEP dejan su gris anterior. "
               "PÍLDORAS: NO ahora oculta todas las píldoras, incluida la fila de abajo (IR A, PANTALLA, PÍLDORAS, CAMBIOS, DEV), para ver cualquier pantalla limpia. Toca la esquina inferior derecha de la pantalla para verlas de nuevo; recargar la página también las devuelve. La guía de pruebas y la descripción de la píldora lo indican.")
 LOG_796_ES = ("b796 · Los campos se ven seleccionables: los textos de ejemplo usan el azul secundario en lugar de gris claro, las listas desplegables vacías muestran su etiqueta en azul marino (como en el Figma) y los campos de texto en píldora llevan un borde fino para destacar sobre el panel blanco.")
+ROWS_819 = {'phone', 'loginPhone', 'pinPhone', 'pcPhone'}  # build 819: the Phone number illustration also on P1 and C4; the bottom navy strip removed on the phone number and SMS code screens (R2, L2, P1, C4)
 ROWS_818 = {'register', 'rekycLogin', 'docsUpdate', 'declaration', 'account', 'fundsPersonal', 'pep'}  # build 818: the gold ring stays on ticked boxes and chosen circles (R1, L1, L15, R19, R3, R16, R18)
 ROWS_817 = {'phone', 'loginPhone'}  # build 817: the Phone number illustration on R2 and L2
 ROWS_816 = {'account', 'fundsPersonal', 'pep'}  # build 816: radio dot and unselected look (R3, R16, R18); R3 illustration centred
@@ -1070,11 +1078,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):
