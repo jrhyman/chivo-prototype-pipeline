@@ -25,11 +25,11 @@ t('three accounts', W => {
 });
 t('three accounts through to the result (a Business account: under review)', W => {
   toSheet(W, true); go(W, ['Open Another Account', 300]); W.click(W.clickables().find(v => /Personal account/.test(W.label(v)))); W.advance(300); go(W, [...p.pin, 3000]); ok(W.where() === 'account', 'at Registration type');
-  const path = ex.autopilot(W, w => w.where() === 'outcome' && /Your application is under review/.test(w.pageText())).join('>'); ok(/^account>idDetailsB>pinCreate>contact/.test(path), 'new registration creates its own PIN: ' + path); ok(/Your application is under review/.test(W.pageText()), 'a new Business account ends under review (build 777): ' + W.pageText().slice(0, 120));
+  const path = ex.autopilot(W, w => w.where() === 'outcome' && /Your Application Is Under Review/.test(w.pageText())).join('>'); ok(/^account>idDetailsB>pinCreate>contact/.test(path), 'new registration creates its own PIN: ' + path); ok(/Your Application Is Under Review/.test(W.pageText()), 'a new Business account ends under review (build 777): ' + W.pageText().slice(0, 120));
 });
 t('ID details same-person stop still works', W => {
   toSheet(W); go(W, ['Open Another Account', 300, ...p.pin, 3000, 'Next', 300]); ok(/OWNER: SAME PERSON/.test(W.pageText()), 'OWNER pill on ID details (' + W.where() + ')'); const k = dev(W).map(r => r.k); ok(new Set(k).size === k.length, 'no duplicate row names on ID details: ' + k.join(','));
-  go(W, ['OWNER: SAME PERSON', 'FILL: VALID', 'Continue', 3000]); ok(/This phone number belongs to someone else/.test(W.pageText()), 'mismatch stops the registration');
+  go(W, ['OWNER: SAME PERSON', 'FILL: VALID', 'Continue', 3000]); ok(/This Phone Number Belongs to Someone Else/.test(W.pageText()), 'mismatch stops the registration');
 });
 t('Spanish', W => { go(W, ['ES', 'RE-KYC: NO', 'Registrarse', ['t', 0, true], ['t', 1, true], 'Continuar']); const pill = W.clickables().map(W.label).find(l => /^NÚMERO EN USO/.test(l)); go(W, [pill, ['t', 0 + W.inputs().findIndex(i => i.attrs.type === 'tel' && !i.attrs.value), '70001234'], 'Siguiente', ...p.code, 3000, 'Abrir otra cuenta', 300]); ok(/^Crear cuenta/.test(W.pageText()) && /para abrir otra cuenta\./.test(W.pageText()), 'Spanish copy: ' + W.pageText().slice(0, 120)); W.click('PANTALLA'); ok(/^Registro: PIN de una cuenta existente · compilación \d+$/.test(W.clipboard), 'Spanish tag: ' + W.clipboard); });
 t('not-yet-verified number is unchanged', W => { go(W, ['Register', ...p.ack, 'PHONE IN USE: NO', ...p.phone, ...p.code, 3000]); ok(!W.has('Open Another Account'), 'no Open another account for an unverified account'); });

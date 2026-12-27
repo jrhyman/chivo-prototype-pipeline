@@ -41,7 +41,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="width: 45px; height: 45px; flex: none; border-radius: 12px; border: 0; background: rgba(255,255,255,0.12); box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
 <svg aria-hidden="true" width="27" height="27" viewBox="0 0 27 27" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg>
 </button>
-<h1 style="flex: 1; margin: 0; padding-right: 57px; text-align: center; color: #FFFFFF; font-size: 26px; line-height: 44px; font-weight: 400; letter-spacing: 0.005em; white-space: nowrap">{{barTitle}}</h1>
+<h1 style="flex: 1; margin: 0; padding-right: 57px; text-align: center; color: #FFFFFF; font-size: 20px; line-height: 44px; font-weight: 400; letter-spacing: 0.01em; white-space: nowrap">{{barTitle}}</h1>
 </div>
 </div>
 
@@ -70,7 +70,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"goal":{"editor":"enum","options":["phone","pin"],"default":"phone","section":"Flow"},"account":{"editor":"enum","options":["unknown","personal","business"],"default":"unknown","section":"Flow"},"docOnFile":{"editor":"enum","options":["dui","passport"],"default":"dui","section":"Flow"},"acctName":{"editor":"text","default":"","section":"Flow"},"newPhone":{"editor":"text","default":"","section":"Flow"},"barLabel":{"editor":null},"next":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
 // Copy, both languages (Spanish is a draft).
 var STR = {
-  en: { bar: 'Change Number', back: 'Back', h2: 'First, let’s verify your identity',
+  en: { bar: 'Change Number', back: 'Back', h2: 'First Let’s Verify Your Identity',
     body1: 'To keep your money and your information safe, we need to first verify your identity.',
     body2: 'For a personal account you’ll need your identity document (your DUI or passport).',
     body3: 'For a business account you’ll also need the company NIT and the legal representative’s DUI.',
@@ -81,7 +81,7 @@ var STR = {
     newNum: 'Your new number will be {n}, the one you just confirmed.',
 
     cont: 'Continue', cancel: 'Cancel' },
-  es: { bar: 'Cambia tu número', back: 'Atrás', h2: 'Primero, verifiquemos tu identidad',
+  es: { bar: 'Cambia tu número', back: 'Atrás', h2: 'Primero verifiquemos tu identidad',
     body1: 'Para proteger tu dinero y tu información, primero necesitamos verificar tu identidad.',
     body2: 'Para una cuenta personal necesitarás tu documento de identidad (tu DUI o pasaporte).',
     body3: 'Para una cuenta de negocio también necesitarás el NIT de la empresa y el DUI del representante legal.',

@@ -3,7 +3,7 @@ const { makeWorld, SRC } = require('./rt.js'); const TOUR = require('fs').readFi
 exports.start = function (o) { o = o || {}; const W = makeWorld(o.world || (process.env.NODEF ? { defaults: false } : undefined)); if (!o.tour) W.store[TOUR] = '1'; W.mount('Main', o.props || {}); return W; };
 exports.go = function (W, steps) {
   for (const s of steps) {
-    if (s === 'C') { console.log('[' + W.where() + '] ' + W.clickables().map(v => W.label(v) + (v.attrs.disabled === true ? '(off)' : '')).filter(x => !/^(JUMP|SCREEN NAME|PILLS: ON|DEV|CHANGE LOG)$/.test(x)).join(' | ').slice(0, 700)); const i = W.inputs(); if (i.length) console.log('     in: ' + i.map((x, n) => n + ':' + (x.attrs['aria-label'] || x.attrs.placeholder || x.attrs.id || x.attrs.type || '?') + '=' + JSON.stringify(x.attrs.value ?? x.attrs.checked)).join(' | ').slice(0, 500)); }
+    if (s === 'C') { console.log('[' + W.where() + '] ' + W.clickables().map(v => W.label(v) + (v.attrs.disabled === true ? '(off)' : '')).filter(x => !/^(JUMP|SCREEN NAME|PILLS: ON|DEV|CHANGE LOG(?: •)?)$/.test(x)).join(' | ').slice(0, 700)); const i = W.inputs(); if (i.length) console.log('     in: ' + i.map((x, n) => n + ':' + (x.attrs['aria-label'] || x.attrs.placeholder || x.attrs.id || x.attrs.type || '?') + '=' + JSON.stringify(x.attrs.value ?? x.attrs.checked)).join(' | ').slice(0, 500)); }
     else if (s === 'T') console.log('   text: ' + W.pageText().replace(/Day 1234.*?1926/g, '[dob]').slice(0, 900));
     else if (typeof s === 'number') W.advance(s);
     else if (typeof s === 'string') W.click(s);
