@@ -1409,6 +1409,7 @@ Verifying            icon: alert                                                
 Verifying            title gap under the 84 px icon                               4
 Verifying            icon: pending checklist row                                  1
 Verifying            error illustration                                           1
+Verifying            834 identity verified illustration                           1
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1
