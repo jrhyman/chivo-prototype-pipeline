@@ -2,7 +2,7 @@
 const ex = require('./ex.js');
 const RUNS = +process.argv[2] || 300, STEPS = +process.argv[3] || 80;
 let seed = +process.env.SEED || 20261207; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; const pick = a => a[Math.floor(rnd() * a.length)];
-const BAD = /\bundefined\b|\bNaN\b|\[object Object\]|\{\{|\}\}/; const FRAME = /^(JUMP|IR A|SCREEN NAME|PANTALLA|PILLS: ON|PÍLDORAS: SÍ|DEV|CHANGE LOG|CAMBIOS|COPIED|COPIADO)$/;
+const BAD = /\bundefined\b|\bNaN\b|\[object Object\]|\{\{|\}\}/; const FRAME = /^(JUMP|IR A|SCREEN NAME|PANTALLA|PILLS: ON|PÍLDORAS: SÍ|DEV|CHANGE LOG(?: •)?|CAMBIOS(?: •)?|COPIED|COPIADO)$/;
 const fails = {}; let actions = 0, screens = new Set(), deadEnds = {};
 const note = (k, trail) => { if (!fails[k]) fails[k] = { n: 0, trail }; fails[k].n++; };
 const vals = ['70001234', '7', '', '11111111-1', 'a@b.co', 'no-es-correo', 'María', '123456', '000000', true, false, 'sv', 'otro'];

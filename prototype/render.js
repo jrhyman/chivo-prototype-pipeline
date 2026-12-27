@@ -62,7 +62,9 @@ const open = (id, es) => { const w = ex.start(); if (es) w.click('ES'); if (id =
     if (s.anim != null) await p.evaluate(t => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; }); }, s.anim); // build 803: freeze the CSS animations at t ms
     const file = path.join(outdir, s.name + '.png'); await p.screenshot({ path: file });
     const illus = await p.evaluate(() => [...document.querySelectorAll('img[data-illus]')].map(i => { const r = i.getBoundingClientRect(); return { illus: i.dataset.illus, x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), scrollable: i.closest('[style*="overflow-y: auto"]') ? (i.closest('[style*="overflow-y: auto"]').scrollHeight > i.closest('[style*="overflow-y: auto"]').clientHeight) : null }; }));
-    index.push({ name: s.name, board, where: w.where(), fonts: fonts.length, errors: w.errors.slice(0, 3), illus });
+    // build 821: optional s.measure = [css selectors]; the boxes of every match are recorded in index.json (x, y, w, h in CSS px, first 40 characters of text)
+    const meas = s.measure ? await p.evaluate(sels => Object.fromEntries(sels.map(q => [q, [...document.querySelectorAll(q)].map(e => { const r = e.getBoundingClientRect(); const f = n => Math.round(n * 10) / 10; return { x: f(r.left), y: f(r.top), w: f(r.width), h: f(r.height), t: (e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40) }; })])), s.measure) : undefined;
+    index.push({ name: s.name, board, where: w.where(), fonts: fonts.length, errors: w.errors.slice(0, 3), illus, meas });
     if (w.errors.length) console.log('errors on', s.name, w.errors.slice(0, 3));
   }
   fs.writeFileSync(path.join(outdir, 'index.json'), JSON.stringify(index, null, 1));

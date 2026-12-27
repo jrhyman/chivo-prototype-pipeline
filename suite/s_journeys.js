@@ -21,14 +21,14 @@ j('Register Personal → Home', W => {
   go(W, [...p.phone]); sees(W, '+503 7000-1234'); go(W, [...p.code, 3000]); at(W, 'account');
   go(W, ['Next']); at(W, 'idDetails'); ok(W.isDisabled('Continue'), 'ID details Continue off when empty');
   go(W, ['FILL: VALID', 'Continue', 3000]); at(W, 'pinCreate');
-  go(W, [...p.pin, 2000]); sees(W, 'Confirm your PIN'); go(W, [...p.pin, 3000]); at(W, 'contact');
+  go(W, [...p.pin, 2000]); sees(W, 'Confirm Your PIN'); go(W, [...p.pin, 3000]); at(W, 'contact');
   ok(W.root.state.device === 'known', 'device should be known once the PIN is created (state.device=' + W.root.state.device + ')');
   go(W, ['Continue', 500]); at(W, 'address'); go(W, [p.addr, 'Continue', 2000]); at(W, 'document');
   go(W, ['Scan Document', 'I Agree', 'Allow']); at(W, 'netki');
   ex.until(W, w => w.where() !== 'netki', ['Continue', 'Allow']); at(W, 'fundsPersonal');
   ex.fundsP(W); at(W, 'pep'); ex.pepNo(W); at(W, 'declaration');
   ok(W.isDisabled('Continue'), 'Declaration Continue off before the oath'); go(W, [['t', 0, true], 'Continue']); at(W, 'outcome'); sees(W, 'This takes just a moment.');
-  go(W, [3000]); sees(W, 'Your account is ready'); go(W, ['Continue', 1500]); at(W, 'bioOffer'); go(W, ['Not Now', 1500]); at(W, 'home');
+  go(W, [3000]); sees(W, 'Your Account Is Ready'); go(W, ['Continue', 1500]); at(W, 'bioOffer'); go(W, ['Not Now', 1500]); at(W, 'home');
   sees(W, 'Personal account'); ok(W.root.state.kyc === 'post', 'RE-KYC’D should be true at Home');
 });
 j('Register Business → under review; the RESULT pill flips it to approved → Home', W => {
@@ -37,8 +37,8 @@ j('Register Business → under review; the RESULT pill flips it to approved → 
   go(W, ['FILL: VALID', 'Continue', 2000]); at(W, 'documentBusiness'); go(W, ['Scan Document', 'I Agree', 'Allow']); at(W, 'netki');
   ex.until(W, w => w.where() !== 'netki', ['Continue', 'Allow']); at(W, 'fundsBusiness');
   ex.fillSelects(W, 1); ex.fillTexts(W); if (W.has('For myself') ) W.click('For myself'); go(W, ['Continue', 1500]); at(W, 'pep'); ex.pepNo(W); at(W, 'declaration');
-  go(W, [['t', 0, true], 'Continue', 3000]); at(W, 'outcome'); sees(W, 'Your application is under review'); sees(W, 'RESULT: REVIEW');
-  go(W, ['RESULT: REVIEW', 3000]); sees(W, 'Your account is ready'); go(W, ['Continue', 1500]); ex.until(W, w => w.where() === 'home', ['Not Now']); sees(W, 'Business');
+  go(W, [['t', 0, true], 'Continue', 3000]); at(W, 'outcome'); sees(W, 'Your Application Is Under Review'); sees(W, 'RESULT: REVIEW');
+  go(W, ['RESULT: REVIEW', 3000]); sees(W, 'Your Account Is Ready'); go(W, ['Continue', 1500]); ex.until(W, w => w.where() === 'home', ['Not Now']); sees(W, 'Business');
 });
 j('Register: Back walks the whole way to Welcome', W => {
   ex.regToFunds(W); ex.fundsP(W); ex.pepNo(W); at(W, 'declaration');
@@ -51,17 +51,17 @@ j('Register: Back before the PIN', W => {
   go(W, [...p.toPin]); at(W, 'pinCreate'); go(W, ['Back', 300]); at(W, 'idDetails'); go(W, ['Back', 300]); at(W, 'account'); go(W, ['Back', 300]); at(W, 'phone'); go(W, ['Back', 300]); ok(['register', 'phone'].includes(W.where()), 'Back from phone: ' + W.where());
 });
 j('Register: Save draft on Contact exits to Welcome and keeps the device known', W => {
-  go(W, [...p.toContact, 'Save Draft', 500]); sees(W, 'Your progress is saved'); go(W, ['Keep Going', 300]); at(W, 'contact'); notSees(W, 'Your progress is saved'); go(W, ['Save Draft', 300, 'Exit for Now', 500]);
+  go(W, [...p.toContact, 'Save Draft', 500]); sees(W, 'Your Progress Is Saved'); go(W, ['Keep Going', 300]); at(W, 'contact'); notSees(W, 'Your Progress Is Saved'); go(W, ['Save Draft', 300, 'Exit for Now', 500]);
   at(W, 'welcome'); ok(W.root.state.device === 'known', 'device stays known after Save draft (state.device=' + W.root.state.device + ')');
 });
-j('Register: Verify later on Document scan', W => { go(W, [...p.toScan, 'Verify Later', 500]); sees(W, 'Your progress is saved'); go(W, ['Exit for Now', 500]); at(W, 'welcome'); });
+j('Register: Verify later on Document scan', W => { go(W, [...p.toScan, 'Verify Later', 500]); sees(W, 'Your Progress Is Saved'); go(W, ['Exit for Now', 500]); at(W, 'welcome'); });
 j('Register: PHONE IN USE: YES shows the in-use sheet after the code', W => {
   go(W, ['Register', ...p.ack, 'PHONE IN USE: NO']); sees(W, 'PHONE IN USE: YES'); go(W, [...p.phone, ...p.code, 3000]); at(W, 'phone');
   ok(W.has('Log In') || W.has('Add an account') || W.has('Close & Exit'), 'in-use sheet should offer actions; have: ' + W.clickables().map(W.label).join(' | ').slice(0, 300));
 });
 j('Register: PHONE IN USE: DRAFT → Log in → PIN → Contact and address', W => {
   go(W, ['Register', ...p.ack, 'PHONE IN USE: NO', 'PHONE IN USE: YES']); sees(W, 'PHONE IN USE: DRAFT'); go(W, [...p.phone, ...p.code, 3000]);
-  sees(W, 'You have a registration in progress'); sees(W, 'Log in with this number to continue where you left off.');
+  sees(W, 'You Have a Registration in Progress'); sees(W, 'Log in with this number to continue where you left off.');
   go(W, ['Log In', 300]); at(W, 'pinEnter'); ok(/In progress/.test(devText(W)), 'DEV notes on Enter PIN should have the In progress row');
   go(W, [...p.pin, 3000]); at(W, 'contact'); sees(W, 'ACCOUNT: PERSONAL');
 });
@@ -72,7 +72,7 @@ j('Log in, verified, new device → PIN → biometric offer → Home', W => {
   go(W, [...p.pin, 3000]); at(W, 'bioOffer'); go(W, ['Enable Face ID', 500]); ex.until(W, w => w.where() === 'home', ['Allow', 'OK', 'Continue', 'Not Now']); at(W, 'home'); ok(W.root.state.device === 'known', 'device known after log in');
 });
 j('Log in: ACCOUNT FOUND: NO → sheet → Register', W => {
-  go(W, ['RE-KYC’D: FALSE', 'Log In', ...p.ack, 'ACCOUNT FOUND: YES']); sees(W, 'ACCOUNT FOUND: NO'); go(W, [...p.phone, ...p.code, 3000]); sees(W, 'We couldn’t find a Chivo account with this number');
+  go(W, ['RE-KYC’D: FALSE', 'Log In', ...p.ack, 'ACCOUNT FOUND: YES']); sees(W, 'ACCOUNT FOUND: NO'); go(W, [...p.phone, ...p.code, 3000]); sees(W, 'We Couldn’t Find a Chivo Account With This Number');
   go(W, ['Register', 500]); ok(W.where() !== 'authPhone', 'Register on the not-found sheet should leave Log in, on ' + W.where());
 });
 j('Log in: ACCOUNT FOUND: NO → Try another number', W => { go(W, ['RE-KYC’D: FALSE', 'Log In', ...p.ack, 'ACCOUNT FOUND: YES', ...p.phone, ...p.code, 3000, 'Try Another Number', 300]); at(W, 'authPhone'); ok(W.has('Next'), 'back on the number entry'); });
@@ -97,7 +97,7 @@ j('Known device → PIN → Home; Log out makes the device new', W => { jump(W, 
 j('First 4.0 log in (not verified) → verification → Home', W => {
   go(W, ['Log In', ...p.ack, ...p.phone, ...p.code, 3000]); at(W, 'pinLegacy'); go(W, [...p.pin, 3000]); at(W, 'account');
   go(W, ['Next']); ok(/idDetails/.test(W.where()), 'after Registration type: ' + W.where()); go(W, ['FILL: VALID', 'Continue', 3000]); at(W, 'contact', 'no PIN creation on a first 4.0 log in:');
-  go(W, ['Continue', 500, p.addr, 'Continue', 2000, 'Scan Document', 'I Agree', 'Allow']); ex.until(W, w => w.where() !== 'netki', ['Continue', 'Allow']); ex.fundsP(W); ex.pepNo(W); ex.declare(W); at(W, 'outcome'); sees(W, 'Your account is ready'); go(W, ['Continue', 1500]); ex.until(W, w => w.where() === 'home', ['Not Now']);
+  go(W, ['Continue', 500, p.addr, 'Continue', 2000, 'Scan Document', 'I Agree', 'Allow']); ex.until(W, w => w.where() !== 'netki', ['Continue', 'Allow']); ex.fundsP(W); ex.pepNo(W); ex.declare(W); at(W, 'outcome'); sees(W, 'Your Account Is Ready'); go(W, ['Continue', 1500]); ex.until(W, w => w.where() === 'home', ['Not Now']);
 });
 // ── ID expiry (build 746)
 j('Declaration: ID: EXPIRED → rescan → back on Declaration with boxes kept → submit', W => {
@@ -105,7 +105,7 @@ j('Declaration: ID: EXPIRED → rescan → back on Declaration with boxes kept �
   go(W, ['Continue', 500]); at(W, 'document'); ok(W.root.state.scanWhy === 'expired', 'scan step should say why (expired)'); ok(/At submission/.test(devText(W)), 'DEV notes should have the At submission row');
   go(W, ['Scan Document']); if (W.has('I Agree')) go(W, ['I Agree']); if (W.has('Allow')) go(W, ['Allow']); at(W, 'netki'); ex.until(W, w => w.where() !== 'netki', ['Continue', 'Allow']); at(W, 'declaration', 'after the new scan');
   const ins = W.inputs(); ok(ins[0].attrs.checked === true && ins[1].attrs.checked === true, 'both boxes should still be ticked'); sees(W, 'ID: VALID');
-  go(W, ['Continue', 3000]); at(W, 'outcome'); sees(W, 'Your account is ready');
+  go(W, ['Continue', 3000]); at(W, 'outcome'); sees(W, 'Your Account Is Ready');
 });
 j('Declaration: ID: EXPIRED, Back from the scan step returns to Declaration', W => { ex.regToFunds(W); ex.fundsP(W); ex.pepNo(W); go(W, [['t', 0, true], 'ID: VALID', 'Continue', 500]); at(W, 'document'); go(W, ['Back', 300]); at(W, 'declaration'); ok(W.inputs()[0].attrs.checked === true, 'oath still ticked'); });
 j('Declaration notes cover the second check', W => { jump(W, 'R19'); const t = devText(W); ok(/El Salvador time/.test(t), 'ID expiry row should name El Salvador time'); ok(/ID: EXPIRED|ID: VALID|ID pill|pill/.test(t), 'notes should mention the test pill'); });
@@ -114,12 +114,12 @@ j('Results: every RESULT state renders and the note rows hold', W => { jump(W, '
 j('Results notes: leaving during submission', W => { jump(W, 'R20'); const t = devText(W); ok(/Submitting/.test(t) && /AlphaPoint/.test(t), 'Submitting row mentions AlphaPoint'); ok(!/Keep the app open/i.test(W.pageText()), 'old “Keep the app open” line is gone'); });
 // ── What sends a registration to review (decision 176, wired in build 777)
 j('Results: a Yes on the PEP screen ends under review', W => {
-  ex.regToFunds(W); ex.fundsP(W); at(W, 'pep'); go(W, ['Yes', 300, 'FILL: VALID', 'Continue', 1500]); at(W, 'declaration'); ex.declare(W); at(W, 'outcome'); sees(W, 'Your application is under review');
+  ex.regToFunds(W); ex.fundsP(W); at(W, 'pep'); go(W, ['Yes', 300, 'FILL: VALID', 'Continue', 1500]); at(W, 'declaration'); ex.declare(W); at(W, 'outcome'); sees(W, 'Your Application Is Under Review');
 });
 j('Results: a user who lives outside El Salvador ends under review', W => {
-  go(W, [...p.toContact, 'FILL: VALID', 'Continue', 2000]); at(W, 'document'); go(W, ['Scan Document', 'I Agree', 'Allow']); ex.until(W, w => w.where() !== 'netki', ['Continue', 'Allow']); ex.fundsP(W); ex.pepNo(W); ex.declare(W); at(W, 'outcome'); sees(W, 'Your application is under review');
+  go(W, [...p.toContact, 'FILL: VALID', 'Continue', 2000]); at(W, 'document'); go(W, ['Scan Document', 'I Agree', 'Allow']); ex.until(W, w => w.where() !== 'netki', ['Continue', 'Allow']); ex.fundsP(W); ex.pepNo(W); ex.declare(W); at(W, 'outcome'); sees(W, 'Your Application Is Under Review');
 });
-j('Results: a resident Personal registration with No on both PEP questions is approved', W => { ex.regToOutcome(W); at(W, 'outcome'); sees(W, 'Your account is ready'); sees(W, 'RESULT: APPROVED'); });
+j('Results: a resident Personal registration with No on both PEP questions is approved', W => { ex.regToOutcome(W); at(W, 'outcome'); sees(W, 'Your Account Is Ready'); sees(W, 'RESULT: APPROVED'); });
 j('Results notes name the four cases the prototype plays', W => { jump(W, 'R20'); const t = devText(W); ok(/for a Business registration, after a Yes to either PEP question, and for a user who lives outside El Salvador/.test(t), 'Goes to review row'); });
 // ── Registration type (build 740/741)
 j('Registration type: HAS PERSONAL pill only on the add-account path', W => { go(W, [...p.toAccount]); notSees(W, 'HAS PERSONAL'); ok(W.inputs()[0].attrs.disabled !== true, 'Personal available on a plain registration'); });
@@ -137,14 +137,14 @@ j('ID check: ACCOUNT LOOKUP match → duplicate → registration cancelled wordi
 j('ID check notes: user retakes are unlimited; no count of Netki tries (build 769)', W => { jump(W, 'R11'); const t = devText(W); ok(/there is no limit/.test(t) && /not confirmed/.test(t) && !/up to 3 times/.test(t), 'Attempts row wording'); });
 // ── Netki outage screens (build 773)
 j('ID scan: SDK: CAN’T START shows the app’s outage screen; Try again returns to the capture', W => {
-  jump(W, 'R11'); at(W, 'netki'); sees(W, 'SDK: OK'); go(W, ['SDK: OK']); sees(W, 'SDK: CAN’T START'); sees(W, 'Identity check unavailable'); sees(W, 'Sorry, we can’t start your identity check right now. Please try again later.');
+  jump(W, 'R11'); at(W, 'netki'); sees(W, 'SDK: OK'); go(W, ['SDK: OK']); sees(W, 'SDK: CAN’T START'); sees(W, 'Identity Check Unavailable'); sees(W, 'Sorry, we can’t start your identity check right now. Please try again later.');
   ok(!W.has('SKIP: TEST ONLY') && !W.has('NEXT SCAN: PASS'), 'capture pills hidden on the outage screen'); ok(/Outage/.test(devText(W)), 'Outage row in the notes');
-  go(W, ['Try Again', 300]); at(W, 'netki'); notSees(W, 'Identity check unavailable'); sees(W, 'SDK: OK'); ok(W.has('Continue'), 'capture intro is back');
+  go(W, ['Try Again', 300]); at(W, 'netki'); notSees(W, 'Identity Check Unavailable'); sees(W, 'SDK: OK'); ok(W.has('Continue'), 'capture intro is back');
 });
 j('ID scan: SDK: CAN’T SEND shows the outage screen after processing; Try again restarts the capture', W => {
-  jump(W, 'R11'); go(W, ['SDK: OK', 'SDK: CAN’T START']); sees(W, 'SDK: CAN’T SEND'); notSees(W, 'Identity check unavailable');
-  ex.until(W, w => w.pageText().indexOf('Identity check unavailable') >= 0, ['Continue', 'Allow'], 60); at(W, 'netki'); sees(W, 'Sorry, we can’t complete your identity check right now. Please try again later.');
-  go(W, ['Try Again', 300]); at(W, 'netki'); notSees(W, 'Identity check unavailable'); sees(W, 'SDK: OK'); sees(W, 'Front of ID');
+  jump(W, 'R11'); go(W, ['SDK: OK', 'SDK: CAN’T START']); sees(W, 'SDK: CAN’T SEND'); notSees(W, 'Identity Check Unavailable');
+  ex.until(W, w => w.pageText().indexOf('Identity Check Unavailable') >= 0, ['Continue', 'Allow'], 60); at(W, 'netki'); sees(W, 'Sorry, we can’t complete your identity check right now. Please try again later.');
+  go(W, ['Try Again', 300]); at(W, 'netki'); notSees(W, 'Identity Check Unavailable'); sees(W, 'SDK: OK'); sees(W, 'Front of ID');
   ex.until(W, w => w.where() !== 'netki', ['Continue', 'Allow'], 60); ok(W.where() !== 'netki', 'after Try again the capture completes and moves on (' + W.where() + ')');
 });
 j('Outage screen: Exit in a registration goes to Welcome with the device still known', W => {
@@ -152,7 +152,7 @@ j('Outage screen: Exit in a registration goes to Welcome with the device still k
 });
 j('Outage screen: Exit in a PIN reset goes to Welcome and ends the reset', W => {
   jump(W, 'L4'); go(W, ['Forgot Your PIN?', 500]); ex.until(W, w => { if (w.where() === 'authPhone' && w.has('Next') && w.isDisabled('Next')) w.type('Phone number', '70001234'); if (w.has('FILL: VALID') && w.has('Scan Document') && w.isDisabled('Scan Document')) w.click('FILL: VALID'); return w.where() === 'netki'; }, ['I Agree', 'Allow', 'Next', 'Continue', 'Scan Document', '1'], 120);
-  go(W, ['SDK: OK']); sees(W, 'Identity check unavailable'); go(W, ['Exit', 300]); at(W, 'welcome'); ok(!W.root.state.pc, 'the reset flow has ended');
+  go(W, ['SDK: OK']); sees(W, 'Identity Check Unavailable'); go(W, ['Exit', 300]); at(W, 'welcome'); ok(!W.root.state.pc, 'the reset flow has ended');
 });
 j('Outage screens in Spanish', W => { go(W, ['ES', 'IR A', ['c', 'R11 ·*'], 'SDK: OK']); sees(W, 'SDK: NO INICIA'); sees(W, 'Verificación de identidad no disponible'); sees(W, 'Lo sentimos, no podemos iniciar tu verificación de identidad en este momento. Inténtalo más tarde.'); ok(W.has('Reintentar') && W.has('Salir'), 'Spanish buttons'); });
 // ── PIN reset and Change phone
@@ -160,8 +160,8 @@ j('PIN reset from Enter PIN → … → Done → Welcome', W => { jump(W, 'L4');
 j('Change phone from Log in → … → Done', W => { go(W, ['RE-KYC’D: FALSE', 'Log In', ...p.ack, 'Changed Your Number?', 500]); at(W, 'pcIntro'); const path = []; ex.until(W, w => { if (path[path.length - 1] !== w.where()) path.push(w.where()); if (w.has('FILL: VALID') && w.has('Scan Document') && w.isDisabled('Scan Document')) w.click('FILL: VALID'); if (w.where() === 'pcPhone' && w.has('Next') && w.isDisabled('Next')) w.type('Phone number', '70009999'); return w.where() === 'pcDone'; }, ['I Agree', 'Allow', 'Next', 'Continue', 'Scan Document', '1'], 150); at(W, 'pcDone'); go(W, ['Continue', 500]); ok(W.where() !== 'pcDone', 'Done leaves'); });
 j('Create PIN: weak PINs are refused, a mismatch on confirm is refused', W => {
   jump(W, 'R6'); at(W, 'pinCreate');
-  for (const bad of ['111111', '123456', '654321']) { go(W, [...bad.split(''), 2000]); ok(W.pageText().indexOf('Confirm your PIN') < 0, bad + ' should be refused'); at(W, 'pinCreate'); while (W.inputs()[0].attrs.value) W.click('Delete last digit'); }
-  go(W, [...p.pin, 2000]); sees(W, 'Confirm your PIN'); go(W, ['2', '4', '6', '8', '0', '2', 2500]); at(W, 'pinCreate', 'mismatch must not pass:');
+  for (const bad of ['111111', '123456', '654321']) { go(W, [...bad.split(''), 2000]); ok(W.pageText().indexOf('Confirm Your PIN') < 0, bad + ' should be refused'); at(W, 'pinCreate'); while (W.inputs()[0].attrs.value) W.click('Delete last digit'); }
+  go(W, [...p.pin, 2000]); sees(W, 'Confirm Your PIN'); go(W, ['2', '4', '6', '8', '0', '2', 2500]); at(W, 'pinCreate', 'mismatch must not pass:');
 });
 j('Create PIN notes: Registration row (builds 742–744)', W => { jump(W, 'R6'); const t = devText(W); for (const need of ['30 days', 'Log in', 'cancelled', '15 years', 'registration in progress']) ok(t.indexOf(need) >= 0, 'Registration notes should mention “' + need + '”'); ok(!/SMS code is confirmed, the 30|from the SMS code/.test(t), 'no leftover “30 days from the SMS code”'); });
 j('Phone notes: number held by a registration in progress (build 744)', W => { jump(W, 'R2'); const t = devText(W); ok(/holds the number for its 30 days/.test(t), 'Should row: number held'); ok(!/does not reserve the number/.test(t), 'old “does not reserve the number” line is gone'); });
@@ -208,7 +208,7 @@ j('Contact: Business needs an email, Personal does not; a bad address is refused
 // ── third batch: whole flows on auto-pilot, both languages
 const ORDER_P = 'register>phone>account>idDetails>pinCreate>contact>address>document>netki>fundsPersonal>pep>declaration>outcome>bioOffer>home';
 const ORDER_B = 'register>phone>account>idDetailsB>pinCreate>contact>documentBusiness>netki>fundsBusiness>pep>declaration>outcome';   // every Business registration ends under review (build 777)
-const REVIEW = /Your application is under review|Tu solicitud está en revisión/;
+const REVIEW = /Your Application Is Under Review|Tu solicitud está en revisión/;
 for (const lang of ['en', 'es']) for (const biz of [false, true]) j('Whole registration, ' + (biz ? 'Business' : 'Personal') + ', ' + (lang === 'es' ? 'Spanish' : 'English') + ', typed address', W => {
   if (lang === 'es') W.click('ES'); W.click(lang === 'es' ? 'Registrarse' : 'Register');
   const path = ex.autopilot(W, w => { if (biz && w.where() === 'account' && w.inputs()[1].attrs.checked !== true) w.type(1, true); return biz ? (w.where() === 'outcome' && REVIEW.test(w.pageText())) : w.where() === 'home'; }).join('>');
@@ -221,7 +221,7 @@ for (const lang of ['en', 'es']) j('Whole first 4.0 log in, ' + (lang === 'es' ?
 j('Whole log in, verified user, Spanish', W => { go(W, ['ES', 'RE-KYC: NO', 'Iniciar sesión']); const path = ex.autopilot(W, w => w.where() === 'home').join('>'); ok(path === 'login>authPhone>pinEnter>bioOffer>home', 'screen order was ' + path); });
 j('Passport instead of DUI runs to the ID check', W => { go(W, [...p.toAccount, 'Next', ['t', 'doctype', 'passport']]); cur.info = 'inputs: ' + W.inputs().map(i => i.attrs['aria-label'] || i.attrs.placeholder || i.attrs.id).join(', '); ex.fillTexts(W, 'A1234567'); ex.fillSelects(W, 20); if (W.isDisabled('Continue') && W.has('FILL: VALID')) W.click('FILL: VALID'); go(W, ['Continue', 3000]); at(W, 'pinCreate'); });
 j('ID check PROBLEM → Continue → Results says under review → Continue → Application status', W => {
-  jump(W, 'R14'); go(W, ['Not Now', 300, 'NETKI: SUCCESS', 6000, 'Continue', 1500]); const path = ex.autopilot(W, w => w.where() === 'outcome'); W.advance(3000); sees(W, 'Your application is under review'); sees(W, 'RESULT: REVIEW');
+  jump(W, 'R14'); go(W, ['Not Now', 300, 'NETKI: SUCCESS', 6000, 'Continue', 1500]); const path = ex.autopilot(W, w => w.where() === 'outcome'); W.advance(3000); sees(W, 'Your Application Is Under Review'); sees(W, 'RESULT: REVIEW');
   go(W, ['Continue', 500]); sees(W, 'Turn On Notifications'); go(W, ['Not Now', 800, 'Exit', 500]); at(W, 'welcome'); go(W, ['Log In', 500]); const p2 = ex.autopilot(W, w => ['reviewStatus', 'home'].includes(w.where()), 20); cur.info = 'after Exit: ' + p2.join('>'); at(W, 'reviewStatus', 'under review must not reach Home:'); sees(W, 'REVIEW: PENDING');
 });
 j('Under review: log in again shows Application status, not Home', W => {
@@ -232,8 +232,8 @@ j('Choose an account (3) → PIN → Home', W => { jump(W, 'L3'); at(W, 'account
 j('Application under review / declined: REVIEW pill states', W => { jump(W, 'L14'); at(W, 'reviewStatus'); const seen = []; for (let i = 0; i < 6; i++) { const lab = W.clickables().map(W.label).find(l => /^REVIEW:/.test(l)); if (seen.includes(lab)) break; seen.push(lab); ok(dev(W).length > 2, lab + ' notes'); W.click(lab); } ok(seen.length >= 2, 'REVIEW states: ' + seen.join(', ')); go(W, ['Log Out', 300]); ex.until(W, w => w.where() === 'welcome', ['Log Out']); });
 j('Home pills: REGION and EMAIL flip without errors', W => { jump(W, 'L7'); for (const pre of ['REGION:', 'EMAIL:', 'PUSH:', 'OS:']) for (let i = 0; i < 4; i++) { const lab = W.clickables().map(W.label).find(l => l.indexOf(pre) === 0); if (!lab) break; W.click(lab); W.advance(300); ok(W.errors.length === 0, lab + ' → errors'); } at(W, 'home'); });
 // ── Frame: language, tour, change log, build line
-j('Language switch keeps the screen and translates', W => { go(W, ['ES']); sees(W, 'Registrarse'); go(W, ['IR A', ['c', 'R19 ·*']]); at(W, 'declaration'); sees(W, 'Continuar'); sees(W, 'DOCUMENTO: VIGENTE'); go(W, ['IR A', ['c', 'W ·*'], 'EN']); sees(W, 'Register'); go(W, ['JUMP', ['c', 'R19 ·*']]); sees(W, 'One last step.'); }, {});
-j('Build line and change log name the current build', W => { sees(W, BUILD_LINE); go(W, ['CHANGE LOG']); const rows = W.root.__vals.logRows || []; ok(rows.length > 5, 'change log rows: ' + rows.length); ok(new RegExp('b' + BUILD_N + ' ').test(JSON.stringify(rows[0])), 'first change-log entry should be the current build: ' + JSON.stringify(rows[0]).slice(0, 120)); for (let b = 739; b <= BUILD_N; b++) ok(JSON.stringify(rows).indexOf('b' + b + ' ') >= 0, 'change log has b' + b); });
+j('Language switch keeps the screen and translates', W => { go(W, ['ES']); sees(W, 'Registrarse'); go(W, ['IR A', ['c', 'R19 ·*']]); at(W, 'declaration'); sees(W, 'Continuar'); sees(W, 'DOCUMENTO: VIGENTE'); go(W, ['IR A', ['c', 'W ·*'], 'EN']); sees(W, 'Register'); go(W, ['JUMP', ['c', 'R19 ·*']]); sees(W, 'One Last Step'); }, {});
+j('Build line and change log name the current build', W => { sees(W, BUILD_LINE); go(W, [['c', 'CHANGE LOG*']]); const rows = W.root.__vals.logRows || []; ok(rows.length > 5, 'change log rows: ' + rows.length); ok(new RegExp('b' + BUILD_N + ' ').test(JSON.stringify(rows[0])), 'first change-log entry should be the current build: ' + JSON.stringify(rows[0]).slice(0, 120)); for (let b = 739; b <= BUILD_N; b++) ok(JSON.stringify(rows).indexOf('b' + b + ' ') >= 0, 'change log has b' + b); });
 j('Testing guide: 8 cards forward and back, then closes', W => { for (let i = 1; i <= 8; i++) { sees(W, i + ' of 8'); if (i < 8) W.click('Next'); } const acts = W.clickables().map(W.label); const done = acts.find(l => /^(Done|Finish|Start|Close|Got it|Let’s go)/.test(l)) || 'Next'; W.click(done); ok(!W.root.state.tourOpen, 'tour closes at the end (clicked ' + done + ')'); }, { tour: true });
 j('SCREEN NAME tag shows the JUMP label', W => { jump(W, 'R6'); go(W, ['SCREEN NAME']); sees(W, 'COPIED'); ok(W.clipboard === 'R6 · Create PIN · ' + BUILD_TAG, 'copied tag is “' + W.clipboard + '”'); W.advance(4000); sees(W, 'SCREEN NAME'); });
 
