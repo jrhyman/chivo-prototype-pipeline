@@ -420,6 +420,8 @@ def main_board(t, b):
     t = pills_all(t, b)
     if SPLASH: t = splash(t, b)  # build 803; off since 805 (Jeff, Dec 20: it did not play correctly in the live viewer; removed for now)
     t = footer_line(t, b)
+    if SPLASH26:  # the opening animation of the designer's 00D26, on a canvas (motion approved by Jeff, Dec 27)
+        sys.path.insert(0, HERE + '/splash26'); import apply as splash26; t = splash26.apply(t)
     return t
 
 def pills_all(t, b):
@@ -881,6 +883,7 @@ BUILD = 819
 STAMP = 'Dec 27, 2026 · 9:23 AM PT · 17:23 GMT'
 SYNC_EN = 'Dec 27, 2026'
 SYNC_ES = '27 dic 2026'
+SPLASH26 = True  # the 00D26 opening animation, prototype/splash26 (replaces SPLASH, the build 803 attempt)
 SPLASH = False  # the build 803 opening animation: off since 805
 LOG_793_EN = ("b793 · New look on every screen, from the designer’s Figma (Chivo Visual Design, page V05): Articulat CF type, navy #121A3A and gold #F7AD29, "
           "a white panel with rounded top under a taller header, square back button, 12px buttons and cards, pill text fields, gradient dropdowns, gold selection cards, green check badges. "
@@ -1091,7 +1094,7 @@ def eng_main(t):
     t = rep(t, 'var CHANGELOG = [\n', "var CHANGELOG = [\n"
             "  { en: 'ENG COPY · This is the engineering team’s admin-access copy of the onboarding prototype. Last synced with the master at build %d (%s): everything below is the master’s own change log. It is not updated automatically. The live master prototype is Product’s; questions and comments go there.',\n"
             "    es: 'COPIA ING · Esta es la copia del prototipo de onboarding con acceso de administrador del equipo de ingeniería. Última sincronización con el maestro: compilación %d (%s); todo lo que sigue es la lista de cambios del maestro. No se actualiza automáticamente. El prototipo maestro vigente es de Producto; las preguntas y los comentarios van ahí.' },\n" % (BUILD, SYNC_EN, BUILD, SYNC_ES), b, 'eng change log entry', n=1)
-    hook = 'data-splash="fade" ' if SPLASH else ''
+    hook = 'data-splash="fade" ' if SPLASH or SPLASH26 else ''
     t = rep(t, '<p aria-hidden="true" ' + hook + 'style="position: absolute; left: 0; right: 0; top: 468px; margin: 0; text-align: center; color: #A7AEC7; font-size: {{buildFont}}; line-height: 16px; white-space: nowrap">{{buildLine}}</p>',
             '<!-- Engineering copy only: the yellow line says which build this copy is; the line under it says when it was last synced with the master. -->\n'
             '<p aria-hidden="true" ' + hook + 'style="position: absolute; left: 0; right: 0; top: 468px; margin: 0; text-align: center; color: #F7AD29; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap">{{engLabel}}</p>\n'
