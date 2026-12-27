@@ -798,8 +798,13 @@ def coast_illus(t, b):
         t = rep(t, 'askQ2: v.askQ2, anyYes: v.anyYes,', 'askQ2: v.askQ2, anyYes: v.anyYes, showScene: !v.anyYes && !s.infoOpen,', b, 'coast illustration: shown while no Yes', n=1)
     if b == 'Main':
         s = '<div style="flex: 1 1 0; min-height: 24px"></div>\n</div>\n<div style="flex: none; box-sizing: border-box; padding: 0 20px 20px; display: flex; flex-direction: column">\n<button type="button" disabled="{{duDisabled}}"'
-        t = rep(t, s, '<!-- The General illustration (agency brief, slot 2); shrinks when there is less room. -->\n<div style="flex: 1 1 0; min-height: 24px; box-sizing: border-box; margin: 0 -4px; padding: 24px 0; display: flex; align-items: center; justify-content: center">' + img + '</div>'
+        t = rep(t, s, '<!-- The General illustration (agency brief, slot 2); shrinks when there is less room. -->\n<div style="flex: 1 1 0; min-height: 24px; box-sizing: border-box; margin: 0 -4px; padding: 12px 0 4px; display: flex; align-items: center; justify-content: center">' + img + '</div>'
                 + s[len('<div style="flex: 1 1 0; min-height: 24px"></div>'):], b, 'coast illustration', n=1)
+        # Jeff, Dec 27, 2026: "in spanash on updated terms lets go ahead and make the illustration larger. it looks bad at that size." The Spanish title and the
+        # links line each take a second line, so the gaps on this screen are tighter (36 to 24 above the boxes, 32 to 20 above the links line), in both languages.
+        t = rep(t, '<sc-if value="{{duShowPriv}}" hint-placeholder-val="{{ true }}">\n<div data-check-card style="margin-top: 36px;', '<sc-if value="{{duShowPriv}}" hint-placeholder-val="{{ true }}">\n<div data-check-card style="margin-top: 24px;', b, 'updated terms: gap above the boxes', n=1)
+        t = rep(t, '<p style="margin: 32px 0 0; font-size: 13px; line-height: 1.53; color: #5C6279"><span>{{duRead}}</span>', '<p style="margin: 20px 0 0; font-size: 13px; line-height: 1.53; color: #5C6279"><span>{{duRead}}</span>', b, 'updated terms: gap above the links line', n=1)
+        t = rep(t, "duTosTop: duP ? '16px' : '36px',", "duTosTop: duP ? '16px' : '24px',", b, 'updated terms: gap above the boxes (terms only)', n=1)
     return t
 
 def bottom_strip(t, b):

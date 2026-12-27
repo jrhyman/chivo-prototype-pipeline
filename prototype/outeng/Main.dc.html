@@ -288,7 +288,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #F7AD29;outline-offset:2p
 <h1 style="margin: 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left; color: {{navy}}">{{duH1}}</h1>
 <p style="margin: 14px 0 0; font-size: 16px; line-height: 24px; color: #121A3A">{{duBody}}</p>
 <sc-if value="{{duShowPriv}}" hint-placeholder-val="{{ true }}">
-<div data-check-card style="margin-top: 36px; border: 1.5px solid transparent; border-radius: 12px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 12px">
+<div data-check-card style="margin-top: 24px; border: 1.5px solid transparent; border-radius: 12px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 12px">
 <input type="checkbox" id="duAck" checked="{{duAck}}" onChange="{{onDuAck}}" style="width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: {{navy}}; cursor: pointer">
 <label for="duAck" style="font-size: 14px; line-height: 22px; font-weight: 600; color: {{navy}}; cursor: pointer">{{duPrivBox}}</label>
 </div>
@@ -299,9 +299,9 @@ button:focus-visible,a:focus-visible{outline:2px solid #F7AD29;outline-offset:2p
 <label for="duTos" style="font-size: 14px; line-height: 22px; font-weight: 600; color: {{navy}}; cursor: pointer">{{duTosBox}}</label>
 </div>
 </sc-if>
-<p style="margin: 32px 0 0; font-size: 13px; line-height: 1.53; color: #5C6279"><span>{{duRead}}</span><sc-if value="{{duShowPriv}}" hint-placeholder-val="{{ true }}"><a href="https://www.chivowallet.com/politica-de-privacidad.html" target="_blank" rel="noopener" style="color: {{navy}}; font-weight: 600; text-decoration: underline; text-underline-offset: 2px">{{duPrivName}}</a></sc-if><sc-if value="{{duShowBoth}}" hint-placeholder-val="{{ true }}"><span>{{duAnd}}</span></sc-if><sc-if value="{{duShowTos}}" hint-placeholder-val="{{ true }}"><a href="https://www.chivowallet.com/terminos-y-condiciones.html" target="_blank" rel="noopener" style="color: {{navy}}; font-weight: 600; text-decoration: underline; text-underline-offset: 2px">{{duTosName}}</a></sc-if>.</p>
+<p style="margin: 20px 0 0; font-size: 13px; line-height: 1.53; color: #5C6279"><span>{{duRead}}</span><sc-if value="{{duShowPriv}}" hint-placeholder-val="{{ true }}"><a href="https://www.chivowallet.com/politica-de-privacidad.html" target="_blank" rel="noopener" style="color: {{navy}}; font-weight: 600; text-decoration: underline; text-underline-offset: 2px">{{duPrivName}}</a></sc-if><sc-if value="{{duShowBoth}}" hint-placeholder-val="{{ true }}"><span>{{duAnd}}</span></sc-if><sc-if value="{{duShowTos}}" hint-placeholder-val="{{ true }}"><a href="https://www.chivowallet.com/terminos-y-condiciones.html" target="_blank" rel="noopener" style="color: {{navy}}; font-weight: 600; text-decoration: underline; text-underline-offset: 2px">{{duTosName}}</a></sc-if>.</p>
 <!-- The General illustration (agency brief, slot 2); shrinks when there is less room. -->
-<div style="flex: 1 1 0; min-height: 24px; box-sizing: border-box; margin: 0 -4px; padding: 24px 0; display: flex; align-items: center; justify-content: center"><img src="/_blob/69342808856893e939e51cbfc8044fe6" alt="" aria-hidden="true" data-illus="coast" style="display: block; width: 100%; max-width: 358px; height: 100%; max-height: 226px; object-fit: contain; object-position: center center; pointer-events: none"></div>
+<div style="flex: 1 1 0; min-height: 24px; box-sizing: border-box; margin: 0 -4px; padding: 12px 0 4px; display: flex; align-items: center; justify-content: center"><img src="/_blob/69342808856893e939e51cbfc8044fe6" alt="" aria-hidden="true" data-illus="coast" style="display: block; width: 100%; max-width: 358px; height: 100%; max-height: 226px; object-fit: contain; object-position: center center; pointer-events: none"></div>
 </div>
 <div style="flex: none; box-sizing: border-box; padding: 0 20px 20px; display: flex; flex-direction: column">
 <button type="button" disabled="{{duDisabled}}" onClick="{{duNext}}" data-btn="primary" style="margin: 0; flex-shrink: 0; height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5); opacity: {{duOpacity}}; cursor: {{duCursor}}">{{duCont}}</button>
@@ -1337,7 +1337,7 @@ class Component extends DCLogic {
       docsUpdLabel: L('DOCS UPDATED: ', 'DOCS NUEVOS: ') + (s.docsUpd === 'privacy' ? L('PRIVACY', 'PRIVACIDAD') : s.docsUpd === 'terms' ? L('TERMS', 'TÉRMINOS') : s.docsUpd === 'both' ? L('BOTH', 'AMBOS') : 'NO'),
       cycleDocsUpd: function () { self.setState({ docsUpd: s.docsUpd === 'privacy' ? 'terms' : s.docsUpd === 'terms' ? 'both' : s.docsUpd === 'both' ? 'none' : 'privacy' }); },
       duBar: L('Log In', 'Iniciar sesión'), duH1: L('We’ve updated our terms', 'Actualizamos nuestros términos'), duBody: L('Please review the changes to keep using Chivo.', 'Revisa los cambios para seguir usando Chivo.'),
-      duShowPriv: duP, duShowTos: duT, duShowBoth: duP && duT, duTosTop: duP ? '16px' : '36px',
+      duShowPriv: duP, duShowTos: duT, duShowBoth: duP && duT, duTosTop: duP ? '16px' : '24px',
       duPrivBox: L('I have read the Privacy Policy', 'He leído la Política de Privacidad'), duTosBox: L('I have read the Terms & Conditions', 'He leído los Términos y Condiciones'),
       duRead: L('Read our ', 'Lee nuestra '), duAnd: L(' and ', ' y '), duPrivName: L('Privacy Policy', 'Política de Privacidad'), duTosName: L('Terms & Conditions', 'Términos y Condiciones'),
       duAck: !!s.duAck, duTos: !!s.duTos,
