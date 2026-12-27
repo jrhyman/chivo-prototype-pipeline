@@ -109,6 +109,13 @@ Accounts             headline: Qué cuenta quieres verificar                    
 Accounts             825 title: Choose an Account to Verify                       1
 Accounts             825 title: Elige una cuenta para verificar                   1
 Accounts             825 title: DEV screen name of L9                             1
+Accounts             831 account type icon in the circle, slot 1                  1
+Accounts             831 account type icon in the circle, slot 2                  1
+Accounts             831 account type icon in the circle, slot 3                  1
+Accounts             831 initials() is no longer used here                        1
+Accounts             831 a row carries its type, not letters                      1
+Accounts             831 ico()                                                    1
+Accounts             831 icon holes                                               1
 Address              Google Fonts link removed                                    1
 Address              font faces + theme css                                       1
 Address              font family                                                  2

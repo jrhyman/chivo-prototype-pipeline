@@ -1314,6 +1314,30 @@ def funds(t, b):
 
 PER_BOARD = {'AccountType': account_type, 'Document': document, 'Verifying': verifying, 'Outcome': outcome, 'Main': main_board, 'Declaration': declaration, 'Pep': pep, 'FundsPersonal': funds, 'FundsBusiness': funds}
 
+# ---- build 831: account lists (L3, L9, L13): the circle at the left of a row shows the account type as an icon --------------
+# Jeff, Dec 27, 2026: the letters in the circles ("P", "PL", "DH") made no sense to him; of four mock-ups he chose A, a person for
+# Personal and a storefront for Business, navy line icons in the existing white circle. The initials on the known-device log in,
+# Home and Profile are not touched. Icons drawn for this build on a 24 grid, 2px stroke, shown at 22px (the row's chevron is 1.8px too).
+ICO_831 = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block">%s</svg>'
+ICO_831_PERSON = ICO_831 % '<circle cx="12" cy="7.8" r="3.8"></circle><path d="M4.6 20c.5-4 3.5-6.3 7.4-6.3s6.9 2.3 7.4 6.3"></path>'
+ICO_831_STORE = ICO_831 % '<path d="M5.5 4.5h13l2 4.5a2.83 2.83 0 0 1-5.67 0 2.83 2.83 0 0 1-5.66 0A2.83 2.83 0 0 1 3.5 9z"></path><path d="M5.5 11.7v7.8h13v-7.8"></path><path d="M9.8 19.5v-4.6h4.4v4.6"></path>'
+def account_icons_831(t, b):
+    if b != 'Accounts':
+        return t
+    for i in '123':
+        t = rep(t, '; font-size: 14px; font-weight: 700">{{badge%s}}</span>' % i,
+                '"><span data-acct-icon="personal" style="display: {{icoP%s}}">%s</span><span data-acct-icon="business" style="display: {{icoB%s}}">%s</span></span>' % (i, ICO_831_PERSON, i, ICO_831_STORE),
+                b, '831 account type icon in the circle, slot %s' % i, n=1)
+    t = rep(t, "function initials(name) { return (name || '').trim().split(/\\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join(''); }\n", '', b, '831 initials() is no longer used here', n=1)
+    t = rep(t, "badge: biz ? (plain ? T.business.charAt(0) : initials(a.name)) : T.personal.charAt(0), ", "biz: biz, ", b, '831 a row carries its type, not letters', n=1)
+    t = rep(t, "    var cell = function (i, k, d) { return rows[i] ? rows[i][k] : d; };\n",
+            "    var cell = function (i, k, d) { return rows[i] ? rows[i][k] : d; };\n"
+            "    // Build 831: the circle at the left of a row shows the account type as an icon, a person (Personal) or a storefront (Business). It showed letters.\n"
+            "    var ico = function (i, b) { return (rows[i] && rows[i].biz === b) ? 'block' : 'none'; };\n", b, '831 ico()', n=1)
+    t = rep(t, "badge1: cell(0, 'badge', ''), badge2: cell(1, 'badge', ''), badge3: cell(2, 'badge', ''),",
+            "icoP1: ico(0, false), icoB1: ico(0, true), icoP2: ico(1, false), icoB2: ico(1, true), icoP3: ico(2, false), icoB3: ico(2, true),", b, '831 icon holes', n=1)
+    return t
+
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -1352,6 +1376,7 @@ def main():
         t = icon_set(t, b)
         t = error_illus(t, b)
         t = idcheck_ready_illus(t, b)
+        t = account_icons_831(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -1360,8 +1385,8 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 830
-STAMP = 'Dec 27, 2026 · 1:38 PM PT · 21:38 GMT'
+BUILD = 831
+STAMP = 'Dec 27, 2026 · 1:52 PM PT · 21:52 GMT'
 SYNC_EN = 'Dec 27, 2026'
 SYNC_ES = '27 dic 2026'
 SPLASH26 = True  # the 00D26 opening animation, prototype/splash26 (replaces SPLASH, the build 803 attempt)
@@ -1383,6 +1408,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
+LOG_831_EN = ("b831 · Account lists (L3, L9, L13): the circle at the left of each row now shows the account type as an icon, a person for a Personal account and a storefront for a Business account, in navy line on the same white circle. It showed letters (P, B, or the first letters of a company name such as “PL”), which said nothing the row’s own label does not say. The initials on the known-device log in (L6, L11), Home and Profile (A1) are unchanged. No copy changed.")
+LOG_831_ES = ("b831 · Listas de cuentas (L3, L9, L13): el círculo a la izquierda de cada fila muestra ahora el tipo de cuenta con un ícono, una persona para una cuenta Personal y una tienda para una cuenta de Negocio, en línea azul marino sobre el mismo círculo blanco. Antes mostraba letras (P, N o las primeras letras del nombre de una empresa, como “PL”), que no decían nada que la etiqueta de la fila no diga. Las iniciales en el inicio de sesión en un dispositivo conocido (L6, L11), en Inicio y en Perfil (A1) no cambian. Ningún texto cambió.")
 LOG_830_EN = ("b830 · The last two illustrations. The biometric log in offer (L5) shows a woman glancing at her phone, and Submitting Your Registration (R20) shows a torogoz flying across the sun. On L5 the title sits 4px higher, at the same height as on the other result screens. No copy changed.")
 LOG_830_ES = ("b830 · Las dos últimas ilustraciones. La oferta de acceso biométrico (L5) muestra a una mujer que mira su teléfono, y Enviando tu registro (R20) muestra un torogoz que vuela frente al sol. En L5 el título está 4px más arriba, a la misma altura que en las demás pantallas de resultado. Ningún texto cambió.")
 LOG_829_EN = ("b829 · Illustrations and icons. New illustrations: the man waiting out the rain on Identity Check Unavailable (R11) and on the expired ID screens (R14, R15, P4, C3), the ID card with a magnifying glass on the identity check intro (P2, C1), the people of the Phone number screen celebrating on Your Account Is Ready (R20), the student leaning on a key on Your PIN Has Been Reset (P6) and the man on the phone on Your Phone Number Has Been Updated (C5). One set of large icons, all 84px, a disc with a soft ring: red for errors, green for success, gold for everything else. Under review has its own icon, a clock (R20, L14); a declined application shows the red one. The biometric log in offer (L5) and the web page for users abroad use the same set. In the identity check list, the pending line has a gold clock. No copy changed.")
@@ -1468,6 +1495,7 @@ ROWS_825 = {'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycIntro
 ROWS_826 = {'register', 'phone', 'account', 'idDetails', 'idDetailsBusiness', 'pinCreate', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'rekycLogin', 'loginPhone', 'loginPin', 'unlock', 'rekycPin', 'rekycResume', 'rekycRescan', 'docsUpdate', 'pinPhone', 'pinKycIntro', 'pinKycDoc', 'pinNew', 'pcIntro', 'pcDoc', 'pcPhone'}  # build 826: the alignment pass (titles at one height, PIN screens, 14px body text, the fade in white)
 ROWS_827 = {'loginPin', 'rekycPin', 'pinCreate', 'pinNew'}  # build 827: Forgot Your PIN? left-aligned on L4 and L10; the status line left on the PIN screens
 ROWS_828 = {'register', 'rekycLogin', 'docsUpdate', 'fundsPersonal', 'fundsBusiness', 'contact', 'declaration', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'home', 'homeAbroad', 'outcome', 'pep', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'profile', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 828: the Funds title, 60px buttons in sheets, 14px text on Privacy and updated terms
+ROWS_831 = {'accounts', 'rekycPick', 'acctMixed'}  # build 831: the account type icons on the three account lists
 ROWS_830 = {'bioOffer', 'outcome'}  # build 830: the Biometric and Submitting illustrations
 ROWS_829 = {'netkiDui', 'netkiPassport', 'netkiBusiness', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying', 'outcome', 'reviewStatus', 'pinLimit', 'pcLimit', 'pcResult', 'pinDone', 'bioOffer', 'pinKycIntro', 'pcIntro'}  # build 829: the icon set and the Error, Identity check, Account ready, PIN reset and Phone number updated illustrations
 ROWS_824 = {'welcome'}  # build 824: halftone dots, softer fade and the glass language switch on Welcome
@@ -1612,11 +1640,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):
