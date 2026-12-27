@@ -1,0 +1,7 @@
+[{"id":"R11","lang":"en","name":"R11","pills":["SDK: CAN’T START"]},{"id":"R11","lang":"es","name":"R11_es","pills":["SDK: NO INICIA"]},
+{"id":"P4","lang":"en","name":"P4_expired","pills":["NETKI: EXPIRED"],"wait":7000},{"id":"P4","lang":"es","name":"P4_expired_es","pills":["NETKI: VENCIDO"],"wait":7000},
+{"id":"R14","lang":"en","name":"R14_expired","pills":["NETKI: EXPIRED"],"steps":["Not Now",300],"wait":7000},{"id":"R15","lang":"es","name":"R15_expired_es","pills":["NETKI: VENCIDO"],"steps":["Ahora no",300],"wait":7000},
+{"id":"P4","lang":"en","name":"P4_problem","pills":["NETKI: PROBLEM"],"wait":7000},{"id":"R14","lang":"en","name":"R14_checking","steps":["Not Now",300]},
+{"id":"R14","lang":"en","name":"R14_success","steps":["Not Now",300],"wait":7000},{"id":"R20","lang":"en","name":"R20_submitting"},{"id":"R20","lang":"en","name":"R20_ready","wait":7000},{"id":"R20","lang":"en","name":"R20_review","pills":["RESULT: REVIEW"],"wait":7000},
+{"id":"L14","lang":"en","name":"L14_pending"},{"id":"L14","lang":"en","name":"L14_declined","pills":["REVIEW: DECLINED"]},{"id":"P7","lang":"en","name":"P7"},{"id":"C5","lang":"en","name":"C5"},
+{"id":"L5","lang":"en","name":"L5_iphone"},{"id":"L5","lang":"en","name":"L5_android","pills":["OS: ANDROID"]}]

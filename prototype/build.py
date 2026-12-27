@@ -807,6 +807,50 @@ def coast_illus(t, b):
         t = rep(t, "duTosTop: duP ? '16px' : '36px',", "duTosTop: duP ? '16px' : '24px',", b, 'updated terms: gap above the boxes (terms only)', n=1)
     return t
 
+ILLUS_ERROR = '88267c5336f5df165145e5dfae4c03a6'  # error_illus_alpha_tight@3x.png, 1027 × 840, transparent; uploaded to the master Dec 27, 2026
+def icon_set(t, b):
+    """Jeff, Dec 27, 2026: "I like the gold disc soft ring. lets use that for this icon and every other icon we need to create", then "error needs to
+    be red. it can not be the same. keep success in gree", "they should all be a uniform size", a fingerprint that looks "like an entire finger
+    print", and the soft edge between the ring and the disc of the old badges "everywhere". The set is icons.py. Every large icon is 84 px (they
+    were 84, 112 and 152). Under review has its own icon, a clock; it shared the error badge. The small checklist rows keep the green checks and
+    their pending row takes the gold clock. Netki's own screens and the phone's own prompts are not touched."""
+    from icons import icon
+    def big(name, size, bg, inner, n, what):
+        nonlocal t
+        t = rx(t, r'<div aria-hidden="true" style="(margin-top: 35px; )?width: %d(?:px; height: %d)px; (?:flex: none; )?border-radius: 999px; background: %s; display: flex; align-items: center; justify-content: center">\n%s\n</div>' % (size, size, re.escape(bg), inner),
+               lambda m: '<div aria-hidden="true" style="%swidth: 84px; height: 84px; flex: none">%s</div>' % (m.group(1) or '', name if name.startswith('<') else icon(name)), b, what, n=n)
+    SVG, AMB, GRN, NVY = r'<svg(?:(?!</svg>)[\s\S])*</svg>', 'rgba(217,142,0,0.17)', 'rgba(17,187,111,0.17)', 'rgba(18,26,58,0.08)'
+    if b == 'Verifying':
+        big('idcheck', 152, NVY, SVG, 1, 'icon: ID check'); big('success', 152, GRN, SVG, 1, 'icon: success'); big('alert', 152, AMB, SVG, 2, 'icon: alert')
+        t = rep(t, '<h2 style="margin: 38px 0 0; font-size: 24px;', '<h2 style="margin: 24px 0 0; font-size: 24px;', b, 'title gap under the 84 px icon', n=4)
+        t = rx(t, r'<span aria-hidden="true" style="flex: none; width: 31px; height: 31px; margin: -1px; display: flex"><svg(?:(?!</svg>)[\s\S])*chivoBadgeSA-c(?:(?!</svg>)[\s\S])*</svg></span>',
+               lambda m: '<span aria-hidden="true" style="flex: none; width: 31px; height: 31px; margin: -1px; display: flex">' + icon('review', 31, ring=False) + '</span>', b, 'icon: pending checklist row', n=1)
+    if b == 'Netki': big('alert', 84, AMB, SVG, 1, 'icon: alert')
+    if b == 'Netki': t = rep(t, 'centered amber badge', 'centered red alert icon', b, 'comment', n=1)
+    if b == 'Outcome': big('progress', 84, NVY, SVG, 1, 'icon: in progress'); big('success', 84, GRN, SVG, 1, 'icon: success'); big('review', 84, AMB, SVG, 1, 'icon: under review')
+    if b == 'PhoneChangeResult': big('success', 84, GRN, SVG, 1, 'icon: success'); big('alert', 84, AMB, SVG, 1, 'icon: alert')
+    if b == 'PinDone': big('success', 84, GRN, SVG, 1, 'icon: success')
+    if b == 'ReviewStatus':
+        big('<sc-if value="{{isPend}}" hint-placeholder-val="{{ true }}">' + icon('review') + '</sc-if><sc-if value="{{isDec}}" hint-placeholder-val="{{ false }}">' + icon('alert') + '</sc-if>', 84, AMB, SVG, 1, 'icon: under review or alert')
+        t = rep(t, 'h2: old ? T.oldH2 : (dec ? T.decH2 : T.pendH2),', 'isPend: !dec, isDec: dec, h2: old ? T.oldH2 : (dec ? T.decH2 : T.pendH2),', b, 'icon by status', n=1)
+    if b == 'BiometricOffer':
+        t = rx(t, r'<div aria-hidden="true" style="width: 112px; height: 112px; border-radius: 999px; background: rgba\(18,26,58,0\.08\); display: flex; align-items: center; justify-content: center">\n<div style="width: 80px; height: 80px;[^"]*">\n([\s\S]*?)</div>\n</div>',
+               lambda m: '<div aria-hidden="true" style="width: 84px; height: 84px; flex: none">' + re.sub(r'<svg(?:(?!</svg>)[\s\S])*</svg>', lambda s, k=iter(('faceid', 'fingerprint')): icon(next(k)), m.group(1)) + '</div>', b, 'icons: Face ID and fingerprint', n=1)
+    if b == 'AbroadWeb':
+        t = rx(t, r'<svg aria-hidden="true" width="56" height="56"(?:(?!</svg>)[\s\S])*</svg>', lambda m: icon('phone'), b, 'icon: mobile phone', n=1)
+    return t
+
+def error_illus(t, b):
+    """Jeff, Dec 27, 2026: "lets use the tighter crop of C1 but extend the horizon line". The Error illustration of the agency brief (slot 3): the man
+    waiting out the rain under a gold umbrella. On R11 (both outage screens) and on the expired-ID screen of the Verifying board (P4, C3, R14, R15);
+    centred in the open space above the buttons, shrinks with it. Not on the failed-check screen, where the checklist leaves no room."""
+    s = '<div style="flex: 1"></div>\n<button type="button" onClick="{{%s}}"'
+    k = {'Netki': 'outRetry', 'Verifying': 'expAgain'}.get(b)
+    if k:
+        t = rep(t, s % k, '<!-- The Error illustration (agency brief, slot 3); shrinks when there is less room. -->\n<div style="flex: 1 1 0; min-height: 0; width: 100%; box-sizing: border-box; padding: 16px 0 12px; display: flex; align-items: center; justify-content: center"><img src="/_blob/' + ILLUS_ERROR
+                + '" alt="" aria-hidden="true" data-illus="error" style="display: block; width: 100%; max-width: 342px; height: 100%; max-height: 280px; object-fit: contain; object-position: center center; pointer-events: none"></div>\n' + (s % k).split('\n')[1], b, 'error illustration', n=1)
+    return t
+
 def bottom_strip(t, b):
     """Build 819 (Jeff, Dec 27, 2026: "Fix", on "the bottom 8 px of the Next button sits under the navy strip at the bottom of the screen").
     The Phone and Otp boards kept a 28px navy strip along the bottom edge from the old look, where their body panel ended above it
@@ -1120,6 +1164,8 @@ def main():
         t = bar_title_size(t, b)
         t = info_dot(t, b)
         t = headline_case(t, b)
+        t = icon_set(t, b)
+        t = error_illus(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -1250,6 +1296,7 @@ ENG_IDS = {  # master asset id -> engineering copy asset id
     '5d40c2f9f1116303b80fa2caa7c16059': '9fac05ffba36d7f454b39d54a11724bc',
     '48a41a07ef6e241a6cf12266f386ed9a': 'df19df59d7ded09e3c91f10d96bbf5e9',  # splash26/welcome_dots.svg
     'c42500cfed54a086c9c38caf28f42a4e': '69342808856893e939e51cbfc8044fe6',
+    '88267c5336f5df165145e5dfae4c03a6': '0be65df18d9296f54e9069152b41089c',
 }
 
 # ---- new copy since build 812: the list for the translation check (build 813) ----------------------

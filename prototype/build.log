@@ -13,6 +13,7 @@ AbroadWeb            gold ring: ticked box and chosen circle                    
 AbroadWeb            gold ring: none on an unticked box                           1
 AbroadWeb            headline: To Use This Website You Must Be on a Mobile        1
 AbroadWeb            headline: Para usar este sitio web debes estar en un d       1
+AbroadWeb            icon: mobile phone                                           1
 AccountType          Google Fonts link removed                                    1
 AccountType          font faces + theme css                                       1
 AccountType          font family                                                  2
@@ -168,6 +169,7 @@ BiometricOffer       panel                                                      
 BiometricOffer       panel: body text                                             1
 BiometricOffer       bar title 20px                                               1
 BiometricOffer       headline: Log In Faster Next Time                            1
+BiometricOffer       icons: Face ID and fingerprint                               1
 Contact              Google Fonts link removed                                    1
 Contact              font faces + theme css                                       1
 Contact              font family                                                  2
@@ -599,6 +601,9 @@ Netki                panel: body text                                           
 Netki                panel: comment                                               1
 Netki                bar title 20px                                               1
 Netki                headline: Identity Check Unavailable                         1
+Netki                icon: alert                                                  1
+Netki                comment                                                      1
+Netki                error illustration                                           1
 Otp                  Google Fonts link removed                                    1
 Otp                  font faces + theme css                                       1
 Otp                  font family                                                  2
@@ -698,6 +703,9 @@ Outcome              headline: Your Account Is Ready                            
 Outcome              headline: Your Application Is Under Review                   1
 Outcome              headline quoted: Your Account Is Ready                       1
 Outcome              headline quoted: Your Application Is Under Review            1
+Outcome              icon: in progress                                            1
+Outcome              icon: success                                                1
+Outcome              icon: under review                                           1
 Pep                  Google Fonts link removed                                    1
 Pep                  font faces + theme css                                       1
 Pep                  font family                                                  2
@@ -866,6 +874,8 @@ PhoneChangeResult    headline: Your Phone Number Has Been Updated               
 PhoneChangeResult    headline: We Could Not Verify Your Identity                  1
 PhoneChangeResult    headline quoted: Your Phone Number Has Been Updated          1
 PhoneChangeResult    headline quoted: We Could Not Verify Your Identity           1
+PhoneChangeResult    icon: success                                                1
+PhoneChangeResult    icon: alert                                                  1
 PinDone              Google Fonts link removed                                    1
 PinDone              font faces + theme css                                       1
 PinDone              font family                                                  2
@@ -893,6 +903,7 @@ PinDone              panel: title gap                                           
 PinDone              panel: body text                                             1
 PinDone              bar title 20px                                               1
 PinDone              headline: Your PIN Has Been Reset                            1
+PinDone              icon: success                                                1
 PinEnter             Google Fonts link removed                                    1
 PinEnter             font faces + theme css                                       1
 PinEnter             font family                                                  2
@@ -1133,6 +1144,8 @@ ReviewStatus         headline: Your Application Is Under Review                 
 ReviewStatus         headline quoted: Your Application Is Under Review            1
 ReviewStatus         headline quoted: We Cannot Open Your Account at This         1
 ReviewStatus         headline quoted: There Was a Problem Validating Your         1
+ReviewStatus         icon: under review or alert                                  1
+ReviewStatus         icon by status                                               1
 Unlock               Google Fonts link removed                                    1
 Unlock               font faces + theme css                                       1
 Unlock               font family                                                  2
@@ -1267,6 +1280,12 @@ Verifying            headline: 'We Could Not Verify Your Identity'              
 Verifying            headline: You Already Have a Chivo Account                   1
 Verifying            headline quoted: You Already Have a Chivo Account            2
 Verifying            headline quoted: We Could Not Verify Your Identity           1
+Verifying            icon: ID check                                               1
+Verifying            icon: success                                                1
+Verifying            icon: alert                                                  2
+Verifying            title gap under the 84 px icon                               4
+Verifying            icon: pending checklist row                                  1
+Verifying            error illustration                                           1
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1
