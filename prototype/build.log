@@ -966,6 +966,8 @@ PinEnter             bar title 20px                                             
 PinEnter             headline: Enter Your PIN                                     1
 PinEnter             826 PIN screen: pattern margins                              1
 PinEnter             826 PIN screen: intro in the pattern                         1
+PinEnter             827 Forgot Your PIN?: left, as on L6                         1
+PinEnter             827 PIN status line: left                                    1
 PinNew               Google Fonts link removed                                    1
 PinNew               font faces + theme css                                       1
 PinNew               font family                                                  2
@@ -1002,6 +1004,7 @@ PinNew               headline: Create Your PIN                                  
 PinNew               headline: Create a New PIN                                   1
 PinNew               826 PIN screen: pattern margins                              1
 PinNew               826 PIN screen: intro in the pattern                         1
+PinNew               827 PIN status line: left                                    1
 PrivacyLogin         Google Fonts link removed                                    1
 PrivacyLogin         font faces + theme css                                       1
 PrivacyLogin         font family                                                  1

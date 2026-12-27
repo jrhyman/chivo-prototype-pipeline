@@ -310,7 +310,7 @@
       "x": 0,
       "y": -620,
       "color": "red",
-      "text": "ENGINEERING COPY · last synced with the master at build 826 (Dec 27, 2026) · engineering admin-access version only · not updated automatically. The live master prototype is Product’s."
+      "text": "ENGINEERING COPY · last synced with the master at build 827 (Dec 27, 2026) · engineering admin-access version only · not updated automatically. The live master prototype is Product’s."
     }
   },
   "order": [
@@ -347,5 +347,5 @@
     "PrivacyLoginEs.dc.html"
   ],
   "pages": [],
-  "title": "Chivo onboarding prototype – ENGINEERING COPY (last synced at build 826, Dec 27, 2026)"
+  "title": "Chivo onboarding prototype – ENGINEERING COPY (last synced at build 827, Dec 27, 2026)"
 }
