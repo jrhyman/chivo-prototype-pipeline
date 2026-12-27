@@ -12,7 +12,7 @@ function chivoSplashMake(D) {
   var seg = function (t, k) { if (t <= k[0][0]) return k[0][1]; for (var i = 1; i < k.length; i++) if (t < k[i][0]) return k[i - 1][1] + (k[i][1] - k[i - 1][1]) * k[i][2]((t - k[i - 1][0]) / (k[i][0] - k[i - 1][0])); return k[k.length - 1][1]; };
   var pen = [[.6601, 0], [1.0121, .3016, E(.28, .15, .66, .6)], [1.0793, .3806, E(.34, .33, .67, .54)], [1.1326, .5017, E(.3, .31, .61, .87)], [1.5102, .8051, E(.285, .3, .68, .69)], [1.635, .9547, E(.3, .23, .67, .72)], [1.7268, 1, E(.32, .44, .67, 1)]];
   var ink = [[.6601, 0], [.8201, .87, E(.17, .49, .45, 1)], [1.7268, 1, E(.29, 0, .62, 1)]];
-  var letters = new Path2D(D.letters), stroke = new Path2D(D.pen), CALM = 2.4, full = Math.PI * 2, L = 90, F = D.focus, dots = [], n = 0, i, j, x, y;
+  var letters = new Path2D(D.letters), stroke = new Path2D(D.pen), CALM = 2.4, INK = .165, full = Math.PI * 2, L = 90, F = D.focus, dots = [], n = 0, i, j, x, y;
   var num = function (s, k) { return parseInt(s.substr(k * 2, 2), 36); };
   for (j = -D.k0; j <= Math.floor((844 - F[1]) / D.ry) + 2; j++) for (i = -32; i < 32; i++) {
     x = F[0] + i * D.p + (j % 2 ? D.p / 2 : 0); y = F[1] + j * D.ry; if (x <= -D.p || x >= 390 + D.p || y <= -D.p || y >= 844 + D.p || (!i && !j)) continue;
@@ -23,8 +23,8 @@ function chivoSplashMake(D) {
     var bins = [], b, d, r, w, q, m;
     for (m = 0; m <= L; m++) bins.push(null);
     for (q = 0; q < dots.length; q++) { d = dots[q]; if (t <= d[3]) continue;
-      w = 1 - Math.sqrt(1 - soft((t - d[5]) / (CALM - d[5]))); r = t < d[3] + .124 ? .001 + (d[4] - .001) * pop((t - d[3]) / .124) : d[4] + (1 - d[4]) * w;   // colour and ink area ease together so that the light itself falls on an even curve, from her fade start to 2.4 s (hers ends at 1.46 s; Jeff, Dec 27: smoother and more gradual)
-      r *= d[2]; r = Math.sqrt(r * r * (1 - w) + d[6] * d[6] * w); if (r < .02) continue;
+      w = soft((t - d[5]) / (CALM - d[5])); r = t < d[3] + .124 ? .001 + (d[4] - .001) * pop((t - d[3]) / .124) : d[4];   // each dot's light (its area times its brightness, INK at rest) falls on one even curve from her fade start to 2.4 s; the size follows from it (hers ends at 1.46 s; Jeff, Dec 27: smoother and more gradual)
+      r *= d[2]; if (w > 0) r = Math.sqrt((r * r * (1 - w) + d[6] * d[6] * INK * w) / (1 - (1 - INK) * w)); if (r < .02) continue;
       m = Math.round(w * L); b = bins[m] || (bins[m] = new Path2D()); b.moveTo(d[0] + r, d[1]); b.arc(d[0], d[1], r, 0, full); }
     for (m = 0; m <= L; m++) if (bins[m]) { ctx.fillStyle = css[m]; ctx.fill(bins[m]); }
     var a = focus((t - .6601) / .05); if (a > 0) { ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(F[0], F[1], F[2], 0, full); ctx.fill(); }
