@@ -62,21 +62,21 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 20px">
 <!-- Slot 1: the first account (the Personal one, when the number has it). -->
 <button type="button" onClick="{{pick1}}" style="display: flex; align-items: center; gap: 12px; min-height: 72px; box-sizing: border-box; padding: 12px 16px; border-radius: 12px; background: linear-gradient(180deg, #F2F3F7 0%, #DCDFEA 100%); border: 0; box-shadow: 0 1px 1px rgba(16,39,95,0.25); text-align: left; cursor: pointer; color: {{navy}}">
-<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 999px; background: rgba(255,255,255,0.92); box-shadow: inset 0 1px 1px rgba(16,40,95,0.28), 0 1px 1px rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">{{badge1}}</span>
+<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 999px; background: rgba(255,255,255,0.92); box-shadow: inset 0 1px 1px rgba(16,40,95,0.28), 0 1px 1px rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center"><span data-acct-icon="personal" style="display: {{icoP1}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block"><circle cx="12" cy="7.8" r="3.8"></circle><path d="M4.6 20c.5-4 3.5-6.3 7.4-6.3s6.9 2.3 7.4 6.3"></path></svg></span><span data-acct-icon="business" style="display: {{icoB1}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="M5.5 4.5h13l2 4.5a2.83 2.83 0 0 1-5.67 0 2.83 2.83 0 0 1-5.66 0A2.83 2.83 0 0 1 3.5 9z"></path><path d="M5.5 11.7v7.8h13v-7.8"></path><path d="M9.8 19.5v-4.6h4.4v4.6"></path></svg></span></span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C6279">{{type1}}</span><span style="font-size: 16px; line-height: 20px; font-weight: 600; overflow-wrap: anywhere">{{name1}}</span><span style="display: {{stDisp}}; font-size: 13px; line-height: 18px; font-weight: 600; color: {{stColor1}}">{{st1}}</span></span>
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg>
 </button>
 <!-- Slots 2 and 3: the other accounts (Business, one per NIT). Mode mixed adds the status line to every row. -->
 <sc-if value="{{show2}}" hint-placeholder-val="{{ true }}">
 <button type="button" onClick="{{pick2}}" style="display: flex; align-items: center; gap: 12px; min-height: 72px; box-sizing: border-box; padding: 12px 16px; border-radius: 12px; background: linear-gradient(180deg, #F2F3F7 0%, #DCDFEA 100%); border: 0; box-shadow: 0 1px 1px rgba(16,39,95,0.25); text-align: left; cursor: pointer; color: {{navy}}">
-<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 999px; background: rgba(255,255,255,0.92); box-shadow: inset 0 1px 1px rgba(16,40,95,0.28), 0 1px 1px rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">{{badge2}}</span>
+<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 999px; background: rgba(255,255,255,0.92); box-shadow: inset 0 1px 1px rgba(16,40,95,0.28), 0 1px 1px rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center"><span data-acct-icon="personal" style="display: {{icoP2}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block"><circle cx="12" cy="7.8" r="3.8"></circle><path d="M4.6 20c.5-4 3.5-6.3 7.4-6.3s6.9 2.3 7.4 6.3"></path></svg></span><span data-acct-icon="business" style="display: {{icoB2}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="M5.5 4.5h13l2 4.5a2.83 2.83 0 0 1-5.67 0 2.83 2.83 0 0 1-5.66 0A2.83 2.83 0 0 1 3.5 9z"></path><path d="M5.5 11.7v7.8h13v-7.8"></path><path d="M9.8 19.5v-4.6h4.4v4.6"></path></svg></span></span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C6279">{{type2}}</span><span style="font-size: 16px; line-height: 20px; font-weight: 600; overflow-wrap: anywhere">{{name2}}</span><span style="display: {{stDisp}}; font-size: 13px; line-height: 18px; font-weight: 600; color: {{stColor2}}">{{st2}}</span></span>
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg>
 </button>
 </sc-if>
 <sc-if value="{{show3}}" hint-placeholder-val="{{ true }}">
 <button type="button" onClick="{{pick3}}" style="display: flex; align-items: center; gap: 12px; min-height: 72px; box-sizing: border-box; padding: 12px 16px; border-radius: 12px; background: linear-gradient(180deg, #F2F3F7 0%, #DCDFEA 100%); border: 0; box-shadow: 0 1px 1px rgba(16,39,95,0.25); text-align: left; cursor: pointer; color: {{navy}}">
-<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 999px; background: rgba(255,255,255,0.92); box-shadow: inset 0 1px 1px rgba(16,40,95,0.28), 0 1px 1px rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">{{badge3}}</span>
+<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 999px; background: rgba(255,255,255,0.92); box-shadow: inset 0 1px 1px rgba(16,40,95,0.28), 0 1px 1px rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center"><span data-acct-icon="personal" style="display: {{icoP3}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block"><circle cx="12" cy="7.8" r="3.8"></circle><path d="M4.6 20c.5-4 3.5-6.3 7.4-6.3s6.9 2.3 7.4 6.3"></path></svg></span><span data-acct-icon="business" style="display: {{icoB3}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="M5.5 4.5h13l2 4.5a2.83 2.83 0 0 1-5.67 0 2.83 2.83 0 0 1-5.66 0A2.83 2.83 0 0 1 3.5 9z"></path><path d="M5.5 11.7v7.8h13v-7.8"></path><path d="M9.8 19.5v-4.6h4.4v4.6"></path></svg></span></span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C6279">{{type3}}</span><span style="font-size: 16px; line-height: 20px; font-weight: 600; overflow-wrap: anywhere">{{name3}}</span><span style="display: {{stDisp}}; font-size: 13px; line-height: 18px; font-weight: 600; color: {{stColor3}}">{{st3}}</span></span>
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg>
 </button>
@@ -101,7 +101,6 @@ var ACCOUNTS = [
   { id: 'b1', tipo: 'negocio', name: 'Pupusería La Ceiba, S.A. de C.V.', nit: '0614-010120-101-0', usd: '$1,284.50' },
   { id: 'b2', tipo: 'negocio', name: 'Distribuidora Hernández, S.A. de C.V.', nit: '0614-150322-102-4', usd: '$312.00' }
 ];
-function initials(name) { return (name || '').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join(''); }
 
 // Copy, both languages (Spanish is a draft).
 var STR = {
@@ -142,7 +141,7 @@ class Component extends DCLogic {
     return list.map(function (a) {
       var biz = a.tipo === 'negocio';
       var plain = biz && m === 'verify' && nBiz === 1;   // first 4.0 log in with one Business account: the row reads “Business account”, no company name
-      return { a: a, type: (biz && !plain) ? T.business : '', name: biz ? (plain ? T.vBusiness : a.name) : T.pAccount, badge: biz ? (plain ? T.business.charAt(0) : initials(a.name)) : T.personal.charAt(0), verified: ver.indexOf(a.id) >= 0 };
+      return { a: a, type: (biz && !plain) ? T.business : '', name: biz ? (plain ? T.vBusiness : a.name) : T.pAccount, biz: biz, verified: ver.indexOf(a.id) >= 0 };
     });
   }
   componentDidMount() { this.report(); }
@@ -184,6 +183,8 @@ class Component extends DCLogic {
     // The app sends the account id. Name, NIT and balance ride along so the flow player can show the picked account on later screens.
     var pick = function (i) { return function () { var r = rows[i]; if (!r || typeof self.props.pick !== 'function') return; var a = r.a; var p = { account_id: a.id, tipo_cuenta: a.tipo, name: a.name, nit: a.nit, usd: a.usd }; if (m === 'mixed') p.verified = r.verified; self.props.pick(p); }; };
     var cell = function (i, k, d) { return rows[i] ? rows[i][k] : d; };
+    // Build 831: the circle at the left of a row shows the account type as an icon, a person (Personal) or a storefront (Business). It showed letters.
+    var ico = function (i, b) { return (rows[i] && rows[i].biz === b) ? 'block' : 'none'; };
     var st = function (i) { return rows[i] ? (rows[i].verified ? T.stVerified : T.stNot) : ''; };
     var stColor = function (i) { return (rows[i] && rows[i].verified) ? '#1B6B45' : '#8A5A00'; };
     return {
@@ -205,7 +206,7 @@ class Component extends DCLogic {
       show2: n >= 2, show3: n >= 3,
       type1: cell(0, 'type', ''), type2: cell(1, 'type', ''), type3: cell(2, 'type', ''),
       name1: cell(0, 'name', ''), name2: cell(1, 'name', ''), name3: cell(2, 'name', ''),
-      badge1: cell(0, 'badge', ''), badge2: cell(1, 'badge', ''), badge3: cell(2, 'badge', ''),
+      icoP1: ico(0, false), icoB1: ico(0, true), icoP2: ico(1, false), icoB2: ico(1, true), icoP3: ico(2, false), icoB3: ico(2, true),
       // Mode mixed: each row says whether that account is verified in 4.0.
       stDisp: m === 'mixed' ? 'block' : 'none', st1: st(0), st2: st(1), st3: st(2), stColor1: stColor(0), stColor2: stColor(1), stColor3: stColor(2),
       border1: off, border2: off, border3: off,
