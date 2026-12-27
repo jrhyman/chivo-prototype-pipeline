@@ -1140,6 +1140,48 @@ def titles_825(t, b):
         tail = rep(tail, '“' + old + '”', '“' + new + '”', b, '825 title quoted: ' + new[:36], atleast=0)
     return head + mid + tail
 
+# ---- build 826 (Jeff, Dec 27, 2026): his answers to the items found while checking build 825 ------------------------------
+# "make sure they are all uniform" (titles and the Next button), "fix" (the fade), "please fix" (PIN screens, body text, R19),
+# "Yes" (the title "Your Account Type"). One pass, look only, plus one title.
+BODY_826 = 'font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A'   # the pattern's body text (822)
+def pattern_826(t, b):
+    """Every screen with its title at the top of the panel has it at y 179 (the Create Account pattern): the screens that had it at 176
+    (Privacy, updated terms, the phone number and SMS code screens), at 172 (the PIN screens) and at 199 (the Declaration, and Registration
+    type while a test pill shows; the pill sits at y 133 to 161 and never needed the room). The PIN screens and the known-device log in take
+    the 20px side margins and the pattern's intro text. Next on the phone number screens is 60px tall. Body text that was 15px is 14 / 18
+    navy. The fade above the buttons of the nine scrolling forms ends in the panel's white (it still ended in the old ground, #EAECF5)."""
+    if b in ('AccountType', 'Address', 'Contact', 'Declaration', 'Document', 'DocumentBusiness', 'FundsBusiness', 'FundsPersonal', 'Pep'):
+        t = rep(t, 'background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 60%, #EAECF5 100%);',
+                'background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 60%, #FFFFFF 100%);', b, '826 fade: ends in white', n=1)
+    if b in ('PrivacyRegister', 'PrivacyRegisterEs'):
+        t = rep(t, 'box-sizing: border-box; padding: 32px 20px 20px; display: flex; flex-direction: column">', 'box-sizing: border-box; padding: 35px 20px 20px; display: flex; flex-direction: column">', b, '826 title at y 179', n=1)
+    if b in ('PrivacyLogin', 'PrivacyLoginEs'):   # the text scrolls inside the panel here, as on updated terms in Main
+        t = rep(t, 'overflow-y: auto; box-sizing: border-box; padding: 32px 20px 0; display: flex; flex-direction: column">', 'overflow-y: auto; box-sizing: border-box; padding: 35px 20px 0; display: flex; flex-direction: column">', b, '826 title at y 179', n=1)
+    if b in ('Phone', 'Otp'):
+        t = rep(t, 'border-radius: 30px 30px 0 0; padding: 32px 20px 20px; display: flex; flex-direction: column">', 'border-radius: 30px 30px 0 0; padding: 35px 20px 20px; display: flex; flex-direction: column">', b, '826 title at y 179', n=1)
+    if b == 'Phone':
+        t = rep(t, 'onClick="{{goOtp}}" data-btn="primary" style="padding: 0; height: 56px;', 'onClick="{{goOtp}}" data-btn="primary" style="padding: 0; height: 60px;', b, '826 Next 60px tall', n=1)
+    if b == 'Main':
+        t = rep(t, 'overflow-y: auto; box-sizing: border-box; padding: 32px 20px 0; display: flex; flex-direction: column">', 'overflow-y: auto; box-sizing: border-box; padding: 35px 20px 0; display: flex; flex-direction: column">', b, '826 title at y 179 (updated terms)', n=1)
+    if b == 'Declaration':
+        t = rep(t, "bodyPadTop: typeof this.props.expired === 'function' ? '55px' : '35px',", "bodyPadTop: '35px',", b, '826 title at y 179 (no extra room for the test pill)', n=1)
+        t = rep(t, '<p style="margin: 0; font-size: 15px; line-height: 1.45">{{t.intro}}</p>', '<p style="margin: 0; ' + BODY_826 + '">{{t.intro}}</p>', b, '826 body text 14 / 18', n=1)
+    if b == 'AccountType':
+        t = rep(t, "bodyPadTop: ((pur === 'register' && !!lock) || addPath) ? '55px' : '35px',", "bodyPadTop: '35px',", b, '826 title at y 179 (no extra room for the test pill)', n=1)
+        t = rep(t, "(lang === 'es' ? 'Qué tipo de cuenta tienes' : 'What Type of Account Do You Have')", "(lang === 'es' ? 'Tu tipo de cuenta' : 'Your Account Type')", b, '826 title: Your Account Type', n=1)
+    if b in ('PinNew', 'PinEnter'):
+        t = rep(t, 'display: flex; flex-direction: column; padding: 28px 24px 48px; box-sizing: border-box">', 'display: flex; flex-direction: column; padding: 35px 20px 48px; box-sizing: border-box">', b, '826 PIN screen: pattern margins', n=1)
+        t = rep(t, '<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: #5C6279">{{intro}}</p>', '<p style="margin: 10px 0 0; ' + BODY_826 + '">{{intro}}</p>', b, '826 PIN screen: intro in the pattern', n=1)
+    if b == 'Unlock':
+        t = rep(t, 'box-sizing: border-box; padding: 28px 24px 48px; display: flex; flex-direction: column">', 'box-sizing: border-box; padding: 35px 20px 48px; display: flex; flex-direction: column">', b, '826 PIN screen: pattern margins', n=1)
+        t = rep(t, '<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: #5C6279">{{intro}}</p>', '<p style="margin: 10px 0 0; ' + BODY_826 + '">{{intro}}</p>', b, '826 PIN screen: intro in the pattern', n=1)
+    if b == 'PhoneChange':
+        t = rep(t, '<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.5; font-weight: 600; color: {{navy}}">{{acctLine}}</p>', '<p style="margin: 10px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; font-weight: 600; color: {{navy}}">{{acctLine}}</p>', b, '826 body text 14 / 18', n=1)
+        t = rep(t, '<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: #343852">', '<p style="margin: 10px 0 0; ' + BODY_826 + '">', b, '826 body text 14 / 18', n=4)
+    if b == 'Pep':
+        t = rep(t, '<p style="margin: 0; font-size: 15px; line-height: 1.45">{{detailsIntro}}</p>', '<p style="margin: 0; ' + BODY_826 + '">{{detailsIntro}}</p>', b, '826 body text 14 / 18', n=1)
+    return t
+
 def declaration(t, b):
     # Build 800: the oath card no longer takes a navy border when ticked; the checkbox alone shows the state, as on every other consent card.
     t = rep(t, "oathBorder: s.oath ? navy : 'transparent',", "oathBorder: 'transparent',", b, 'oath card border', n=1)
@@ -1190,6 +1232,7 @@ def main():
         t = headline_case(t, b)
         t = pattern_825(t, b)
         t = titles_825(t, b)
+        t = pattern_826(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -1198,8 +1241,8 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 825
-STAMP = 'Dec 27, 2026 · 12:32 PM PT · 20:32 GMT'
+BUILD = 826
+STAMP = 'Dec 27, 2026 · 12:55 PM PT · 20:55 GMT'
 SYNC_EN = 'Dec 27, 2026'
 SYNC_ES = '27 dic 2026'
 SPLASH26 = True  # the 00D26 opening animation, prototype/splash26 (replaces SPLASH, the build 803 attempt)
@@ -1221,6 +1264,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
+LOG_826_EN = ('b826 · The alignment pass after 825. Every screen with its title at the top of the panel now has it at the same height: Privacy (R1, L1), updated terms (L15), the phone number screens (R2, L2, P1, C4), the SMS code screen and the PIN screens (R6, L4, L10, P5) moved down by 3 to 7px; the Declaration (R19) and Registration type with its test pill moved up by 20px. The PIN screens and the known-device log in (L6, L11) take the 20px side margins, and their intro is the same 14px navy text as elsewhere. Next on the phone number screens is 60px tall, like every other main button. Body text is 14px on the identity check intro (P2, C1), on the Declaration and in the PEP details. On the nine scrolling forms the fade above the buttons ends in white (it still ended in the old grey). In Change phone, the account type step reads “Your Account Type” (it was “What Type of Account Do You Have”). Still held for a wording decision: Source & Use of Funds: Business / Personal.')
+LOG_826_ES = ('b826 · El ajuste de alineación tras la 825. Toda pantalla con el título en la parte superior del panel lo tiene ahora a la misma altura: Privacidad (R1, L1), términos actualizados (L15), las pantallas del número de celular (R2, L2, P1, C4), la del código SMS y las del PIN (R6, L4, L10, P5) bajaron entre 3 y 7 px; la Declaración (R19) y Tipo de registro con su píldora de prueba subieron 20 px. Las pantallas del PIN y el inicio de sesión en un dispositivo conocido (L6, L11) toman los márgenes laterales de 20 px, y su introducción es el mismo texto azul marino de 14 px que en el resto. Siguiente en las pantallas del número de celular mide 60 px de alto, como los demás botones principales. El texto es de 14 px en la introducción de la verificación de identidad (P2, C1), en la Declaración y en los detalles de PEP. En los nueve formularios con desplazamiento, el degradado sobre los botones termina en blanco (aún terminaba en el gris anterior). En Cambiar número, el paso del tipo de cuenta dice “Tu tipo de cuenta” (antes “Qué tipo de cuenta tienes”). Sigue en espera de una decisión de redacción: Origen y uso de fondos: Negocio / Personal.')
 LOG_825_EN = ("b825 · Four follow-ups to 822. The six screens that still had narrower buttons (R16, R17, R18, R19, P2, C1) take the same margins as the rest: 20px at the sides for the content and the buttons, the title at the same height as on the other forms, the main button 350px wide. On R17 the intro sits 10px under the title again (it touched it). Profile (A1) now sits on the white panel; its two info boxes are light blue on white. Three titles are reworded: the sheet on Cancel in the identity check of Change phone and PIN reset (P3, C2) reads “Exit the Identity Check” (it was “Stop here?”), L9 reads “Choose an Account to Verify”, and the web page for users abroad reads “Open Chivo on Your Phone”. Home (L7, L8) is now the only screen on the old grey ground. Still held for a wording decision: Source & Use of Funds: Business / Personal.")
 LOG_825_ES = ("b825 · Cuatro ajustes tras la 822. Las seis pantallas que aún tenían botones más estrechos (R16, R17, R18, R19, P2, C1) toman los mismos márgenes que el resto: 20 px a los lados para el contenido y los botones, el título a la misma altura que en los demás formularios, el botón principal de 350 px de ancho. En R17 la introducción vuelve a quedar 10 px debajo del título (lo tocaba). Perfil (A1) va ahora sobre el panel blanco; sus dos cuadros de información son azul claro sobre blanco. Tres títulos cambian de redacción: la hoja de Cancelar en la verificación de identidad de Cambiar número y Restablecer PIN (P3, C2) dice “Salir de la verificación de identidad” (antes “¿Salir ahora?”), L9 dice “Elige una cuenta para verificar” y la página web para quienes están en el exterior dice “Abre Chivo en tu teléfono”. Inicio (L7, L8) es ahora la única pantalla sobre el fondo gris anterior. Sigue en espera de una decisión de redacción: Origen y uso de fondos: Negocio / Personal.")
 LOG_824_EN = ("b824 · Welcome: the dots now match the illustrations. Same halftone as the drawings (round dots in staggered rows that grow and shrink with the light), larger than before, and the opening animation runs in these same dots. "
@@ -1293,6 +1338,7 @@ LOG_797_ES = ("b797 · Campos de texto: el texto de ejemplo desaparece al tocar 
               "PÍLDORAS: NO ahora oculta todas las píldoras, incluida la fila de abajo (IR A, PANTALLA, PÍLDORAS, CAMBIOS, DEV), para ver cualquier pantalla limpia. Toca la esquina inferior derecha de la pantalla para verlas de nuevo; recargar la página también las devuelve. La guía de pruebas y la descripción de la píldora lo indican.")
 LOG_796_ES = ("b796 · Los campos se ven seleccionables: los textos de ejemplo usan el azul secundario en lugar de gris claro, las listas desplegables vacías muestran su etiqueta en azul marino (como en el Figma) y los campos de texto en píldora llevan un borde fino para destacar sobre el panel blanco.")
 ROWS_825 = {'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycIntro', 'pcIntro', 'pinKycDoc', 'pcDoc', 'rekycPick', 'profile'}  # build 825: margins and buttons on R16 to R19, P2, C1; the Cancel sheet title on P3 and C2; the L9 title; Profile on the panel
+ROWS_826 = {'register', 'phone', 'account', 'idDetails', 'idDetailsBusiness', 'pinCreate', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'rekycLogin', 'loginPhone', 'loginPin', 'unlock', 'rekycPin', 'rekycResume', 'rekycRescan', 'docsUpdate', 'pinPhone', 'pinKycIntro', 'pinKycDoc', 'pinNew', 'pcIntro', 'pcDoc', 'pcPhone'}  # build 826: the alignment pass (titles at one height, PIN screens, 14px body text, the fade in white)
 ROWS_824 = {'welcome'}  # build 824: halftone dots, softer fade and the glass language switch on Welcome
 ROWS_823 = {'pep', 'docsUpdate'}  # build 823: the General illustration (coast) on R18 and L15
 ROWS_822_EXCEPT = {'welcome', 'home', 'homeAbroad'}  # build 822: every screen changed (bar title on all of them; panel, titles, info dot) except Welcome and Home
@@ -1428,11 +1474,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):

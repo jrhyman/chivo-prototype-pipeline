@@ -68,6 +68,9 @@ AccountType          headline: You’re Verifying Your Personal Account         
 AccountType          headline: Estás verificando tu cuenta Personal               1
 AccountType          headline: 'What Type of Account Do You Have'                 1
 AccountType          headline: 'Qué tipo de cuenta tienes'                        1
+AccountType          826 fade: ends in white                                      1
+AccountType          826 title at y 179 (no extra room for the test pill)         1
+AccountType          826 title: Your Account Type                                 1
 Accounts             Google Fonts link removed                                    1
 Accounts             font faces + theme css                                       1
 Accounts             font family                                                  2
@@ -146,6 +149,7 @@ Address              gold ring: ticked box and chosen circle                    
 Address              gold ring: none on an unticked box                           1
 Address              bar title 20px                                               1
 Address              headline: Current Address                                    1
+Address              826 fade: ends in white                                      1
 BiometricOffer       Google Fonts link removed                                    1
 BiometricOffer       font faces + theme css                                       1
 BiometricOffer       font family                                                  2
@@ -224,6 +228,7 @@ Contact              headline: picker title key                                 
 Contact              headline: picker title key                                   1
 Contact              headline: Contact and Address                                1
 Contact              headline: Your Progress Is Saved                             1
+Contact              826 fade: ends in white                                      1
 Declaration          Google Fonts link removed                                    1
 Declaration          font faces + theme css                                       1
 Declaration          font family                                                  2
@@ -272,6 +277,9 @@ Declaration          headline: Un último paso                                  
 Declaration          headline: Your Progress Is Saved                             1
 Declaration          825 pattern: scroller margins                                1
 Declaration          825 pattern: button bar                                      1
+Declaration          826 fade: ends in white                                      1
+Declaration          826 title at y 179 (no extra room for the test pill)         1
+Declaration          826 body text 14 / 18                                        1
 Document             Google Fonts link removed                                    1
 Document             font faces + theme css                                       1
 Document             font family                                                  2
@@ -347,6 +355,7 @@ Document             headline quoted: You Already Have a Chivo Account          
 Document             headline quoted: This Phone Number Belongs to Someone        1
 Document             headline quoted: Camera Access Is Needed                     1
 Document             825 title: the Cancel sheet of the identity check            1
+Document             826 fade: ends in white                                      1
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -413,6 +422,7 @@ DocumentBusiness     headline: Camera Access Is Needed                          
 DocumentBusiness     headline quoted: This Phone Number Belongs to Someone        1
 DocumentBusiness     headline quoted: Camera Access Is Needed                     1
 DocumentBusiness     825 title: the Cancel sheet of the identity check            1
+DocumentBusiness     826 fade: ends in white                                      1
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -460,6 +470,7 @@ FundsBusiness        headline: Your Progress Is Saved                           
 FundsBusiness        825 pattern: scroller margins                                1
 FundsBusiness        825 pattern: button bar                                      1
 FundsBusiness        825 pattern: intro 10px under the title                      1
+FundsBusiness        826 fade: ends in white                                      1
 FundsPersonal        Google Fonts link removed                                    1
 FundsPersonal        font faces + theme css                                       1
 FundsPersonal        font family                                                  2
@@ -504,6 +515,7 @@ FundsPersonal        bar title 20px                                             
 FundsPersonal        headline: Your Progress Is Saved                             1
 FundsPersonal        825 pattern: scroller margins                                1
 FundsPersonal        825 pattern: button bar                                      1
+FundsPersonal        826 fade: ends in white                                      1
 Home                 Google Fonts link removed                                    1
 Home                 font faces + theme css                                       1
 Home                 font family                                                  2
@@ -588,6 +600,7 @@ Main                 825 title: DEV next-screen name of L9                      
 Main                 825 title: comment                                           1
 Main                 825 title quoted: Choose an Account to Verify                1
 Main                 825 title quoted: Elige una cuenta para verificar            1
+Main                 826 title at y 179 (updated terms)                           1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
@@ -653,6 +666,7 @@ Otp                  bottom strip removed                                       
 Otp                  bar title 20px                                               1
 Otp                  headline: comment                                            1
 Otp                  headline: Verification Code                                  1
+Otp                  826 title at y 179                                           1
 Outcome              Google Fonts link removed                                    1
 Outcome              font faces + theme css                                       1
 Outcome              font family                                                  2
@@ -767,6 +781,8 @@ Pep                  headline: Politically Exposed Person                       
 Pep                  headline: Your Progress Is Saved                             1
 Pep                  825 pattern: scroller margins                                1
 Pep                  825 pattern: button bar                                      1
+Pep                  826 fade: ends in white                                      1
+Pep                  826 body text 14 / 18                                        1
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2
@@ -819,6 +835,8 @@ Phone                headline: We Couldn’t Find a Chivo Account With This N   
 Phone                headline quoted: This Number Already Has a Chivo Acco        1
 Phone                headline quoted: You Have a Registration in Progress         1
 Phone                headline quoted: We Couldn’t Find a Chivo Account Wit        1
+Phone                826 title at y 179                                           1
+Phone                826 Next 60px tall                                           1
 PhoneChange          Google Fonts link removed                                    1
 PhoneChange          font faces + theme css                                       1
 PhoneChange          font family                                                  2
@@ -846,6 +864,8 @@ PhoneChange          headline: First Let’s Verify Your Identity               
 PhoneChange          headline: Primero verifiquemos tu identidad                  1
 PhoneChange          825 pattern: panel margins                                   1
 PhoneChange          825 pattern: gap between the two buttons                     1
+PhoneChange          826 body text 14 / 18                                        1
+PhoneChange          826 body text 14 / 18                                        4
 PhoneChangeResult    Google Fonts link removed                                    1
 PhoneChangeResult    font faces + theme css                                       1
 PhoneChangeResult    font family                                                  2
@@ -944,6 +964,8 @@ PinEnter             gold ring: ticked box and chosen circle                    
 PinEnter             gold ring: none on an unticked box                           1
 PinEnter             bar title 20px                                               1
 PinEnter             headline: Enter Your PIN                                     1
+PinEnter             826 PIN screen: pattern margins                              1
+PinEnter             826 PIN screen: intro in the pattern                         1
 PinNew               Google Fonts link removed                                    1
 PinNew               font faces + theme css                                       1
 PinNew               font family                                                  2
@@ -978,6 +1000,8 @@ PinNew               headline: Confirm Your New PIN                             
 PinNew               headline: Confirm Your PIN                                   1
 PinNew               headline: Create Your PIN                                    1
 PinNew               headline: Create a New PIN                                   1
+PinNew               826 PIN screen: pattern margins                              1
+PinNew               826 PIN screen: intro in the pattern                         1
 PrivacyLogin         Google Fonts link removed                                    1
 PrivacyLogin         font faces + theme css                                       1
 PrivacyLogin         font family                                                  1
@@ -1005,6 +1029,7 @@ PrivacyLogin         gold ring: ticked box and chosen circle                    
 PrivacyLogin         gold ring: none on an unticked box                           1
 PrivacyLogin         bar title 20px                                               1
 PrivacyLogin         headline: >Welcome Back</h1>                                 1
+PrivacyLogin         826 title at y 179                                           1
 PrivacyLoginEs       Google Fonts link removed                                    1
 PrivacyLoginEs       font faces + theme css                                       1
 PrivacyLoginEs       font family                                                  1
@@ -1032,6 +1057,7 @@ PrivacyLoginEs       gold ring: ticked box and chosen circle                    
 PrivacyLoginEs       gold ring: none on an unticked box                           1
 PrivacyLoginEs       bar title 20px                                               1
 PrivacyLoginEs       headline: >Hola de nuevo</h1>                                1
+PrivacyLoginEs       826 title at y 179                                           1
 PrivacyRegister      Google Fonts link removed                                    1
 PrivacyRegister      font faces + theme css                                       1
 PrivacyRegister      font family                                                  1
@@ -1061,6 +1087,7 @@ PrivacyRegister      gold ring: ticked box and chosen circle                    
 PrivacyRegister      gold ring: none on an unticked box                           1
 PrivacyRegister      bar title 20px                                               1
 PrivacyRegister      headline: >Hello</h1>                                        1
+PrivacyRegister      826 title at y 179                                           1
 PrivacyRegisterEs    Google Fonts link removed                                    1
 PrivacyRegisterEs    font faces + theme css                                       1
 PrivacyRegisterEs    font family                                                  1
@@ -1090,6 +1117,7 @@ PrivacyRegisterEs    gold ring: ticked box and chosen circle                    
 PrivacyRegisterEs    gold ring: none on an unticked box                           1
 PrivacyRegisterEs    bar title 20px                                               1
 PrivacyRegisterEs    headline: >Hola</h1>                                         1
+PrivacyRegisterEs    826 title at y 179                                           1
 Profile              Google Fonts link removed                                    1
 Profile              font faces + theme css                                       1
 Profile              font family                                                  2
@@ -1192,6 +1220,8 @@ Unlock               panel: PIN dot                                             
 Unlock               panel: keypad                                                1
 Unlock               bar title 20px                                               1
 Unlock               headline: Enter Your PIN                                     1
+Unlock               826 PIN screen: pattern margins                              1
+Unlock               826 PIN screen: intro in the pattern                         1
 Verifying            Google Fonts link removed                                    1
 Verifying            font faces + theme css                                       1
 Verifying            font family                                                  2

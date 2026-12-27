@@ -1,0 +1,3147 @@
+{
+ "AbroadWeb.body": {
+  "en": "Outside El Salvador, Chivo works as a web app on a mobile phone, not on a computer. Open this address on your phone to log in.",
+  "es": "Fuera de El Salvador, Chivo funciona como aplicación web en un teléfono móvil, no en una computadora. Abre esta dirección en tu teléfono para iniciar sesión."
+ },
+ "AbroadWeb.h1": {
+  "en": "Open Chivo on Your Phone",
+  "es": "Abre Chivo en tu teléfono"
+ },
+ "AbroadWeb.note": {
+  "en": "For now, Chivo is only available in El Salvador. Your account and balance are not affected.",
+  "es": "Por ahora, Chivo solo está disponible en El Salvador. Tu cuenta y tu saldo no se ven afectados."
+ },
+ "AbroadWeb.privacy": {
+  "en": "Privacy Policy",
+  "es": "Política de Privacidad"
+ },
+ "AbroadWeb.terms": {
+  "en": "Terms & Conditions",
+  "es": "Términos y Condiciones"
+ },
+ "AbroadWeb.text:Chivo": {
+  "xx": "Chivo"
+ },
+ "AbroadWeb.text:chivowallet.com/abroad": {
+  "xx": "chivowallet.com/abroad"
+ },
+ "AbroadWeb.text:https://www.chivowallet.com/abroad": {
+  "xx": "https://www.chivowallet.com/abroad"
+ },
+ "AbroadWeb.text:© Chivo Wallet · chivowallet.com": {
+  "xx": "© Chivo Wallet · chivowallet.com"
+ },
+ "AccountType.back": {
+  "en": "Back",
+  "es": "Atrás"
+ },
+ "AccountType.bar": {
+  "en": "Your Information",
+  "es": "Tu información"
+ },
+ "AccountType.barAccount": {
+  "en": "Create Account",
+  "es": "Crear cuenta"
+ },
+ "AccountType.intro": {
+  "en": "Choose the Account You Want to Register",
+  "es": "Elige el tipo de cuenta que quieres registrar"
+ },
+ "AccountType.lockH2Negocio": {
+  "en": "You’re Verifying Your Business Account",
+  "es": "Estás verificando tu cuenta de Negocio"
+ },
+ "AccountType.lockH2Persona": {
+  "en": "You’re Verifying Your Personal Account",
+  "es": "Estás verificando tu cuenta Personal"
+ },
+ "AccountType.lockOtherNegocio": {
+  "en": "To open a Business account too, finish verifying this account first. Then register it with this same phone number.",
+  "es": "Para abrir también una cuenta de Negocio, primero termina de verificar esta cuenta. Luego regístrala con este mismo número de teléfono."
+ },
+ "AccountType.lockOtherPersona": {
+  "en": "To open a Personal account too, finish verifying this account first. Then register it with this same phone number.",
+  "es": "Para abrir también una cuenta Personal, primero termina de verificar esta cuenta. Luego regístrala con este mismo número de teléfono."
+ },
+ "AccountType.negocio": {
+  "en": "Business",
+  "es": "Negocio"
+ },
+ "AccountType.negocioHelp": {
+  "en": "For companies, associations, foundations and other legal entities.",
+  "es": "Para empresas, asociaciones, fundaciones y otras personas jurídicas."
+ },
+ "AccountType.next": {
+  "en": "Next",
+  "es": "Siguiente"
+ },
+ "AccountType.persona": {
+  "en": "Personal",
+  "es": "Personal"
+ },
+ "AccountType.personaHelp": {
+  "en": "For you as a person. Choose this even if you have your own business, unless the business is a legally registered company.",
+  "es": "Para ti como persona. Elige esta opción aunque tengas tu propio negocio, a menos que esté constituido como empresa (sociedad)."
+ },
+ "AccountType.personaTaken": {
+  "en": "You already have a Personal account.",
+  "es": "Ya tienes una cuenta Personal."
+ },
+ "Accounts.back": {
+  "en": "Back",
+  "es": "Atrás"
+ },
+ "Accounts.barLogin": {
+  "en": "Log In",
+  "es": "Iniciar sesión"
+ },
+ "Accounts.business": {
+  "en": "Business",
+  "es": "Negocio"
+ },
+ "Accounts.h2Login": {
+  "en": "Choose an Account",
+  "es": "Elige una cuenta"
+ },
+ "Accounts.h2Verify": {
+  "en": "Choose an Account to Verify",
+  "es": "Elige una cuenta para verificar"
+ },
+ "Accounts.introLogin": {
+  "en": "This phone number has more than one account. Each has its own PIN.",
+  "es": "Este número de celular tiene más de una cuenta. Cada una tiene su propio PIN."
+ },
+ "Accounts.introVerify": {
+  "en": "This phone number has a Personal account and a Business account.",
+  "es": "Este número de celular tiene una cuenta Personal y una cuenta de Negocio."
+ },
+ "Accounts.introVerify2": {
+  "en": "This phone number has a Personal account and 2 Business accounts.",
+  "es": "Este número de celular tiene una cuenta Personal y 2 cuentas de Negocio."
+ },
+ "Accounts.introVerifyB2": {
+  "en": "This phone number has 2 Business accounts.",
+  "es": "Este número de celular tiene 2 cuentas de Negocio."
+ },
+ "Accounts.mixedNote": {
+  "en": "An account must be verified before you can use it.",
+  "es": "Una cuenta debe verificarse antes de poder usarla."
+ },
+ "Accounts.pAccount": {
+  "en": "Personal account",
+  "es": "Cuenta Personal"
+ },
+ "Accounts.personal": {
+  "en": "Personal",
+  "es": "Personal"
+ },
+ "Accounts.stNot": {
+  "en": "Not verified yet",
+  "es": "Aún sin verificar"
+ },
+ "Accounts.stVerified": {
+  "en": "Verified",
+  "es": "Verificada"
+ },
+ "Accounts.vBusiness": {
+  "en": "Business account",
+  "es": "Cuenta de Negocio"
+ },
+ "Accounts.verifyPick": {
+  "en": "Please select the account you want to verify now. If you want, you can verify your other account after this one.",
+  "es": "Selecciona la cuenta que quieres verificar ahora. Si quieres, puedes verificar tu otra cuenta después de esta."
+ },
+ "Accounts.verifyPick2": {
+  "en": "Please select the account you want to verify now. If you want, you can verify your other accounts after this one.",
+  "es": "Selecciona la cuenta que quieres verificar ahora. Si quieres, puedes verificar tus otras cuentas después de esta."
+ },
+ "Address.back": {
+  "en": "Back",
+  "es": "Atrás"
+ },
+ "Address.bar": {
+  "en": "Your Information",
+  "es": "Tu información"
+ },
+ "Address.cont": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "Address.dep": {
+  "en": "Department",
+  "es": "Departamento"
+ },
+ "Address.depPh": {
+  "en": "Select a department",
+  "es": "Selecciona un departamento"
+ },
+ "Address.dir": {
+  "en": "Current home address",
+  "es": "Dirección de residencia actual"
+ },
+ "Address.dirPh": {
+  "en": "e.g. Col. Las Flores, Calle 3, house #12, across from the pharmacy",
+  "es": "Ej. Col. Las Flores, Calle 3, casa #12, frente a la farmacia"
+ },
+ "Address.dist": {
+  "en": "Municipality / district",
+  "es": "Municipio / distrito"
+ },
+ "Address.distClear": {
+  "en": "Clear district",
+  "es": "Borrar distrito"
+ },
+ "Address.distList": {
+  "en": "Districts",
+  "es": "Distritos"
+ },
+ "Address.distPh": {
+  "en": "Select or start typing your district",
+  "es": "Selecciona o empieza a escribir tu distrito"
+ },
+ "Address.distSelFirst": {
+  "en": "Choose a department first",
+  "es": "Primero elige un departamento"
+ },
+ "Address.distSelPick": {
+  "en": "Select your district",
+  "es": "Selecciona tu distrito"
+ },
+ "Address.errPick": {
+  "en": "Select your district from the list.",
+  "es": "Selecciona tu distrito de la lista."
+ },
+ "Address.h2": {
+  "en": "Current Address",
+  "es": "Dirección actual"
+ },
+ "Address.helpDepA": {
+  "en": "Tap to see the districts of ",
+  "es": "Toca para ver los distritos de "
+ },
+ "Address.helpDepB": {
+  "en": ", or start typing to narrow the list.",
+  "es": ", o empieza a escribir para acotar la lista."
+ },
+ "Address.helpNodep": {
+  "en": "You can start typing without choosing a department.",
+  "es": "Puedes empezar a escribir sin elegir un departamento."
+ },
+ "Address.intro": {
+  "en": "The law requires us to know our users. Your answers help us protect your account.",
+  "es": "La ley nos exige conocer a nuestros usuarios. Tus respuestas nos ayudan a proteger tu cuenta."
+ },
+ "Address.lblDep": {
+  "en": "Department: ",
+  "es": "Departamento: "
+ },
+ "Address.lblDist": {
+  "en": "District: ",
+  "es": "Distrito: "
+ },
+ "Address.lblMun": {
+  "en": "Municipality: ",
+  "es": "Municipio: "
+ },
+ "Address.noResults": {
+  "en": "We could not find that district. Please check your spelling.",
+  "es": "No encontramos ese distrito. Por favor revisa la ortografía."
+ },
+ "Address.showingA": {
+  "en": "Showing ",
+  "es": "Mostrando "
+ },
+ "Address.showingB": {
+  "en": ". Keep typing to narrow it down.",
+  "es": ". Sigue escribiendo para afinar."
+ },
+ "Address.showingOf": {
+  "en": " of ",
+  "es": " de "
+ },
+ "BiometricOffer.andCancel": {
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ "BiometricOffer.andHint": {
+  "en": "Touch the fingerprint sensor",
+  "es": "Toca el sensor de huellas"
+ },
+ "BiometricOffer.andSubtitle": {
+  "en": "Log in with your fingerprint or face",
+  "es": "Entra con tu huella o tu rostro"
+ },
+ "BiometricOffer.bar": {
+  "en": "Log In",
+  "es": "Iniciar sesión"
+ },
+ "BiometricOffer.bodyAndroid": {
+  "en": "Use your fingerprint or face instead of your PIN to log in to Chivo. Your biometric data stays on your device and is never shared with Chivo.",
+  "es": "Usa tu huella o tu rostro en lugar de tu PIN para entrar a Chivo. Tus datos biométricos se quedan en tu teléfono y nunca se comparten con Chivo."
+ },
+ "BiometricOffer.bodyIos": {
+  "en": "Use Face ID instead of your PIN to log in to Chivo. Face ID stays on your device and is never shared with Chivo.",
+  "es": "Usa Face ID en lugar de tu PIN para entrar a Chivo. Face ID se queda en tu teléfono y nunca se comparte con Chivo."
+ },
+ "BiometricOffer.enableAndroid": {
+  "en": "Enable Biometric Unlock",
+  "es": "Activar desbloqueo biométrico"
+ },
+ "BiometricOffer.enableIos": {
+  "en": "Enable Face ID",
+  "es": "Activar Face ID"
+ },
+ "BiometricOffer.iosAllow": {
+  "en": "OK",
+  "es": "OK"
+ },
+ "BiometricOffer.iosBody": {
+  "en": "Use Face ID to log in to Chivo quickly and securely.",
+  "es": "Usa Face ID para entrar a Chivo de forma rápida y segura."
+ },
+ "BiometricOffer.iosDeny": {
+  "en": "Don’t Allow",
+  "es": "No permitir"
+ },
+ "BiometricOffer.iosTitle": {
+  "en": "Do you want to allow “Chivo” to use Face ID?",
+  "es": "¿Permitir que “Chivo” use Face ID?"
+ },
+ "BiometricOffer.notNow": {
+  "en": "Not Now",
+  "es": "Ahora no"
+ },
+ "BiometricOffer.text:Chivo": {
+  "xx": "Chivo"
+ },
+ "BiometricOffer.text:Face ID": {
+  "xx": "Face ID"
+ },
+ "BiometricOffer.title": {
+  "en": "Log In Faster Next Time",
+  "es": "Inicia sesión más rápido la próxima vez"
+ },
+ "Contact.abroadNote": {
+  "en": "We need to review your residence. Please finish your identity verification. Chivo Support will contact you after you submit your application.",
+  "es": "Necesitamos revisar tu residencia. Por favor completa la verificación de tu identidad. Soporte Chivo te contactará después de que envíes tu solicitud."
+ },
+ "Contact.back": {
+  "en": "Back",
+  "es": "Atrás"
+ },
+ "Contact.bar": {
+  "en": "Your Information",
+  "es": "Tu información"
+ },
+ "Contact.clearSearch": {
+  "en": "Clear search",
+  "es": "Borrar búsqueda"
+ },
+ "Contact.close": {
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ "Contact.continue": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "Contact.countries": {
+  "en": "Countries",
+  "es": "Países"
+ },
+ "Contact.countryLabel": {
+  "en": "Country where you live",
+  "es": "País donde vives"
+ },
+ "Contact.draftBody": {
+  "en": "Come back anytime and pick up where you left off.",
+  "es": "Vuelve cuando quieras y continúa donde lo dejaste."
+ },
+ "Contact.draftTitle": {
+  "en": "Your Progress Is Saved",
+  "es": "Tu progreso está guardado"
+ },
+ "Contact.email": {
+  "en": "Email address",
+  "es": "Correo electrónico"
+ },
+ "Contact.emailHelp": {
+  "en": "Optional. Add an email for extra security and more convenience. We’ll send a confirmation link to that email. You can confirm it later.",
+  "es": "Opcional. Agrega un correo para mayor seguridad y más comodidad. Enviaremos un enlace de confirmación a ese correo. Puedes confirmarlo después."
+ },
+ "Contact.emailHelpBiz": {
+  "en": "An email address is required for business accounts. We’ll email you a link to confirm it.",
+  "es": "El correo electrónico es obligatorio para las cuentas de negocio. Te enviaremos un enlace para confirmarlo."
+ },
+ "Contact.emailPh": {
+  "en": "name@example.com",
+  "es": "nombre@ejemplo.com"
+ },
+ "Contact.exitForNow": {
+  "en": "Exit for Now",
+  "es": "Salir por ahora"
+ },
+ "Contact.h2": {
+  "en": "Contact and Address",
+  "es": "Contacto y dirección"
+ },
+ "Contact.keepGoing": {
+  "en": "Keep Going",
+  "es": "Seguir"
+ },
+ "Contact.noResA": {
+  "en": "No countries match ",
+  "es": "Ningún país coincide con "
+ },
+ "Contact.noResB": {
+  "en": ". Check the spelling or try the country’s name in English.",
+  "es": ". Revisa la ortografía o prueba con el nombre en inglés."
+ },
+ "Contact.optNo": {
+  "en": "No, I live outside El Salvador",
+  "es": "No, vivo fuera de El Salvador"
+ },
+ "Contact.optYes": {
+  "en": "Yes, I live in El Salvador",
+  "es": "Sí, vivo en El Salvador"
+ },
+ "Contact.residence": {
+  "en": "Do you currently live in El Salvador?",
+  "es": "¿Vives actualmente en El Salvador?"
+ },
+ "Contact.saveDraft": {
+  "en": "Save Draft",
+  "es": "Guardar borrador"
+ },
+ "Contact.searchCountry": {
+  "en": "Search country",
+  "es": "Buscar país"
+ },
+ "Contact.selectCountry": {
+  "en": "Select country",
+  "es": "Selecciona un país"
+ },
+ "Contact.selectCountryTitle": {
+  "en": "Select Country",
+  "es": "Selecciona un país"
+ },
+ "Declaration.back": {
+  "en": "Back",
+  "es": "Atrás"
+ },
+ "Declaration.bar": {
+  "en": "Last Questions",
+  "es": "Últimas preguntas"
+ },
+ "Declaration.close": {
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ "Declaration.cont": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "Declaration.draftBody": {
+  "en": "Come back anytime and pick up where you left off.",
+  "es": "Vuelve cuando quieras y continúa donde lo dejaste."
+ },
+ "Declaration.draftTitle": {
+  "en": "Your Progress Is Saved",
+  "es": "Tu progreso está guardado"
+ },
+ "Declaration.exitForNow": {
+  "en": "Exit for Now",
+  "es": "Salir por ahora"
+ },
+ "Declaration.h2": {
+  "en": "One Last Step",
+  "es": "Un último paso"
+ },
+ "Declaration.intro": {
+  "en": "Please read and confirm the following.",
+  "es": "Lee y confirma lo siguiente."
+ },
+ "Declaration.keepGoing": {
+  "en": "Keep Going",
+  "es": "Seguir"
+ },
+ "Declaration.mkt": {
+  "en": "I would like to receive advance news, offers and promotions about Chivo’s services by email and SMS.",
+  "es": "Quiero recibir noticias anticipadas, ofertas y promociones sobre los servicios de Chivo por correo electrónico y SMS."
+ },
+ "Declaration.mktNote": {
+  "en": "You can change this at any time in the app or with the unsubscribe options in every email or SMS.",
+  "es": "Puedes cambiarlo en cualquier momento en la app o con las opciones para darte de baja en cada correo o SMS."
+ },
+ "Declaration.oath": {
+  "en": "I declare under oath that the information I have provided and reviewed is true, complete and current; and that the funds I will use with Chivo come from lawful activities and will not be used for unlawful activities. I agree to tell Chivo about any change to my information and to provide supporting documents when requested.",
+  "es": "Declaro bajo juramento que la información que he proporcionado y revisado es verdadera, completa y actual; y que los fondos que usaré con Chivo provienen de actividades lícitas y no serán utilizados para actividades ilícitas. Me comprometo a informar a Chivo de cualquier cambio en mi información y a presentar los documentos de respaldo cuando me los soliciten."
+ },
+ "Declaration.optional": {
+  "en": "Optional",
+  "es": "Opcional"
+ },
+ "Declaration.saveDraft": {
+  "en": "Save Draft",
+  "es": "Guardar borrador"
+ },
+ "Document.agree": {
+  "en": "I Agree",
+  "es": "Acepto"
+ },
+ "Document.andDeny": {
+  "en": "Don’t allow",
+  "es": "No permitir"
+ },
+ "Document.andOnce": {
+  "en": "Only this time",
+  "es": "Solo esta vez"
+ },
+ "Document.andTitle": {
+  "en": "Allow Chivo to take pictures and record video?",
+  "es": "¿Permitir que Chivo tome fotos y grabe videos?"
+ },
+ "Document.andWhile": {
+  "en": "While using the app",
+  "es": "Mientras la app está en uso"
+ },
+ "Document.back": {
+  "en": "Back",
+  "es": "Atrás"
+ },
+ "Document.bar": {
+  "en": "Identity Check",
+  "es": "Verificación"
+ },
+ "Document.barAccount": {
+  "en": "Create Account",
+  "es": "Crear cuenta"
+ },
+ "Document.barInfo": {
+  "en": "Your Information",
+  "es": "Tu información"
+ },
+ "Document.checking": {
+  "en": "Checking…",
+  "es": "Verificando…"
+ },
+ "Document.close": {
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ "Document.consentBody": {
+  "en": "Chivo needs to use your camera to scan your ID document and take your selfie.",
+  "es": "Chivo necesita usar tu cámara para escanear tu documento de identidad y tomar tu selfie."
+ },
+ "Document.consentLegal": {
+  "en": "I authorize Chivo to use and keep the photo of my ID document and my selfie to verify my identity and prevent fraud, directly and through its verification provider, Netki, which processes this data outside El Salvador. I know this is sensitive data and that I do not have to provide it. If you prefer to verify your identity with help from Support, please contact us.",
+  "es": "Autorizo a Chivo a usar y conservar la foto de mi documento de identidad y mi selfie para verificar mi identidad y prevenir fraudes, directamente y a través de su proveedor de verificación, Netki, que procesa estos datos fuera de El Salvador. Sé que son datos sensibles y que no estoy obligado a proporcionarlos. Si prefieres verificar tu identidad con ayuda de Soporte, contáctanos."
+ },
+ "Document.consentNext": {
+  "en": " Allow camera access on the next screen.",
+  "es": " Permite el acceso a la cámara en la siguiente pantalla."
+ },
+ "Document.consentTitle": {
+  "en": "Camera Access Needed",
+  "es": "Necesitamos acceder a tu cámara"
+ },
+ "Document.cont": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "Document.day": {
+  "en": "Day",
+  "es": "Día"
+ },
+ "Document.demoError": {
+  "en": "Display error messages here.",
+  "es": "Muestra los mensajes de error aquí."
+ },
+ "Document.deniedNeed": {
+  "en": "Chivo needs your camera to scan your ID document and take your selfie.",
+  "es": "Chivo necesita tu cámara para escanear tu documento de identidad y tomar tu selfie."
+ },
+ "Document.deniedSteps.android": {
+  "en": "Tap Open Settings. On the Chivo page that opens, tap Permissions, then Camera, and choose “Allow only while using the app”. Then come back to Chivo to continue.",
+  "es": "Toca Abrir Configuración. En la página de Chivo que se abre, toca Permisos, luego Cámara, y elige “Permitir solo mientras la app está en uso”. Luego vuelve a Chivo para continuar."
+ },
+ "Document.deniedSteps.ios": {
+  "en": "Tap Open Settings. On the Chivo page that opens, switch on Camera. Then reopen Chivo; your progress is saved.",
+  "es": "Toca Abrir Configuración. En la página de Chivo que se abre, activa Cámara. Luego vuelve a abrir Chivo; tu progreso está guardado."
+ },
+ "Document.deniedTitle": {
+  "en": "Camera Access Is Needed",
+  "es": "Se necesita acceso a la cámara"
+ },
+ "Document.dob": {
+  "en": "Date of birth",
+  "es": "Fecha de nacimiento"
+ },
+ "Document.dobNotReal": {
+  "en": "That date doesn’t exist.",
+  "es": "Esa fecha no existe."
+ },
+ "Document.dobUnder": {
+  "en": "You must be at least 18 years old to use Chivo.",
+  "es": "Debes tener al menos 18 años para usar Chivo."
+ },
+ "Document.docNum": {
+  "en": "Document number",
+  "es": "Número de documento"
+ },
+ "Document.docType": {
+  "en": "Document type",
+  "es": "Tipo de documento"
+ },
+ "Document.draftBody": {
+  "en": "Come back anytime and pick up where you left off.",
+  "es": "Vuelve cuando quieras y continúa donde lo dejaste."
+ },
+ "Document.draftTitle": {
+  "en": "Your Progress Is Saved",
+  "es": "Tu progreso está guardado"
+ },
+ "Document.dupBody": {
+  "en": "Every person may only have one Chivo account for their personal use. Please log in to that account. If you think this is a mistake, call Chivo Support.",
+  "es": "Cada persona solo puede tener una cuenta Chivo para su uso personal. Inicia sesión en esa cuenta. Si crees que esto es un error, llama a Soporte Chivo."
+ },
+ "Document.dupBodyLogin": {
+  "en": "This ID belongs to a different Chivo account. Call Chivo Support.",
+  "es": "Este documento pertenece a otra cuenta Chivo. Llama a Soporte Chivo."
+ },
+ "Document.dupClose": {
+  "en": "Close & Exit",
+  "es": "Cerrar y salir"
+ },
+ "Document.dupLogin": {
+  "en": "Log In",
+  "es": "Iniciar sesión"
+ },
+ "Document.dupOtherTitle": {
+  "en": "You Already Have a Chivo Account",
+  "es": "Ya tienes una cuenta Chivo"
+ },
+ "Document.dupTitle": {
+  "en": "This ID Is Already in Use",
+  "es": "Este ID ya está en uso"
+ },
+ "Document.exitForNow": {
+  "en": "Exit for Now",
+  "es": "Salir por ahora"
+ },
+ "Document.expBody": {
+  "en": "Scan a valid DUI or Salvadoran passport to continue, or come back when you have one. Your progress is saved.",
+  "es": "Escanea un DUI o pasaporte salvadoreño vigente para continuar, o vuelve cuando tengas uno. Tu progreso está guardado."
+ },
+ "Document.expTitle": {
+  "en": "Your ID has expired",
+  "es": "Tu documento está vencido"
+ },
+ "Document.h2": {
+  "en": "Document Verification",
+  "es": "Verificación de documento"
+ },
+ "Document.h2Details": {
+  "en": "Your ID Document",
+  "es": "Tu documento de identidad"
+ },
+ "Document.intl": {
+  "en": "International",
+  "es": "Internacional"
+ },
+ "Document.intro": {
+  "en": "Enter your details exactly as they appear on your identity document. Next, you’ll use your phone’s camera to scan your document and take a selfie.",
+  "es": "Ingresa tus datos exactamente como aparecen en tu documento de identidad. Después, usarás la cámara de tu teléfono para escanear tu documento y tomarte una selfie."
+ },
+ "Document.introChange": {
+  "en": "Enter your details exactly as they appear on your identity document that was used to set up your account. Next, you’ll use your phone’s camera to scan your document and take a selfie.",
+  "es": "Ingresa tus datos exactamente como aparecen en el documento de identidad que usaste para crear tu cuenta. Después, usarás la cámara de tu teléfono para escanear tu documento y tomarte una selfie."
+ },
+ "Document.introDetails": {
+  "en": "Enter your details exactly as they appear on your identity document. You’ll scan this document later.",
+  "es": "Ingresa tus datos exactamente como aparecen en tu documento de identidad. Más adelante escanearás este documento."
+ },
+ "Document.introScan": {
+  "en": "Check that these details match your identity document. Next, you’ll use your phone’s camera to scan your document and take a selfie.",
+  "es": "Revisa que estos datos coincidan con tu documento de identidad. Después, usarás la cámara de tu teléfono para escanear tu documento y tomarte una selfie."
+ },
+ "Document.iosAllow": {
+  "en": "Allow",
+  "es": "Permitir"
+ },
+ "Document.iosBody": {
+  "en": "Chivo uses your camera to scan your ID document and take a selfie to verify your identity.",
+  "es": "Chivo usa tu cámara para escanear tu documento de identidad y tomarte una selfie para verificar tu identidad."
+ },
+ "Document.iosDeny": {
+  "en": "Don’t Allow",
+  "es": "No permitir"
+ },
+ "Document.iosTitle": {
+  "en": "“Chivo” Would Like to Access the Camera",
+  "es": "“Chivo” quiere acceder a la cámara"
+ },
+ "Document.keepGoing": {
+  "en": "Keep Going",
+  "es": "Seguir"
+ },
+ "Document.later": {
+  "en": "Verify Later",
+  "es": "Verificar después"
+ },
+ "Document.month": {
+  "en": "Month",
+  "es": "Mes"
+ },
+ "Document.months[0]": {
+  "en": "Jan",
+  "es": "ene"
+ },
+ "Document.months[10]": {
+  "en": "Nov",
+  "es": "nov"
+ },
+ "Document.months[11]": {
+  "en": "Dec",
+  "es": "dic"
+ },
+ "Document.months[1]": {
+  "en": "Feb",
+  "es": "feb"
+ },
+ "Document.months[2]": {
+  "en": "Mar",
+  "es": "mar"
+ },
+ "Document.months[3]": {
+  "en": "Apr",
+  "es": "abr"
+ },
+ "Document.months[4]": {
+  "en": "May",
+  "es": "may"
+ },
+ "Document.months[5]": {
+  "en": "Jun",
+  "es": "jun"
+ },
+ "Document.months[6]": {
+  "en": "Jul",
+  "es": "jul"
+ },
+ "Document.months[7]": {
+  "en": "Aug",
+  "es": "ago"
+ },
+ "Document.months[8]": {
+  "en": "Sep",
+  "es": "sep"
+ },
+ "Document.months[9]": {
+  "en": "Oct",
+  "es": "oct"
+ },
+ "Document.noMatch": {
+  "en": "We did not find any accounts that match the information provided. Please try again or return to login.",
+  "es": "No encontramos ninguna cuenta que coincida con la información proporcionada. Por favor inténtalo de nuevo o vuelve a iniciar sesión."
+ },
+ "Document.notNow": {
+  "en": "Not Now",
+  "es": "Ahora no"
+ },
+ "Document.openSettings": {
+  "en": "Open Settings",
+  "es": "Abrir Configuración"
+ },
+ "Document.ownerBody": {
+  "en": "A phone number can have accounts for one person only. Register with your own phone number, or call Chivo Support.",
+  "es": "Un número de teléfono solo puede tener cuentas de una misma persona. Regístrate con tu propio número de teléfono o llama a Soporte Chivo."
+ },
+ "Document.ownerTitle": {
+  "en": "This Phone Number Belongs to Someone Else",
+  "es": "Este número de teléfono pertenece a otra persona"
+ },
+ "Document.passport": {
+  "en": "Salvadoran passport",
+  "es": "Pasaporte salvadoreño"
+ },
+ "Document.passportPh": {
+  "en": "Passport number",
+  "es": "Número de pasaporte"
+ },
+ "Document.returnLogin": {
+  "en": "Return to Login",
+  "es": "Volver a iniciar sesión"
+ },
+ "Document.scan": {
+  "en": "Scan Document",
+  "es": "Escanear documento"
+ },
+ "Document.sv": {
+  "en": "El Salvador",
+  "es": "El Salvador"
+ },
+ "Document.text:DUI": {
+  "xx": "DUI"
+ },
+ "Document.us": {
+  "en": "United States",
+  "es": "Estados Unidos"
+ },
+ "Document.year": {
+  "en": "Year",
+  "es": "Año"
+ },
+ "DocumentBusiness.agree": {
+  "en": "I Agree",
+  "es": "Acepto"
+ },
+ "DocumentBusiness.andDeny": {
+  "en": "Don’t allow",
+  "es": "No permitir"
+ },
+ "DocumentBusiness.andOnce": {
+  "en": "Only this time",
+  "es": "Solo esta vez"
+ },
+ "DocumentBusiness.andTitle": {
+  "en": "Allow Chivo to take pictures and record video?",
+  "es": "¿Permitir que Chivo tome fotos y grabe videos?"
+ },
+ "DocumentBusiness.andWhile": {
+  "en": "While using the app",
+  "es": "Mientras la app está en uso"
+ },
+ "DocumentBusiness.back": {
+  "en": "Back",
+  "es": "Atrás"
+ },
+ "DocumentBusiness.bar": {
+  "en": "Identity Check",
+  "es": "Verificación"
+ },
+ "DocumentBusiness.barAccount": {
+  "en": "Create Account",
+  "es": "Crear cuenta"
+ },
+ "DocumentBusiness.barInfo": {
+  "en": "Your Information",
+  "es": "Tu información"
+ },
+ "DocumentBusiness.close": {
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ "DocumentBusiness.consentBody": {
+  "en": "Chivo needs to use your camera to scan your ID document and take your selfie.",
+  "es": "Chivo necesita usar tu cámara para escanear tu documento de identidad y tomar tu selfie."
+ },
+ "DocumentBusiness.consentLegal": {
+  "en": "I authorize Chivo to use and keep the photo of my ID document and my selfie to verify my identity and prevent fraud, directly and through its verification provider, Netki, which processes this data outside El Salvador. I know this is sensitive data and that I do not have to provide it. If you prefer to verify your identity with help from Support, please contact us.",
+  "es": "Autorizo a Chivo a usar y conservar la foto de mi documento de identidad y mi selfie para verificar mi identidad y prevenir fraudes, directamente y a través de su proveedor de verificación, Netki, que procesa estos datos fuera de El Salvador. Sé que son datos sensibles y que no estoy obligado a proporcionarlos. Si prefieres verificar tu identidad con ayuda de Soporte, contáctanos."
+ },
+ "DocumentBusiness.consentNext": {
+  "en": " Allow camera access on the next screen.",
+  "es": " Permite el acceso a la cámara en la siguiente pantalla."
+ },
+ "DocumentBusiness.consentTitle": {
+  "en": "Camera Access Needed",
+  "es": "Necesitamos acceder a tu cámara"
+ },
+ "DocumentBusiness.cont": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "DocumentBusiness.day": {
+  "en": "Day",
+  "es": "Día"
+ },
+ "DocumentBusiness.demoError": {
+  "en": "Display error messages here.",
+  "es": "Muestra los mensajes de error aquí."
+ },
+ "DocumentBusiness.deniedNeed": {
+  "en": "Chivo needs your camera to scan your ID document and take your selfie.",
+  "es": "Chivo necesita tu cámara para escanear tu documento de identidad y tomar tu selfie."
+ },
+ "DocumentBusiness.deniedSteps.android": {
+  "en": "Tap Open Settings. On the Chivo page that opens, tap Permissions, then Camera, and choose “Allow only while using the app”. Then come back to Chivo to continue.",
+  "es": "Toca Abrir Configuración. En la página de Chivo que se abre, toca Permisos, luego Cámara, y elige “Permitir solo mientras la app está en uso”. Luego vuelve a Chivo para continuar."
+ },
+ "DocumentBusiness.deniedSteps.ios": {
+  "en": "Tap Open Settings. On the Chivo page that opens, switch on Camera. Then reopen Chivo; your progress is saved.",
+  "es": "Toca Abrir Configuración. En la página de Chivo que se abre, activa Cámara. Luego vuelve a abrir Chivo; tu progreso está guardado."
+ },
+ "DocumentBusiness.deniedTitle": {
+  "en": "Camera Access Is Needed",
+  "es": "Se necesita acceso a la cámara"
+ },
+ "DocumentBusiness.dob": {
+  "en": "Date of birth",
+  "es": "Fecha de nacimiento"
+ },
+ "DocumentBusiness.dobNotReal": {
+  "en": "That date doesn’t exist.",
+  "es": "Esa fecha no existe."
+ },
+ "DocumentBusiness.dobUnder": {
+  "en": "The legal representative must be at least 18 years old.",
+  "es": "El representante legal debe tener al menos 18 años."
+ },
+ "DocumentBusiness.draftBody": {
+  "en": "Come back anytime and pick up where you left off.",
+  "es": "Vuelve cuando quieras y continúa donde lo dejaste."
+ },
+ "DocumentBusiness.draftTitle": {
+  "en": "Your Progress Is Saved",
+  "es": "Tu progreso está guardado"
+ },
+ "DocumentBusiness.dupClose": {
+  "en": "Close & Exit",
+  "es": "Cerrar y salir"
+ },
+ "DocumentBusiness.exitForNow": {
+  "en": "Exit for Now",
+  "es": "Salir por ahora"
+ },
+ "DocumentBusiness.expBody": {
+  "en": "Scan the legal representative’s valid DUI to continue, or come back when they have one. Your progress is saved.",
+  "es": "Escanea el DUI vigente del representante legal para continuar, o vuelve cuando lo tenga. Tu progreso está guardado."
+ },
+ "DocumentBusiness.expTitle": {
+  "en": "The DUI has expired",
+  "es": "El DUI está vencido"
+ },
+ "DocumentBusiness.h2": {
+  "en": "Document Verification",
+  "es": "Verificación de documento"
+ },
+ "DocumentBusiness.h2Details": {
+  "en": "Company Details",
+  "es": "Datos de la empresa"
+ },
+ "DocumentBusiness.intl": {
+  "en": "International",
+  "es": "Internacional"
+ },
+ "DocumentBusiness.intro": {
+  "en": "Enter your details exactly as they appear on your identity document. Next, you’ll use your phone’s camera to scan your document and take a selfie.",
+  "es": "Ingresa tus datos exactamente como aparecen en tu documento de identidad. Después, usarás la cámara de tu teléfono para escanear tu documento y tomarte una selfie."
+ },
+ "DocumentBusiness.intro2": {
+  "en": "We will verify the business legal representative. Their document and selfie will be submitted for review.",
+  "es": "Verificaremos al representante legal de la empresa. Su documento y selfie se enviarán para revisión."
+ },
+ "DocumentBusiness.intro2Details": {
+  "en": "The legal representative will scan that DUI later.",
+  "es": "El representante legal escaneará ese DUI más adelante."
+ },
+ "DocumentBusiness.introChange": {
+  "en": "Enter your details exactly as they appear on your identity document that was used to set up your account. Next, you’ll use your phone’s camera to scan your document and take a selfie.",
+  "es": "Ingresa tus datos exactamente como aparecen en el documento de identidad que usaste para crear tu cuenta. Después, usarás la cámara de tu teléfono para escanear tu documento y tomarte una selfie."
+ },
+ "DocumentBusiness.introDetails": {
+  "en": "Enter the company NIT and the legal representative’s details exactly as they appear on their DUI.",
+  "es": "Ingresa el NIT de la empresa y los datos del representante legal exactamente como aparecen en su DUI."
+ },
+ "DocumentBusiness.introDetailsOnFile": {
+  "en": "Enter the legal representative’s details exactly as they appear on their DUI.",
+  "es": "Ingresa los datos del representante legal exactamente como aparecen en su DUI."
+ },
+ "DocumentBusiness.introScan": {
+  "en": "Check that these details match the legal representative’s DUI. Next, you’ll use your phone’s camera to scan the DUI and take a selfie.",
+  "es": "Revisa que estos datos coincidan con el DUI del representante legal. Después, usarás la cámara de tu teléfono para escanear el DUI y tomar una selfie."
+ },
+ "DocumentBusiness.iosAllow": {
+  "en": "Allow",
+  "es": "Permitir"
+ },
+ "DocumentBusiness.iosBody": {
+  "en": "Chivo uses your camera to scan your ID document and take a selfie to verify your identity.",
+  "es": "Chivo usa tu cámara para escanear tu documento de identidad y tomarte una selfie para verificar tu identidad."
+ },
+ "DocumentBusiness.iosDeny": {
+  "en": "Don’t Allow",
+  "es": "No permitir"
+ },
+ "DocumentBusiness.iosTitle": {
+  "en": "“Chivo” Would Like to Access the Camera",
+  "es": "“Chivo” quiere acceder a la cámara"
+ },
+ "DocumentBusiness.keepGoing": {
+  "en": "Keep Going",
+  "es": "Seguir"
+ },
+ "DocumentBusiness.later": {
+  "en": "Verify Later",
+  "es": "Verificar después"
+ },
+ "DocumentBusiness.mismatchBody": {
+  "en": "Please finish the identity verification process. Chivo Support will contact you after you’re done.",
+  "es": "Por favor completa el proceso de verificación de identidad. Soporte Chivo se pondrá en contacto contigo cuando termines."
+ },
+ "DocumentBusiness.mismatchCont": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "DocumentBusiness.mismatchTitle": {
+  "en": "Your Information Does Not Match Our Records",
+  "es": "Tu información no coincide con nuestros registros"
+ },
+ "DocumentBusiness.month": {
+  "en": "Month",
+  "es": "Mes"
+ },
+ "DocumentBusiness.months[0]": {
+  "en": "Jan",
+  "es": "ene"
+ },
+ "DocumentBusiness.months[10]": {
+  "en": "Nov",
+  "es": "nov"
+ },
+ "DocumentBusiness.months[11]": {
+  "en": "Dec",
+  "es": "dic"
+ },
+ "DocumentBusiness.months[1]": {
+  "en": "Feb",
+  "es": "feb"
+ },
+ "DocumentBusiness.months[2]": {
+  "en": "Mar",
+  "es": "mar"
+ },
+ "DocumentBusiness.months[3]": {
+  "en": "Apr",
+  "es": "abr"
+ },
+ "DocumentBusiness.months[4]": {
+  "en": "May",
+  "es": "may"
+ },
+ "DocumentBusiness.months[5]": {
+  "en": "Jun",
+  "es": "jun"
+ },
+ "DocumentBusiness.months[6]": {
+  "en": "Jul",
+  "es": "jul"
+ },
+ "DocumentBusiness.months[7]": {
+  "en": "Aug",
+  "es": "ago"
+ },
+ "DocumentBusiness.months[8]": {
+  "en": "Sep",
+  "es": "sep"
+ },
+ "DocumentBusiness.months[9]": {
+  "en": "Oct",
+  "es": "oct"
+ },
+ "DocumentBusiness.nit": {
+  "en": "Company NIT",
+  "es": "NIT de la empresa"
+ },
+ "DocumentBusiness.nitDupBody": {
+  "en": "This NIT already has a Chivo account. If it’s your company’s account, log in to it. If not, call Chivo Support.",
+  "es": "Este NIT ya tiene una cuenta Chivo. Si es la cuenta de tu empresa, inicia sesión en ella. Si no, llama a Soporte Chivo."
+ },
+ "DocumentBusiness.nitDupTitle": {
+  "en": "This NIT Is Already in Use",
+  "es": "Este NIT ya está en uso"
+ },
+ "DocumentBusiness.nitLogin": {
+  "en": "Log In",
+  "es": "Iniciar sesión"
+ },
+ "DocumentBusiness.nitOnFile": {
+  "en": "This is the NIT on your Business account.",
+  "es": "Este es el NIT de tu cuenta de Negocio."
+ },
+ "DocumentBusiness.noMatch": {
+  "en": "We did not find any accounts that match the information provided. Please try again or return to login.",
+  "es": "No encontramos ninguna cuenta que coincida con la información proporcionada. Por favor inténtalo de nuevo o vuelve a iniciar sesión."
+ },
+ "DocumentBusiness.notNow": {
+  "en": "Not Now",
+  "es": "Ahora no"
+ },
+ "DocumentBusiness.openSettings": {
+  "en": "Open Settings",
+  "es": "Abrir Configuración"
+ },
+ "DocumentBusiness.ownerBody": {
+  "en": "A phone number can have accounts for one person only. The legal representative must register with their own phone number, or call Chivo Support.",
+  "es": "Un número de teléfono solo puede tener cuentas de una misma persona. El representante legal debe registrarse con su propio número de teléfono o llamar a Soporte Chivo."
+ },
+ "DocumentBusiness.ownerTitle": {
+  "en": "This Phone Number Belongs to Someone Else",
+  "es": "Este número de teléfono pertenece a otra persona"
+ },
+ "DocumentBusiness.repDob": {
+  "en": "Representative date of birth",
+  "es": "Fecha de nacimiento del representante"
+ },
+ "DocumentBusiness.repDui": {
+  "en": "Legal representative DUI",
+  "es": "DUI del representante legal"
+ },
+ "DocumentBusiness.returnLogin": {
+  "en": "Return to Login",
+  "es": "Volver a iniciar sesión"
+ },
+ "DocumentBusiness.scan": {
+  "en": "Scan Document",
+  "es": "Escanear documento"
+ },
+ "DocumentBusiness.sv": {
+  "en": "El Salvador",
+  "es": "El Salvador"
+ },
+ "DocumentBusiness.us": {
+  "en": "United States",
+  "es": "Estados Unidos"
+ },
+ "DocumentBusiness.year": {
+  "en": "Year",
+  "es": "Año"
+ },
+ "FundsBusiness.back": {
+  "en": "Back",
+  "es": "Atrás"
+ },
+ "FundsBusiness.bar": {
+  "en": "Last Questions",
+  "es": "Últimas preguntas"
+ },
+ "FundsBusiness.close": {
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ "FundsBusiness.cont": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "FundsBusiness.draftBody": {
+  "en": "Come back anytime and pick up where you left off.",
+  "es": "Vuelve cuando quieras y continúa donde lo dejaste."
+ },
+ "FundsBusiness.draftTitle": {
+  "en": "Your Progress Is Saved",
+  "es": "Tu progreso está guardado"
+ },
+ "FundsBusiness.err_otro": {
+  "en": "Describe the activity to continue.",
+  "es": "Describe la actividad para continuar."
+ },
+ "FundsBusiness.err_req": {
+  "en": "Select an option to continue.",
+  "es": "Selecciona una opción para continuar."
+ },
+ "FundsBusiness.err_texto": {
+  "en": "Type an answer to continue.",
+  "es": "Escribe una respuesta para continuar."
+ },
+ "FundsBusiness.exitForNow": {
+  "en": "Exit for Now",
+  "es": "Salir por ahora"
+ },
+ "FundsBusiness.h2": {
+  "en": "Source & Use of Funds: Business",
+  "es": "Origen y uso de fondos: Negocio"
+ },
+ "FundsBusiness.h2_ayuda": {
+  "en": "As the law requires, Chivo verifies the company or organization, its representatives and its beneficial owners, and checks them against official lists.",
+  "es": "Como lo exige la ley, Chivo verifica a la empresa u organización, a sus representantes y a sus beneficiarios finales, y los coteja con listas oficiales."
+ },
+ "FundsBusiness.keepGoing": {
+  "en": "Keep Going",
+  "es": "Seguir"
+ },
+ "FundsBusiness.otro_label": {
+  "en": "Briefly describe what the company does",
+  "es": "Describe brevemente a qué se dedica la empresa"
+ },
+ "FundsBusiness.otro_ph": {
+  "en": "e.g. Describe the business in a few words",
+  "es": "Describe el negocio en pocas palabras"
+ },
+ "FundsBusiness.phOpt": {
+  "en": "Select an option",
+  "es": "Selecciona una opción"
+ },
+ "FundsBusiness.phRange": {
+  "en": "Select a range",
+  "es": "Selecciona un rango"
+ },
+ "FundsBusiness.q_ingreso_empresa": {
+  "en": "What is the company’s or organization’s average monthly income?",
+  "es": "¿Cuál es el ingreso mensual promedio de la empresa u organización?"
+ },
+ "FundsBusiness.q_ingreso_empresa_ayuda": {
+  "en": "Include sales and service income; for associations and foundations, also donations and contributions. Use the average of the last 12 months or, if new, your estimate.",
+  "es": "Incluye ingresos por ventas y servicios; para asociaciones y fundaciones, también donaciones y aportes. Usa el promedio de los últimos 12 meses o, si es nueva, tu estimación."
+ },
+ "FundsBusiness.q_movimiento": {
+  "en": "Expected monthly activity",
+  "es": "Movimiento mensual esperado"
+ },
+ "FundsBusiness.q_movimiento_ayuda": {
+  "en": "How much money do you expect to send and receive with Chivo in a normal month? Add both together.",
+  "es": "¿Cuánto dinero esperas enviar y recibir con Chivo en un mes normal? Suma las dos cantidades."
+ },
+ "FundsBusiness.q_negocio": {
+  "en": "What does the company or organization do?",
+  "es": "¿A qué se dedica la empresa u organización?"
+ },
+ "FundsBusiness.q_negocio_ayuda": {
+  "en": "Choose the main activity.",
+  "es": "Elige la actividad principal."
+ },
+ "FundsBusiness.saveDraft": {
+  "en": "Save Draft",
+  "es": "Guardar borrador"
+ },
+ "FundsPersonal.back": {
+  "en": "Back",
+  "es": "Atrás"
+ },
+ "FundsPersonal.bar": {
+  "en": "Last Questions",
+  "es": "Últimas preguntas"
+ },
+ "FundsPersonal.close": {
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ "FundsPersonal.cont": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "FundsPersonal.cuentaDeOtro": {
+  "en": "For someone else",
+  "es": "Para alguien más"
+ },
+ "FundsPersonal.cuentaPropia": {
+  "en": "For myself",
+  "es": "Para mí"
+ },
+ "FundsPersonal.draftBody": {
+  "en": "Come back anytime and pick up where you left off.",
+  "es": "Vuelve cuando quieras y continúa donde lo dejaste."
+ },
+ "FundsPersonal.draftTitle": {
+  "en": "Your Progress Is Saved",
+  "es": "Tu progreso está guardado"
+ },
+ "FundsPersonal.empleador_ph": {
+  "en": "e.g. Taller Hernández",
+  "es": "Ej. Taller Hernández"
+ },
+ "FundsPersonal.err_otro": {
+  "en": "Write a brief description.",
+  "es": "Escribe una breve descripción."
+ },
+ "FundsPersonal.err_req": {
+  "en": "Select an option to continue.",
+  "es": "Selecciona una opción para continuar."
+ },
+ "FundsPersonal.err_texto": {
+  "en": "Type an answer to continue.",
+  "es": "Escribe una respuesta para continuar."
+ },
+ "FundsPersonal.exitForNow": {
+  "en": "Exit for Now",
+  "es": "Salir por ahora"
+ },
+ "FundsPersonal.h2": {
+  "en": "Source & Use of Funds: Personal",
+  "es": "Origen y uso de fondos: Personal"
+ },
+ "FundsPersonal.keepGoing": {
+  "en": "Keep Going",
+  "es": "Seguir"
+ },
+ "FundsPersonal.nombre_negocio_ph": {
+  "en": "e.g. Pupusería Doña Marta",
+  "es": "Ej. Pupusería Doña Marta"
+ },
+ "FundsPersonal.otro_label": {
+  "en": "Briefly describe what you do",
+  "es": "Describe brevemente lo que haces"
+ },
+ "FundsPersonal.otro_ph_actividad": {
+  "en": "e.g. Online seller",
+  "es": "Ej. Vendedor en línea"
+ },
+ "FundsPersonal.otro_ph_negocio": {
+  "en": "e.g. Describe your business in a few words",
+  "es": "Ej. Describe tu negocio en pocas palabras"
+ },
+ "FundsPersonal.otro_ph_sector": {
+  "en": "e.g. Describe your work in a few words",
+  "es": "Ej. Describe tu trabajo en pocas palabras"
+ },
+ "FundsPersonal.phOpt": {
+  "en": "Select an option",
+  "es": "Selecciona una opción"
+ },
+ "FundsPersonal.phRange": {
+  "en": "Select a range",
+  "es": "Selecciona un rango"
+ },
+ "FundsPersonal.puesto_ph": {
+  "en": "e.g. Cashier, driver, vendor",
+  "es": "Ej. Cajera, motorista, vendedor"
+ },
+ "FundsPersonal.q_actividad": {
+  "en": "What do you currently do for a living?",
+  "es": "¿A qué te dedicas actualmente?"
+ },
+ "FundsPersonal.q_actividad_ayuda": {
+  "en": "Your main occupation or source of income.",
+  "es": "Tu ocupación principal o fuente de ingresos."
+ },
+ "FundsPersonal.q_actua": {
+  "en": "Are you filling out this form for yourself or someone else, like a business, friend, or family member?",
+  "es": "¿Estás llenando este formulario para ti o para alguien más, como un negocio, un amigo o un familiar?"
+ },
+ "FundsPersonal.q_empleador": {
+  "en": "Employer name",
+  "es": "Nombre del empleador"
+ },
+ "FundsPersonal.q_ingresos": {
+  "en": "Monthly income",
+  "es": "Ingresos mensuales"
+ },
+ "FundsPersonal.q_ingresos_ayuda": {
+  "en": "How much money do you receive in a normal month? Add up everything: salary, business, pension, remittances, etc.",
+  "es": "¿Cuánto dinero recibes en un mes normal? Suma todo: salario, negocio, pensión, remesas, etc."
+ },
+ "FundsPersonal.q_movimiento": {
+  "en": "Expected monthly activity",
+  "es": "Movimiento mensual esperado"
+ },
+ "FundsPersonal.q_movimiento_ayuda": {
+  "en": "How much money do you expect to send and receive with Chivo in a normal month? Add both together.",
+  "es": "¿Cuánto dinero esperas enviar y recibir con Chivo en un mes normal? Suma las dos cantidades."
+ },
+ "FundsPersonal.q_negocio": {
+  "en": "What does your business do?",
+  "es": "¿A qué se dedica tu negocio?"
+ },
+ "FundsPersonal.q_negocio_ayuda": {
+  "en": "Choose the main activity.",
+  "es": "Elige la actividad principal."
+ },
+ "FundsPersonal.q_nombre_negocio": {
+  "en": "Business name",
+  "es": "Nombre del negocio"
+ },
+ "FundsPersonal.q_puesto": {
+  "en": "What is your job title?",
+  "es": "¿Cuál es tu puesto de trabajo?"
+ },
+ "FundsPersonal.q_sector": {
+  "en": "What kind of work do you do?",
+  "es": "¿Qué tipo de trabajo haces?"
+ },
+ "FundsPersonal.q_sector_ayuda": {
+  "en": "Choose the option closest to your main work.",
+  "es": "Elige la opción más cercana a tu trabajo principal."
+ },
+ "FundsPersonal.saveDraft": {
+  "en": "Save Draft",
+  "es": "Guardar borrador"
+ },
+ "Home.abroadBody": {
+  "en": "At this moment, Chivo is only available in El Salvador, but will soon return to your country.",
+  "es": "En este momento, Chivo solo está disponible en El Salvador, pero pronto volverá a tu país."
+ },
+ "Home.abroadBody2": {
+  "en": "Your account and balance are not affected. For more information and next steps, go to ChivoWallet.com/abroad.",
+  "es": "Tu cuenta y tu saldo no se ven afectados. Para más información y los próximos pasos, visita ChivoWallet.com/abroad."
+ },
+ "Home.abroadLink": {
+  "en": "Go Now",
+  "es": "Ir ahora"
+ },
+ "Home.abroadTitle": {
+  "en": "Update",
+  "es": "Actualización"
+ },
+ "Home.andAllow": {
+  "en": "Allow",
+  "es": "Permitir"
+ },
+ "Home.andDeny": {
+  "en": "Don’t allow",
+  "es": "No permitir"
+ },
+ "Home.andTitle": {
+  "en": "Allow Chivo to send you notifications?",
+  "es": "¿Permitir que Chivo te envíe notificaciones?"
+ },
+ "Home.balances": {
+  "en": "Your balances",
+  "es": "Tus saldos"
+ },
+ "Home.bitcoin": {
+  "en": "Bitcoin",
+  "es": "Bitcoin"
+ },
+ "Home.business": {
+  "en": "Business account",
+  "es": "Cuenta de Negocio"
+ },
+ "Home.close": {
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ "Home.cont": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "Home.convert": {
+  "en": "Convert",
+  "es": "Convertir"
+ },
+ "Home.dollars": {
+  "en": "Dollars",
+  "es": "Dólares"
+ },
+ "Home.hello": {
+  "en": "Hello,",
+  "es": "Hola,"
+ },
+ "Home.home": {
+  "en": "Home",
+  "es": "Inicio"
+ },
+ "Home.iosAllow": {
+  "en": "Allow",
+  "es": "Permitir"
+ },
+ "Home.iosBody": {
+  "en": "Notifications may include alerts, sounds, and icon badges. These can be configured in Settings.",
+  "es": "Las notificaciones pueden incluir alertas, sonidos y globos en los íconos. Puedes configurarlas en Configuración."
+ },
+ "Home.iosDeny": {
+  "en": "Don’t Allow",
+  "es": "No permitir"
+ },
+ "Home.iosTitle": {
+  "en": "“Chivo” Would Like to Send You Notifications",
+  "es": "“Chivo” quiere enviarte notificaciones"
+ },
+ "Home.none": {
+  "en": "No transactions.",
+  "es": "Sin transacciones."
+ },
+ "Home.notNow": {
+  "en": "Not Now",
+  "es": "Ahora no"
+ },
+ "Home.notifBody": {
+  "en": "Get notified the moment you receive money, and get alerts that help keep your account secure.",
+  "es": "Recibe un aviso en cuanto te llegue dinero, y alertas que ayudan a mantener tu cuenta segura."
+ },
+ "Home.notifNext": {
+  "en": " Allow notifications on the next screen.",
+  "es": " Permite las notificaciones en la siguiente pantalla."
+ },
+ "Home.notifTitle": {
+  "en": "Turn On Notifications",
+  "es": "Activa las notificaciones"
+ },
+ "Home.nudgeBody": {
+  "en": "We sent a link to {email}.",
+  "es": "Enviamos un enlace a {email}."
+ },
+ "Home.nudgeClose": {
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ "Home.nudgeDone": {
+  "en": "Sent",
+  "es": "Enviado"
+ },
+ "Home.nudgeEdit": {
+  "en": "Change Email",
+  "es": "Cambiar correo"
+ },
+ "Home.nudgeResend": {
+  "en": "Resend Link",
+  "es": "Reenviar enlace"
+ },
+ "Home.nudgeSent": {
+  "en": "Link sent. Check your inbox.",
+  "es": "Enlace enviado. Revisa tu correo."
+ },
+ "Home.nudgeTitle": {
+  "en": "Confirm your email",
+  "es": "Confirma tu correo"
+ },
+ "Home.personal": {
+  "en": "Personal account",
+  "es": "Cuenta Personal"
+ },
+ "Home.profile": {
+  "en": "Profile",
+  "es": "Perfil"
+ },
+ "Home.receive": {
+  "en": "Receive",
+  "es": "Recibir"
+ },
+ "Home.received": {
+  "en": "You received",
+  "es": "Recibiste"
+ },
+ "Home.refresh": {
+  "en": "Refresh",
+  "es": "Actualizar"
+ },
+ "Home.scan": {
+  "en": "Scan a QR code",
+  "es": "Escanear un código QR"
+ },
+ "Home.send": {
+  "en": "Send",
+  "es": "Enviar"
+ },
+ "Home.sent": {
+  "en": "You sent",
+  "es": "Enviaste"
+ },
+ "Home.text:USD": {
+  "xx": "USD"
+ },
+ "Home.text:₿ Bitcoin": {
+  "xx": "₿ Bitcoin"
+ },
+ "Home.transactions": {
+  "en": "Transactions",
+  "es": "Transacciones"
+ },
+ "Home.txDate": {
+  "en": "October 26, 2026",
+  "es": "26 de octubre de 2026"
+ },
+ "Home.viewAll": {
+  "en": "View All",
+  "es": "Ver todo"
+ },
+ "Main.L:acct:your Business account": {
+  "en": "your Business account",
+  "es": "tu cuenta de Negocio"
+ },
+ "Main.L:acct:your Personal account": {
+  "en": "your Personal account",
+  "es": "tu cuenta Personal"
+ },
+ "Main.L:duAnd: and ": {
+  "en": " and ",
+  "es": " y "
+ },
+ "Main.L:duBar:Log In": {
+  "en": "Log In",
+  "es": "Iniciar sesión"
+ },
+ "Main.L:duBody:Please review the changes to keep using Chivo.": {
+  "en": "Please review the changes to keep using Chivo.",
+  "es": "Revisa los cambios para seguir usando Chivo."
+ },
+ "Main.L:duCont:Continue": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "Main.L:duH1:We’ve Updated Our Terms": {
+  "en": "We’ve Updated Our Terms",
+  "es": "Actualizamos nuestros términos"
+ },
+ "Main.L:duLogout:Log Out": {
+  "en": "Log Out",
+  "es": "Cerrar sesión"
+ },
+ "Main.L:duPrivBox:I have read the Privacy Policy": {
+  "en": "I have read the Privacy Policy",
+  "es": "He leído la Política de Privacidad"
+ },
+ "Main.L:duPrivName:Privacy Policy": {
+  "en": "Privacy Policy",
+  "es": "Política de Privacidad"
+ },
+ "Main.L:duRead:Read our ": {
+  "en": "Read our ",
+  "es": "Lee nuestra "
+ },
+ "Main.L:duTosBox:I have read the Terms & Conditions": {
+  "en": "I have read the Terms & Conditions",
+  "es": "He leído los Términos y Condiciones"
+ },
+ "Main.L:duTosName:Terms & Conditions": {
+  "en": "Terms & Conditions",
+  "es": "Términos y Condiciones"
+ },
+ "Main.text:CHIVO, S.A. de C.V.": {
+  "xx": "CHIVO, S.A. de C.V."
+ },
+ "Main.text:Iniciar sesión": {
+  "es": "Iniciar sesión"
+ },
+ "Main.text:Log In": {
+  "en": "Log In"
+ },
+ "Main.text:Point of Sale": {
+  "en": "Point of Sale"
+ },
+ "Main.text:Punto de venta": {
+  "es": "Punto de venta"
+ },
+ "Main.text:Register": {
+  "en": "Register"
+ },
+ "Main.text:Registrarse": {
+  "es": "Registrarse"
+ },
+ "Netki.ack": {
+  "en": "I understand this photo may be rejected later and want to continue anyway",
+  "es": "Entiendo que esta foto podría ser rechazada después y quiero continuar de todos modos"
+ },
+ "Netki.anyway": {
+  "en": "Continue Anyway",
+  "es": "Continuar de todos modos"
+ },
+ "Netki.autoCapture": {
+  "en": "Looks good, capturing automatically",
+  "es": "Se ve bien, capturando automáticamente"
+ },
+ "Netki.back": {
+  "en": "Back",
+  "es": "Atrás"
+ },
+ "Netki.backIntro[0]": {
+  "en": "Back of ID",
+  "es": "Reverso del documento"
+ },
+ "Netki.backIntro[1]": {
+  "en": "Get ready to scan the back side",
+  "es": "Prepárate para escanear el reverso"
+ },
+ "Netki.bannerChecking": {
+  "en": "Checking quality... ",
+  "es": "Revisando la calidad... "
+ },
+ "Netki.bannerFail": {
+  "en": "2 of 5 checks need attention",
+  "es": "2 de 5 verificaciones necesitan atención"
+ },
+ "Netki.bannerOf": {
+  "en": " of 5",
+  "es": " de 5"
+ },
+ "Netki.bannerPass": {
+  "en": "All 5 checks passed",
+  "es": "Las 5 verificaciones pasaron"
+ },
+ "Netki.cancel": {
+  "en": "Cancel capture",
+  "es": "Cancelar captura"
+ },
+ "Netki.capturingBack": {
+  "en": "Capturing Back",
+  "es": "Capturando el reverso"
+ },
+ "Netki.capturingFront": {
+  "en": "Capturing Front",
+  "es": "Capturando el frente"
+ },
+ "Netki.capturingPassport": {
+  "en": "Capturing Passport",
+  "es": "Capturando pasaporte"
+ },
+ "Netki.checking[0]": {
+  "en": "Checking your image",
+  "es": "Revisando tu imagen"
+ },
+ "Netki.checking[1]": {
+  "en": "This only takes a moment",
+  "es": "Solo toma un momento"
+ },
+ "Netki.checksBack[0]": {
+  "en": "Document centered",
+  "es": "Documento centrado"
+ },
+ "Netki.checksBack[1]": {
+  "en": "Barcode readable",
+  "es": "Código de barras legible"
+ },
+ "Netki.checksBack[2]": {
+  "en": "No glare present",
+  "es": "Sin reflejos"
+ },
+ "Netki.checksBack[3]": {
+  "en": "Sharp image",
+  "es": "Imagen nítida"
+ },
+ "Netki.checksBack[4]": {
+  "en": "Correct lighting",
+  "es": "Iluminación correcta"
+ },
+ "Netki.checksFront[0]": {
+  "en": "Document centered",
+  "es": "Documento centrado"
+ },
+ "Netki.checksFront[1]": {
+  "en": "Face detected on identification",
+  "es": "Rostro detectado en el documento"
+ },
+ "Netki.checksFront[2]": {
+  "en": "No glare present",
+  "es": "Sin reflejos"
+ },
+ "Netki.checksFront[3]": {
+  "en": "Sharp image",
+  "es": "Imagen nítida"
+ },
+ "Netki.checksFront[4]": {
+  "en": "Correct lighting",
+  "es": "Iluminación correcta"
+ },
+ "Netki.cont": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "Netki.exit": {
+  "en": "Exit",
+  "es": "Salir"
+ },
+ "Netki.faceHint": {
+  "en": "Center your face in the circle, in even light, with nothing covering it.",
+  "es": "Centra tu rostro en el círculo, con luz uniforme y sin nada que lo cubra."
+ },
+ "Netki.faceNot": {
+  "en": "Face not fully detected",
+  "es": "No se detectó el rostro completo"
+ },
+ "Netki.failLighting[0]": {
+  "en": "Too dark or overexposed",
+  "es": "Muy oscura o sobreexpuesta"
+ },
+ "Netki.failLighting[1]": {
+  "en": "Move to even, indirect light.",
+  "es": "Busca luz uniforme e indirecta."
+ },
+ "Netki.failSharp[0]": {
+  "en": "Image is blurry",
+  "es": "La imagen está borrosa"
+ },
+ "Netki.failSharp[1]": {
+  "en": "Hold still until the camera focuses, then capture.",
+  "es": "Mantén el teléfono quieto hasta que la cámara enfoque y vuelve a capturar."
+ },
+ "Netki.fail[0]": {
+  "en": "Let’s try that again",
+  "es": "Intentémoslo de nuevo"
+ },
+ "Netki.fail[1]": {
+  "en": "A couple of things need fixing",
+  "es": "Hay que corregir un par de cosas"
+ },
+ "Netki.frontIntro[0]": {
+  "en": "Front of ID",
+  "es": "Frente del documento"
+ },
+ "Netki.frontIntro[1]": {
+  "en": "Get ready to scan the front side",
+  "es": "Prepárate para escanear el frente"
+ },
+ "Netki.fullFace": {
+  "en": "Full face detected",
+  "es": "Rostro completo detectado"
+ },
+ "Netki.great": {
+  "en": "Great!",
+  "es": "¡Excelente!"
+ },
+ "Netki.holdSteady": {
+  "en": "Please hold phone steady",
+  "es": "Mantén el teléfono quieto"
+ },
+ "Netki.oneFailed": {
+  "en": "1 check failed",
+  "es": "1 verificación falló"
+ },
+ "Netki.outBar": {
+  "en": "Identity Check",
+  "es": "Verificación"
+ },
+ "Netki.outH": {
+  "en": "Identity Check Unavailable",
+  "es": "Verificación de identidad no disponible"
+ },
+ "Netki.outSend": {
+  "en": "Sorry, we can’t complete your identity check right now. Please try again later.",
+  "es": "Lo sentimos, no podemos completar tu verificación de identidad en este momento. Inténtalo más tarde."
+ },
+ "Netki.outStart": {
+  "en": "Sorry, we can’t start your identity check right now. Please try again later.",
+  "es": "Lo sentimos, no podemos iniciar tu verificación de identidad en este momento. Inténtalo más tarde."
+ },
+ "Netki.p1[0]": {
+  "en": "Images Captured",
+  "es": "Imágenes capturadas"
+ },
+ "Netki.p1[1]": {
+  "en": "All photos taken successfully",
+  "es": "Todas las fotos se tomaron correctamente"
+ },
+ "Netki.p2[0]": {
+  "en": "Images Confirmed",
+  "es": "Imágenes confirmadas"
+ },
+ "Netki.p2[1]": {
+  "en": "Approved by you",
+  "es": "Aprobadas por ti"
+ },
+ "Netki.p3[0]": {
+  "en": "Processing pictures",
+  "es": "Procesando imágenes"
+ },
+ "Netki.p3[1]": {
+  "en": "Securely transmitting data...",
+  "es": "Enviando datos de forma segura..."
+ },
+ "Netki.pass[0]": {
+  "en": "Looks good",
+  "es": "Se ve bien"
+ },
+ "Netki.pass[1]": {
+  "en": "All checks passed",
+  "es": "Todas las verificaciones pasaron"
+ },
+ "Netki.passportIntro[0]": {
+  "en": "Your passport",
+  "es": "Tu pasaporte"
+ },
+ "Netki.passportIntro[1]": {
+  "en": "Get ready to scan the photo page",
+  "es": "Prepárate para escanear la página de la foto"
+ },
+ "Netki.processing[0]": {
+  "en": "Processing Your Images",
+  "es": "Procesando tus imágenes"
+ },
+ "Netki.processing[1]": {
+  "en": "Please wait while we verify your documents",
+  "es": "Espera mientras verificamos tus documentos"
+ },
+ "Netki.retake": {
+  "en": "Retake",
+  "es": "Repetir"
+ },
+ "Netki.selfieCapture": {
+  "en": "Selfie Verification",
+  "es": "Verificación de selfie"
+ },
+ "Netki.selfieFail[0]": {
+  "en": "Let’s try that again",
+  "es": "Intentémoslo de nuevo"
+ },
+ "Netki.selfieFail[1]": {
+  "en": "Your selfie didn’t pass",
+  "es": "Tu selfie no pasó"
+ },
+ "Netki.selfieIntro[0]": {
+  "en": "Take a Selfie",
+  "es": "Tómate una selfie"
+ },
+ "Netki.selfieIntro[1]": {
+  "en": "Position your face in the frame",
+  "es": "Ubica tu rostro dentro del marco"
+ },
+ "Netki.selfiePassed": {
+  "en": "All 1 checks passed",
+  "es": "La verificación pasó"
+ },
+ "Netki.selfieTip": {
+  "en": "Please remove any mask, hats and glasses, and look straight into the camera. Take a selfie.",
+  "es": "Quítate mascarilla, gorra y lentes, y mira de frente a la cámara. Tómate una selfie."
+ },
+ "Netki.stepA": {
+  "en": "Step ",
+  "es": "Paso "
+ },
+ "Netki.stepB": {
+  "en": " of ",
+  "es": " de "
+ },
+ "Netki.tipBack": {
+  "en": "Lay ID on a dark surface. Fit ID to frame. Scan the back.",
+  "es": "Coloca el documento sobre una superficie oscura. Ajústalo al marco. Escanea el reverso."
+ },
+ "Netki.tipFront": {
+  "en": "Lay ID on a dark surface. Fit ID to frame. Scan the front.",
+  "es": "Coloca el documento sobre una superficie oscura. Ajústalo al marco. Escanea el frente."
+ },
+ "Netki.tipPassport": {
+  "en": "Lay your passport open on a dark surface. Fit the photo page to frame. Scan the page.",
+  "es": "Abre tu pasaporte sobre una superficie oscura. Ajusta la página de la foto al marco. Escanea la página."
+ },
+ "Netki.tryAgain": {
+  "en": "Try Again",
+  "es": "Reintentar"
+ },
+ "Otp.andApp": {
+  "en": "Messages",
+  "es": "Mensajes"
+ },
+ "Otp.back": {
+  "en": "Back",
+  "es": "Atrás"
+ },
+ "Otp.chipFrom": {
+  "en": "From Messages",
+  "es": "De Mensajes"
+ },
+ "Otp.chipHint": {
+  "en": "Tap to fill in the code",
+  "es": "Toca para completar el código"
+ },
+ "Otp.confirmed": {
+  "en": "Code confirmed.",
+  "es": "Código confirmado."
+ },
+ "Otp.del": {
+  "en": "Delete last digit",
+  "es": "Borrar el último dígito"
+ },
+ "Otp.edit": {
+  "en": "Edit Number",
+  "es": "Editar número"
+ },
+ "Otp.expired": {
+  "en": "This code has expired. Tap Resend SMS to get a new one.",
+  "es": "Este código ya venció. Toca Reenviar SMS para recibir uno nuevo."
+ },
+ "Otp.resend": {
+  "en": "Resend SMS",
+  "es": "Reenviar SMS"
+ },
+ "Otp.resendIn": {
+  "en": "Resend in",
+  "es": "Reenviar en"
+ },
+ "Otp.sent": {
+  "en": "New code sent.",
+  "es": "Enviamos un nuevo código."
+ },
+ "Otp.sentTo": {
+  "en": "Enter the code sent by SMS to:",
+  "es": "Ingresa el código que enviamos por SMS a:"
+ },
+ "Otp.smsBody": {
+  "en": "Your Chivo code is {code}. Do not share it with anyone.",
+  "es": "Tu código de Chivo es {code}. No lo compartas con nadie."
+ },
+ "Otp.smsFrom": {
+  "en": "Chivo",
+  "es": "Chivo"
+ },
+ "Otp.smsNow": {
+  "en": "now",
+  "es": "ahora"
+ },
+ "Otp.text:ABC": {
+  "xx": "ABC"
+ },
+ "Otp.text:DEF": {
+  "xx": "DEF"
+ },
+ "Otp.text:GHI": {
+  "xx": "GHI"
+ },
+ "Otp.text:JKL": {
+  "xx": "JKL"
+ },
+ "Otp.text:MNO": {
+  "xx": "MNO"
+ },
+ "Otp.text:PQRS": {
+  "xx": "PQRS"
+ },
+ "Otp.text:TUV": {
+  "xx": "TUV"
+ },
+ "Otp.text:WXYZ": {
+  "xx": "WXYZ"
+ },
+ "Otp.title": {
+  "en": "Verification Code",
+  "es": "Código de verificación"
+ },
+ "Otp.verifying": {
+  "en": "Checking…",
+  "es": "Verificando…"
+ },
+ "Otp.wrong": {
+  "en": "Wrong code. Check it and enter it again, or resend.",
+  "es": "Código incorrecto. Revísalo e ingrésalo de nuevo, o pide uno nuevo."
+ },
+ "Outcome.andAllow": {
+  "en": "Allow",
+  "es": "Permitir"
+ },
+ "Outcome.andDeny": {
+  "en": "Don’t allow",
+  "es": "No permitir"
+ },
+ "Outcome.andTitle": {
+  "en": "Allow Chivo to send you notifications?",
+  "es": "¿Permitir que Chivo te envíe notificaciones?"
+ },
+ "Outcome.bar": {
+  "en": "Submitting Application",
+  "es": "Enviando solicitud"
+ },
+ "Outcome.barOk": {
+  "en": "Congratulations",
+  "es": "Felicidades"
+ },
+ "Outcome.close": {
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ "Outcome.cont": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "Outcome.done": {
+  "en": "Exit",
+  "es": "Salir"
+ },
+ "Outcome.intl": {
+  "en": "International",
+  "es": "Internacional"
+ },
+ "Outcome.iosAllow": {
+  "en": "Allow",
+  "es": "Permitir"
+ },
+ "Outcome.iosBody": {
+  "en": "Notifications may include alerts, sounds, and icon badges. These can be configured in Settings.",
+  "es": "Las notificaciones pueden incluir alertas, sonidos y globos en los íconos. Puedes configurarlas en Configuración."
+ },
+ "Outcome.iosDeny": {
+  "en": "Don’t Allow",
+  "es": "No permitir"
+ },
+ "Outcome.iosTitle": {
+  "en": "“Chivo” Would Like to Send You Notifications",
+  "es": "“Chivo” quiere enviarte notificaciones"
+ },
+ "Outcome.notNow": {
+  "en": "Not Now",
+  "es": "Ahora no"
+ },
+ "Outcome.notifBody": {
+  "en": "We will notify you the moment your review is done, so you don’t have to keep checking the app.",
+  "es": "Te avisaremos en cuanto termine tu revisión, para que no tengas que estar revisando la app."
+ },
+ "Outcome.notifNext": {
+  "en": " Allow notifications on the next screen.",
+  "es": " Permite las notificaciones en la siguiente pantalla."
+ },
+ "Outcome.notifTitle": {
+  "en": "Turn On Notifications",
+  "es": "Activa las notificaciones"
+ },
+ "Outcome.okBody": {
+  "en": "Your identity is verified and your registration is complete. Welcome to Chivo.",
+  "es": "Tu identidad está verificada y tu registro está completo. Te damos la bienvenida a Chivo."
+ },
+ "Outcome.okH2": {
+  "en": "Your Account Is Ready",
+  "es": "Tu cuenta está lista"
+ },
+ "Outcome.revBody": {
+  "en": "We will let you know in the app and by SMS when we are done.",
+  "es": "Te avisaremos en la app y por SMS cuando terminemos."
+ },
+ "Outcome.revH2": {
+  "en": "Your Application Is Under Review",
+  "es": "Tu solicitud está en revisión"
+ },
+ "Outcome.sendBody": {
+  "en": "This takes just a moment.",
+  "es": "Solo tomará un momento."
+ },
+ "Outcome.sendH2": {
+  "en": "Submitting Your Registration",
+  "es": "Enviando tu registro"
+ },
+ "Outcome.sv": {
+  "en": "El Salvador",
+  "es": "El Salvador"
+ },
+ "Outcome.us": {
+  "en": "United States",
+  "es": "Estados Unidos"
+ },
+ "Pep.back": {
+  "en": "Back",
+  "es": "Atrás"
+ },
+ "Pep.bar": {
+  "en": "Last Questions",
+  "es": "Últimas preguntas"
+ },
+ "Pep.clearSearch": {
+  "en": "Clear search",
+  "es": "Borrar búsqueda"
+ },
+ "Pep.close": {
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ "Pep.cont": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "Pep.countries": {
+  "en": "Countries",
+  "es": "Países"
+ },
+ "Pep.country": {
+  "en": "Country",
+  "es": "País"
+ },
+ "Pep.definition": {
+  "en": "A Politically Exposed Person (PEP) is someone who holds or has held a prominent public role in El Salvador or another country, for example: President, minister, member of the Legislative Assembly, mayor or council member, judge or magistrate, Attorney General, ambassador, head of an autonomous institution or state-owned company, political party leader, general of the Armed Forces or Director of the PNC. A person remains a PEP for 5 years after leaving the role.",
+  "es": "Una Persona Expuesta Políticamente (PEP) es quien ocupa o ha ocupado un cargo público destacado en El Salvador u otro país, por ejemplo: Presidente, ministro, diputado de la Asamblea Legislativa, alcalde o concejal, juez o magistrado, Fiscal General, embajador, titular de una institución autónoma o empresa estatal, dirigente de partido político, general de la Fuerza Armada o Director de la PNC. Una persona sigue siendo PEP durante 5 años después de dejar el cargo."
+ },
+ "Pep.draftBody": {
+  "en": "Come back anytime and pick up where you left off.",
+  "es": "Vuelve cuando quieras y continúa donde lo dejaste."
+ },
+ "Pep.draftTitle": {
+  "en": "Your Progress Is Saved",
+  "es": "Tu progreso está guardado"
+ },
+ "Pep.exitForNow": {
+  "en": "Exit for Now",
+  "es": "Salir por ahora"
+ },
+ "Pep.h2": {
+  "en": "Politically Exposed Person",
+  "es": "Persona expuesta políticamente"
+ },
+ "Pep.infoAria": {
+  "en": "What is a Politically Exposed Person?",
+  "es": "¿Qué es una Persona Expuesta Políticamente?"
+ },
+ "Pep.introRel": {
+  "en": "Please provide the name, position, country and relationship to you. ",
+  "es": "Indica el nombre, el cargo, el país y tu relación con la PEP. "
+ },
+ "Pep.introSelf": {
+  "en": "Please answer the following questions. ",
+  "es": "Responde las siguientes preguntas. "
+ },
+ "Pep.keepGoing": {
+  "en": "Keep Going",
+  "es": "Seguir"
+ },
+ "Pep.name": {
+  "en": "PEP’s name",
+  "es": "Nombre de la PEP"
+ },
+ "Pep.namePh": {
+  "en": "Full name",
+  "es": "Nombre completo"
+ },
+ "Pep.no": {
+  "en": "No",
+  "es": "No"
+ },
+ "Pep.noResA": {
+  "en": "No countries match ",
+  "es": "Ningún país coincide con "
+ },
+ "Pep.noResB": {
+  "en": ". Check the spelling or try the country’s name in English.",
+  "es": ". Revisa la ortografía o prueba con el nombre en inglés."
+ },
+ "Pep.position": {
+  "en": "Position",
+  "es": "Cargo"
+ },
+ "Pep.q1": {
+  "en": "Are you, or have you been in the last 5 years, a Politically Exposed Person (PEP)?",
+  "es": "¿Eres o has sido en los últimos 5 años una Persona Expuesta Políticamente (PEP)?"
+ },
+ "Pep.q2": {
+  "en": "Are you the spouse, life partner, a relative up to the second degree or a close associate of a PEP?",
+  "es": "¿Eres cónyuge, conviviente, pariente hasta el segundo grado o asociado cercano de una PEP?"
+ },
+ "Pep.reassure": {
+  "en": "Answering “Yes” does not mean your application will be refused, but we may ask for more information.",
+  "es": "Responder “Sí” no significa que tu solicitud será rechazada, pero podríamos pedirte más información."
+ },
+ "Pep.rel": {
+  "en": "Relationship to you",
+  "es": "Relación contigo"
+ },
+ "Pep.relPh": {
+  "en": "e.g. Father, business partner",
+  "es": "Ej. Padre, socio de negocios"
+ },
+ "Pep.rolePh": {
+  "en": "e.g. Minister of Finance",
+  "es": "Ej. Ministro de Hacienda"
+ },
+ "Pep.saveDraft": {
+  "en": "Save Draft",
+  "es": "Guardar borrador"
+ },
+ "Pep.searchCountry": {
+  "en": "Search country",
+  "es": "Buscar país"
+ },
+ "Pep.selectCountry": {
+  "en": "Select country",
+  "es": "Selecciona un país"
+ },
+ "Pep.selectCountryTitle": {
+  "en": "Select Country",
+  "es": "Selecciona un país"
+ },
+ "Pep.yes": {
+  "en": "Yes",
+  "es": "Sí"
+ },
+ "Pep.yourPosition": {
+  "en": "Your position",
+  "es": "Tu cargo"
+ },
+ "Phone.back": {
+  "en": "Back",
+  "es": "Atrás"
+ },
+ "Phone.changed": {
+  "en": "Changed Your Number?",
+  "es": "¿Cambiaste de número?"
+ },
+ "Phone.closeExit": {
+  "en": "Close & Exit",
+  "es": "Cerrar y salir"
+ },
+ "Phone.codeAria": {
+  "en": "Country code",
+  "es": "Código de país"
+ },
+ "Phone.codeHint": {
+  "en": "We don’t recognize that country code.",
+  "es": "No reconocemos ese código de país."
+ },
+ "Phone.draftBody": {
+  "en": "Log in with this number to continue where you left off.",
+  "es": "Inicia sesión con este número para continuar donde te quedaste."
+ },
+ "Phone.draftTitle": {
+  "en": "You Have a Registration in Progress",
+  "es": "Tienes un registro en curso"
+ },
+ "Phone.intl": {
+  "en": "International",
+  "es": "Internacional"
+ },
+ "Phone.introLogin": {
+  "en": "Enter the mobile number on your Chivo account. We’ll text you a code to confirm it’s you.",
+  "es": "Ingresa el número de celular de tu cuenta Chivo. Te enviaremos un código por SMS para confirmar que eres tú."
+ },
+ "Phone.introRegister": {
+  "en": "Enter the mobile number you’ll use with Chivo. We’ll text you a code to confirm it.",
+  "es": "Ingresa el número de celular que usarás con Chivo. Te enviaremos un código por SMS para confirmarlo."
+ },
+ "Phone.next": {
+  "en": "Next",
+  "es": "Siguiente"
+ },
+ "Phone.nfBody": {
+  "en": "Check the number and try again. New to Chivo? Register with this number.",
+  "es": "Revisa el número e inténtalo de nuevo. ¿Eres nuevo en Chivo? Regístrate con este número."
+ },
+ "Phone.nfRegister": {
+  "en": "Register",
+  "es": "Registrarse"
+ },
+ "Phone.nfRetry": {
+  "en": "Try Another Number",
+  "es": "Probar otro número"
+ },
+ "Phone.nfTitle": {
+  "en": "We Couldn’t Find a Chivo Account With This Number",
+  "es": "No encontramos una cuenta Chivo con este número"
+ },
+ "Phone.phoneField": {
+  "en": "Phone number",
+  "es": "Número de celular"
+ },
+ "Phone.support": {
+  "en": "Chivo Support",
+  "es": "Soporte Chivo"
+ },
+ "Phone.svHint": {
+  "en": "Salvadoran mobile numbers have 8 digits and start with 6 or 7.\n\nFrom another country?\n\nTap +503 to change the country code.",
+  "es": "Los números de celular de El Salvador tienen 8 dígitos y empiezan con 6 o 7.\n\n¿Eres de otro país?\n\nToca +503 para cambiar el código de país."
+ },
+ "Phone.takenBody": {
+  "en": "This phone number is already linked to another Chivo account. Please contact Chivo Support to help resolve this issue.",
+  "es": "Este número de celular ya está vinculado a otra cuenta Chivo. Por favor contacta a Soporte Chivo para ayudarte a resolver este problema."
+ },
+ "Phone.takenBodyAdd": {
+  "en": "If it’s yours, log in or open another account. If it’s not, contact Chivo Support.",
+  "es": "Si es tuya, inicia sesión o abre otra cuenta. Si no, contacta a Soporte Chivo."
+ },
+ "Phone.takenBodyLogin": {
+  "en": "If it’s yours, log in. If it’s not, contact Chivo Support.",
+  "es": "Si es tuya, inicia sesión. Si no, contacta a Soporte Chivo."
+ },
+ "Phone.takenLogin": {
+  "en": "Log In",
+  "es": "Iniciar sesión"
+ },
+ "Phone.takenPin": {
+  "en": "Open Another Account",
+  "es": "Abrir otra cuenta"
+ },
+ "Phone.takenTitle": {
+  "en": "Phone Number Already in Use",
+  "es": "Número de celular ya en uso"
+ },
+ "Phone.takenTitleAdd": {
+  "en": "This Number Already Has a Chivo Account",
+  "es": "Este número ya tiene una cuenta Chivo"
+ },
+ "Phone.text:El Salvador": {
+  "xx": "El Salvador"
+ },
+ "Phone.title": {
+  "en": "Your Phone Number",
+  "es": "Tu número de celular"
+ },
+ "Phone.us": {
+  "en": "United States",
+  "es": "Estados Unidos"
+ },
+ "PhoneChange.back": {
+  "en": "Back",
+  "es": "Atrás"
+ },
+ "PhoneChange.bar": {
+  "en": "Change Number",
+  "es": "Cambia tu número"
+ },
+ "PhoneChange.body1": {
+  "en": "To keep your money and your information safe, we need to first verify your identity.",
+  "es": "Para proteger tu dinero y tu información, primero necesitamos verificar tu identidad."
+ },
+ "PhoneChange.body2": {
+  "en": "For a personal account you’ll need your identity document (your DUI or passport).",
+  "es": "Para una cuenta personal necesitarás tu documento de identidad (tu DUI o pasaporte)."
+ },
+ "PhoneChange.body3": {
+  "en": "For a business account you’ll also need the company NIT and the legal representative’s DUI.",
+  "es": "Para una cuenta de negocio también necesitarás el NIT de la empresa y el DUI del representante legal."
+ },
+ "PhoneChange.body4": {
+  "en": "The process takes about 3 minutes.",
+  "es": "El proceso toma unos 3 minutos."
+ },
+ "PhoneChange.cancel": {
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ "PhoneChange.cont": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "PhoneChange.h2": {
+  "en": "First Let’s Verify Your Identity",
+  "es": "Primero verifiquemos tu identidad"
+ },
+ "PhoneChange.newNum": {
+  "en": "Your new number will be {n}, the one you just confirmed.",
+  "es": "Tu nuevo número será el {n}, el que acabas de confirmar."
+ },
+ "PhoneChange.onlyBusiness": {
+  "en": "You’ll need the company NIT and the legal representative’s DUI.",
+  "es": "Necesitarás el NIT de la empresa y el DUI del representante legal."
+ },
+ "PhoneChange.onlyDui": {
+  "en": "You’ll need your DUI.",
+  "es": "Necesitarás tu DUI."
+ },
+ "PhoneChange.onlyPassport": {
+  "en": "You’ll need your passport.",
+  "es": "Necesitarás tu pasaporte."
+ },
+ "PhoneChange.pinFor": {
+  "en": "You’re resetting the PIN for {a}.",
+  "es": "Vas a restablecer el PIN de {a}."
+ },
+ "PhoneChangeResult.bar": {
+  "en": "Change Number",
+  "es": "Cambia tu número"
+ },
+ "PhoneChangeResult.cont": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "PhoneChangeResult.exit": {
+  "en": "Exit",
+  "es": "Salir"
+ },
+ "PhoneChangeResult.failBody": {
+  "en": "Please contact Chivo Support to help change your phone number.",
+  "es": "Por favor contacta a Soporte Chivo para ayudarte a cambiar tu número de celular."
+ },
+ "PhoneChangeResult.failH2": {
+  "en": "We Could Not Verify Your Identity",
+  "es": "No pudimos verificar tu identidad"
+ },
+ "PhoneChangeResult.intl": {
+  "en": "International",
+  "es": "Internacional"
+ },
+ "PhoneChangeResult.okBody": {
+  "en": "From now on, use this number to log in to Chivo. We have sent a notification of this change to your old phone number.",
+  "es": "Desde ahora, usa este número para entrar a Chivo. Enviamos una notificación de este cambio a tu número anterior."
+ },
+ "PhoneChangeResult.okBodyNum": {
+  "en": "From now on, use {n} to log in to Chivo. We have sent a notification of this change to your old phone number.",
+  "es": "Desde ahora, usa el {n} para entrar a Chivo. Enviamos una notificación de este cambio a tu número anterior."
+ },
+ "PhoneChangeResult.okH2": {
+  "en": "Your Phone Number Has Been Updated",
+  "es": "Tu número de celular se actualizó"
+ },
+ "PhoneChangeResult.okOther": {
+  "en": "Your other account still uses your old number. To change it, go to Log In and tap “Changed Your Number?” again.",
+  "es": "Tu otra cuenta todavía usa tu número anterior. Para cambiarlo, ve a Iniciar sesión y toca «¿Cambiaste de número?» otra vez."
+ },
+ "PhoneChangeResult.sv": {
+  "en": "El Salvador",
+  "es": "El Salvador"
+ },
+ "PhoneChangeResult.us": {
+  "en": "United States",
+  "es": "Estados Unidos"
+ },
+ "PinDone.bar": {
+  "en": "Reset Your PIN",
+  "es": "Restablece tu PIN"
+ },
+ "PinDone.body": {
+  "en": "We have sent a text message confirming this change.",
+  "es": "Te enviamos un mensaje de texto confirmando este cambio."
+ },
+ "PinDone.bodyRekyc": {
+  "en": "We have sent a text message confirming this change. Next, let’s finish verifying your account.",
+  "es": "Te enviamos un mensaje de texto confirmando este cambio. Ahora terminemos de verificar tu cuenta."
+ },
+ "PinDone.cta": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "PinDone.h2": {
+  "en": "Your PIN Has Been Reset",
+  "es": "Tu PIN se restableció"
+ },
+ "PinEnter.back": {
+  "en": "Back",
+  "es": "Atrás"
+ },
+ "PinEnter.bad": {
+  "en": "Incorrect PIN. Try again.",
+  "es": "PIN incorrecto. Intenta de nuevo."
+ },
+ "PinEnter.badLeft": {
+  "en": "Incorrect PIN. 1 attempt left.",
+  "es": "PIN incorrecto. Te queda 1 intento."
+ },
+ "PinEnter.bar": {
+  "en": "Log In",
+  "es": "Iniciar sesión"
+ },
+ "PinEnter.barAdd": {
+  "en": "Create Account",
+  "es": "Crear cuenta"
+ },
+ "PinEnter.checking": {
+  "en": "Checking…",
+  "es": "Verificando…"
+ },
+ "PinEnter.del": {
+  "en": "Delete last digit",
+  "es": "Borrar el último dígito"
+ },
+ "PinEnter.forgot": {
+  "en": "Forgot Your PIN?",
+  "es": "¿Olvidaste tu PIN?"
+ },
+ "PinEnter.h2": {
+  "en": "Enter Your PIN",
+  "es": "Ingresa tu PIN"
+ },
+ "PinEnter.intro": {
+  "en": "Enter the 6-digit PIN you use to open Chivo.",
+  "es": "Ingresa el PIN de 6 dígitos con el que abres Chivo."
+ },
+ "PinEnter.introAdd": {
+  "en": "Enter the 6-digit PIN of your Chivo account to open another account.",
+  "es": "Ingresa el PIN de 6 dígitos de tu cuenta Chivo para abrir otra cuenta."
+ },
+ "PinEnter.introAddFor": {
+  "en": "Enter the 6-digit PIN for {a} to open another account.",
+  "es": "Ingresa el PIN de 6 dígitos de {a} para abrir otra cuenta."
+ },
+ "PinEnter.introFor": {
+  "en": "Enter the 6-digit PIN for {a}.",
+  "es": "Ingresa el PIN de 6 dígitos de {a}."
+ },
+ "PinEnter.introRekyc": {
+  "en": "Enter your 6-digit PIN to continue your verification.",
+  "es": "Ingresa tu PIN de 6 dígitos para continuar con tu verificación."
+ },
+ "PinEnter.introRekycFor": {
+  "en": "Enter the 6-digit PIN for {a} to continue your verification.",
+  "es": "Ingresa el PIN de 6 dígitos de {a} para continuar con tu verificación."
+ },
+ "PinEnter.locked": {
+  "en": "Too many attempts. Reset your PIN to continue.",
+  "es": "Demasiados intentos. Restablece tu PIN para continuar."
+ },
+ "PinEnter.ok": {
+  "en": "Welcome back.",
+  "es": "Bienvenido de nuevo."
+ },
+ "PinEnter.okLegacy": {
+  "en": "PIN confirmed.",
+  "es": "PIN confirmado."
+ },
+ "PinNew.back": {
+  "en": "Back",
+  "es": "Atrás"
+ },
+ "PinNew.bar": {
+  "en": "Reset Your PIN",
+  "es": "Restablece tu PIN"
+ },
+ "PinNew.del": {
+  "en": "Delete last digit",
+  "es": "Borrar el último dígito"
+ },
+ "PinNew.h2Confirm": {
+  "en": "Confirm Your New PIN",
+  "es": "Confirma tu PIN nuevo"
+ },
+ "PinNew.h2ConfirmCreate": {
+  "en": "Confirm Your PIN",
+  "es": "Confirma tu PIN"
+ },
+ "PinNew.h2Create": {
+  "en": "Create Your PIN",
+  "es": "Crea tu PIN"
+ },
+ "PinNew.h2New": {
+  "en": "Create a New PIN",
+  "es": "Crea un PIN nuevo"
+ },
+ "PinNew.introConfirm": {
+  "en": "Enter the same 6 digits again.",
+  "es": "Ingresa los mismos 6 dígitos otra vez."
+ },
+ "PinNew.introCreate": {
+  "en": "You’ll use this 6-digit PIN to open Chivo. Avoid your birth date, repeated digits or a sequence like 123456.",
+  "es": "Usarás este PIN de 6 dígitos para abrir Chivo. Evita tu fecha de nacimiento, dígitos repetidos o una secuencia como 123456."
+ },
+ "PinNew.introNew": {
+  "en": "Choose 6 digits you’ll remember. Avoid your birth date, repeated digits or a sequence like 123456.",
+  "es": "Elige 6 dígitos que puedas recordar. Evita tu fecha de nacimiento, dígitos repetidos o una secuencia como 123456."
+ },
+ "PinNew.mismatch": {
+  "en": "The PINs don’t match. Enter your new PIN again.",
+  "es": "Los PIN no coinciden. Ingresa tu PIN nuevo otra vez."
+ },
+ "PinNew.mismatchCreate": {
+  "en": "The PINs don’t match. Enter your PIN again.",
+  "es": "Los PIN no coinciden. Ingresa tu PIN otra vez."
+ },
+ "PinNew.saved": {
+  "en": "PIN saved.",
+  "es": "PIN guardado."
+ },
+ "PinNew.saving": {
+  "en": "Saving your new PIN…",
+  "es": "Guardando tu PIN nuevo…"
+ },
+ "PinNew.savingCreate": {
+  "en": "Saving your PIN…",
+  "es": "Guardando tu PIN…"
+ },
+ "PinNew.weak": {
+  "en": "That PIN is too easy to guess. Try different digits.",
+  "es": "Ese PIN es muy fácil de adivinar. Prueba otros dígitos."
+ },
+ "PrivacyLogin.text:Chivo is under new management, and we’re verifying every account to ensure your information is safe and secure.": {
+  "en": "Chivo is under new management, and we’re verifying every account to ensure your information is safe and secure."
+ },
+ "PrivacyLogin.text:Chivo uses your data (phone, ID document, selfie, address and financial profile) to open and manage your account, verify your identity, prevent fraud and comply with the law. Your selfie is sensitive data: we only use it if you authorize it. We will not send you promotions without your permission.": {
+  "en": "Chivo uses your data (phone, ID document, selfie, address and financial profile) to open and manage your account, verify your identity, prevent fraud and comply with the law. Your selfie is sensitive data: we only use it if you authorize it. We will not send you promotions without your permission."
+ },
+ "PrivacyLogin.text:Continue": {
+  "en": "Continue"
+ },
+ "PrivacyLogin.text:I have read the Privacy Policy": {
+  "en": "I have read the Privacy Policy"
+ },
+ "PrivacyLogin.text:I have read the Terms & Conditions": {
+  "en": "I have read the Terms & Conditions"
+ },
+ "PrivacyLogin.text:Log In": {
+  "en": "Log In"
+ },
+ "PrivacyLogin.text:Privacy Policy": {
+  "en": "Privacy Policy"
+ },
+ "PrivacyLogin.text:Read our": {
+  "en": "Read our"
+ },
+ "PrivacyLogin.text:Terms & Conditions": {
+  "en": "Terms & Conditions"
+ },
+ "PrivacyLogin.text:To continue using Chivo, let’s confirm it’s you. If your account hasn’t been verified yet, you’ll need your identity document, good lighting and about three minutes.": {
+  "en": "To continue using Chivo, let’s confirm it’s you. If your account hasn’t been verified yet, you’ll need your identity document, good lighting and about three minutes."
+ },
+ "PrivacyLogin.text:Welcome Back": {
+  "en": "Welcome Back"
+ },
+ "PrivacyLogin.text:and": {
+  "en": "and"
+ },
+ "PrivacyLoginEs.text:Chivo está bajo nueva administración y estamos verificando todas las cuentas para asegurarnos de que tu información esté segura y protegida.": {
+  "es": "Chivo está bajo nueva administración y estamos verificando todas las cuentas para asegurarnos de que tu información esté segura y protegida."
+ },
+ "PrivacyLoginEs.text:Chivo usa tus datos (teléfono, documento de identidad, selfie, dirección y perfil financiero) para abrir y administrar tu cuenta, verificar tu identidad, prevenir fraudes y cumplir con la ley. Tu selfie es un dato sensible: solo la usamos si lo autorizas. No te enviaremos promociones sin tu permiso.": {
+  "es": "Chivo usa tus datos (teléfono, documento de identidad, selfie, dirección y perfil financiero) para abrir y administrar tu cuenta, verificar tu identidad, prevenir fraudes y cumplir con la ley. Tu selfie es un dato sensible: solo la usamos si lo autorizas. No te enviaremos promociones sin tu permiso."
+ },
+ "PrivacyLoginEs.text:Continuar": {
+  "es": "Continuar"
+ },
+ "PrivacyLoginEs.text:He leído la Política de Privacidad": {
+  "es": "He leído la Política de Privacidad"
+ },
+ "PrivacyLoginEs.text:He leído los Términos y Condiciones": {
+  "es": "He leído los Términos y Condiciones"
+ },
+ "PrivacyLoginEs.text:Hola de nuevo": {
+  "es": "Hola de nuevo"
+ },
+ "PrivacyLoginEs.text:Iniciar sesión": {
+  "es": "Iniciar sesión"
+ },
+ "PrivacyLoginEs.text:Lee nuestra": {
+  "es": "Lee nuestra"
+ },
+ "PrivacyLoginEs.text:Para seguir usando Chivo, confirmemos que eres tú. Si tu cuenta aún no ha sido verificada, necesitarás tu documento de identidad, buena iluminación y unos tres minutos.": {
+  "es": "Para seguir usando Chivo, confirmemos que eres tú. Si tu cuenta aún no ha sido verificada, necesitarás tu documento de identidad, buena iluminación y unos tres minutos."
+ },
+ "PrivacyLoginEs.text:Política de Privacidad": {
+  "es": "Política de Privacidad"
+ },
+ "PrivacyLoginEs.text:Términos y Condiciones": {
+  "es": "Términos y Condiciones"
+ },
+ "PrivacyLoginEs.text:y nuestros": {
+  "es": "y nuestros"
+ },
+ "PrivacyRegister.text:Chivo uses your data (phone, ID document, selfie, address and financial profile) to open and manage your account, verify your identity, prevent fraud and comply with the law. Your selfie is sensitive data: we only use it if you authorize it. We will not send you promotions without your permission.": {
+  "en": "Chivo uses your data (phone, ID document, selfie, address and financial profile) to open and manage your account, verify your identity, prevent fraud and comply with the law. Your selfie is sensitive data: we only use it if you authorize it. We will not send you promotions without your permission."
+ },
+ "PrivacyRegister.text:Continue": {
+  "en": "Continue"
+ },
+ "PrivacyRegister.text:First, let’s confirm it’s you. You’ll need your identity document, good lighting and about three minutes.": {
+  "en": "First, let’s confirm it’s you. You’ll need your identity document, good lighting and about three minutes."
+ },
+ "PrivacyRegister.text:Get Started": {
+  "en": "Get Started"
+ },
+ "PrivacyRegister.text:Hello": {
+  "en": "Hello"
+ },
+ "PrivacyRegister.text:I have read the Privacy Policy": {
+  "en": "I have read the Privacy Policy"
+ },
+ "PrivacyRegister.text:I have read the Terms & Conditions": {
+  "en": "I have read the Terms & Conditions"
+ },
+ "PrivacyRegister.text:Privacy Policy": {
+  "en": "Privacy Policy"
+ },
+ "PrivacyRegister.text:Read our": {
+  "en": "Read our"
+ },
+ "PrivacyRegister.text:Terms & Conditions": {
+  "en": "Terms & Conditions"
+ },
+ "PrivacyRegister.text:To open your Chivo account, we need to verify your identity. It protects your money and your information, and the law requires it.": {
+  "en": "To open your Chivo account, we need to verify your identity. It protects your money and your information, and the law requires it."
+ },
+ "PrivacyRegister.text:and": {
+  "en": "and"
+ },
+ "PrivacyRegisterEs.text:Chivo usa tus datos (teléfono, documento de identidad, selfie, dirección y perfil financiero) para abrir y administrar tu cuenta, verificar tu identidad, prevenir fraudes y cumplir con la ley. Tu selfie es un dato sensible: solo la usamos si lo autorizas. No te enviaremos promociones sin tu permiso.": {
+  "es": "Chivo usa tus datos (teléfono, documento de identidad, selfie, dirección y perfil financiero) para abrir y administrar tu cuenta, verificar tu identidad, prevenir fraudes y cumplir con la ley. Tu selfie es un dato sensible: solo la usamos si lo autorizas. No te enviaremos promociones sin tu permiso."
+ },
+ "PrivacyRegisterEs.text:Comenzar": {
+  "es": "Comenzar"
+ },
+ "PrivacyRegisterEs.text:Continuar": {
+  "es": "Continuar"
+ },
+ "PrivacyRegisterEs.text:He leído la Política de Privacidad": {
+  "es": "He leído la Política de Privacidad"
+ },
+ "PrivacyRegisterEs.text:He leído los Términos y Condiciones": {
+  "es": "He leído los Términos y Condiciones"
+ },
+ "PrivacyRegisterEs.text:Hola": {
+  "es": "Hola"
+ },
+ "PrivacyRegisterEs.text:Lee nuestra": {
+  "es": "Lee nuestra"
+ },
+ "PrivacyRegisterEs.text:Para abrir tu cuenta Chivo, necesitamos verificar tu identidad. Esto protege tu dinero y tu información, y además es un requisito de ley.": {
+  "es": "Para abrir tu cuenta Chivo, necesitamos verificar tu identidad. Esto protege tu dinero y tu información, y además es un requisito de ley."
+ },
+ "PrivacyRegisterEs.text:Política de Privacidad": {
+  "es": "Política de Privacidad"
+ },
+ "PrivacyRegisterEs.text:Primero, confirmemos que eres tú. Necesitarás tu documento de identidad, buena iluminación y unos tres minutos.": {
+  "es": "Primero, confirmemos que eres tú. Necesitarás tu documento de identidad, buena iluminación y unos tres minutos."
+ },
+ "PrivacyRegisterEs.text:Términos y Condiciones": {
+  "es": "Términos y Condiciones"
+ },
+ "PrivacyRegisterEs.text:y nuestros": {
+  "es": "y nuestros"
+ },
+ "Profile.addEmail": {
+  "en": "Add an Email",
+  "es": "Agregar un correo"
+ },
+ "Profile.bar": {
+  "en": "Profile",
+  "es": "Perfil"
+ },
+ "Profile.business": {
+  "en": "Business account",
+  "es": "Cuenta de Negocio"
+ },
+ "Profile.cancel": {
+  "en": "Cancel",
+  "es": "Cancelar"
+ },
+ "Profile.confirmed": {
+  "en": "Confirmed",
+  "es": "Confirmado"
+ },
+ "Profile.convert": {
+  "en": "Convert",
+  "es": "Convertir"
+ },
+ "Profile.edit": {
+  "en": "Edit",
+  "es": "Editar"
+ },
+ "Profile.editTitle": {
+  "en": "Email address",
+  "es": "Correo electrónico"
+ },
+ "Profile.emailLabel": {
+  "en": "Email address",
+  "es": "Correo electrónico"
+ },
+ "Profile.helpPersonal": {
+  "en": "We’ll send a link to confirm this address.",
+  "es": "Te enviaremos un enlace para confirmar este correo."
+ },
+ "Profile.home": {
+  "en": "Home",
+  "es": "Inicio"
+ },
+ "Profile.invalid": {
+  "en": "Enter a valid email address.",
+  "es": "Ingresa un correo válido."
+ },
+ "Profile.logout": {
+  "en": "Log Out",
+  "es": "Cerrar sesión"
+ },
+ "Profile.none": {
+  "en": "No email added",
+  "es": "Sin correo"
+ },
+ "Profile.personal": {
+  "en": "Personal account",
+  "es": "Cuenta Personal"
+ },
+ "Profile.phoneLabel": {
+  "en": "Phone number",
+  "es": "Número de celular"
+ },
+ "Profile.phoneValue": {
+  "en": "Ending in {n}",
+  "es": "Terminado en {n}"
+ },
+ "Profile.profile": {
+  "en": "Profile",
+  "es": "Perfil"
+ },
+ "Profile.remove": {
+  "en": "Remove Email",
+  "es": "Quitar correo"
+ },
+ "Profile.resend": {
+  "en": "Resend Link",
+  "es": "Reenviar enlace"
+ },
+ "Profile.resent": {
+  "en": "Link sent. Check your inbox.",
+  "es": "Enlace enviado. Revisa tu correo."
+ },
+ "Profile.save": {
+  "en": "Save",
+  "es": "Guardar"
+ },
+ "Profile.sentLine": {
+  "en": "We sent a confirmation link to this address. Links expire after 72 hours.",
+  "es": "Enviamos un enlace de confirmación a este correo. Los enlaces vencen después de 72 horas."
+ },
+ "Profile.unconfirmed": {
+  "en": "Not confirmed",
+  "es": "Sin confirmar"
+ },
+ "ReviewStatus.bar": {
+  "en": "Your Application",
+  "es": "Tu solicitud"
+ },
+ "ReviewStatus.decBody": {
+  "en": "If you have questions or would like us to review your case:",
+  "es": "Si tienes preguntas o quieres que revisemos tu caso:"
+ },
+ "ReviewStatus.decH2": {
+  "en": "We Cannot Open Your Account at This Time",
+  "es": "No podemos abrir tu cuenta en este momento"
+ },
+ "ReviewStatus.intl": {
+  "en": "International",
+  "es": "Internacional"
+ },
+ "ReviewStatus.logout": {
+  "en": "Log Out",
+  "es": "Cerrar sesión"
+ },
+ "ReviewStatus.oldBody": {
+  "en": "Chivo Support will reach out to you.",
+  "es": "Soporte Chivo se pondrá en contacto contigo."
+ },
+ "ReviewStatus.oldH2": {
+  "en": "There Was a Problem Validating Your Account",
+  "es": "Hubo un problema al validar tu cuenta"
+ },
+ "ReviewStatus.pendBody": {
+  "en": "We will let you know in the app and by SMS when we are done.",
+  "es": "Te avisaremos en la app y por SMS cuando terminemos."
+ },
+ "ReviewStatus.pendH2": {
+  "en": "Your Application Is Under Review",
+  "es": "Tu solicitud está en revisión"
+ },
+ "ReviewStatus.sv": {
+  "en": "El Salvador",
+  "es": "El Salvador"
+ },
+ "ReviewStatus.us": {
+  "en": "United States",
+  "es": "Estados Unidos"
+ },
+ "Unlock.andHint": {
+  "en": "Touch the fingerprint sensor",
+  "es": "Toca el sensor de huellas"
+ },
+ "Unlock.andSubtitle": {
+  "en": "Log in with your fingerprint or face",
+  "es": "Entra con tu huella o tu rostro"
+ },
+ "Unlock.andUsePin": {
+  "en": "Use PIN",
+  "es": "Usar PIN"
+ },
+ "Unlock.back": {
+  "en": "Back",
+  "es": "Atrás"
+ },
+ "Unlock.bad": {
+  "en": "Incorrect PIN. Try again.",
+  "es": "PIN incorrecto. Intenta de nuevo."
+ },
+ "Unlock.badLeft": {
+  "en": "Incorrect PIN. 1 attempt left.",
+  "es": "PIN incorrecto. Te queda 1 intento."
+ },
+ "Unlock.bar": {
+  "en": "Log In",
+  "es": "Iniciar sesión"
+ },
+ "Unlock.bioFailAnd": {
+  "en": "That didn’t work. Enter your PIN.",
+  "es": "No funcionó. Ingresa tu PIN."
+ },
+ "Unlock.bioFailIos": {
+  "en": "Face ID didn’t work. Enter your PIN.",
+  "es": "Face ID no funcionó. Ingresa tu PIN."
+ },
+ "Unlock.boxes": {
+  "en": "{n} of 6 digits entered",
+  "es": "{n} de 6 dígitos ingresados"
+ },
+ "Unlock.checking": {
+  "en": "Checking…",
+  "es": "Verificando…"
+ },
+ "Unlock.del": {
+  "en": "Delete last digit",
+  "es": "Borrar el último dígito"
+ },
+ "Unlock.forgot": {
+  "en": "Forgot Your PIN?",
+  "es": "¿Olvidaste tu PIN?"
+ },
+ "Unlock.h2": {
+  "en": "Enter Your PIN",
+  "es": "Ingresa tu PIN"
+ },
+ "Unlock.intro": {
+  "en": "Enter the 6-digit PIN you use to open Chivo.",
+  "es": "Ingresa el PIN de 6 dígitos con el que abres Chivo."
+ },
+ "Unlock.locked": {
+  "en": "Too many attempts. Reset your PIN to continue.",
+  "es": "Demasiados intentos. Restablece tu PIN para continuar."
+ },
+ "Unlock.logout": {
+  "en": "Log Out",
+  "es": "Cerrar sesión"
+ },
+ "Unlock.notYou": {
+  "en": "Not you?",
+  "es": "¿No eres tú?"
+ },
+ "Unlock.ok": {
+  "en": "Welcome back.",
+  "es": "Bienvenido de nuevo."
+ },
+ "Unlock.phoneLine": {
+  "en": "Phone ending in {n}",
+  "es": "Celular terminado en {n}"
+ },
+ "Unlock.text:Chivo": {
+  "xx": "Chivo"
+ },
+ "Unlock.text:Face ID": {
+  "xx": "Face ID"
+ },
+ "Unlock.useBio": {
+  "en": "Use Fingerprint or Face",
+  "es": "Usar huella o rostro"
+ },
+ "Unlock.useFace": {
+  "en": "Use Face ID",
+  "es": "Usar Face ID"
+ },
+ "Verifying.andAllow": {
+  "en": "Allow",
+  "es": "Permitir"
+ },
+ "Verifying.andDeny": {
+  "en": "Don’t allow",
+  "es": "No permitir"
+ },
+ "Verifying.andTitle": {
+  "en": "Allow Chivo to send you notifications?",
+  "es": "¿Permitir que Chivo te envíe notificaciones?"
+ },
+ "Verifying.checkingBody": {
+  "en": "We’re reviewing your document and selfie automatically.",
+  "es": "Estamos revisando tu documento y tu selfie automáticamente."
+ },
+ "Verifying.checkingH2": {
+  "en": "We’re Verifying Your Identity",
+  "es": "Estamos verificando tu identidad"
+ },
+ "Verifying.close": {
+  "en": "Close",
+  "es": "Cerrar"
+ },
+ "Verifying.cont": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "Verifying.docReceived": {
+  "en": "Document received",
+  "es": "Documento recibido"
+ },
+ "Verifying.expAgain": {
+  "en": "Scan Another Document",
+  "es": "Escanear otro documento"
+ },
+ "Verifying.expAgainBiz": {
+  "en": "Scan Again",
+  "es": "Escanear de nuevo"
+ },
+ "Verifying.expBody": {
+  "en": "Chivo can’t accept an expired ID. Scan a valid DUI or Salvadoran passport, or come back when you have one. Your progress is saved.",
+  "es": "Chivo no puede aceptar un documento vencido. Escanea un DUI o pasaporte salvadoreño vigente, o vuelve cuando tengas uno. Tu progreso está guardado."
+ },
+ "Verifying.expBodyBiz": {
+  "en": "Chivo can’t accept an expired DUI. Scan the legal representative’s valid DUI, or come back when they have one. Your progress is saved.",
+  "es": "Chivo no puede aceptar un DUI vencido. Escanea el DUI vigente del representante legal, o vuelve cuando lo tenga. Tu progreso está guardado."
+ },
+ "Verifying.expBodyPhone": {
+  "en": "Renew your ID and try again, or contact Chivo Support to change your phone number.",
+  "es": "Renueva tu documento e inténtalo de nuevo, o contacta a Soporte Chivo para cambiar tu número de celular."
+ },
+ "Verifying.expBodyPin": {
+  "en": "Renew your ID and try again, or contact Chivo Support to reset your PIN.",
+  "es": "Renueva tu documento e inténtalo de nuevo, o contacta a Soporte Chivo para restablecer tu PIN."
+ },
+ "Verifying.expExit": {
+  "en": "Exit for Now",
+  "es": "Salir por ahora"
+ },
+ "Verifying.expH2": {
+  "en": "Your ID Has Expired",
+  "es": "Tu documento está vencido"
+ },
+ "Verifying.expH2Biz": {
+  "en": "The Representative’s DUI Has Expired",
+  "es": "El DUI del representante está vencido"
+ },
+ "Verifying.footer": {
+  "en": "We check the status automatically. The result will appear here as soon as it’s available.",
+  "es": "Revisamos el estado automáticamente. El resultado aparecerá aquí en cuanto esté disponible."
+ },
+ "Verifying.identityVerified": {
+  "en": "Identity verified",
+  "es": "Identidad verificada"
+ },
+ "Verifying.inProgress": {
+  "en": "Automatic verification in progress…",
+  "es": "Verificación automática en curso…"
+ },
+ "Verifying.intl": {
+  "en": "International",
+  "es": "Internacional"
+ },
+ "Verifying.iosAllow": {
+  "en": "Allow",
+  "es": "Permitir"
+ },
+ "Verifying.iosBody": {
+  "en": "Notifications may include alerts, sounds, and icon badges. These can be configured in Settings.",
+  "es": "Las notificaciones pueden incluir alertas, sonidos y globos en los íconos. Puedes configurarlas en Configuración."
+ },
+ "Verifying.iosDeny": {
+  "en": "Don’t Allow",
+  "es": "No permitir"
+ },
+ "Verifying.iosTitle": {
+  "en": "“Chivo” Would Like to Send You Notifications",
+  "es": "“Chivo” quiere enviarte notificaciones"
+ },
+ "Verifying.lkBody": {
+  "en": "Every person may only have one Chivo account for their personal use. Please log in to that account. If you think this is a mistake, call Chivo Support.",
+  "es": "Cada persona solo puede tener una cuenta Chivo para su uso personal. Inicia sesión en esa cuenta. Si crees que esto es un error, llama a Soporte Chivo."
+ },
+ "Verifying.lkClose": {
+  "en": "Close & Exit",
+  "es": "Cerrar y salir"
+ },
+ "Verifying.lkLogin": {
+  "en": "Log In",
+  "es": "Iniciar sesión"
+ },
+ "Verifying.lkTitle": {
+  "en": "You Already Have a Chivo Account",
+  "es": "Ya tienes una cuenta Chivo"
+ },
+ "Verifying.notNow": {
+  "en": "Not Now",
+  "es": "Ahora no"
+ },
+ "Verifying.notifBody": {
+  "en": "We will notify you the moment the identity check is done, even if you leave the app.",
+  "es": "Te avisaremos en cuanto termine la verificación de identidad, aunque salgas de la app."
+ },
+ "Verifying.notifNext": {
+  "en": " Allow notifications on the next screen.",
+  "es": " Permite las notificaciones en la siguiente pantalla."
+ },
+ "Verifying.notifTitle": {
+  "en": "Turn On Notifications",
+  "es": "Activa las notificaciones"
+ },
+ "Verifying.pendingReview": {
+  "en": "Identity verification pending",
+  "es": "Verificación de identidad pendiente"
+ },
+ "Verifying.problemBody": {
+  "en": "Please finish the account creation process. Chivo Support will contact you after you’re done.",
+  "es": "Por favor completa el proceso de creación de tu cuenta. Soporte Chivo se pondrá en contacto contigo cuando termines."
+ },
+ "Verifying.problemH2": {
+  "en": "There Was a Problem Verifying Your Documents",
+  "es": "Hubo un problema al verificar tus documentos"
+ },
+ "Verifying.selfieReceived": {
+  "en": "Selfie received",
+  "es": "Selfie recibida"
+ },
+ "Verifying.successBody": {
+  "en": "Just a few more questions. You’re almost done.",
+  "es": "Solo faltan unas preguntas. Ya casi terminas."
+ },
+ "Verifying.successH2": {
+  "en": "Your Identity Is Verified",
+  "es": "Tu identidad está verificada"
+ },
+ "Verifying.sv": {
+  "en": "El Salvador",
+  "es": "El Salvador"
+ },
+ "Verifying.title": {
+  "en": "Identity Check",
+  "es": "Verificación"
+ },
+ "Verifying.us": {
+  "en": "United States",
+  "es": "Estados Unidos"
+ }
+}

@@ -49,9 +49,9 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 </sc-if>
 </div>
 
-<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; padding: 28px 24px 48px; box-sizing: border-box">
+<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; padding: 35px 20px 48px; box-sizing: border-box">
 <h2 style="margin: 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left">{{h2}}</h2>
-<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: #5C6279">{{intro}}</p>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{intro}}</p>
 
 <!-- Six PIN boxes; a dot per entered digit. The real input is visually hidden: tapping the boxes focuses it. The keypad writes to the same value. -->
 <input id="pin" type="text" inputMode="numeric" autoComplete="off" aria-label="{{h2}}" value="{{digits}}" onChange="{{onType}}" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">

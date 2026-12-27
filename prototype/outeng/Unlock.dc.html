@@ -50,7 +50,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <button type="button" onClick="{{toggleOs}}" aria-label="Demo: switch the phone's operating system" data-tip="Simulates an iPhone or an Android phone.&#10;IOS: Face ID wording and the iPhone prompt.&#10;ANDROID: fingerprint or face wording and the Android prompt." data-tip-es="Simula un iPhone o un teléfono Android.&#10;IOS: texto de Face ID y el aviso del iPhone.&#10;ANDROID: texto de huella o rostro y el aviso de Android." data-tip-at="side" style="position: absolute; right: 12px; top: 167px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{osLabel}}</button>
 </sc-if>
 
-<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; box-sizing: border-box; padding: 28px 24px 48px; display: flex; flex-direction: column">
+<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; box-sizing: border-box; padding: 35px 20px 48px; display: flex; flex-direction: column">
 
 <!-- Whose account this device opens. -->
 <sc-if value="{{showWho}}" hint-placeholder-val="{{ true }}">
@@ -61,7 +61,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 </sc-if>
 
 <h2 style="margin: 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left">{{t.h2}}</h2>
-<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: #5C6279">{{intro}}</p>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{intro}}</p>
 
 <div role="img" aria-label="{{boxesAria}}" style="display: flex; justify-content: center; gap: 12px; margin-top: 24px">
 <sc-for list="{{boxes}}" as="b" hint-placeholder-count="6">
