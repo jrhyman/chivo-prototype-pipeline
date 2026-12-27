@@ -46,7 +46,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="width: 45px; height: 45px; flex: none; border-radius: 12px; border: 0; background: rgba(255,255,255,0.12); box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
 <svg aria-hidden="true" width="27" height="27" viewBox="0 0 27 27" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg>
 </button>
-<h1 style="flex: 1; margin: 0; padding-right: 57px; text-align: center; color: #FFFFFF; font-size: 26px; line-height: 44px; font-weight: 400; letter-spacing: 0.005em; white-space: nowrap">{{t.bar}}</h1>
+<h1 style="flex: 1; margin: 0; padding-right: 57px; text-align: center; color: #FFFFFF; font-size: 20px; line-height: 44px; font-weight: 400; letter-spacing: 0.01em; white-space: nowrap">{{t.bar}}</h1>
 </div>
 <!-- Section progress: segment 2 of 4. The bar title is the section name. -->
 <div aria-hidden="true" style="position: absolute; left: 22px; right: 22px; bottom: 10px; display: flex; gap: 14px"><span style="flex: 1; height: 5px; border-radius: 999px; background: #F7AD29"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: #F7AD29"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.18)"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.18)"></span></div>
@@ -183,7 +183,7 @@ function search(q, depIso) {
 
 // Copy, both languages: the spec build's strings.
 var STR = {
-  en: { bar: 'Your Information', back: 'Back', h2: 'Current address', intro: 'The law requires us to know our users. Your answers help us protect your account.',
+  en: { bar: 'Your Information', back: 'Back', h2: 'Current Address', intro: 'The law requires us to know our users. Your answers help us protect your account.',
     dep: 'Department', depPh: 'Select a department', dist: 'Municipality / district', distPh: 'Select or start typing your district', distClear: 'Clear district', distList: 'Districts',
     distSelPick: 'Select your district', distSelFirst: 'Choose a department first',
     helpNodep: 'You can start typing without choosing a department.', helpDepA: 'Tap to see the districts of ', helpDepB: ', or start typing to narrow the list.',

@@ -45,7 +45,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <svg aria-hidden="true" width="27" height="27" viewBox="0 0 27 27" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg>
 </button>
 </sc-if>
-<h1 style="flex: 1; margin: 0; padding-right: {{titlePad}}; text-align: center; color: #FFFFFF; font-size: 26px; line-height: 44px; font-weight: 400; letter-spacing: 0.005em; white-space: nowrap; pointer-events: none">{{t.bar}}</h1>
+<h1 style="flex: 1; margin: 0; padding-right: {{titlePad}}; text-align: center; color: #FFFFFF; font-size: 20px; line-height: 44px; font-weight: 400; letter-spacing: 0.01em; white-space: nowrap; pointer-events: none">{{t.bar}}</h1>
 </div>
 <!-- Prototype only: FILL: VALID, shown while a Yes needs details; fills the visible fields with passing values. -->
 <sc-if value="{{showFill}}" hint-placeholder-val="{{ false }}">
@@ -60,7 +60,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <div style="display: flex; align-items: center; gap: 8px">
 <h2 style="margin: 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left">{{t.h2}}</h2>
 <!-- Info icon right of the title: tap shows the PEP definition under it, tap again hides it. -->
-<button type="button" aria-label="{{t.infoAria}}" aria-expanded="{{infoExpanded}}" onClick="{{toggleInfo}}" style="flex: none; width: 44px; height: 44px; margin: -10px -10px -10px -8px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 999px; border: 2px solid {{navy}}; background: {{infoFill}}; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="7.6" r="1.9" fill="{{infoStroke}}"></circle><rect x="11.4" y="11" width="3.2" height="8.6" rx="1.2" fill="{{infoStroke}}"></rect></svg></span></button>
+<button type="button" aria-label="{{t.infoAria}}" aria-expanded="{{infoExpanded}}" onClick="{{toggleInfo}}" style="flex: none; width: 44px; height: 44px; margin: -10px -12px -10px -12px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 999px; border: 2px solid {{navy}}; background: {{infoFill}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="3 3 20 20"><circle cx="13" cy="7.6" r="1.9" fill="{{infoStroke}}"></circle><rect x="11.4" y="11" width="3.2" height="8.6" rx="1.2" fill="{{infoStroke}}"></rect></svg></span></button>
 </div>
 <sc-if value="{{infoOpen}}" hint-placeholder-val="{{ false }}">
 <div role="note" style="display: flex; gap: 12px; padding: 14px 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid rgba(18,26,58,0.10)">
@@ -132,7 +132,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <div role="dialog" aria-modal="true" aria-labelledby="pickerTitle" style="position: absolute; left: 0; right: 0; bottom: 0; height: 720px; background: #EAECF5; border-radius: 24px 24px 0 0; display: flex; flex-direction: column; padding: 12px 20px 0; box-sizing: border-box">
 <div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
 <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px">
-<h2 id="pickerTitle" style="flex: 1; margin: 0; font-size: 22px; font-weight: 700">{{t.selectCountry}}</h2>
+<h2 id="pickerTitle" style="flex: 1; margin: 0; font-size: 22px; font-weight: 700">{{t.selectCountryTitle}}</h2>
 <button type="button" aria-label="{{t.close}}" onClick="{{closePicker}}" style="width: 44px; height: 44px; border-radius: 999px; border: 0; background: #E9E4D8; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
 </button>
@@ -220,21 +220,21 @@ function searchCountries(query, lang) {
 
 // Copy, both languages. The Spanish is a draft for compliance to confirm.
 var STR = {
-  en: { bar: 'Last Questions', back: 'Back', h2: 'Politically exposed person', infoAria: 'What is a Politically Exposed Person?', yes: 'Yes', no: 'No', close: 'Close',
+  en: { bar: 'Last Questions', back: 'Back', h2: 'Politically Exposed Person', infoAria: 'What is a Politically Exposed Person?', yes: 'Yes', no: 'No', close: 'Close',
     q1: 'Are you, or have you been in the last 5 years, a Politically Exposed Person (PEP)?',
     q2: 'Are you the spouse, life partner, a relative up to the second degree or a close associate of a PEP?',
     introSelf: 'Please answer the following questions. ', introRel: 'Please provide the name, position, country and relationship to you. ',
     reassure: 'Answering “Yes” does not mean your application will be refused, but we may ask for more information.',
-    name: 'PEP’s name', namePh: 'Full name', position: 'Position', yourPosition: 'Your position', rolePh: 'e.g. Minister of Finance', country: 'Country', selectCountry: 'Select country', rel: 'Relationship to you', relPh: 'e.g. Father, business partner',
+    name: 'PEP’s name', namePh: 'Full name', position: 'Position', yourPosition: 'Your position', rolePh: 'e.g. Minister of Finance', country: 'Country', selectCountry: 'Select country', selectCountryTitle: 'Select Country', rel: 'Relationship to you', relPh: 'e.g. Father, business partner',
     definition: 'A Politically Exposed Person (PEP) is someone who holds or has held a prominent public role in El Salvador or another country, for example: President, minister, member of the Legislative Assembly, mayor or council member, judge or magistrate, Attorney General, ambassador, head of an autonomous institution or state-owned company, political party leader, general of the Armed Forces or Director of the PNC. A person remains a PEP for 5 years after leaving the role.',
-    cont: 'Continue', saveDraft: 'Save Draft', draftTitle: 'Your progress is saved', draftBody: 'Come back anytime and pick up where you left off.', keepGoing: 'Keep Going', exitForNow: 'Exit for Now',
+    cont: 'Continue', saveDraft: 'Save Draft', draftTitle: 'Your Progress Is Saved', draftBody: 'Come back anytime and pick up where you left off.', keepGoing: 'Keep Going', exitForNow: 'Exit for Now',
     searchCountry: 'Search country', clearSearch: 'Clear search', countries: 'Countries', noResA: 'No countries match ', noResB: '. Check the spelling or try the country’s name in English.' },
   es: { bar: 'Últimas preguntas', back: 'Atrás', h2: 'Persona expuesta políticamente', infoAria: '¿Qué es una Persona Expuesta Políticamente?', yes: 'Sí', no: 'No', close: 'Cerrar',
     q1: '¿Eres o has sido en los últimos 5 años una Persona Expuesta Políticamente (PEP)?',
     q2: '¿Eres cónyuge, conviviente, pariente hasta el segundo grado o asociado cercano de una PEP?',
     introSelf: 'Responde las siguientes preguntas. ', introRel: 'Indica el nombre, el cargo, el país y tu relación con la PEP. ',
     reassure: 'Responder “Sí” no significa que tu solicitud será rechazada, pero podríamos pedirte más información.',
-    name: 'Nombre de la PEP', namePh: 'Nombre completo', position: 'Cargo', yourPosition: 'Tu cargo', rolePh: 'Ej. Ministro de Hacienda', country: 'País', selectCountry: 'Selecciona un país', rel: 'Relación contigo', relPh: 'Ej. Padre, socio de negocios',
+    name: 'Nombre de la PEP', namePh: 'Nombre completo', position: 'Cargo', yourPosition: 'Tu cargo', rolePh: 'Ej. Ministro de Hacienda', country: 'País', selectCountry: 'Selecciona un país', selectCountryTitle: 'Selecciona un país', rel: 'Relación contigo', relPh: 'Ej. Padre, socio de negocios',
     definition: 'Una Persona Expuesta Políticamente (PEP) es quien ocupa o ha ocupado un cargo público destacado en El Salvador u otro país, por ejemplo: Presidente, ministro, diputado de la Asamblea Legislativa, alcalde o concejal, juez o magistrado, Fiscal General, embajador, titular de una institución autónoma o empresa estatal, dirigente de partido político, general de la Fuerza Armada o Director de la PNC. Una persona sigue siendo PEP durante 5 años después de dejar el cargo.',
     cont: 'Continuar', saveDraft: 'Guardar borrador', draftTitle: 'Tu progreso está guardado', draftBody: 'Vuelve cuando quieras y continúa donde lo dejaste.', keepGoing: 'Seguir', exitForNow: 'Salir por ahora',
     searchCountry: 'Buscar país', clearSearch: 'Borrar búsqueda', countries: 'Países', noResA: 'Ningún país coincide con ', noResB: '. Revisa la ortografía o prueba con el nombre en inglés.' }

@@ -41,7 +41,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="width: 45px; height: 45px; flex: none; border-radius: 12px; border: 0; background: rgba(255,255,255,0.12); box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
 <svg aria-hidden="true" width="27" height="27" viewBox="0 0 27 27" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg>
 </button>
-<h1 style="flex: 1; margin: 0; padding-right: 57px; text-align: center; color: #FFFFFF; font-size: 26px; line-height: 44px; font-weight: 400; letter-spacing: 0.005em; white-space: nowrap">{{bar}}</h1>
+<h1 style="flex: 1; margin: 0; padding-right: 57px; text-align: center; color: #FFFFFF; font-size: 20px; line-height: 44px; font-weight: 400; letter-spacing: 0.01em; white-space: nowrap">{{bar}}</h1>
 </div>
 <!-- Section progress: segment 1 of 4 (Account · Your details · Identity · Final questions). Register (purpose create) only. -->
 <sc-if value="{{showStrip}}" hint-placeholder-val="{{ false }}">
@@ -118,10 +118,10 @@ function weak(p) {
 // Copy, both languages (Spanish is a draft).
 var STR = {
   en: { bar: 'Reset Your PIN', back: 'Back', del: 'Delete last digit',
-    h2New: 'Create a new PIN', introNew: 'Choose 6 digits you’ll remember. Avoid your birth date, repeated digits or a sequence like 123456.',
-    h2Confirm: 'Confirm your new PIN', introConfirm: 'Enter the same 6 digits again.',
-    h2Create: 'Create your PIN', introCreate: 'You’ll use this 6-digit PIN to open Chivo. Avoid your birth date, repeated digits or a sequence like 123456.',
-    h2ConfirmCreate: 'Confirm your PIN', mismatchCreate: 'The PINs don’t match. Enter your PIN again.', savingCreate: 'Saving your PIN…',
+    h2New: 'Create a New PIN', introNew: 'Choose 6 digits you’ll remember. Avoid your birth date, repeated digits or a sequence like 123456.',
+    h2Confirm: 'Confirm Your New PIN', introConfirm: 'Enter the same 6 digits again.',
+    h2Create: 'Create Your PIN', introCreate: 'You’ll use this 6-digit PIN to open Chivo. Avoid your birth date, repeated digits or a sequence like 123456.',
+    h2ConfirmCreate: 'Confirm Your PIN', mismatchCreate: 'The PINs don’t match. Enter your PIN again.', savingCreate: 'Saving your PIN…',
     weak: 'That PIN is too easy to guess. Try different digits.', mismatch: 'The PINs don’t match. Enter your new PIN again.', saving: 'Saving your new PIN…', saved: 'PIN saved.' },
   es: { bar: 'Restablece tu PIN', back: 'Atrás', del: 'Borrar el último dígito',
     h2New: 'Crea un PIN nuevo', introNew: 'Elige 6 dígitos que puedas recordar. Evita tu fecha de nacimiento, dígitos repetidos o una secuencia como 123456.',

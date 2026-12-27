@@ -49,7 +49,7 @@ body{margin:0}@font-face{font-family:'Articulat CF';font-weight:400;font-style:n
 </span>
 </a>
 </sc-if>
-<h1 style="position: absolute; left: 70px; right: 70px; top: 52px; margin: 0; text-align: center; color: #FFFFFF; font-size: 26px; line-height: 44px; font-weight: 400; letter-spacing: 0.005em; white-space: nowrap; pointer-events: none">{{barTitle}}</h1>
+<h1 style="position: absolute; left: 70px; right: 70px; top: 52px; margin: 0; text-align: center; color: #FFFFFF; font-size: 20px; line-height: 44px; font-weight: 400; letter-spacing: 0.01em; white-space: nowrap; pointer-events: none">{{barTitle}}</h1>
 <!-- Section progress: segment 1 of 4 (Account · Your details · Identity · Final questions). Shown when the Phone board passes section="account" (Register); hidden on Log in and the PIN reset. -->
 <sc-if value="{{showStrip}}" hint-placeholder-val="{{ false }}">
 <div aria-hidden="true" style="position: absolute; left: 22px; right: 22px; bottom: 10px; display: flex; gap: 14px"><span style="flex: 1; height: 5px; border-radius: 999px; background: #F7AD29"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: {{seg2Bg}}"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.18)"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.18)"></span></div>
@@ -196,7 +196,7 @@ function two(n) { return n < 10 ? '0' + n : String(n); }
 
 // Copy, both languages (Spanish is a draft).
 var STR = {
-  en: { title: 'Verification code', back: 'Back', sentTo: 'Enter the code sent by SMS to:', wrong: 'Wrong code. Check it and enter it again, or resend.', expired: 'This code has expired. Tap Resend SMS to get a new one.', verifying: 'Checking…', confirmed: 'Code confirmed.', resendIn: 'Resend in', resend: 'Resend SMS', edit: 'Edit Number', sent: 'New code sent.', del: 'Delete last digit', smsFrom: 'Chivo', smsNow: 'now', smsBody: 'Your Chivo code is {code}. Do not share it with anyone.', chipFrom: 'From Messages', chipHint: 'Tap to fill in the code', andApp: 'Messages' },
+  en: { title: 'Verification Code', back: 'Back', sentTo: 'Enter the code sent by SMS to:', wrong: 'Wrong code. Check it and enter it again, or resend.', expired: 'This code has expired. Tap Resend SMS to get a new one.', verifying: 'Checking…', confirmed: 'Code confirmed.', resendIn: 'Resend in', resend: 'Resend SMS', edit: 'Edit Number', sent: 'New code sent.', del: 'Delete last digit', smsFrom: 'Chivo', smsNow: 'now', smsBody: 'Your Chivo code is {code}. Do not share it with anyone.', chipFrom: 'From Messages', chipHint: 'Tap to fill in the code', andApp: 'Messages' },
   es: { title: 'Código de verificación', back: 'Atrás', sentTo: 'Ingresa el código que enviamos por SMS a:', wrong: 'Código incorrecto. Revísalo e ingrésalo de nuevo, o pide uno nuevo.', expired: 'Este código ya venció. Toca Reenviar SMS para recibir uno nuevo.', verifying: 'Verificando…', confirmed: 'Código confirmado.', resendIn: 'Reenviar en', resend: 'Reenviar SMS', edit: 'Editar número', sent: 'Enviamos un nuevo código.', del: 'Borrar el último dígito', smsFrom: 'Chivo', smsNow: 'ahora', smsBody: 'Tu código de Chivo es {code}. No lo compartas con nadie.', chipFrom: 'De Mensajes', chipHint: 'Toca para completar el código', andApp: 'Mensajes' }
 };
 
@@ -333,7 +333,7 @@ class Component extends DCLogic {
       showStrip: (this.props.section || '') === 'account',
       seg2Bg: 'rgba(255,255,255,0.18)',
       headingText: T.title,
-      // The bar is Title Case; the body heading keeps T.title's sentence case.
+      // The bar and the body heading are both Title Case in English and sentence case in Spanish.
       barTitle: (this.props.section || '') === 'account' ? (lang === 'es' ? 'Crear cuenta' : 'Create Account') : (lang === 'es' ? T.title : 'Verification Code'),
       digits: s.digits,
       hasBack: hasBack,

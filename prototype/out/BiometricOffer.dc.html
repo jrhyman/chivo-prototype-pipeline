@@ -38,7 +38,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 
 <div style="position: absolute; top: 0; left: 0; right: 0; height: 125px; background: {{navy}}">
 <div style="position: relative; display: flex; align-items: center; justify-content: center; padding: 51px 20px 0; height: 45px">
-<h1 style="margin: 0; text-align: center; color: #FFFFFF; font-size: 26px; line-height: 44px; font-weight: 400; letter-spacing: 0.005em; white-space: nowrap">{{barTitle}}</h1>
+<h1 style="margin: 0; text-align: center; color: #FFFFFF; font-size: 20px; line-height: 44px; font-weight: 400; letter-spacing: 0.01em; white-space: nowrap">{{barTitle}}</h1>
 </div>
 </div>
 
@@ -49,7 +49,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <button type="button" onClick="{{togglePerm}}" aria-label="Demo: whether the Face ID permission alert was already answered" data-tip="Simulates whether the user has already let Chivo use Face ID on this iPhone.&#10;NOT ASKED: the iPhone asks for permission first.&#10;ALLOWED: the Face ID scan starts right away." data-tip-es="Simula si el usuario ya permitió que Chivo use Face ID en este iPhone.&#10;SIN PREGUNTAR: el iPhone pide permiso primero.&#10;PERMITIDO: el escaneo de Face ID empieza de inmediato." data-tip-at="side" style="position: absolute; right: 12px; top: 167px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{permLabel}}</button>
 </sc-if>
 
-<div style="position: absolute; top: 125px; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; padding: 56px 24px 24px; box-sizing: border-box; text-align: center">
+<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; align-items: center; padding: 35px 20px 20px; box-sizing: border-box; text-align: center">
 
 <div aria-hidden="true" style="width: 112px; height: 112px; border-radius: 999px; background: rgba(18,26,58,0.08); display: flex; align-items: center; justify-content: center">
 <div style="width: 80px; height: 80px; border-radius: 999px; background: {{navy}}; display: flex; align-items: center; justify-content: center">
@@ -63,7 +63,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 </div>
 
 <h2 style="margin: 28px 0 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: center">{{t.title}}</h2>
-<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: #5C6279">{{bodyText}}</p>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{bodyText}}</p>
 
 <div style="flex: 1"></div>
 <button type="button" onClick="{{enable}}" data-btn="primary" style="width: 100%; height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{enableLabel}}</button>
@@ -115,7 +115,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"platform":{"editor":"enum","options":["ios","android"],"default":"ios","section":"Flow"},"faceIdPermission":{"editor":"enum","options":["ask","allowed"],"default":"ask","section":"Flow"},"barLabel":{"editor":null},"next":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
 // Copy, both languages (Spanish is a draft). iOS says Face ID; Android has no single brand name, so it says fingerprint or face.
 var STR = {
-  en: { bar: 'Log In', title: 'Log in faster next time',
+  en: { bar: 'Log In', title: 'Log In Faster Next Time',
     bodyIos: 'Use Face ID instead of your PIN to log in to Chivo. Face ID stays on your device and is never shared with Chivo.',
     bodyAndroid: 'Use your fingerprint or face instead of your PIN to log in to Chivo. Your biometric data stays on your device and is never shared with Chivo.',
     enableIos: 'Enable Face ID', enableAndroid: 'Enable Biometric Unlock', notNow: 'Not Now',
