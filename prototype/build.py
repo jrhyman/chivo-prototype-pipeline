@@ -786,16 +786,16 @@ def coast_illus(t, b):
     """Jeff, Dec 27, 2026: "i actually like 2c better since there is more depth in the illustration with the boat closer in the foreground. lets go
     ahead and ready that image for use and get that into the prototype as well." The General illustration of the agency brief (slot 2, screens
     R18 and L15): candidate 2C, the Pacific coast with a gold fishing boat, a surfboard and palms. Centred in the open space above the buttons;
-    it shrinks when the text above leaves less room and never covers content. On R18 it shows only while no answer is Yes: a Yes opens the PEP
-    details, which need the room; it also hides while the PEP definition is open, where only a small one would fit. No text in the image."""
+    it shrinks when the text above leaves less room and never covers content. On R18 it shows only until the first question is answered
+    (Jeff, Dec 27, 2026: hide it after any answer, Yes or No): a Yes opens the PEP details and a No the second question, which need the room; it also hides while the PEP definition is open, where only a small one would fit. No text in the image."""
     img = ('<img src="/_blob/' + ILLUS_COAST + '" alt="" aria-hidden="true" data-illus="coast" style="display: block; width: 100%; max-width: 358px; height: 100%; '
            'max-height: 226px; object-fit: contain; object-position: center center; pointer-events: none">')
     if b == 'Pep':
         t = rep(t, '</sc-if>\n</sc-if>\n</div>\n<!-- Fade over content that scrolls under the buttons',
-                '</sc-if>\n</sc-if>\n<!-- The General illustration (agency brief, slot 2): only while no answer is Yes, and not while the definition is open; shrinks when there is less room. -->\n<sc-if value="{{showScene}}" hint-placeholder-val="{{ true }}">\n'
+                '</sc-if>\n</sc-if>\n<!-- The General illustration (agency brief, slot 2): only until the first answer, and not while the definition is open; shrinks when there is less room. -->\n<sc-if value="{{showScene}}" hint-placeholder-val="{{ true }}">\n'
                 '<div style="flex: 1 1 0; min-height: 0; box-sizing: border-box; margin: 0 -8px; display: flex; align-items: center; justify-content: center">' + img + '</div>\n</sc-if>\n'
                 '</div>\n<!-- Fade over content that scrolls under the buttons', b, 'coast illustration', n=1)
-        t = rep(t, 'askQ2: v.askQ2, anyYes: v.anyYes,', 'askQ2: v.askQ2, anyYes: v.anyYes, showScene: !v.anyYes && !s.infoOpen,', b, 'coast illustration: shown while no Yes', n=1)
+        t = rep(t, 'askQ2: v.askQ2, anyYes: v.anyYes,', 'askQ2: v.askQ2, anyYes: v.anyYes, showScene: !s.q1 && !s.infoOpen,', b, 'coast illustration: shown until the first answer', n=1)
     if b == 'Main':
         s = '<div style="flex: 1 1 0; min-height: 24px"></div>\n</div>\n<div style="flex: none; box-sizing: border-box; padding: 0 20px 20px; display: flex; flex-direction: column">\n<button type="button" disabled="{{duDisabled}}"'
         t = rep(t, s, '<!-- The General illustration (agency brief, slot 2); shrinks when there is less room. -->\n<div style="flex: 1 1 0; min-height: 24px; box-sizing: border-box; margin: 0 -4px; padding: 12px 0 4px; display: flex; align-items: center; justify-content: center">' + img + '</div>'
