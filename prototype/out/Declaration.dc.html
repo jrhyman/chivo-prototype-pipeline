@@ -58,7 +58,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; timeline-scope: --body">
 <div style="flex: 1; overflow-y: auto; scroll-timeline-name: --body; scroll-timeline-axis: block; padding: {{bodyPadTop}} 20px 12px; display: flex; flex-direction: column; gap: 18px">
 <h2 style="margin: 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left">{{t.h2}}</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.45">{{t.intro}}</p>
+<p style="margin: 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{t.intro}}</p>
 
 <!-- Required: the sworn declaration. The whole card toggles the box. -->
 <div data-check-card style="border: 1.5px solid {{oathBorder}}; border-radius: 12px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 12px">
@@ -76,7 +76,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 </div>
 <!-- Fade over content that scrolls under the buttons; shown only while the card can scroll further (scroll timeline). -->
 <div style="position: relative; padding: 12px 20px 20px; display: flex; flex-direction: column; gap: 12px">
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: -56px; height: 56px; pointer-events: none; opacity: 0; animation: chivoFade linear both; animation-timeline: --body; background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 60%, #EAECF5 100%); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); -webkit-mask-image: linear-gradient(180deg, transparent, #000); mask-image: linear-gradient(180deg, transparent, #000)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: -56px; height: 56px; pointer-events: none; opacity: 0; animation: chivoFade linear both; animation-timeline: --body; background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 60%, #FFFFFF 100%); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); -webkit-mask-image: linear-gradient(180deg, transparent, #000); mask-image: linear-gradient(180deg, transparent, #000)"></div>
 <button type="button" disabled="{{continueDisabled}}" onClick="{{next}}" data-btn="primary" style="height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5); opacity: {{continueOpacity}}">{{t.cont}}</button>
 <button type="button" onClick="{{saveDraft}}" style="height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.saveDraft}}</button>
 </div>
@@ -89,8 +89,8 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
 <h2 id="draftTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{t.draftTitle}}</h2>
 <p style="margin: 0; font-size: 15px; line-height: 1.5">{{t.draftBody}}</p>
-<button type="button" onClick="{{keepGoing}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.keepGoing}}</button>
-<button type="button" onClick="{{exitForNow}}" style="margin-top: 12px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.exitForNow}}</button>
+<button type="button" onClick="{{keepGoing}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.keepGoing}}</button>
+<button type="button" onClick="{{exitForNow}}" style="margin-top: 12px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.exitForNow}}</button>
 </div>
 </sc-if>
 
@@ -162,7 +162,7 @@ class Component extends DCLogic {
       mkt: s.mkt, onMkt: function (e) { self.setState({ mkt: !!e.target.checked }); },
       continueDisabled: !s.oath, continueOpacity: s.oath ? 1 : 0.4,
       // ID pill at EXPIRED: Continue hands the boxes to the flow player, which opens the scan step and comes back here. On its own the board has no pill.
-      showIdPill: typeof this.props.expired === 'function', bodyPadTop: typeof this.props.expired === 'function' ? '55px' : '35px',
+      showIdPill: typeof this.props.expired === 'function', bodyPadTop: '35px',
       idLabel: lang === 'es' ? ('DOCUMENTO: ' + (s.idv === 'expired' ? 'VENCIDO' : 'VIGENTE')) : ('ID: ' + (s.idv === 'expired' ? 'EXPIRED' : 'VALID')),
       toggleId: function () { self.setState({ idv: self.state.idv === 'expired' ? 'valid' : 'expired' }); },
       next: function () { if (!self.state.oath) return; if (self.state.idv === 'expired' && typeof self.props.expired === 'function') { self.props.expired(self.payload()); return; } if (hasNext) self.props.next(self.payload()); },

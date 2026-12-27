@@ -70,7 +70,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 </sc-if>
 </div>
 
-<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 32px 20px 20px; display: flex; flex-direction: column">
+<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 35px 20px 20px; display: flex; flex-direction: column">
 <!-- The bar names the section (Create Account on Register, Log In otherwise); the step name is the heading here. -->
 <h2 style="margin: 0 0 12px; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left">{{t.title}}</h2>
 <sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}">
@@ -109,7 +109,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <!-- Builds 817 and 819: the Phone number illustration (agency brief, slot 4) on Register, Log in, PIN reset and Change phone; centred between the field and the button, shrinks when there is less room. -->
 <div style="flex: 1 1 0; min-height: 0; box-sizing: border-box; margin: 0 -4px; padding: 24px 0; display: flex; align-items: center; justify-content: center"><img src="/_blob/9fac05ffba36d7f454b39d54a11724bc" alt="" aria-hidden="true" data-illus="phone" style="display: block; width: 100%; max-width: 358px; height: 100%; max-height: 340px; object-fit: contain; object-position: center center; pointer-events: none"></div>
 
-<button type="button" disabled="{{nextDisabled}}" onClick="{{goOtp}}" data-btn="primary" style="padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.next}}</button>
+<button type="button" disabled="{{nextDisabled}}" onClick="{{goOtp}}" data-btn="primary" style="padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.next}}</button>
 <!-- "Changed your number?": shown on the Log in path, hidden on Register. -->
 <sc-if value="{{showChanged}}" hint-placeholder-val="{{ true }}">
 <button type="button" onClick="{{changedTap}}" style="height: 44px; margin-top: 40px; border: 0; background: transparent; padding: 0 14px; text-align: center; font-size: 15px; font-weight: 600; color: {{navy}}; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer">{{t.changed}}</button>
@@ -149,12 +149,12 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 </a>
 </div>
 <sc-if value="{{takenCanLogin}}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{takenLoginGo}}" data-btn="primary" style="margin-top: 20px; padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.takenLogin}}</button>
+<button type="button" onClick="{{takenLoginGo}}" data-btn="primary" style="margin-top: 20px; padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.takenLogin}}</button>
 </sc-if>
 <sc-if value="{{takenCanAdd}}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{takenAdd}}" style="margin-top: 12px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.takenPin}}</button>
+<button type="button" onClick="{{takenAdd}}" style="margin-top: 12px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.takenPin}}</button>
 </sc-if>
-<button type="button" onClick="{{takenExit}}" style="margin-top: {{takenExitTop}}; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.closeExit}}</button>
+<button type="button" onClick="{{takenExit}}" style="margin-top: {{takenExitTop}}; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.closeExit}}</button>
 </div>
 </sc-if>
 
@@ -165,8 +165,8 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
 <h2 id="draftTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700; color: {{navy}}">{{t.draftTitle}}</h2>
 <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.5; color: {{navy}}">{{t.draftBody}}</p>
-<button type="button" onClick="{{draftLogin}}" data-btn="primary" style="padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.takenLogin}}</button>
-<button type="button" onClick="{{draftExit}}" style="margin-top: 12px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.closeExit}}</button>
+<button type="button" onClick="{{draftLogin}}" data-btn="primary" style="padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.takenLogin}}</button>
+<button type="button" onClick="{{draftExit}}" style="margin-top: 12px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.closeExit}}</button>
 </div>
 </sc-if>
 
@@ -179,9 +179,9 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <p style="margin: 0 0 2px; font-size: 15px; line-height: 1.5; color: {{navy}}">{{t.nfBody}}</p>
 <!-- The account may be on a number the person no longer has: the same link as on the phone number screen, above the buttons so it is read before Register. -->
 <button type="button" onClick="{{nfChange}}" style="align-self: flex-start; height: 44px; margin: 0 0 12px; border: 0; background: transparent; padding: 0; text-align: left; font-size: 15px; font-weight: 600; color: {{navy}}; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer">{{t.changed}}</button>
-<button type="button" onClick="{{nfRetry}}" data-btn="primary" style="margin-top: 0; padding: 0; height: 56px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.nfRetry}}</button>
-<button type="button" onClick="{{nfRegister}}" style="margin-top: 12px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.nfRegister}}</button>
-<button type="button" onClick="{{nfExit}}" style="margin-top: 12px; padding: 0; height: 56px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.closeExit}}</button>
+<button type="button" onClick="{{nfRetry}}" data-btn="primary" style="margin-top: 0; padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.nfRetry}}</button>
+<button type="button" onClick="{{nfRegister}}" style="margin-top: 12px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.nfRegister}}</button>
+<button type="button" onClick="{{nfExit}}" style="margin-top: 12px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.closeExit}}</button>
 </div>
 </sc-if>
 

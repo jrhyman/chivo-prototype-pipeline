@@ -81,7 +81,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 </div>
 <!-- Fade over content that scrolls under the buttons; shown only while the card can scroll further (scroll timeline). -->
 <div style="position: relative; padding: 12px 20px 20px; display: flex; flex-direction: column; gap: 12px">
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: -56px; height: 56px; pointer-events: none; opacity: 0; animation: chivoFade linear both; animation-timeline: --body; background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 60%, #EAECF5 100%); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); -webkit-mask-image: linear-gradient(180deg, transparent, #000); mask-image: linear-gradient(180deg, transparent, #000)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: -56px; height: 56px; pointer-events: none; opacity: 0; animation: chivoFade linear both; animation-timeline: --body; background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 60%, #FFFFFF 100%); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); -webkit-mask-image: linear-gradient(180deg, transparent, #000); mask-image: linear-gradient(180deg, transparent, #000)"></div>
 <button type="button" disabled="{{nextDisabled}}" onClick="{{next}}" data-btn="primary" style="height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5); opacity: {{nextOpacity}}">{{t.next}}</button>
 </div>
 </div>
@@ -164,7 +164,7 @@ class Component extends DCLogic {
       barTitle: this.props.barLabel || (pur === 'phoneChange' ? (lang === 'es' ? 'Cambia tu número' : 'Change Number') : (this.props.section === 'info' ? T.bar : T.barAccount)),
       seg2: this.props.section === 'info' ? '#F7AD29' : 'rgba(255,255,255,0.18)',
       // Outside registration the heading only asks which type of account the person has.
-      introText: pur !== 'register' ? (lang === 'es' ? 'Qué tipo de cuenta tienes' : 'What Type of Account Do You Have') : (lock ? (lock === 'negocio' ? T.lockH2Negocio : T.lockH2Persona) : T.intro),
+      introText: pur !== 'register' ? (lang === 'es' ? 'Tu tipo de cuenta' : 'Your Account Type') : (lock ? (lock === 'negocio' ? T.lockH2Negocio : T.lockH2Persona) : T.intro),
       showStrip: pur === 'register',
       // An unavailable option is dimmed, its radio disabled, and its help line says why.
       personaOff: offP, negocioOff: offN,
@@ -173,7 +173,7 @@ class Component extends DCLogic {
       personaHelpText: lock === 'negocio' ? T.lockOtherPersona : (taken ? T.personaTaken : T.personaHelp),
       negocioHelpText: lock === 'persona' ? T.lockOtherNegocio : T.negocioHelp,
       showLockPill: pur === 'register' && !!lock,
-      bodyPadTop: ((pur === 'register' && !!lock) || addPath) ? '55px' : '35px',
+      bodyPadTop: '35px',
       // HAS PERSONAL pill: only while another account is being opened. YES: Personal unavailable. NO: the person holds only Business accounts.
       showHasPill: addPath,
       hasLabel: lang === 'es' ? ('TIENE PERSONAL: ' + (taken ? 'SÍ' : 'NO')) : ('HAS PERSONAL: ' + (taken ? 'YES' : 'NO')),

@@ -31,18 +31,18 @@ Not included: rendered screenshot folders (`prototype/p797/` is ignored; regener
 In `suite/`: `node s_journeys.js`, `node s_jump.js`, `node s_748.js`, `node s_static.js`, `node s_fuzz.js`.
 
 Every suite tests `prototype/out`, the boards `build.py` just wrote, and says which build it is testing
-(`rig: testing build 825 · …`, on stderr). `CHIVO_SRC=<folder>` tests another folder of boards, for example
+(`rig: testing build 828 · …`, on stderr). `CHIVO_SRC=<folder>` tests another folder of boards, for example
 `CHIVO_SRC=../prototype/outeng` or `CHIVO_SRC=../prototype/copy/boards_812`. The default is set in one place, `suite/rt.js`.
 
-| Suite | Must hold | Counts at build 825 |
+| Suite | Must hold | Counts at build 828 |
 | --- | --- | --- |
-| Journeys | 0 with failures | 76 journeys, 667 checks. The check count rises by one with every build, because one journey checks that the change log names every build since 739. Build 825 added a journey (11 checks) for the titles reworded in it. |
+| Journeys | 0 with failures | 76 journeys, 670 checks. The check count rises by one with every build, because one journey checks that the change log names every build since 739. Build 825 added a journey (11 checks) for the titles reworded in it. |
 | JUMP | 0 failures, and `English left on Spanish screens: 0` | 50 rows in 2 languages, 1,945 checks |
 | 748 suite | 0 failures | 54 checks |
 | Static | exactly 384 distinct failures, all known: buttons with no action on Home, Profile and Main (Point of Sale), and two DEV rows with the same name on the Document board | 31 boards, 684 variants, 36,821 checks |
 | Fuzz | 0 distinct problems | 300 runs, 24,000 actions |
 
-`python3 build.py all` prints `new copy since 812: 66 entries` at build 825 (the screen and sheet titles that went to title case in 822; two of them reworded in 825).
+`python3 build.py all` prints `new copy since 812: 68 entries` at build 828 (the screen and sheet titles that went to title case in 822; two of them reworded in 825).
 
 The counts change only when a build is made or journeys, boards or checks are added; update this table in the
 same commit as such a change. On the engineering copy (`outeng`) one journey fails by design: the change-log check.
@@ -55,7 +55,7 @@ same commit as such a change. On the engineering copy (`outeng`) one journey fai
 4. Sync the engineering copy from `outeng/` the same way, then update the Miro title, the project change record and the ClickUp/Slack text.
 5. Commit and push.
 
-The master's `project/canvas.json` (board labels and the flow note on the canvas) is not generated: `prototype/canvas.master.json` is the file as last published (build 825). The engineering copy's is generated into `outeng/canvas.json` from `src/canvas.json.eng`. A change to the canvas texts goes into both.
+The master's `project/canvas.json` (board labels and the flow note on the canvas) is not generated: `prototype/canvas.master.json` is the file as last published (build 825; unchanged in 826). The engineering copy's is generated into `outeng/canvas.json` from `src/canvas.json.eng`. A change to the canvas texts goes into both.
 
 A tree that comes from a chat that cannot push (a zip hand-off) is merged, never copied over a clone; the procedure is in `claude/chivo-pipeline-repo-setup.md`.
 
