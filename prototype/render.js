@@ -36,6 +36,8 @@ const BLOBS = {
   '6c03ff43e622ec0d674b7aa0e916436c': B64('/home/claude/figdesign/svg/pattern_bottomleft.svg', 'image/svg+xml'),
   '8eb02897db1b04e33a7bc31e8db489b7': B64('/home/claude/halftone/prod/accounts_illus_alpha_tight@3x.png', 'image/png'),
   '5d40c2f9f1116303b80fa2caa7c16059': B64('/home/claude/halftone/prod/phone_illus_alpha_tight@3x.png', 'image/png'),
+  '1e76fd4b3b7c51d5d3e0ffcf780b675b': B64('/home/claude/halftone/prod/biometric_illus_alpha_tight@3x.png', 'image/png'),
+  '7e0cf371f4b4ee771771802a898dc5b5': B64('/home/claude/halftone/prod/submitting_illus_alpha_tight@3x.png', 'image/png'),
   'c932375c14ae3a277bc77f21bed61fd5': B64('/home/claude/halftone/prod/pinreset_illus_alpha_tight@3x.png', 'image/png'),
   'fbf93d40747b0df14d3d7971741c485e': B64('/home/claude/halftone/prod/newnumber_illus_alpha_tight@3x.png', 'image/png'),
   '35095e9bd484924c46de3b2288965fae': B64('/home/claude/halftone/prod/idcheck_illus_alpha_tight@3x.png', 'image/png'),

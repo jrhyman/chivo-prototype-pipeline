@@ -179,6 +179,8 @@ BiometricOffer       panel: body text                                           
 BiometricOffer       bar title 20px                                               1
 BiometricOffer       headline: Log In Faster Next Time                            1
 BiometricOffer       icons: Face ID and fingerprint                               1
+BiometricOffer       biometric illustration                                       1
+BiometricOffer       title height like the other result screens                   1
 Contact              Google Fonts link removed                                    1
 Contact              font faces + theme css                                       1
 Contact              font family                                                  2
@@ -751,6 +753,7 @@ Outcome              828 buttons 60px tall                                      
 Outcome              icon: in progress                                            1
 Outcome              icon: success                                                1
 Outcome              icon: under review                                           1
+Outcome              submitting illustration                                      1
 Outcome              account ready illustration                                   1
 Pep                  Google Fonts link removed                                    1
 Pep                  font faces + theme css                                       1
