@@ -20,7 +20,7 @@ def glyph(name, c):
     if name == 'review': return '<circle cx="50" cy="50" r="18.5" stroke="%s" stroke-width="5"></circle>' % c + ln(c, 5, 'M50 40V50.5L57 55')
     if name == 'success': return ln(c, 7.4, 'M36 51.5L46 61.5L65 40')
     if name == 'progress': return '<circle cx="50" cy="50" r="17.5" stroke="%s" stroke-opacity="0.22" stroke-width="5.6"></circle>' % c + '<g class="chivo-spin" style="transform-box: view-box; transform-origin: 50px 50px">' + ln(c, 5.6, 'M50 32.5A17.5 17.5 0 0 1 67.5 50') + '</g>'
-    if name == 'idcheck': return '<circle cx="47" cy="47" r="15.5" stroke="%s" stroke-width="4.6"></circle>' % c + ln(c, 6, 'M58.5 58.5L67.5 67.5') + '<circle cx="47" cy="42.8" r="4.3" fill="%s"></circle><path d="M39 54.5c0-4.3 3.5-6.800 8-6.800s8 2.500 8 6.800z" fill="%s"></path>' % (c, c)
+    if name == 'idcheck': return '<circle cx="47" cy="47" r="15.5" stroke="%s" stroke-width="4.6"></circle>' % c + ln(c, 6, 'M58.5 58.5L67.5 67.5') + '<circle cx="47" cy="42.57" r="3.65" stroke="%s" stroke-width="2.5"></circle>' % c + ln(c, 2.5, 'M39.9 54.28c0.48-3.84 3.36-6.05 7.1-6.05s6.62 2.21 7.1 6.05')  # build 833 (Jeff, Dec 27): the person in the lens is the Personal account icon of the account lists (outlined head, open shoulders; that icon's 24 grid at 0.96, a 2.5 stroke to hold against the 4.6 ring); it was a filled head and shoulders
     if name == 'faceid': return g24(c, FACE, 1.8, 44)
     if name == 'fingerprint': return ''.join(ln(c, 2.7, d) for d in FINGER)
     if name == 'phone': return '<rect x="38.5" y="29.5" width="23" height="41" rx="5" stroke="%s" stroke-width="4.6"></rect>' % c + ln(c, 3.8, 'M47.5 63h5')
