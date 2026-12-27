@@ -27,15 +27,15 @@ METHODS = r'''
   // Opening animation (the designer's 00D26, Soft Center Dot): plays once per open. splash: 'armed' while the testing guide covers Welcome on a first visit, 'playing', then 'done'. The canvas is mounted only while it plays; the approved Welcome is underneath and is what remains.
   splashStart(cv) {
     var self = this; if (!cv.animate || !cv.getContext || typeof Path2D === 'undefined') { setTimeout(function () { self.setState({ splash: 'done' }); }, 0); return; }
-    var END = 2060, root = cv.parentNode, k = Math.min(3, Math.max(2, Math.ceil(window.devicePixelRatio || 1))), ctx = cv.getContext('2d'); cv.width = 390 * k; cv.height = 844 * k;
+    var END = 2700, root = cv.parentNode, k = Math.min(3, Math.max(2, Math.ceil(window.devicePixelRatio || 1))), ctx = cv.getContext('2d'); cv.width = 390 * k; cv.height = 844 * k;
     this.splashDraw = this.splashDraw || chivoSplashMake(CHIVO_SPLASH); var draw = this.splashDraw, anims = [], o = function (ms) { return ms / END; };
     var run = function (sel, frames) { var l = root.querySelectorAll(sel); for (var i = 0; i < l.length; i++) anims.push(l[i].animate(frames, { duration: END, fill: 'both' })); };
     var rise = 'cubic-bezier(.23,.09,.3,1)', land = 'cubic-bezier(.206,0,.42,1)', A = o(660), B = o(1360), C = o(1727);
     run('[data-splash="art"]', [{ opacity: 0 }, { opacity: 0 }]);
-    run('[data-splash="fade"]', [{ opacity: 0 }, { opacity: 0, offset: o(1030), easing: 'cubic-bezier(.4,0,.55,1)' }, { opacity: 1, offset: C }, { opacity: 1 }]);
+    run('[data-splash="fade"]', [{ opacity: 0 }, { opacity: 0, offset: o(1300), easing: 'cubic-bezier(.4,0,.55,1)' }, { opacity: 1, offset: o(2100) }, { opacity: 1 }]);
     run('[data-splash="btn"]', [{ transform: 'translateY(224px)' }, { transform: 'translateY(224px)', offset: A, easing: rise }, { transform: 'translateY(-4.5px)', offset: B, easing: land }, { transform: 'translateY(0)', offset: C }, { transform: 'translateY(0)' }]);
     run('[data-splash="tray"]', [{ transformOrigin: 'top', transform: 'translateY(224px) scaleY(1)' }, { transformOrigin: 'top', transform: 'translateY(224px) scaleY(1)', offset: A, easing: rise }, { transformOrigin: 'top', transform: 'translateY(-4.5px) scaleY(1.0227)', offset: B, easing: land }, { transformOrigin: 'top', transform: 'translateY(0) scaleY(1)', offset: C }, { transformOrigin: 'top', transform: 'translateY(0) scaleY(1)' }]);
-    run('button[style*="rgba(8, 6, 40, 0.9)"]', [{ opacity: 0 }, { opacity: 0, offset: o(1760) }, { opacity: 1 }]);
+    run('button[style*="rgba(8, 6, 40, 0.9)"]', [{ opacity: 0 }, { opacity: 0, offset: o(2200) }, { opacity: 1, offset: o(2600) }, { opacity: 1 }]);
     var clock = cv.animate([{ opacity: 1 }, { opacity: 1 }], { duration: END, fill: 'both' }), last = -1, slow = 0; anims.push(clock); this.splashAnims = anims;
     // On a phone that draws slowly (three frames over 12 ms), the canvas drops from 3x to 2x.
     var frame = function () { if (self.splashAnims !== anims) return; var t = clock.currentTime || 0, a; if (t !== last) { last = t; a = performance.now(); draw(ctx, k, t / 1000); slow = performance.now() - a > 12 ? slow + 1 : 0; if (slow > 2 && k > 2) { k = 2; cv.width = 780; cv.height = 1688; draw(ctx, k, t / 1000); } } self.splashRaf = requestAnimationFrame(frame); };
