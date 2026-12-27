@@ -370,6 +370,8 @@ Document             headline quoted: Camera Access Is Needed                   
 Document             825 title: the Cancel sheet of the identity check            1
 Document             826 fade: ends in white                                      1
 Document             828 buttons 60px tall                                        9
+Document             832 consent legal copy 9px                                   1
+Document             832 legal marker                                             1
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -438,6 +440,8 @@ DocumentBusiness     headline quoted: Camera Access Is Needed                   
 DocumentBusiness     825 title: the Cancel sheet of the identity check            1
 DocumentBusiness     826 fade: ends in white                                      1
 DocumentBusiness     828 buttons 60px tall                                        10
+DocumentBusiness     832 consent legal copy 9px                                   1
+DocumentBusiness     832 legal marker                                             1
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -624,6 +628,9 @@ Main                 825 title quoted: Choose an Account to Verify              
 Main                 825 title quoted: Elige una cuenta para verificar            1
 Main                 826 title at y 179 (updated terms)                           1
 Main                 828 updated terms text 14 / 18                               1
+Main                 832 updated terms links 9px                                  1
+Main                 832 link tap area                                            1
+Main                 832 link tap area                                            1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
@@ -1076,6 +1083,9 @@ PrivacyLogin         826 title at y 179                                         
 PrivacyLogin         828 Privacy text 14 / 18                                     1
 PrivacyLogin         828 Privacy text: second paragraph                           1
 PrivacyLogin         828 Privacy text: second paragraph closes                    1
+PrivacyLogin         832 legal copy 9px                                           1
+PrivacyLogin         832 gap above the links                                      1
+PrivacyLogin         832 link tap area                                            2
 PrivacyLoginEs       Google Fonts link removed                                    1
 PrivacyLoginEs       font faces + theme css                                       1
 PrivacyLoginEs       font family                                                  1
@@ -1107,6 +1117,9 @@ PrivacyLoginEs       826 title at y 179                                         
 PrivacyLoginEs       828 Privacy text 14 / 18                                     1
 PrivacyLoginEs       828 Privacy text: second paragraph                           1
 PrivacyLoginEs       828 Privacy text: second paragraph closes                    1
+PrivacyLoginEs       832 legal copy 9px                                           1
+PrivacyLoginEs       832 gap above the links                                      1
+PrivacyLoginEs       832 link tap area                                            2
 PrivacyRegister      Google Fonts link removed                                    1
 PrivacyRegister      font faces + theme css                                       1
 PrivacyRegister      font family                                                  1
@@ -1140,6 +1153,10 @@ PrivacyRegister      826 title at y 179                                         
 PrivacyRegister      828 Privacy text 14 / 18                                     1
 PrivacyRegister      828 Privacy text: second paragraph                           1
 PrivacyRegister      828 Privacy text: second paragraph closes                    1
+PrivacyRegister      832 legal copy 9px above Continue, ID card                   1
+PrivacyRegister      832 the art takes the open space                             1
+PrivacyRegister      832 gap above the links                                      1
+PrivacyRegister      832 link tap area                                            2
 PrivacyRegisterEs    Google Fonts link removed                                    1
 PrivacyRegisterEs    font faces + theme css                                       1
 PrivacyRegisterEs    font family                                                  1
@@ -1173,6 +1190,10 @@ PrivacyRegisterEs    826 title at y 179                                         
 PrivacyRegisterEs    828 Privacy text 14 / 18                                     1
 PrivacyRegisterEs    828 Privacy text: second paragraph                           1
 PrivacyRegisterEs    828 Privacy text: second paragraph closes                    1
+PrivacyRegisterEs    832 legal copy 9px above Continue, ID card                   1
+PrivacyRegisterEs    832 the art takes the open space                             1
+PrivacyRegisterEs    832 gap above the links                                      1
+PrivacyRegisterEs    832 link tap area                                            2
 Profile              Google Fonts link removed                                    1
 Profile              font faces + theme css                                       1
 Profile              font family                                                  2

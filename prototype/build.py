@@ -1338,6 +1338,35 @@ def account_icons_831(t, b):
             "icoP1: ico(0, false), icoB1: ico(0, true), icoP2: ico(1, false), icoB2: ico(1, true), icoP3: ico(2, false), icoB3: ico(2, true),", b, '831 icon holes', n=1)
     return t
 
+# ---- build 832: legal copy at 9px wherever it appears; the ID card on Hello (R1) ---------------------------------------------
+LEGAL_832 = 'font-size: 9px; line-height: 13px; color: #5C6279'
+def legal_832(t, b):
+    """Jeff, Dec 27, 2026: "make sure that anywhere legal copy appears its 9pt" (a point on the phone is a px here). The data notice (R1, L1),
+    the links line of updated terms (L15) and the authorization text of the selfie consent sheet (R9, R10, L12, P3, C2). The links get 8px
+    of invisible padding above and below, so the tap area does not shrink with the text. On R1 the notice moves down to just above Continue
+    and the gold ID card takes the room ("we could make the legal copy smaller and move it down"). "center the id car in the negative space between
+    the second checkbox and the legal copy": the padding above equals the height of the faint reflection, so the card on its ground line is centred."""
+    if b in ('PrivacyRegister', 'PrivacyRegisterEs', 'PrivacyLogin', 'PrivacyLoginEs'):
+        reg = b.startswith('PrivacyRegister')
+        old = '<p style="margin: %s 0 0; font-size: 13px; line-height: 1.53; color: #5C6279">' % ('28px' if reg else '32px')
+        if reg:
+            art = ('<!-- The identity check illustration; shrinks when there is less room. -->\n    <div style="flex: 1 1 0; min-height: 0; width: 100%; box-sizing: border-box; padding: 29px 0 0; display: flex; align-items: center; justify-content: center">'
+                   '<img src="/_blob/' + ILLUS_IDCHECK + '" alt="" aria-hidden="true" data-illus="identity-check" style="display: block; width: 100%; max-width: 342px; height: 100%; max-height: 132px; object-fit: contain; object-position: center center; pointer-events: none"></div>\n    ')
+            t = rep(t, old, art + '<p data-legal style="margin: 0 0 16px; flex-shrink: 0; ' + LEGAL_832 + '">', b, '832 legal copy 9px above Continue, ID card', n=1)
+            t = rep(t, '</a>.</p><div style="flex: 1 1 0; min-height: 20px"></div>', '</a>.</p>', b, '832 the art takes the open space', n=1)
+        else:
+            t = rep(t, old, '<p data-legal style="margin: 32px 0 0; ' + LEGAL_832 + '">', b, '832 legal copy 9px', n=1)
+        t = rep(t, '<br><br>', '<span style="display: block; height: 6px"></span>', b, '832 gap above the links', n=1)
+        t = rep(t, 'text-underline-offset: 2px">', 'text-underline-offset: 2px; padding: 8px 0">', b, '832 link tap area', n=2)
+    if b == 'Main':
+        t = rep(t, '<p style="margin: 20px 0 0; font-size: 13px; line-height: 1.53; color: #5C6279"><span>{{duRead}}', '<p data-legal style="margin: 20px 0 0; ' + LEGAL_832 + '"><span>{{duRead}}', b, '832 updated terms links 9px', n=1)
+        for h in ('duPrivName', 'duTosName'):
+            t = rep(t, 'text-underline-offset: 2px">{{%s}}' % h, 'text-underline-offset: 2px; padding: 8px 0">{{%s}}' % h, b, '832 link tap area', n=1)
+    if b in ('Document', 'DocumentBusiness'):
+        t = rep(t, 'font-size: 12px; line-height: 1.45; color: #5C6279">{{t.consentLegal}}', LEGAL_832 + '">{{t.consentLegal}}', b, '832 consent legal copy 9px', n=1)
+        t = rep(t, '<p style="margin: 12px 0 0; ' + LEGAL_832, '<p data-legal style="margin: 12px 0 0; ' + LEGAL_832, b, '832 legal marker', n=1)
+    return t
+
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -1377,6 +1406,7 @@ def main():
         t = error_illus(t, b)
         t = idcheck_ready_illus(t, b)
         t = account_icons_831(t, b)
+        t = legal_832(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -1385,8 +1415,8 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 831
-STAMP = 'Dec 27, 2026 · 1:52 PM PT · 21:52 GMT'
+BUILD = 832
+STAMP = 'Dec 27, 2026 · 2:17 PM PT · 22:17 GMT'
 SYNC_EN = 'Dec 27, 2026'
 SYNC_ES = '27 dic 2026'
 SPLASH26 = True  # the 00D26 opening animation, prototype/splash26 (replaces SPLASH, the build 803 attempt)
@@ -1408,6 +1438,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
+LOG_832_EN = "b832 · Legal copy is now 9px wherever it appears: the data notice on Hello and Welcome Back (R1, L1, was 13px), the links line on updated terms (L15, was 13px) and the authorization text on the selfie consent sheet (R9, R10, L12, P3, C2, was 12px). The links keep a larger tap area than the text. On R1 the notice moves down to just above Continue, and the gold ID card with the magnifying glass takes the room above it. No wording changed."
+LOG_832_ES = "b832 · El texto legal ahora mide 9 px en todos los lugares donde aparece: el aviso de datos en Hola y en el inicio de sesión (R1, L1, antes 13 px), la línea de enlaces de términos actualizados (L15, antes 13 px) y el texto de autorización en el panel de consentimiento de la selfie (R9, R10, L12, P3, C2, antes 12 px). Los enlaces conservan un área táctil mayor que el texto. En R1 el aviso baja hasta quedar justo encima de Continuar y la tarjeta de identidad dorada con la lupa ocupa el espacio de arriba. Ningún texto cambió."
 LOG_831_EN = ("b831 · Account lists (L3, L9, L13): the circle at the left of each row now shows the account type as an icon, a person for a Personal account and a storefront for a Business account, in navy line on the same white circle. It showed letters (P, B, or the first letters of a company name such as “PL”), which said nothing the row’s own label does not say. The initials on the known-device log in (L6, L11), Home and Profile (A1) are unchanged. No copy changed.")
 LOG_831_ES = ("b831 · Listas de cuentas (L3, L9, L13): el círculo a la izquierda de cada fila muestra ahora el tipo de cuenta con un ícono, una persona para una cuenta Personal y una tienda para una cuenta de Negocio, en línea azul marino sobre el mismo círculo blanco. Antes mostraba letras (P, N o las primeras letras del nombre de una empresa, como “PL”), que no decían nada que la etiqueta de la fila no diga. Las iniciales en el inicio de sesión en un dispositivo conocido (L6, L11), en Inicio y en Perfil (A1) no cambian. Ningún texto cambió.")
 LOG_830_EN = ("b830 · The last two illustrations. The biometric log in offer (L5) shows a woman glancing at her phone, and Submitting Your Registration (R20) shows a torogoz flying across the sun. On L5 the title sits 4px higher, at the same height as on the other result screens. No copy changed.")
@@ -1495,6 +1527,7 @@ ROWS_825 = {'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycIntro
 ROWS_826 = {'register', 'phone', 'account', 'idDetails', 'idDetailsBusiness', 'pinCreate', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'rekycLogin', 'loginPhone', 'loginPin', 'unlock', 'rekycPin', 'rekycResume', 'rekycRescan', 'docsUpdate', 'pinPhone', 'pinKycIntro', 'pinKycDoc', 'pinNew', 'pcIntro', 'pcDoc', 'pcPhone'}  # build 826: the alignment pass (titles at one height, PIN screens, 14px body text, the fade in white)
 ROWS_827 = {'loginPin', 'rekycPin', 'pinCreate', 'pinNew'}  # build 827: Forgot Your PIN? left-aligned on L4 and L10; the status line left on the PIN screens
 ROWS_828 = {'register', 'rekycLogin', 'docsUpdate', 'fundsPersonal', 'fundsBusiness', 'contact', 'declaration', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'home', 'homeAbroad', 'outcome', 'pep', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'profile', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 828: the Funds title, 60px buttons in sheets, 14px text on Privacy and updated terms
+ROWS_832 = {'register', 'rekycLogin', 'docsUpdate', 'document', 'documentBusiness', 'rekycRescan', 'pinKycDoc', 'pcDoc'}  # build 832: the screens with legal copy
 ROWS_831 = {'accounts', 'rekycPick', 'acctMixed'}  # build 831: the account type icons on the three account lists
 ROWS_830 = {'bioOffer', 'outcome'}  # build 830: the Biometric and Submitting illustrations
 ROWS_829 = {'netkiDui', 'netkiPassport', 'netkiBusiness', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying', 'outcome', 'reviewStatus', 'pinLimit', 'pcLimit', 'pcResult', 'pinDone', 'bioOffer', 'pinKycIntro', 'pcIntro'}  # build 829: the icon set and the Error, Identity check, Account ready, PIN reset and Phone number updated illustrations
@@ -1640,11 +1673,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):

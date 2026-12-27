@@ -1,0 +1,128 @@
+[
+{
+"id": "R1",
+"lang": "en",
+"name": "R1_en",
+"measure": [
+"[data-legal]",
+"[data-legal] a",
+"[data-check-card]",
+"button[data-btn=primary]"
+]
+},
+{
+"id": "L1",
+"lang": "en",
+"name": "L1_en",
+"measure": [
+"[data-legal]",
+"[data-legal] a",
+"[data-check-card]",
+"button[data-btn=primary]"
+]
+},
+{
+"id": "R9",
+"lang": "en",
+"name": "R9_en",
+"steps": [
+"Scan Document",
+500
+],
+"measure": [
+"[data-legal]",
+"[data-legal] a",
+"[data-check-card]",
+"button[data-btn=primary]"
+]
+},
+{
+"id": "R10",
+"lang": "en",
+"name": "R10_en",
+"steps": [
+"Scan Document",
+500
+],
+"measure": [
+"[data-legal]",
+"[data-legal] a",
+"[data-check-card]",
+"button[data-btn=primary]"
+]
+},
+{
+"id": "L15",
+"lang": "en",
+"name": "L15_en",
+"measure": [
+"[data-legal]",
+"[data-legal] a",
+"[data-check-card]",
+"button[data-btn=primary]"
+]
+},
+{
+"id": "R1",
+"lang": "es",
+"name": "R1_es",
+"measure": [
+"[data-legal]",
+"[data-legal] a",
+"[data-check-card]",
+"button[data-btn=primary]"
+]
+},
+{
+"id": "L1",
+"lang": "es",
+"name": "L1_es",
+"measure": [
+"[data-legal]",
+"[data-legal] a",
+"[data-check-card]",
+"button[data-btn=primary]"
+]
+},
+{
+"id": "R9",
+"lang": "es",
+"name": "R9_es",
+"steps": [
+"Escanear documento",
+500
+],
+"measure": [
+"[data-legal]",
+"[data-legal] a",
+"[data-check-card]",
+"button[data-btn=primary]"
+]
+},
+{
+"id": "R10",
+"lang": "es",
+"name": "R10_es",
+"steps": [
+"Escanear documento",
+500
+],
+"measure": [
+"[data-legal]",
+"[data-legal] a",
+"[data-check-card]",
+"button[data-btn=primary]"
+]
+},
+{
+"id": "L15",
+"lang": "es",
+"name": "L15_es",
+"measure": [
+"[data-legal]",
+"[data-legal] a",
+"[data-check-card]",
+"button[data-btn=primary]"
+]
+}
+]
