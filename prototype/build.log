@@ -497,6 +497,7 @@ Main                 radio off look                                             
 Main                 radio dot                                                    1
 Main                 gold ring: ticked box and chosen circle                      2
 Main                 gold ring: none on an unticked box                           1
+Main                 coast illustration                                           1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
@@ -645,6 +646,8 @@ Pep                  radio off look                                             
 Pep                  radio dot                                                    1
 Pep                  gold ring: ticked box and chosen circle                      2
 Pep                  gold ring: none on an unticked box                           1
+Pep                  coast illustration                                           1
+Pep                  coast illustration: shown while no Yes                       1
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2

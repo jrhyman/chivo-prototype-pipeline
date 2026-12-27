@@ -781,6 +781,27 @@ def phone_illus(t, b):
                 '<div style="flex: 1 1 0; min-height: 0; box-sizing: border-box; margin: 0 -4px; padding: 24px 0; display: flex; align-items: center; justify-content: center"><img src="/_blob/' + ILLUS_PHONE + '" alt="" aria-hidden="true" data-illus="phone" style="display: block; width: 100%; max-width: 358px; height: 100%; max-height: 340px; object-fit: contain; object-position: center center; pointer-events: none"></div>\n\n' + spacer.split('\n\n')[1], b, 'phone illustration', n=1)
     return t
 
+ILLUS_COAST = 'c42500cfed54a086c9c38caf28f42a4e'  # coast_illus_alpha_tight@3x.png, 1074 × 677, the drawing cropped to its own bounds (1.5% padding), transparent; uploaded to the master Dec 27, 2026
+def coast_illus(t, b):
+    """Jeff, Dec 27, 2026: "i actually like 2c better since there is more depth in the illustration with the boat closer in the foreground. lets go
+    ahead and ready that image for use and get that into the prototype as well." The General illustration of the agency brief (slot 2, screens
+    R18 and L15): candidate 2C, the Pacific coast with a gold fishing boat, a surfboard and palms. Centred in the open space above the buttons;
+    it shrinks when the text above leaves less room and never covers content. On R18 it shows only while no answer is Yes: a Yes opens the PEP
+    details, which need the room; it also hides while the PEP definition is open, where only a small one would fit. No text in the image."""
+    img = ('<img src="/_blob/' + ILLUS_COAST + '" alt="" aria-hidden="true" data-illus="coast" style="display: block; width: 100%; max-width: 358px; height: 100%; '
+           'max-height: 226px; object-fit: contain; object-position: center center; pointer-events: none">')
+    if b == 'Pep':
+        t = rep(t, '</sc-if>\n</sc-if>\n</div>\n<!-- Fade over content that scrolls under the buttons',
+                '</sc-if>\n</sc-if>\n<!-- The General illustration (agency brief, slot 2): only while no answer is Yes, and not while the definition is open; shrinks when there is less room. -->\n<sc-if value="{{showScene}}" hint-placeholder-val="{{ true }}">\n'
+                '<div style="flex: 1 1 0; min-height: 0; box-sizing: border-box; margin: 0 -8px; display: flex; align-items: center; justify-content: center">' + img + '</div>\n</sc-if>\n'
+                '</div>\n<!-- Fade over content that scrolls under the buttons', b, 'coast illustration', n=1)
+        t = rep(t, 'askQ2: v.askQ2, anyYes: v.anyYes,', 'askQ2: v.askQ2, anyYes: v.anyYes, showScene: !v.anyYes && !s.infoOpen,', b, 'coast illustration: shown while no Yes', n=1)
+    if b == 'Main':
+        s = '<div style="flex: 1 1 0; min-height: 24px"></div>\n</div>\n<div style="flex: none; box-sizing: border-box; padding: 0 20px 20px; display: flex; flex-direction: column">\n<button type="button" disabled="{{duDisabled}}"'
+        t = rep(t, s, '<!-- The General illustration (agency brief, slot 2); shrinks when there is less room. -->\n<div style="flex: 1 1 0; min-height: 24px; box-sizing: border-box; margin: 0 -4px; padding: 24px 0; display: flex; align-items: center; justify-content: center">' + img + '</div>'
+                + s[len('<div style="flex: 1 1 0; min-height: 24px"></div>'):], b, 'coast illustration', n=1)
+    return t
+
 def bottom_strip(t, b):
     """Build 819 (Jeff, Dec 27, 2026: "Fix", on "the bottom 8 px of the Next button sits under the navy strip at the bottom of the screen").
     The Phone and Otp boards kept a 28px navy strip along the bottom edge from the old look, where their body panel ended above it
@@ -871,6 +892,7 @@ def main():
         t = radio_dot(t, b)
         t = gold_ring(t, b)
         t = bottom_strip(t, b)
+        t = coast_illus(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -982,6 +1004,7 @@ ENG_IDS = {  # master asset id -> engineering copy asset id
     'dba2d46a80c6c54bbecd336d65111c4b': 'de781817caa6ed373d37e457a80f9fac', '1f18c26276d643b5bdffeb27dfb67688': 'f43d60887534cca07c5e75293360b36e',
     '6c03ff43e622ec0d674b7aa0e916436c': 'aa3d9351c5a3cd91c1e57496b8f1d808', '5a99ecce35b1e2e129a9ca838c8c6c8a': '393e307e60d2a4bc43fef7b424c42dcf', '8eb02897db1b04e33a7bc31e8db489b7': '4ba59c59a0981fd74c40d57e241332ee',
     '5d40c2f9f1116303b80fa2caa7c16059': '9fac05ffba36d7f454b39d54a11724bc',
+    'c42500cfed54a086c9c38caf28f42a4e': '69342808856893e939e51cbfc8044fe6',
 }
 
 # ---- new copy since build 812: the list for the translation check (build 813) ----------------------
