@@ -12,12 +12,8 @@ def g24(c, paths, w, size):
     return '<g transform="translate(%g %g) scale(%g)">%s</g>' % (50 - size / 2, 50 - size / 2, k, ''.join(ln(c, w, d) for d in paths))
 
 FACE = ['M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8', 'M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8', 'M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16', 'M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16', 'M8.5 9.5v1.5', 'M15.5 9.5v1.5', 'M12 9.5v3.2a0.8 0.8 0 0 1-0.9 0.8', 'M8.6 16a4.8 4.8 0 0 0 6.8 0']
-# a whole print: two broken outer ovals, two loops whose legs run down and close at the bottom, a core line
-FINGER = ['M41.5 73.300A20.500 25 0 0 1 33.200 35.700', 'M36.800 31.200A20.500 25 0 0 1 69.900 44.200', 'M70.500 49.500A20.500 25 0 0 1 47.500 74.900',
-          'M44.200 67.800A15.900 20.300 0 0 1 34.200 47.400C35 37.400 41.800 29.800 50 29.700A15.900 20.300 0 0 1 60.300 34.600', 'M63.900 39.900A15.900 20.300 0 0 1 58.900 66.800',
-          'M39.300 58.500C38.700 56 38.700 53 38.700 48.500A11.300 13.500 0 0 1 61.300 48.500C61.300 55.500 60.200 61.500 55.500 68.200',
-          'M43.700 61.800C43.300 57.500 43.300 53 43.300 49.300A6.700 8.500 0 0 1 56.700 49.300C56.700 56.500 55.600 63.500 50.200 69.700',
-          'M50 48.800C50.200 54.500 49.800 59.500 47.200 64.800']
+# a whole print: four even arches with breaks and a core line (the form Jeff picked, Dec 27, 2026)
+FINGER = ['M30.8 51V47A19.2 19.2 0 0 1 62.85 32.73', 'M66.28 36.83A19.2 19.2 0 0 1 69.2 47V51', 'M35.6 58.5V47A14.4 14.4 0 0 1 50.75 32.62', 'M55.16 33.56A14.4 14.4 0 0 1 64.4 47V58.5', 'M40.4 62.7V47A9.6 9.6 0 0 1 59.6 47V62.7', 'M45.2 63.8V47A4.8 4.8 0 0 1 54.8 47V53.6', 'M54.8 58.6V64.6', 'M50 47.6V57.6', 'M50 62.6V69.2']
 
 def glyph(name, c):
     if name == 'alert': return ln(c, 7.9, 'M50 33.6V55.6') + '<circle cx="50" cy="68.2" r="4.7" fill="%s"></circle>' % c
@@ -26,7 +22,7 @@ def glyph(name, c):
     if name == 'progress': return '<circle cx="50" cy="50" r="17.5" stroke="%s" stroke-opacity="0.22" stroke-width="5.6"></circle>' % c + '<g class="chivo-spin" style="transform-box: view-box; transform-origin: 50px 50px">' + ln(c, 5.6, 'M50 32.5A17.5 17.5 0 0 1 67.5 50') + '</g>'
     if name == 'idcheck': return '<circle cx="47" cy="47" r="15.5" stroke="%s" stroke-width="4.6"></circle>' % c + ln(c, 6, 'M58.5 58.5L67.5 67.5') + '<circle cx="47" cy="42.8" r="4.3" fill="%s"></circle><path d="M39 54.5c0-4.3 3.5-6.800 8-6.800s8 2.500 8 6.800z" fill="%s"></path>' % (c, c)
     if name == 'faceid': return g24(c, FACE, 1.8, 44)
-    if name == 'fingerprint': return ''.join(ln(c, 2.5, d) for d in FINGER)
+    if name == 'fingerprint': return ''.join(ln(c, 2.7, d) for d in FINGER)
     if name == 'phone': return '<rect x="38.5" y="29.5" width="23" height="41" rx="5" stroke="%s" stroke-width="4.6"></rect>' % c + ln(c, 3.8, 'M47.5 63h5')
     raise KeyError(name)
 
