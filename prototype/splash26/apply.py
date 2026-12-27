@@ -19,6 +19,7 @@ def tray_edge():
         + p('M%s %sA%s %s 0 0 1 %s %s' % (W - T, h, T - h, T - h, x, T), 'url(#trayTR)') + p('M%s %sV%s' % (x, T, H - B), "#E6EDFF", .31)
         + p('M%s %sA%s %s 0 0 1 %s %s' % (x, H - B, B - h, B - h, W - B, y), 'url(#trayBR)') + p('M%s %sH%s' % (W - B, y, B), "#E6EDFF", .31)
         + p('M%s %sA%s %s 0 0 1 %s %s' % (B, y, B - h, B - h, h, H - B), 'url(#trayBL)') + p('M%s %sV%s' % (h, H - B, T), "#E6EDFF", .4) + '</svg>')
+DOTS_ID = 'd07500000000000000000000000000d0'  # placeholder: the asset id of welcome_dots.svg in the master, set when the build is made
 TRAY_OLD = 'border-radius: 24px 24px 0 0; background: rgba(36,51,116,0.25)"></div>'
 TRAY_NEW = ('border-radius: 24px 24px 28px 28px; overflow: hidden; -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); background: linear-gradient(180deg, rgba(0,0,0,0.09), rgba(0,0,0,0) 10px), linear-gradient(90deg, rgba(0,0,0,0.09), rgba(0,0,0,0) 10px), '
             'linear-gradient(0deg, rgba(255,255,255,0.024), rgba(255,255,255,0) 16px), linear-gradient(270deg, rgba(255,255,255,0.024), rgba(255,255,255,0) 16px), rgba(36,51,116,0.25)">')
@@ -35,17 +36,20 @@ METHODS = r'''
     run('[data-splash="btn"]', [{ transform: 'translateY(224px)' }, { transform: 'translateY(224px)', offset: A, easing: rise }, { transform: 'translateY(-4.5px)', offset: B, easing: land }, { transform: 'translateY(0)', offset: C }, { transform: 'translateY(0)' }]);
     run('[data-splash="tray"]', [{ transformOrigin: 'top', transform: 'translateY(224px) scaleY(1)' }, { transformOrigin: 'top', transform: 'translateY(224px) scaleY(1)', offset: A, easing: rise }, { transformOrigin: 'top', transform: 'translateY(-4.5px) scaleY(1.0227)', offset: B, easing: land }, { transformOrigin: 'top', transform: 'translateY(0) scaleY(1)', offset: C }, { transformOrigin: 'top', transform: 'translateY(0) scaleY(1)' }]);
     run('button[style*="rgba(8, 6, 40, 0.9)"]', [{ opacity: 0 }, { opacity: 0, offset: o(1760) }, { opacity: 1 }]);
-    var clock = cv.animate([{ opacity: 1 }, { opacity: 1 }], { duration: END, fill: 'both' }), last = -1; anims.push(clock); this.splashAnims = anims;
-    var frame = function () { if (self.splashAnims !== anims) return; var t = clock.currentTime || 0; if (t !== last) { last = t; draw(ctx, k, t / 1000); } self.splashRaf = requestAnimationFrame(frame); };
+    var clock = cv.animate([{ opacity: 1 }, { opacity: 1 }], { duration: END, fill: 'both' }), last = -1, slow = 0; anims.push(clock); this.splashAnims = anims;
+    // On a phone that draws slowly (three frames over 12 ms), the canvas drops from 3x to 2x.
+    var frame = function () { if (self.splashAnims !== anims) return; var t = clock.currentTime || 0, a; if (t !== last) { last = t; a = performance.now(); draw(ctx, k, t / 1000); slow = performance.now() - a > 12 ? slow + 1 : 0; if (slow > 2 && k > 2) { k = 2; cv.width = 780; cv.height = 1688; draw(ctx, k, t / 1000); } } self.splashRaf = requestAnimationFrame(frame); };
     clock.onfinish = function () { if (self.splashAnims === anims) self.setState({ splash: 'done' }); };
     frame();
   }
   splashStop() { if (this.splashRaf) cancelAnimationFrame(this.splashRaf); var a = this.splashAnims || []; this.splashAnims = null; for (var i = 0; i < a.length; i++) a[i].cancel(); }
 '''
 def apply(t):
-    engine = open(H + '/engine.js', encoding='utf-8').read(); data = open(H + '/prototype.json', encoding='utf-8').read()
-    for bid in ('1f18c26276d643b5bdffeb27dfb67688', '6c03ff43e622ec0d674b7aa0e916436c'):
-        t = hook(t, '<img src="/_blob/' + bid + '" alt="" aria-hidden="true" style="', 'art')
+    engine = open(H + '/engine_dots.js', encoding='utf-8').read(); data = open(H + '/dots.json', encoding='utf-8').read()
+    # Welcome at rest: one halftone (welcome_dots.svg) in place of the two corner patterns
+    t = one(t, '<img src="/_blob/1f18c26276d643b5bdffeb27dfb67688" alt="" aria-hidden="true" style="position: absolute; left: 15px; top: 77px; width: 375px; height: 373px; display: block; pointer-events: none">',
+            '<img src="/_blob/' + DOTS_ID + '" alt="" aria-hidden="true" data-splash="art" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; pointer-events: none">')
+    t = one(t, '<img src="/_blob/6c03ff43e622ec0d674b7aa0e916436c" alt="" aria-hidden="true" style="position: absolute; left: 0; top: 421px; width: 375px; height: 373px; display: block; pointer-events: none">\n', '')
     t = hook(t, '<img src="/_blob/dba2d46a80c6c54bbecd336d65111c4b" alt="Chivo" style="position: absolute; left: 70px; top: 337px;', 'art')
     tray = '<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 620px; height: 224px;'
     t = one(t, TRAY_OLD, TRAY_NEW + tray_edge() + '</div>')  # build 821: the glass tray, at rest and in the animation

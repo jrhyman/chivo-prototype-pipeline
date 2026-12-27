@@ -7,3 +7,8 @@ In the master since build 820 (Dec 27, 2026). `build.py` calls `apply.py` when S
 - `engine.js`: draws one moment on a canvas. `apply.py`: hooks, SPLASH pill, lifecycle.
 - `test_designer.js designer <outdir>`: her geometry, frame by frame. `frames.js <src> <outdir> en|es`: Welcome frame by frame.
 - `scratch/stage.py`: files of the private test copy (paths of the chat that made it).
+
+## The illustrations' halftone on Welcome (branch `welcome-dots`, not in the master)
+
+- `gen_dots.py`: writes `dots.json` (the wave on a staggered 7 pt grid, timing from the designer's dots at the same place) and `welcome_dots.svg` (Welcome at rest). `engine_dots.js` replaces `engine.js` there.
+- `apply.py`: `DOTS_ID` is a placeholder. Before a build: upload `welcome_dots.svg` to the master and to the engineering copy, put the master's id in `DOTS_ID`, the pair in `ENG_IDS` (build.py), and the same id in `render.js` and `rlib.js`.
