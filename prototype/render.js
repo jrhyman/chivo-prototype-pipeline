@@ -26,7 +26,7 @@ const boardOf = W => { let n = null; (function w(l) { for (const v of l) { if (v
 // assets: fonts and svgs by blob id
 const B64 = (p, mime) => 'data:' + mime + ';base64,' + fs.readFileSync(p).toString('base64');
 const BLOBS = {
-  'd07500000000000000000000000000d0': B64('/home/claude/b793/splash26/welcome_dots.svg', 'image/svg+xml'),
+  '48a41a07ef6e241a6cf12266f386ed9a': B64('/home/claude/b793/splash26/welcome_dots.svg', 'image/svg+xml'),
   'eadd4342fbcc5a0f52847ac8069b27a9': B64('/home/claude/fonts_in/woff2/ArticulatCF-Regular.woff2', 'font/woff2'),
   '328bbdf7e3073f672966f9cd6d0c9be0': B64('/home/claude/fonts_in/woff2/ArticulatCF-Medium.woff2', 'font/woff2'),
   'f5f6552d327d9b6a3561fd185958db83': B64('/home/claude/fonts_in/woff2/ArticulatCF-DemiBold.woff2', 'font/woff2'),

@@ -19,7 +19,7 @@ def tray_edge(W=390, H=224, T=24, B=28, key='tray'):
         + p('M%s %sA%s %s 0 0 1 %s %s' % (W - T, h, T - h, T - h, x, T), 'url(#' + key + 'TR)') + p('M%s %sV%s' % (x, T, H - B), "#E6EDFF", .31)
         + p('M%s %sA%s %s 0 0 1 %s %s' % (x, H - B, B - h, B - h, W - B, y), 'url(#' + key + 'BR)') + p('M%s %sH%s' % (W - B, y, B), "#E6EDFF", .31)
         + p('M%s %sA%s %s 0 0 1 %s %s' % (B, y, B - h, B - h, h, H - B), 'url(#' + key + 'BL)') + p('M%s %sV%s' % (h, H - B, T), "#E6EDFF", .4) + '</svg>')
-DOTS_ID = 'd07500000000000000000000000000d0'  # placeholder: the asset id of welcome_dots.svg in the master, set when the build is made
+DOTS_ID = '48a41a07ef6e241a6cf12266f386ed9a'  # welcome_dots.svg in the master
 TRAY_OLD = 'border-radius: 24px 24px 0 0; background: rgba(36,51,116,0.25)"></div>'
 TRAY_NEW = ('border-radius: 24px 24px 28px 28px; overflow: hidden; -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); background: linear-gradient(180deg, rgba(0,0,0,0.09), rgba(0,0,0,0) 10px), linear-gradient(90deg, rgba(0,0,0,0.09), rgba(0,0,0,0) 10px), '
             'linear-gradient(0deg, rgba(255,255,255,0.024), rgba(255,255,255,0) 16px), linear-gradient(270deg, rgba(255,255,255,0.024), rgba(255,255,255,0) 16px), rgba(36,51,116,0.25)">')
