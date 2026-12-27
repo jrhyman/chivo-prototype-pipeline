@@ -1072,6 +1072,74 @@ def head_pairs():
         if old not in HEAD_QUOTE_SKIP and (old, new) not in out: out.append((old, new))
     return out
 
+# ---- build 825 (Jeff, Dec 27, 2026): his answers to the open items of build 822 --------------------------------------
+# "Six screens off the button pattern: R16, R17, R18, R19, P2 and C1 have 342px buttons with 24px margins; everywhere else is 350px with 20px.
+# I recommend fixing them in the next build." Jeff: "Fix".
+# "Profile (A1): I left it on the old layout with Home, apart from the smaller header title. Say if you want it converted now." Jeff: "Lets convert".
+# 'The sheet "Stop here?". I propose "Exit the Identity Check" (Spanish "Salir de la verificación de identidad").' Jeff: "Approved".
+# '"To Use This Website You Must Be on a Mobile Device": I propose "Open Chivo on Your Phone". "Which Account Do You Want to Verify": I propose
+# "Choose an Account to Verify".' Jeff: "Approved".
+def pattern_825(t, b):
+    """The six screens kept the measures of the 793 restyle: 24px side margins, title at y 172, button bar 12 / 24 / 24. They take the Create
+    Account pattern like every other form: 20px side margins for content and buttons, title at y 179, primary button 350 x 60 with its bar
+    ending 20px from the bottom. The gap between form sections (18px) is these forms' own rhythm and stays.
+    Profile (A1) goes on the white panel: first element at y 179, 20px side margins, Log Out 350 x 60 at 20px above the tab bar. Its two
+    info boxes were white on the grey ground; as static boxes they become Blue 30 on white (the rule of 822). The edit card keeps its
+    white fill and navy outline. Home (L7, L8) keeps its layout until the account area is designed."""
+    if b in ('FundsPersonal', 'FundsBusiness', 'Pep'):
+        t = rep(t, 'padding: 28px 24px 12px; display: flex; flex-direction: column; gap: 18px', 'padding: 35px 20px 12px; display: flex; flex-direction: column; gap: 18px', b, '825 pattern: scroller margins', n=1)
+    if b == 'Declaration':
+        t = rep(t, 'padding: {{bodyPadTop}} 24px 12px; display: flex; flex-direction: column; gap: 18px', 'padding: {{bodyPadTop}} 20px 12px; display: flex; flex-direction: column; gap: 18px', b, '825 pattern: scroller margins', n=1)
+    if b in ('FundsPersonal', 'FundsBusiness', 'Pep', 'Declaration'):
+        t = rep(t, '<div style="position: relative; padding: 12px 24px 24px; display: flex; flex-direction: column; gap: 12px">', '<div style="position: relative; padding: 12px 20px 20px; display: flex; flex-direction: column; gap: 12px">', b, '825 pattern: button bar', n=1)
+    if b == 'FundsBusiness':
+        # Found while fixing R17: its intro was glued to the title. The intro's -22px top margin gives the pattern's 10px under the title only where the
+        # sections are 32px apart; on this board they are 18px apart, so the gap was -4px. -8px gives the 10px.
+        t = rep(t, '<p style="margin: -22px 0 -5px; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; text-align: left; color: #121A3A">{{t.h2_ayuda}}</p>',
+                '<p style="margin: -8px 0 -5px; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; text-align: left; color: #121A3A">{{t.h2_ayuda}}</p>', b, '825 pattern: intro 10px under the title', n=1)
+    if b == 'PhoneChange':
+        t = rep(t, 'display: flex; flex-direction: column; padding: 28px 24px 24px; box-sizing: border-box">', 'display: flex; flex-direction: column; padding: 35px 20px 20px; box-sizing: border-box">', b, '825 pattern: panel margins', n=1)
+        t = rep(t, '<button type="button" onClick="{{back}}" style="margin-top: 14px; height: 60px;', '<button type="button" onClick="{{back}}" style="margin-top: 12px; height: 60px;', b, '825 pattern: gap between the two buttons', n=1)
+    if b == 'Profile':
+        t = rep(t, 'position: absolute; top: 125px; left: 0; right: 0; bottom: 70px; box-sizing: border-box; padding: 44px 24px 20px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto',
+                'position: absolute; top: 144px; left: 0; right: 0; bottom: 70px; background: #FFFFFF; border-radius: 30px 30px 0 0; box-sizing: border-box; padding: 35px 20px 20px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto', b, '825 profile: the white panel', n=1)
+        t = rep(t, 'border-radius: 999px; background: #E2DDD1; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700', 'border-radius: 999px; background: #EAECF5; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700', b, '825 profile: initials disc', n=1)
+        t = rep(t, 'border-radius: 12px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); padding: 4px 16px', 'border-radius: 12px; background: #EAECF5; border: 0; padding: 4px 16px', b, '825 profile: phone number box', n=1)
+        t = rep(t, 'border-radius: 12px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px', 'border-radius: 12px; background: #EAECF5; border: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px', b, '825 profile: email box', n=1)
+    return t
+
+TITLES_825 = [  # (board, key, the text since 822, the new text)
+    ('AbroadWeb', 'h1', 'To Use This Website You Must Be on a Mobile Device', 'Open Chivo on Your Phone'),
+    ('AbroadWeb', 'h1', 'Para usar este sitio web debes estar en un dispositivo móvil', 'Abre Chivo en tu teléfono'),
+    ('Accounts', 'h2Verify', 'Which Account Do You Want to Verify', 'Choose an Account to Verify'),
+    ('Accounts', 'h2Verify', 'Qué cuenta quieres verificar', 'Elige una cuenta para verificar'),
+]
+SHEET_825 = [('Stop here?', 'Exit the Identity Check'), ('¿Salir ahora?', 'Salir de la verificación de identidad')]
+def titles_825(t, b):
+    """Three titles reworded (approved by Jeff, Dec 27, 2026). As a title without punctuation a full sentence or a question read badly; the
+    Spanish follows the English (a draft, like all Spanish). The sheet is the one on Cancel in the identity check of Change phone and PIN reset."""
+    for board, key, old, new in TITLES_825:
+        if board != b: continue
+        t = rx(t, r"(?<![A-Za-z0-9_])" + re.escape(key) + r": '" + re.escape(old) + r"'", lambda m, k=key, s=new: k + ": '" + s + "'", b, '825 title: ' + new[:44], n=1)
+    if b in ('Document', 'DocumentBusiness'):
+        t = rep(t, "draftTitleText: isChange ? (lang === 'es' ? '¿Salir ahora?' : 'Stop here?') : T.draftTitle,",
+                "draftTitleText: isChange ? (lang === 'es' ? 'Salir de la verificación de identidad' : 'Exit the Identity Check') : T.draftTitle,", b, '825 title: the Cancel sheet of the identity check', n=1)
+    # The DEV notes name L9 by its title, in sentence case like the other screen names: the name follows the new wording.
+    if b == 'Accounts':
+        t = rep(t, "verify: L('Which account do you want to verify?', '¿Qué cuenta quieres verificar?'),", "verify: L('Choose an account to verify', 'Elige una cuenta para verificar'),", b, '825 title: DEV screen name of L9', n=1)
+    if b == 'Main':
+        t = rep(t, "L('Which account do you want to verify? · Accounts.dc.html', '¿Qué cuenta quieres verificar? · Accounts.dc.html')", "L('Choose an account to verify · Accounts.dc.html', 'Elige una cuenta para verificar · Accounts.dc.html')", b, '825 title: DEV next-screen name of L9', n=1)
+        t = rep(t, '// Which account do you want to verify?: shown after the SMS code', '// Choose an account to verify: shown after the SMS code', b, '825 title: comment', n=1)
+    # quoted mentions, outside the change log
+    lo = hi = -1
+    if b == 'Main':
+        lo = t.index('var CHANGELOG = ['); hi = t.index('\n];', lo)
+    head, mid, tail = (t[:lo], t[lo:hi], t[hi:]) if lo >= 0 else (t, '', '')
+    for old, new in [(o, n) for _, _, o, n in TITLES_825] + SHEET_825:
+        head = rep(head, '“' + old + '”', '“' + new + '”', b, '825 title quoted: ' + new[:36], atleast=0)
+        tail = rep(tail, '“' + old + '”', '“' + new + '”', b, '825 title quoted: ' + new[:36], atleast=0)
+    return head + mid + tail
+
 def declaration(t, b):
     # Build 800: the oath card no longer takes a navy border when ticked; the checkbox alone shows the state, as on every other consent card.
     t = rep(t, "oathBorder: s.oath ? navy : 'transparent',", "oathBorder: 'transparent',", b, 'oath card border', n=1)
@@ -1120,6 +1188,8 @@ def main():
         t = bar_title_size(t, b)
         t = info_dot(t, b)
         t = headline_case(t, b)
+        t = pattern_825(t, b)
+        t = titles_825(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -1128,7 +1198,7 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 824
+BUILD = 825
 STAMP = 'Dec 27, 2026 · 11:42 AM PT · 19:42 GMT'
 SYNC_EN = 'Dec 27, 2026'
 SYNC_ES = '27 dic 2026'
@@ -1151,6 +1221,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
+LOG_825_EN = ("b825 · Four follow-ups to 822. The six screens that still had narrower buttons (R16, R17, R18, R19, P2, C1) take the same margins as the rest: 20px at the sides for the content and the buttons, the title at the same height as on the other forms, the main button 350px wide. On R17 the intro sits 10px under the title again (it touched it). Profile (A1) now sits on the white panel; its two info boxes are light blue on white. Three titles are reworded: the sheet on Cancel in the identity check of Change phone and PIN reset (P3, C2) reads “Exit the Identity Check” (it was “Stop here?”), L9 reads “Choose an Account to Verify”, and the web page for users abroad reads “Open Chivo on Your Phone”. Home (L7, L8) is now the only screen on the old grey ground. Still held for a wording decision: Source & Use of Funds: Business / Personal.")
+LOG_825_ES = ("b825 · Cuatro ajustes tras la 822. Las seis pantallas que aún tenían botones más estrechos (R16, R17, R18, R19, P2, C1) toman los mismos márgenes que el resto: 20 px a los lados para el contenido y los botones, el título a la misma altura que en los demás formularios, el botón principal de 350 px de ancho. En R17 la introducción vuelve a quedar 10 px debajo del título (lo tocaba). Perfil (A1) va ahora sobre el panel blanco; sus dos cuadros de información son azul claro sobre blanco. Tres títulos cambian de redacción: la hoja de Cancelar en la verificación de identidad de Cambiar número y Restablecer PIN (P3, C2) dice “Salir de la verificación de identidad” (antes “¿Salir ahora?”), L9 dice “Elige una cuenta para verificar” y la página web para quienes están en el exterior dice “Abre Chivo en tu teléfono”. Inicio (L7, L8) es ahora la única pantalla sobre el fondo gris anterior. Sigue en espera de una decisión de redacción: Origen y uso de fondos: Negocio / Personal.")
 LOG_824_EN = ("b824 · Welcome: the dots now match the illustrations. Same halftone as the drawings (round dots in staggered rows that grow and shrink with the light), larger than before, and the opening animation runs in these same dots. "
               "They fade to the background more slowly and evenly, so the opening lasts 2.7 seconds (it was 2.1). The ES / EN switch is the same glass as the tray at the bottom: same tint, opacity, blur and edge. No text changes.")
 LOG_824_ES = ("b824 · Bienvenida: los puntos ahora coinciden con las ilustraciones. El mismo medio tono de los dibujos (puntos redondos en filas alternadas que crecen y se reducen con la luz), más grandes que antes, y la animación de apertura usa estos mismos puntos. "
@@ -1220,6 +1292,7 @@ LOG_797_EN = ("b797 · Text fields: the placeholder disappears when you tap into
 LOG_797_ES = ("b797 · Campos de texto: el texto de ejemplo desaparece al tocar el campo y vuelve si lo dejas vacío. El del número de teléfono usa ahora el mismo azul secundario que los demás campos (era azul marino), y los campos de Declaración, Origen de fondos y PEP dejan su gris anterior. "
               "PÍLDORAS: NO ahora oculta todas las píldoras, incluida la fila de abajo (IR A, PANTALLA, PÍLDORAS, CAMBIOS, DEV), para ver cualquier pantalla limpia. Toca la esquina inferior derecha de la pantalla para verlas de nuevo; recargar la página también las devuelve. La guía de pruebas y la descripción de la píldora lo indican.")
 LOG_796_ES = ("b796 · Los campos se ven seleccionables: los textos de ejemplo usan el azul secundario en lugar de gris claro, las listas desplegables vacías muestran su etiqueta en azul marino (como en el Figma) y los campos de texto en píldora llevan un borde fino para destacar sobre el panel blanco.")
+ROWS_825 = {'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycIntro', 'pcIntro', 'pinKycDoc', 'pcDoc', 'rekycPick', 'profile'}  # build 825: margins and buttons on R16 to R19, P2, C1; the Cancel sheet title on P3 and C2; the L9 title; Profile on the panel
 ROWS_824 = {'welcome'}  # build 824: halftone dots, softer fade and the glass language switch on Welcome
 ROWS_823 = {'pep', 'docsUpdate'}  # build 823: the General illustration (coast) on R18 and L15
 ROWS_822_EXCEPT = {'welcome', 'home', 'homeAbroad'}  # build 822: every screen changed (bar title on all of them; panel, titles, info dot) except Welcome and Home
@@ -1355,11 +1428,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):
@@ -1397,6 +1470,13 @@ def build_all():
         if f == 'Main.dc.html': t = eng_main(t)
         open(OUTENG + '/' + f, 'w', encoding='utf-8').write(eng_ids(t))
     c = json.load(open(SRC + '/canvas.json.eng', encoding='utf-8'))
+    # build 825: the canvas texts quoted L9's old title (the Accounts board label and the flow note). The master's canvas.json gets the same two
+    # replacements by hand (it is not generated; the published file is kept as prototype/canvas.master.json).
+    old825, new825, n825 = 'Which account do you want to verify?', 'Choose an Account to Verify', 0
+    for v in c['boards'].values():
+        if old825 in v.get('title', ''): v['title'] = v['title'].replace(old825, new825); n825 += 1
+    if old825 in c['notes']['flow']['text']: c['notes']['flow']['text'] = c['notes']['flow']['text'].replace(old825, new825); n825 += 1
+    assert n825 == 2, n825
     c['title'] = 'Chivo onboarding prototype – ENGINEERING COPY (last synced at build %d, %s)' % (BUILD, SYNC_EN)
     c['notes']['engcopy']['text'] = 'ENGINEERING COPY · last synced with the master at build %d (%s) · engineering admin-access version only · not updated automatically. The live master prototype is Product’s.' % (BUILD, SYNC_EN)
     open(OUTENG + '/canvas.json', 'w', encoding='utf-8').write(json.dumps(c, indent=2, ensure_ascii=False) + '\n')

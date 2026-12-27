@@ -13,6 +13,8 @@ AbroadWeb            gold ring: ticked box and chosen circle                    
 AbroadWeb            gold ring: none on an unticked box                           1
 AbroadWeb            headline: To Use This Website You Must Be on a Mobile        1
 AbroadWeb            headline: Para usar este sitio web debes estar en un d       1
+AbroadWeb            825 title: Open Chivo on Your Phone                          1
+AbroadWeb            825 title: Abre Chivo en tu teléfono                         1
 AccountType          Google Fonts link removed                                    1
 AccountType          font faces + theme css                                       1
 AccountType          font family                                                  2
@@ -100,6 +102,9 @@ Accounts             bar title 20px                                             
 Accounts             headline: Choose an Account                                  1
 Accounts             headline: Which Account Do You Want to Verify                1
 Accounts             headline: Qué cuenta quieres verificar                       1
+Accounts             825 title: Choose an Account to Verify                       1
+Accounts             825 title: Elige una cuenta para verificar                   1
+Accounts             825 title: DEV screen name of L9                             1
 Address              Google Fonts link removed                                    1
 Address              font faces + theme css                                       1
 Address              font family                                                  2
@@ -265,6 +270,8 @@ Declaration          bar title 20px                                             
 Declaration          headline: One Last Step                                      1
 Declaration          headline: Un último paso                                     1
 Declaration          headline: Your Progress Is Saved                             1
+Declaration          825 pattern: scroller margins                                1
+Declaration          825 pattern: button bar                                      1
 Document             Google Fonts link removed                                    1
 Document             font faces + theme css                                       1
 Document             font family                                                  2
@@ -339,6 +346,7 @@ Document             headline quoted: This ID Is Already in Use                 
 Document             headline quoted: You Already Have a Chivo Account            1
 Document             headline quoted: This Phone Number Belongs to Someone        1
 Document             headline quoted: Camera Access Is Needed                     1
+Document             825 title: the Cancel sheet of the identity check            1
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -404,6 +412,7 @@ DocumentBusiness     headline: Your Information Does Not Match Our Records      
 DocumentBusiness     headline: Camera Access Is Needed                            1
 DocumentBusiness     headline quoted: This Phone Number Belongs to Someone        1
 DocumentBusiness     headline quoted: Camera Access Is Needed                     1
+DocumentBusiness     825 title: the Cancel sheet of the identity check            1
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -448,6 +457,9 @@ FundsBusiness        gold ring: ticked box and chosen circle                    
 FundsBusiness        gold ring: none on an unticked box                           1
 FundsBusiness        bar title 20px                                               1
 FundsBusiness        headline: Your Progress Is Saved                             1
+FundsBusiness        825 pattern: scroller margins                                1
+FundsBusiness        825 pattern: button bar                                      1
+FundsBusiness        825 pattern: intro 10px under the title                      1
 FundsPersonal        Google Fonts link removed                                    1
 FundsPersonal        font faces + theme css                                       1
 FundsPersonal        font family                                                  2
@@ -490,6 +502,8 @@ FundsPersonal        gold ring: ticked box and chosen circle                    
 FundsPersonal        gold ring: none on an unticked box                           1
 FundsPersonal        bar title 20px                                               1
 FundsPersonal        headline: Your Progress Is Saved                             1
+FundsPersonal        825 pattern: scroller margins                                1
+FundsPersonal        825 pattern: button bar                                      1
 Home                 Google Fonts link removed                                    1
 Home                 font faces + theme css                                       1
 Home                 font family                                                  2
@@ -570,6 +584,10 @@ Main                 headline: duH1: L('We’ve Updated Our Terms',             
 Main                 headline quoted: Which Account Do You Want to Verify         1
 Main                 headline quoted: Qué cuenta quieres verificar                1
 Main                 headline quoted: We Couldn’t Find a Chivo Account Wit        1
+Main                 825 title: DEV next-screen name of L9                        1
+Main                 825 title: comment                                           1
+Main                 825 title quoted: Choose an Account to Verify                1
+Main                 825 title quoted: Elige una cuenta para verificar            1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
@@ -747,6 +765,8 @@ Pep                  headline: picker title key                                 
 Pep                  headline: picker title key                                   1
 Pep                  headline: Politically Exposed Person                         1
 Pep                  headline: Your Progress Is Saved                             1
+Pep                  825 pattern: scroller margins                                1
+Pep                  825 pattern: button bar                                      1
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2
@@ -824,6 +844,8 @@ PhoneChange          gold ring: none on an unticked box                         
 PhoneChange          bar title 20px                                               1
 PhoneChange          headline: First Let’s Verify Your Identity                   1
 PhoneChange          headline: Primero verifiquemos tu identidad                  1
+PhoneChange          825 pattern: panel margins                                   1
+PhoneChange          825 pattern: gap between the two buttons                     1
 PhoneChangeResult    Google Fonts link removed                                    1
 PhoneChangeResult    font faces + theme css                                       1
 PhoneChangeResult    font family                                                  2
@@ -1095,6 +1117,10 @@ Profile              radio dot                                                  
 Profile              gold ring: ticked box and chosen circle                      2
 Profile              gold ring: none on an unticked box                           1
 Profile              bar title 20px                                               1
+Profile              825 profile: the white panel                                 1
+Profile              825 profile: initials disc                                   1
+Profile              825 profile: phone number box                                1
+Profile              825 profile: email box                                       1
 ReviewStatus         Google Fonts link removed                                    1
 ReviewStatus         font faces + theme css                                       1
 ReviewStatus         font family                                                  2

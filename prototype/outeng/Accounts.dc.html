@@ -108,13 +108,13 @@ var STR = {
   en: { barLogin: 'Log In', back: 'Back',
     h2Login: 'Choose an Account', introLogin: 'This phone number has more than one account. Each has its own PIN.',
     personal: 'Personal', business: 'Business', pAccount: 'Personal account', vBusiness: 'Business account',
-    h2Verify: 'Which Account Do You Want to Verify', introVerify: 'This phone number has a Personal account and a Business account.', introVerify2: 'This phone number has a Personal account and 2 Business accounts.', introVerifyB2: 'This phone number has 2 Business accounts.',
+    h2Verify: 'Choose an Account to Verify', introVerify: 'This phone number has a Personal account and a Business account.', introVerify2: 'This phone number has a Personal account and 2 Business accounts.', introVerifyB2: 'This phone number has 2 Business accounts.',
     verifyPick: 'Please select the account you want to verify now. If you want, you can verify your other account after this one.', verifyPick2: 'Please select the account you want to verify now. If you want, you can verify your other accounts after this one.',
     mixedNote: 'An account must be verified before you can use it.', stVerified: 'Verified', stNot: 'Not verified yet' },
   es: { barLogin: 'Iniciar sesión', back: 'Atrás',
     h2Login: 'Elige una cuenta', introLogin: 'Este número de celular tiene más de una cuenta. Cada una tiene su propio PIN.',
     personal: 'Personal', business: 'Negocio', pAccount: 'Cuenta Personal', vBusiness: 'Cuenta de Negocio',
-    h2Verify: 'Qué cuenta quieres verificar', introVerify: 'Este número de celular tiene una cuenta Personal y una cuenta de Negocio.', introVerify2: 'Este número de celular tiene una cuenta Personal y 2 cuentas de Negocio.', introVerifyB2: 'Este número de celular tiene 2 cuentas de Negocio.',
+    h2Verify: 'Elige una cuenta para verificar', introVerify: 'Este número de celular tiene una cuenta Personal y una cuenta de Negocio.', introVerify2: 'Este número de celular tiene una cuenta Personal y 2 cuentas de Negocio.', introVerifyB2: 'Este número de celular tiene 2 cuentas de Negocio.',
     verifyPick: 'Selecciona la cuenta que quieres verificar ahora. Si quieres, puedes verificar tu otra cuenta después de esta.', verifyPick2: 'Selecciona la cuenta que quieres verificar ahora. Si quieres, puedes verificar tus otras cuentas después de esta.',
     mixedNote: 'Una cuenta debe verificarse antes de poder usarla.', stVerified: 'Verificada', stNot: 'Aún sin verificar' }
 };
@@ -152,7 +152,7 @@ class Component extends DCLogic {
     var m = this.mode(), n = this.list().length, ver = this.verifiedIds().length;
     var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
     var L = function (a, b) { return es ? b : a; };
-    var name = { login: L('Choose an account', 'Elige una cuenta'), verify: L('Which account do you want to verify?', '¿Qué cuenta quieres verificar?'), mixed: L('Choose an account (some not yet verified)', 'Elige una cuenta (algunas sin verificar)') }[m];
+    var name = { login: L('Choose an account', 'Elige una cuenta'), verify: L('Choose an account to verify', 'Elige una cuenta para verificar'), mixed: L('Choose an account (some not yet verified)', 'Elige una cuenta (algunas sin verificar)') }[m];
     var rule = { login: L('Shown after the SMS code on a new device, when the number has 2+ accounts and all are verified in 4.0. With one account this screen is skipped', 'Se muestra después del código SMS en un dispositivo nuevo, cuando el número tiene 2 o más cuentas y todas están verificadas en 4.0. Con una sola cuenta esta pantalla se omite'),
       verify: L('Shown after the SMS code, when the number has 2+ accounts from the old app and none is verified in 4.0. The person picks one, then enters that account’s existing PIN. The others are verified later, one per log in. A Business row shows the company name only when the number has 2+ Business accounts', 'Se muestra después del código SMS, cuando el número tiene 2 o más cuentas de la app anterior y ninguna está verificada en 4.0. La persona elige una y luego ingresa el PIN existente de esa cuenta. Las otras se verifican después, una por inicio de sesión. Una fila de Negocio muestra el nombre de la empresa solo cuando el número tiene 2 o más cuentas de Negocio'),
       mixed: L('Shown after the SMS code, when some accounts connected to the phone number are verified in 4.0 and some are not\nA verified row → that account’s PIN → Home\nA row not yet verified → its existing PIN → the verification', 'Se muestra después del código SMS, cuando algunas cuentas vinculadas al número de celular están verificadas en 4.0 y otras no\nUna fila verificada → el PIN de esa cuenta → Inicio\nUna fila sin verificar → su PIN existente → la verificación') }[m];

@@ -1,9 +1,9 @@
 {
  "AbroadWeb.h1": {
-  "en": "To Use This Website You Must Be on a Mobile Device",
-  "es": "Para usar este sitio web debes estar en un dispositivo móvil",
+  "en": "Open Chivo on Your Phone",
+  "es": "Abre Chivo en tu teléfono",
   "xx": null,
-  "build": 822
+  "build": 825
  },
  "AccountType.intro": {
   "en": "Choose the Account You Want to Register",
@@ -30,10 +30,10 @@
   "build": 822
  },
  "Accounts.h2Verify": {
-  "en": "Which Account Do You Want to Verify",
-  "es": "Qué cuenta quieres verificar",
+  "en": "Choose an Account to Verify",
+  "es": "Elige una cuenta para verificar",
   "xx": null,
-  "build": 822
+  "build": 825
  },
  "Address.h2": {
   "en": "Current Address",

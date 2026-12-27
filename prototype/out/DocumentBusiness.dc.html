@@ -605,7 +605,7 @@ class Component extends DCLogic {
       draftOpen: s.draftOpen,
       // The identity check saves no progress: its secondary button is Cancel. Registration keeps Verify later.
       laterLabel: isChange ? (lang === 'es' ? 'Cancelar' : 'Cancel') : T.later,
-      draftTitleText: isChange ? (lang === 'es' ? '¿Salir ahora?' : 'Stop here?') : T.draftTitle,
+      draftTitleText: isChange ? (lang === 'es' ? 'Salir de la verificación de identidad' : 'Exit the Identity Check') : T.draftTitle,
       exitLabel: isChange ? (lang === 'es' ? 'Salir' : 'Exit') : T.exitForNow,
       draftBodyText: isChange ? (lang === 'es' ? 'No ha cambiado nada. Puedes empezar de nuevo cuando quieras.' : 'Nothing has changed. You can start over anytime.') : T.draftBody,
       verifyLater: function () { self.setState({ draftOpen: true }); },
