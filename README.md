@@ -31,18 +31,18 @@ Not included: rendered screenshot folders (`prototype/p797/` is ignored; regener
 In `suite/`: `node s_journeys.js`, `node s_jump.js`, `node s_748.js`, `node s_static.js`, `node s_fuzz.js`.
 
 Every suite tests `prototype/out`, the boards `build.py` just wrote, and says which build it is testing
-(`rig: testing build 822 · …`, on stderr). `CHIVO_SRC=<folder>` tests another folder of boards, for example
+(`rig: testing build 823 · …`, on stderr). `CHIVO_SRC=<folder>` tests another folder of boards, for example
 `CHIVO_SRC=../prototype/outeng` or `CHIVO_SRC=../prototype/copy/boards_812`. The default is set in one place, `suite/rt.js`.
 
-| Suite | Must hold | Counts at build 822 |
+| Suite | Must hold | Counts at build 823 |
 | --- | --- | --- |
-| Journeys | 0 with failures | 75 journeys, 653 checks. The check count rises by one with every build, because one journey checks that the change log names every build since 739. |
+| Journeys | 0 with failures | 75 journeys, 654 checks. The check count rises by one with every build, because one journey checks that the change log names every build since 739. |
 | JUMP | 0 failures, and `English left on Spanish screens: 0` | 50 rows in 2 languages, 1,945 checks |
 | 748 suite | 0 failures | 54 checks |
 | Static | exactly 384 distinct failures, all known: buttons with no action on Home, Profile and Main (Point of Sale), and two DEV rows with the same name on the Document board | 31 boards, 684 variants, 36,821 checks |
 | Fuzz | 0 distinct problems | 300 runs, 24,000 actions |
 
-`python3 build.py all` prints `new copy since 812: 66 entries` at build 822 (the screen and sheet titles that went to title case).
+`python3 build.py all` prints `new copy since 812: 66 entries` at build 823 (the screen and sheet titles that went to title case).
 
 The counts change only when a build is made or journeys, boards or checks are added; update this table in the
 same commit as such a change. On the engineering copy (`outeng`) one journey fails by design: the change-log check.

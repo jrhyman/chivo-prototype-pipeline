@@ -561,6 +561,10 @@ Main                 radio off look                                             
 Main                 radio dot                                                    1
 Main                 gold ring: ticked box and chosen circle                      2
 Main                 gold ring: none on an unticked box                           1
+Main                 coast illustration                                           1
+Main                 updated terms: gap above the boxes                           1
+Main                 updated terms: gap above the links line                      1
+Main                 updated terms: gap above the boxes (terms only)              1
 Main                 bar title 20px                                               1
 Main                 headline: duH1: L('We’ve Updated Our Terms',                 1
 Main                 headline quoted: Which Account Do You Want to Verify         1
@@ -734,6 +738,8 @@ Pep                  radio off look                                             
 Pep                  radio dot                                                    1
 Pep                  gold ring: ticked box and chosen circle                      2
 Pep                  gold ring: none on an unticked box                           1
+Pep                  coast illustration                                           1
+Pep                  coast illustration: shown until the first answer             1
 Pep                  bar title 20px                                               1
 Pep                  info dot 20px                                                1
 Pep                  headline: picker title key                                   1

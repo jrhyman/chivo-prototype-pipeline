@@ -1,0 +1,4 @@
+[{"id":"R18","lang":"en","name":"R18_en"},{"id":"R18","lang":"es","name":"R18_es"},
+ {"id":"R18","lang":"en","name":"R18_no_en","steps":["No",300]},{"id":"R18","lang":"es","name":"R18_no_es","steps":["No",300]},
+ {"id":"R18","lang":"en","name":"R18_yes_en","steps":["Yes",300]},
+ {"id":"L15","lang":"en","name":"L15_en"},{"id":"L15","lang":"es","name":"L15_es"}]

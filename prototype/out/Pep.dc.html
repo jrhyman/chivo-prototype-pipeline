@@ -117,6 +117,10 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 </div>
 </sc-if>
 </sc-if>
+<!-- The General illustration (agency brief, slot 2): only until the first answer, and not while the definition is open; shrinks when there is less room. -->
+<sc-if value="{{showScene}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1 1 0; min-height: 0; box-sizing: border-box; margin: 0 -8px; display: flex; align-items: center; justify-content: center"><img src="/_blob/c42500cfed54a086c9c38caf28f42a4e" alt="" aria-hidden="true" data-illus="coast" style="display: block; width: 100%; max-width: 358px; height: 100%; max-height: 226px; object-fit: contain; object-position: center center; pointer-events: none"></div>
+</sc-if>
 </div>
 <!-- Fade over content that scrolls under the buttons; shown only while the card can scroll further (scroll timeline). -->
 <div style="position: relative; padding: 12px 24px 24px; display: flex; flex-direction: column; gap: 12px">
@@ -320,7 +324,7 @@ class Component extends DCLogic {
       q1IsNo: b.is, q1NoBorder: b.border, q1NoDot: b.dot, q1NoFill: b.fill, q1No: function () { self.setState({ q1: 'no' }); },
       q2IsYes: c.is, q2YesBorder: c.border, q2YesDot: c.dot, q2YesFill: c.fill, q2Yes: function () { self.setState({ q2: 'yes' }); },
       q2IsNo: d.is, q2NoBorder: d.border, q2NoDot: d.dot, q2NoFill: d.fill, q2No: function () { self.setState({ q2: 'no' }); },
-      askQ2: v.askQ2, anyYes: v.anyYes, askName: v.askName,
+      askQ2: v.askQ2, anyYes: v.anyYes, showScene: !s.q1 && !s.infoOpen, askName: v.askName,
       roleLabel: v.askName ? T.position : T.yourPosition,
       pepName: s.name, onName: function (e) { self.setState({ name: (e.target.value || '').slice(0, 80) }); },
       pepRole: s.role, onRole: function (e) { self.setState({ role: (e.target.value || '').slice(0, 80) }); },
