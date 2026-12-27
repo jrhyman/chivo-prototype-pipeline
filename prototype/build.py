@@ -826,7 +826,7 @@ def gold_ring(t, b):
         t = rep(t, 'background-size:100% 100% !important}', 'background-size:100% 100% !important;' + GOLD_RING + '}', b, 'gold ring: chosen card radio', n=1)
     return t
 
-# ---- build 821 (Jeff, Dec 27, 2026): five review notes in one build ---------------------------------
+# ---- build 822 (Jeff, Dec 27, 2026): five review notes in one build ---------------------------------
 # 1. "The results page does not follow the design direction of all the other pages." and "This design pattern which appears in multiple
 #    places does not match the approved design pattern which appears on the create account page. Can you make these match and apply that
 #    style on the other login pages that do not follow the approved design pattern?"
@@ -836,7 +836,7 @@ def gold_ring(t, b):
 #    30px top corners, 20px side margins, first element at y 179, primary button 350 x 60 at 20px from the bottom, body text 14/18 navy.
 #    Anything tappable that was a white card on the grey ground becomes the gradient card of Registration type (R3); a static box that was
 #    white on grey becomes Blue 30 on white. Profile (A1) and Home (L7, L8) keep their layout until the account area is designed.
-PANEL_821 = 'top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0;'
+PANEL_822 = 'top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0;'
 RESULT_BODY = 'margin: 10px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: ' + NAVY
 CARD_GRADIENT = 'linear-gradient(180deg, #F2F3F7 0%, #DCDFEA 100%)'      # the selection card of R3, the option buttons and the consent cards
 CARD_SHADOW = '0 1px 1px rgba(16,39,95,0.25)'
@@ -845,31 +845,31 @@ CALL_CARD_NEW = 'background: ' + CARD_GRADIENT + '; border: 0; box-shadow: ' + C
 OLD_BODY = '<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: #5C6279">'
 def panel_everywhere(t, b):
     if b == 'Outcome':
-        t = rep(t, 'top: 125px; left: 0; right: 0; bottom: 0; background: transparent; display: flex; flex-direction: column; timeline-scope: --body', PANEL_821 + ' display: flex; flex-direction: column; timeline-scope: --body', b, 'panel', n=1)
+        t = rep(t, 'top: 125px; left: 0; right: 0; bottom: 0; background: transparent; display: flex; flex-direction: column; timeline-scope: --body', PANEL_822 + ' display: flex; flex-direction: column; timeline-scope: --body', b, 'panel', n=1)
         t = rep(t, 'scroll-timeline-axis: block; padding: 36px 20px 12px;', 'scroll-timeline-axis: block; padding: 35px 20px 12px;', b, 'panel: content top', n=1)
         t = rep(t, '<div style="position: relative; padding: 12px 24px 24px; display: flex; flex-direction: column">', '<div style="position: relative; padding: 12px 20px 20px; display: flex; flex-direction: column">', b, 'panel: button bar', n=1)
         t = rep(t, 'linear-gradient(180deg, rgba(234, 236, 245, 0) 0%, rgba(234, 236, 245, 0.85) 60%, #EAECF5 100%)', 'linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 60%, #FFFFFF 100%)', b, 'panel: fade to white', n=1)
         t = rep(t, CALL_CARD_OLD, CALL_CARD_NEW, b, 'panel: support cards', n=3)
     if b == 'ReviewStatus':
-        t = rep(t, 'top: 125px; left: 0; right: 0; bottom: 0; background: transparent; display: flex; flex-direction: column">', PANEL_821 + ' display: flex; flex-direction: column">', b, 'panel', n=1)
+        t = rep(t, 'top: 125px; left: 0; right: 0; bottom: 0; background: transparent; display: flex; flex-direction: column">', PANEL_822 + ' display: flex; flex-direction: column">', b, 'panel', n=1)
         t = rep(t, '<div style="flex: 1; overflow-y: auto; padding: 32px 24px 12px;', '<div style="flex: 1; overflow-y: auto; padding: 35px 20px 12px;', b, 'panel: content', n=1)
         t = rep(t, OLD_BODY + '{{body}}</p>', '<p style="' + RESULT_BODY + '">{{body}}</p>', b, 'panel: body text', n=1)
         t = rep(t, '<div style="padding: 12px 24px 24px; display: flex; flex-direction: column">', '<div style="padding: 12px 20px 20px; display: flex; flex-direction: column">', b, 'panel: button bar', n=1)
         t = rep(t, CALL_CARD_OLD, CALL_CARD_NEW, b, 'panel: support cards', n=3)
     if b == 'PhoneChangeResult':
-        t = rep(t, 'top: 125px; left: 0; right: 0; bottom: 0; background: transparent; display: flex; flex-direction: column; align-items: center; padding: 56px 24px 24px;', PANEL_821 + ' display: flex; flex-direction: column; align-items: center; padding: 35px 20px 20px;', b, 'panel', n=1)
+        t = rep(t, 'top: 125px; left: 0; right: 0; bottom: 0; background: transparent; display: flex; flex-direction: column; align-items: center; padding: 56px 24px 24px;', PANEL_822 + ' display: flex; flex-direction: column; align-items: center; padding: 35px 20px 20px;', b, 'panel', n=1)
         t = rep(t, '<h2 style="margin: 28px 0 0; font-size: 24px;', '<h2 style="margin: 24px 0 0; font-size: 24px;', b, 'panel: title gap', n=2)
         t = rep(t, OLD_BODY, '<p style="' + RESULT_BODY + '">', b, 'panel: body text', n=3)
         t = rep(t, CALL_CARD_OLD, CALL_CARD_NEW, b, 'panel: support cards', n=3)
     if b == 'PinDone':
-        t = rep(t, 'top: 125px; left: 0; right: 0; bottom: 0; background: transparent; display: flex; flex-direction: column; align-items: center; padding: 64px 32px 24px;', PANEL_821 + ' display: flex; flex-direction: column; align-items: center; padding: 35px 20px 20px;', b, 'panel', n=1)
+        t = rep(t, 'top: 125px; left: 0; right: 0; bottom: 0; background: transparent; display: flex; flex-direction: column; align-items: center; padding: 64px 32px 24px;', PANEL_822 + ' display: flex; flex-direction: column; align-items: center; padding: 35px 20px 20px;', b, 'panel', n=1)
         t = rep(t, '<h2 style="margin: 28px 0 0; font-size: 24px;', '<h2 style="margin: 24px 0 0; font-size: 24px;', b, 'panel: title gap', n=1)
         t = rep(t, OLD_BODY + '{{body}}</p>', '<p style="' + RESULT_BODY + '">{{body}}</p>', b, 'panel: body text', n=1)
     if b == 'BiometricOffer':
-        t = rep(t, '<div style="position: absolute; top: 125px; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; padding: 56px 24px 24px;', '<div style="position: absolute; ' + PANEL_821 + ' display: flex; flex-direction: column; align-items: center; padding: 35px 20px 20px;', b, 'panel', n=1)
+        t = rep(t, '<div style="position: absolute; top: 125px; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; padding: 56px 24px 24px;', '<div style="position: absolute; ' + PANEL_822 + ' display: flex; flex-direction: column; align-items: center; padding: 35px 20px 20px;', b, 'panel', n=1)
         t = rep(t, '<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: #5C6279">{{bodyText}}</p>', '<p style="' + RESULT_BODY + '">{{bodyText}}</p>', b, 'panel: body text', n=1)
     if b == 'Verifying':
-        t = rep(t, 'top: 125px; left: 0; right: 0; bottom: 0; background: transparent; display: flex; flex-direction: column; align-items: center; padding: 0 20px;', PANEL_821 + ' display: flex; flex-direction: column; align-items: center; padding: 0 20px;', b, 'panel', n=1)
+        t = rep(t, 'top: 125px; left: 0; right: 0; bottom: 0; background: transparent; display: flex; flex-direction: column; align-items: center; padding: 0 20px;', PANEL_822 + ' display: flex; flex-direction: column; align-items: center; padding: 0 20px;', b, 'panel', n=1)
         t = rep(t, '<div aria-hidden="true" style="margin-top: 49px; width: 152px; height: 152px;', '<div aria-hidden="true" style="margin-top: 35px; width: 152px; height: 152px;', b, 'panel: badge top', n=4)
         # the checklist: white at 75% on the grey ground becomes Blue 30 on the white panel; a static box, so no shadow
         t = rep(t, 'background: rgba(255,255,255,0.75); border-radius: 24px; box-shadow: 0 1px 1px rgba(27,39,87,0.25); padding: 32px 30px 36px;', 'background: ' + BLUE30 + '; border-radius: 24px; padding: 32px 30px 36px;', b, 'panel: checklist card', n=3)
@@ -881,7 +881,7 @@ def panel_everywhere(t, b):
         t = rep(t, 'centered amber badge, heading, grey text, buttons at the bottom.', 'centered amber badge, heading, body text, buttons at the bottom, on the white panel.', b, 'panel: comment', n=1)
     if b == 'Accounts':
         t = rep(t, '<div style="position: absolute; top: 125px; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 44px 24px 24px; display: flex; flex-direction: column; overflow-y: auto">',
-                '<div style="position: absolute; ' + PANEL_821 + ' box-sizing: border-box; padding: 35px 20px 24px; display: flex; flex-direction: column; overflow-y: auto">', b, 'panel', n=1)
+                '<div style="position: absolute; ' + PANEL_822 + ' box-sizing: border-box; padding: 35px 20px 24px; display: flex; flex-direction: column; overflow-y: auto">', b, 'panel', n=1)
         t = rep(t, '<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: #5C6279">', '<p style="' + RESULT_BODY + '">', b, 'panel: intro and note', n=2)
         t = rep(t, '<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px">', '<div style="display: flex; flex-direction: column; gap: 16px; margin-top: 20px">', b, 'panel: row gap', n=1)
         for i in '123':
@@ -892,7 +892,7 @@ def panel_everywhere(t, b):
     if b == 'Unlock':
         # the PIN screen of a known device takes the measures of the other PIN screen (PinEnter): panel, centred boxes, keypad columns
         t = rep(t, '<div style="position: absolute; top: 125px; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 24px 24px 48px; display: flex; flex-direction: column">',
-                '<div style="position: absolute; ' + PANEL_821 + ' box-sizing: border-box; padding: 28px 24px 48px; display: flex; flex-direction: column">', b, 'panel', n=1)
+                '<div style="position: absolute; ' + PANEL_822 + ' box-sizing: border-box; padding: 28px 24px 48px; display: flex; flex-direction: column">', b, 'panel', n=1)
         t = rep(t, 'border-radius: 999px; background: #E2DDD1; display: flex;', 'border-radius: 999px; background: ' + BLUE30 + '; display: flex;', b, 'panel: initials disc', n=1)
         t = rep(t, '<div role="img" aria-label="{{boxesAria}}" style="display: flex; gap: 8px; margin-top: 18px">', '<div role="img" aria-label="{{boxesAria}}" style="display: flex; justify-content: center; gap: 12px; margin-top: 24px">', b, 'panel: PIN boxes row', n=1)
         t = rep(t, '<div style="flex: 1; height: 56px; box-sizing: border-box; border-radius: 12px; background: #EDEEF4; border: 2px solid {{b.border}};', '<div style="width: 48px; height: 56px; box-sizing: border-box; border-radius: 12px; background: #EDEEF4; border: 2px solid {{b.border}};', b, 'panel: PIN box', n=1)
@@ -928,7 +928,7 @@ def info_dot(t, b):
 #    Held for Jeff, unchanged: "Source & Use of Funds: Business / Personal" (the colon cannot go without rewording) and the sheet title
 #    "Stop here?" (without its question mark it reads as an order). Not headlines, unchanged: the bar titles, JUMP rows, DEV Screen rows, the
 #    in-page notice "Your ID has expired", the phone's own prompts, the Netki capture screens, Home, the testing guide.
-HEAD_821 = [  # (board, key, old, new); key None = the whole old text is replaced as written
+HEAD_822 = [  # (board, key, old, new); key None = the whole old text is replaced as written
     ('AbroadWeb', 'h1', 'To use this website you must be on a mobile device.', 'To Use This Website You Must Be on a Mobile Device'),
     ('AbroadWeb', 'h1', 'Para usar este sitio web debes estar en un dispositivo móvil.', 'Para usar este sitio web debes estar en un dispositivo móvil'),
     ('AccountType', 'intro', 'Choose the account you want to register.', 'Choose the Account You Want to Register'),
@@ -1011,16 +1011,16 @@ HEAD_821 = [  # (board, key, old, new); key None = the whole old text is replace
 HEAD_QUOTE_SKIP = {'Your ID has expired'}
 # The country picker: its sheet title and the dropdown's empty label shared one text ("Select country"). The dropdown keeps it (sentence case,
 # like "Select a department"); the sheet title gets its own key in title case.
-PICKER_821 = [
+PICKER_822 = [
     ('>{{t.selectCountry}}</h2>', '>{{t.selectCountryTitle}}</h2>'),
     ("selectCountry: 'Select country',", "selectCountry: 'Select country', selectCountryTitle: 'Select Country',"),
     ("selectCountry: 'Selecciona un país',", "selectCountry: 'Selecciona un país', selectCountryTitle: 'Selecciona un país',"),
 ]
 def headline_case(t, b):
     if b in ('Contact', 'Pep'):
-        for old, new in PICKER_821: t = rep(t, old, new, b, 'headline: picker title key', n=1)
+        for old, new in PICKER_822: t = rep(t, old, new, b, 'headline: picker title key', n=1)
     if b == 'Otp': t = rep(t, "// The bar is Title Case; the body heading keeps T.title's sentence case.", '// The bar and the body heading are both Title Case in English and sentence case in Spanish.', b, 'headline: comment', n=1)
-    for board, key, old, new in HEAD_821:
+    for board, key, old, new in HEAD_822:
         if board != b: continue
         if key is None: t = rep(t, old, new, b, 'headline: ' + new[:44], n=1)
         else: t = rx(t, r"(?<![A-Za-z0-9_])" + re.escape(key) + r": '" + re.escape(old) + r"'", lambda m, k=key, s=new: k + ": '" + s + "'", b, 'headline: ' + new[:44], n=1)
@@ -1035,9 +1035,9 @@ def headline_case(t, b):
     return head + mid + tail
 
 def head_pairs():
-    """The (old, new) texts of HEAD_821, without the code around the entries that have no key."""
+    """The (old, new) texts of HEAD_822, without the code around the entries that have no key."""
     out = []
-    for board, key, old, new in HEAD_821:
+    for board, key, old, new in HEAD_822:
         if key is None:
             pat = r"^(?:duH1: L\()?'(.*)'(?:, )?$" if old.endswith(("'", "', ")) else r'^>(.*)</h1>$'
             old, new = re.match(pat, old).group(1), re.match(pat, new).group(1)
@@ -1099,7 +1099,7 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 821
+BUILD = 822
 STAMP = 'Dec 27, 2026 · 9:23 AM PT · 17:23 GMT'
 SYNC_EN = 'Dec 27, 2026'
 SYNC_ES = '27 dic 2026'
@@ -1121,10 +1121,10 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
-LOG_821_EN = ("b821 · One look for every screen. The result, status and offer screens (R14, R15, R20, L5, L14, P4, P6, P7, C3, C5, C6), the account lists (L3, L9, L13) and the PIN screen of a known device (L6, L11) now sit on the white panel like the rest of the flow, with the same margins and button position; support phone numbers and account rows use the grey card of Registration type. "
+LOG_822_EN = ("b822 · One look for every screen. The result, status and offer screens (R14, R15, R20, L5, L14, P4, P6, P7, C3, C5, C6), the account lists (L3, L9, L13) and the PIN screen of a known device (L6, L11) now sit on the white panel like the rest of the flow, with the same margins and button position; support phone numbers and account rows use the grey card of Registration type. "
               "The title in the navy bar is smaller (20px, was 26px), so the screen title under it leads. Screen titles and sheet titles follow one rule: title case in English, sentence case in Spanish, no punctuation in either. The info dot beside the PEP title is smaller (20px, was 30px). "
               "Not changed: Profile (A1) and Home (L7, L8), and two titles held for a wording decision (Source & Use of Funds: Business / Personal; the sheet Stop here?).")
-LOG_821_ES = ("b821 · Un solo aspecto para todas las pantallas. Las pantallas de resultado, estado y oferta (R14, R15, R20, L5, L14, P4, P6, P7, C3, C5, C6), las listas de cuentas (L3, L9, L13) y la pantalla de PIN en un dispositivo conocido (L6, L11) ahora van sobre el panel blanco como el resto del flujo, con los mismos márgenes y la misma posición del botón; los teléfonos de soporte y las filas de cuentas usan la tarjeta gris de Tipo de registro. "
+LOG_822_ES = ("b822 · Un solo aspecto para todas las pantallas. Las pantallas de resultado, estado y oferta (R14, R15, R20, L5, L14, P4, P6, P7, C3, C5, C6), las listas de cuentas (L3, L9, L13) y la pantalla de PIN en un dispositivo conocido (L6, L11) ahora van sobre el panel blanco como el resto del flujo, con los mismos márgenes y la misma posición del botón; los teléfonos de soporte y las filas de cuentas usan la tarjeta gris de Tipo de registro. "
               "El título de la barra azul es más pequeño (20 px, antes 26 px), para que destaque el título de la pantalla. Los títulos de pantalla y de las hojas siguen una regla: mayúscula en cada palabra en inglés, solo mayúscula inicial en español, sin puntuación en ninguno. El punto de información junto al título de PEP es más pequeño (20 px, antes 30 px). "
               "Sin cambios: Perfil (A1) e Inicio (L7, L8), y dos títulos en espera de una decisión de redacción (Origen y uso de fondos: Negocio / Personal; la hoja ¿Salir ahora?).")
 LOG_819_EN = ("b819 · The Phone number illustration now also shows on the phone number screen of PIN reset (P1) and of Change phone (C4), the same image in the same place as on Register (R2) and Log in (L2). On those four screens and on the SMS code screens that follow them, the dark strip along the bottom edge is gone: it covered the lower 8px of the Next button (R2, C4) and of the “Changed Your Number?” link (L2, P1). The white panel now runs to the bottom of the screen, as on every other screen. Nothing else moves.")
@@ -1178,7 +1178,7 @@ LOG_797_EN = ("b797 · Text fields: the placeholder disappears when you tap into
 LOG_797_ES = ("b797 · Campos de texto: el texto de ejemplo desaparece al tocar el campo y vuelve si lo dejas vacío. El del número de teléfono usa ahora el mismo azul secundario que los demás campos (era azul marino), y los campos de Declaración, Origen de fondos y PEP dejan su gris anterior. "
               "PÍLDORAS: NO ahora oculta todas las píldoras, incluida la fila de abajo (IR A, PANTALLA, PÍLDORAS, CAMBIOS, DEV), para ver cualquier pantalla limpia. Toca la esquina inferior derecha de la pantalla para verlas de nuevo; recargar la página también las devuelve. La guía de pruebas y la descripción de la píldora lo indican.")
 LOG_796_ES = ("b796 · Los campos se ven seleccionables: los textos de ejemplo usan el azul secundario en lugar de gris claro, las listas desplegables vacías muestran su etiqueta en azul marino (como en el Figma) y los campos de texto en píldora llevan un borde fino para destacar sobre el panel blanco.")
-ROWS_821_EXCEPT = {'welcome', 'home', 'homeAbroad'}  # build 821: every screen changed (bar title on all of them; panel, titles, info dot) except Welcome and Home
+ROWS_822_EXCEPT = {'welcome', 'home', 'homeAbroad'}  # build 822: every screen changed (bar title on all of them; panel, titles, info dot) except Welcome and Home
 ROWS_819 = {'phone', 'loginPhone', 'pinPhone', 'pcPhone'}  # build 819: the Phone number illustration also on P1 and C4; the bottom navy strip removed on the phone number and SMS code screens (R2, L2, P1, C4)
 ROWS_818 = {'register', 'rekycLogin', 'docsUpdate', 'declaration', 'account', 'fundsPersonal', 'pep'}  # build 818: the gold ring stays on ticked boxes and chosen circles (R1, L1, L15, R19, R3, R16, R18)
 ROWS_817 = {'phone', 'loginPhone'}  # build 817: the Phone number illustration on R2 and L2
@@ -1307,11 +1307,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_821_EN, LOG_821_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_822_EN, LOG_822_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 821 if k.group(1) not in ROWS_821_EXCEPT else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 822 if k.group(1) not in ROWS_822_EXCEPT else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):
