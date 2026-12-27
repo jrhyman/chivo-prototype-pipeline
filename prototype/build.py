@@ -808,6 +808,20 @@ def radio_dot(t, b):
         t = rep(t, "'inset 0 1px 0 rgba(17,42,102,0.6), 0 1px 1px #FFFFFF'", "'%s'" % RADIO_OFF_SHADOW, b, 'card radio off shadow', n=2)
     return t
 
+GOLD_RING = 'outline:2px solid #F7AD29 !important;outline-offset:1px !important'  # build 818: the outline the form fields show on focus, kept on every ticked box and chosen circle
+def gold_ring(t, b):
+    """Build 818 (Jeff, Dec 27, 2026: "when you check a box or click a radio button they also keep that gold outline in the radio button or
+    checkbox. That is a nice touch"). Until now the gold outline was a focus ring: it showed on the control tapped last, and only once a board
+    with the form fields' input:focus rule had been opened. It is now part of the selected state: every ticked checkbox and every chosen circle
+    keeps it (checkboxes on R1, L1, L15, R19; the card radios on R3; the option buttons on R16 and R18). The fill stays navy, so the Dec 18 rule
+    holds: nothing selectable turns gold, the control alone shows the state. An unticked box with mouse focus shows no ring (keyboard focus
+    still does). The Netki acknowledgement box keeps the SDK's own look. Departs from the designer's Figma checkbox and radio: to tell the designer."""
+    t = rep(t, 'box-shadow:inset 0 1px 1px #121A3A, 0 1px 0.5px #FFFFFF !important}', 'box-shadow:inset 0 1px 1px #121A3A, 0 1px 0.5px #FFFFFF !important;' + GOLD_RING + '}', b, 'gold ring: ticked box and chosen circle', n=2)
+    t = rep(t, "input[type=checkbox]:not([style*='3B6CF6']):checked{", "input[type=checkbox]:not([style*='3B6CF6']):not(:checked):focus:not(:focus-visible){outline:none !important}input[type=checkbox]:not([style*='3B6CF6']):checked{", b, 'gold ring: none on an unticked box', n=1)
+    if b == 'AccountType':
+        t = rep(t, 'background-size:100% 100% !important}', 'background-size:100% 100% !important;' + GOLD_RING + '}', b, 'gold ring: chosen card radio', n=1)
+    return t
+
 def declaration(t, b):
     # Build 800: the oath card no longer takes a navy border when ticked; the checkbox alone shows the state, as on every other consent card.
     t = rep(t, "oathBorder: s.oath ? navy : 'transparent',", "oathBorder: 'transparent',", b, 'oath card border', n=1)
@@ -849,6 +863,7 @@ def main():
         t = accounts_illus(t, b)
         t = phone_illus(t, b)
         t = radio_dot(t, b)
+        t = gold_ring(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -857,8 +872,8 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 817
-STAMP = 'Dec 27, 2026 · 8:20 AM PT · 16:20 GMT'
+BUILD = 818
+STAMP = 'Dec 27, 2026 · 8:34 AM PT · 16:34 GMT'
 SYNC_EN = 'Dec 27, 2026'
 SYNC_ES = '27 dic 2026'
 SPLASH = False  # the build 803 opening animation: off since 805
@@ -879,6 +894,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
+LOG_818_EN = ("b818 · A ticked box and a chosen circle now keep their gold ring for as long as they are ticked or chosen. Before, the ring was only a focus mark: it showed on the control tapped last. Screens: the privacy notices (R1, L1), updated terms (L15), the Declaration (R19), Registration type (R3), For myself / For someone else (R16) and Yes / No on the PEP questions (R18). The fill stays navy; the ring is the 2px gold outline the text fields show while you type. An unticked box shows no ring. Departs from the Figma checkbox and radio: for the designer.")
+LOG_818_ES = ("b818 · Una casilla marcada y un círculo elegido conservan ahora su aro dorado mientras estén marcados o elegidos. Antes el aro era solo una marca de foco: aparecía en el último control tocado. Pantallas: los avisos de privacidad (R1, L1), los términos actualizados (L15), la Declaración (R19), Tipo de registro (R3), Por cuenta propia / Por cuenta de otro (R16) y Sí / No en las preguntas PEP (R18). El relleno sigue azul marino; el aro es el contorno dorado de 2 px que muestran los campos de texto al escribir. Una casilla sin marcar no muestra aro. Se aparta de la casilla y el radio del Figma: para el diseñador.")
 LOG_817_EN = ("b817 · The second illustration in the prototype, for the agency brief’s slot 4 (Phone number): a businessman, a young woman, a mother with her son and a tienda owner in a row, each adult with a gold phone. On the phone number screen of Register (R2) and of Log in (L2), centred between the number field and the Next button. It shrinks when an error message takes room, so it never covers content. PIN reset (P1) and Change phone (C4) use the same screen without the illustration, as in the brief. Production candidate G2, chosen by Jeff (Figma, Proto/Illustrations · Phone number).")
 LOG_817_ES = ("b817 · La segunda ilustración en el prototipo, para el espacio 4 del brief de la agencia (Número de celular): un hombre de negocios, una joven, una madre con su hijo y una dueña de tienda en fila, cada adulto con un celular dorado. En la pantalla del número de celular de Registro (R2) y de Iniciar sesión (L2), centrada entre el campo del número y el botón Siguiente. Se reduce cuando un mensaje de error ocupa espacio, así que nunca tapa el contenido. Restablecer PIN (P1) y Cambio de número (C4) usan la misma pantalla sin la ilustración, como en el brief. Candidata de producción G2, elegida por Jeff (Figma, Proto/Illustrations · Phone number).")
 LOG_816_EN = ("b816 · Circles and boxes, told apart: a chosen circle (Registration type R3, For myself / For someone else R16, Yes / No on the PEP questions R18) now shows a filled dot instead of the check mark, which stays the checkbox’s; the unselected circle takes the same white, inset look as an unticked box. The rule is unchanged: a square is an independent yes / no (privacy notices, updated terms, the declaration, the retake acknowledgement), a circle is one choice of a set. Departs from the Figma radio (check glyph, grey fill): for the designer. Also R3: the Accounts illustration is centred in the space between the cards and the Next button.")
@@ -926,6 +943,7 @@ LOG_797_EN = ("b797 · Text fields: the placeholder disappears when you tap into
 LOG_797_ES = ("b797 · Campos de texto: el texto de ejemplo desaparece al tocar el campo y vuelve si lo dejas vacío. El del número de teléfono usa ahora el mismo azul secundario que los demás campos (era azul marino), y los campos de Declaración, Origen de fondos y PEP dejan su gris anterior. "
               "PÍLDORAS: NO ahora oculta todas las píldoras, incluida la fila de abajo (IR A, PANTALLA, PÍLDORAS, CAMBIOS, DEV), para ver cualquier pantalla limpia. Toca la esquina inferior derecha de la pantalla para verlas de nuevo; recargar la página también las devuelve. La guía de pruebas y la descripción de la píldora lo indican.")
 LOG_796_ES = ("b796 · Los campos se ven seleccionables: los textos de ejemplo usan el azul secundario en lugar de gris claro, las listas desplegables vacías muestran su etiqueta en azul marino (como en el Figma) y los campos de texto en píldora llevan un borde fino para destacar sobre el panel blanco.")
+ROWS_818 = {'register', 'rekycLogin', 'docsUpdate', 'declaration', 'account', 'fundsPersonal', 'pep'}  # build 818: the gold ring stays on ticked boxes and chosen circles (R1, L1, L15, R19, R3, R16, R18)
 ROWS_817 = {'phone', 'loginPhone'}  # build 817: the Phone number illustration on R2 and L2
 ROWS_816 = {'account', 'fundsPersonal', 'pep'}  # build 816: radio dot and unselected look (R3, R16, R18); R3 illustration centred
 ROWS_815 = {'accounts', 'acctMixed', 'rekycPick', 'account'}  # build 815: the Accounts illustration cropped to its drawing (larger where the band is short)
@@ -1052,11 +1070,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):

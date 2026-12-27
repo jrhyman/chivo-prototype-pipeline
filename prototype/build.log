@@ -9,6 +9,8 @@ AbroadWeb            weight 700 -> 600                                          
 AbroadWeb            weight 900 -> 700                                            1
 AbroadWeb            radio off look                                               1
 AbroadWeb            radio dot                                                    1
+AbroadWeb            gold ring: ticked box and chosen circle                      2
+AbroadWeb            gold ring: none on an unticked box                           1
 AccountType          Google Fonts link removed                                    1
 AccountType          font faces + theme css                                       1
 AccountType          font family                                                  2
@@ -50,6 +52,9 @@ AccountType          radio dot                                                  
 AccountType          card radio dot                                               1
 AccountType          card radio off bg                                            1
 AccountType          card radio off shadow                                        2
+AccountType          gold ring: ticked box and chosen circle                      2
+AccountType          gold ring: none on an unticked box                           1
+AccountType          gold ring: chosen card radio                                 1
 Accounts             Google Fonts link removed                                    1
 Accounts             font faces + theme css                                       1
 Accounts             font family                                                  2
@@ -71,6 +76,8 @@ Accounts             form title left                                            
 Accounts             accounts illustration                                        1
 Accounts             radio off look                                               1
 Accounts             radio dot                                                    1
+Accounts             gold ring: ticked box and chosen circle                      2
+Accounts             gold ring: none on an unticked box                           1
 Address              Google Fonts link removed                                    1
 Address              font faces + theme css                                       1
 Address              font family                                                  2
@@ -108,6 +115,8 @@ Address              form title left                                            
 Address              form intro left                                              1
 Address              radio off look                                               1
 Address              radio dot                                                    1
+Address              gold ring: ticked box and chosen circle                      2
+Address              gold ring: none on an unticked box                           1
 BiometricOffer       Google Fonts link removed                                    1
 BiometricOffer       font faces + theme css                                       1
 BiometricOffer       font family                                                  2
@@ -129,6 +138,8 @@ BiometricOffer       h2                                                         
 BiometricOffer       offer disc                                                   1
 BiometricOffer       radio off look                                               1
 BiometricOffer       radio dot                                                    1
+BiometricOffer       gold ring: ticked box and chosen circle                      2
+BiometricOffer       gold ring: none on an unticked box                           1
 Contact              Google Fonts link removed                                    1
 Contact              font faces + theme css                                       1
 Contact              font family                                                  2
@@ -172,6 +183,8 @@ Contact              form title left                                            
 Contact              form intro left                                              1
 Contact              radio off look                                               1
 Contact              radio dot                                                    1
+Contact              gold ring: ticked box and chosen circle                      2
+Contact              gold ring: none on an unticked box                           1
 Declaration          Google Fonts link removed                                    1
 Declaration          font faces + theme css                                       1
 Declaration          font family                                                  2
@@ -212,6 +225,8 @@ Declaration          expiry: confirmed EN                                       
 Declaration          expiry: confirmed ES                                         1
 Declaration          radio off look                                               1
 Declaration          radio dot                                                    1
+Declaration          gold ring: ticked box and chosen circle                      2
+Declaration          gold ring: none on an unticked box                           1
 Document             Google Fonts link removed                                    1
 Document             font faces + theme css                                       1
 Document             font family                                                  2
@@ -272,6 +287,8 @@ Document             passport QA: ID details EN                                 
 Document             passport QA: ID details ES                                   1
 Document             radio off look                                               1
 Document             radio dot                                                    1
+Document             gold ring: ticked box and chosen circle                      2
+Document             gold ring: none on an unticked box                           1
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -325,6 +342,8 @@ DocumentBusiness     102: representative EN                                     
 DocumentBusiness     102: representative ES                                       1
 DocumentBusiness     radio off look                                               1
 DocumentBusiness     radio dot                                                    1
+DocumentBusiness     gold ring: ticked box and chosen circle                      2
+DocumentBusiness     gold ring: none on an unticked box                           1
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -365,6 +384,8 @@ FundsBusiness        funds title tie EN                                         
 FundsBusiness        funds title tie ES                                           1
 FundsBusiness        radio off look                                               1
 FundsBusiness        radio dot                                                    1
+FundsBusiness        gold ring: ticked box and chosen circle                      2
+FundsBusiness        gold ring: none on an unticked box                           1
 FundsPersonal        Google Fonts link removed                                    1
 FundsPersonal        font faces + theme css                                       1
 FundsPersonal        font family                                                  2
@@ -403,6 +424,8 @@ FundsPersonal        funds title tie EN                                         
 FundsPersonal        funds title tie ES                                           1
 FundsPersonal        radio off look                                               1
 FundsPersonal        radio dot                                                    1
+FundsPersonal        gold ring: ticked box and chosen circle                      2
+FundsPersonal        gold ring: none on an unticked box                           1
 Home                 Google Fonts link removed                                    1
 Home                 font faces + theme css                                       1
 Home                 font family                                                  2
@@ -420,6 +443,8 @@ Home                 white cards                                                
 Home                 white cards radius                                           1
 Home                 radio off look                                               1
 Home                 radio dot                                                    1
+Home                 gold ring: ticked box and chosen circle                      2
+Home                 gold ring: none on an unticked box                           1
 Main                 Google Fonts link removed                                    1
 Main                 font faces + theme css                                       1
 Main                 font family                                                  4
@@ -472,6 +497,8 @@ Main                 phone illustration prop                                    
 Main                 phone illustration binding                                   1
 Main                 radio off look                                               1
 Main                 radio dot                                                    1
+Main                 gold ring: ticked box and chosen circle                      2
+Main                 gold ring: none on an unticked box                           1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
@@ -493,6 +520,8 @@ Netki                bar: Identity Check                                        
 Netki                bar: Verificación (outBar)                                   1
 Netki                radio off look                                               1
 Netki                radio dot                                                    1
+Netki                gold ring: ticked box and chosen circle                      2
+Netki                gold ring: none on an unticked box                           1
 Otp                  Google Fonts link removed                                    1
 Otp                  font faces + theme css                                       1
 Otp                  font family                                                  2
@@ -523,6 +552,8 @@ Otp                  code sent-to left                                          
 Otp                  code number left                                             1
 Otp                  radio off look                                               1
 Otp                  radio dot                                                    1
+Otp                  gold ring: ticked box and chosen circle                      2
+Otp                  gold ring: none on an unticked box                           1
 Outcome              Google Fonts link removed                                    1
 Outcome              font faces + theme css                                       1
 Outcome              font family                                                  2
@@ -573,6 +604,8 @@ Outcome              other four → two EN                                      
 Outcome              other four → two ES                                          1
 Outcome              radio off look                                               1
 Outcome              radio dot                                                    1
+Outcome              gold ring: ticked box and chosen circle                      2
+Outcome              gold ring: none on an unticked box                           1
 Pep                  Google Fonts link removed                                    1
 Pep                  font faces + theme css                                       1
 Pep                  font family                                                  2
@@ -611,6 +644,8 @@ Pep                  form title left                                            
 Pep                  pep title widow                                              1
 Pep                  radio off look                                               1
 Pep                  radio dot                                                    1
+Pep                  gold ring: ticked box and chosen circle                      2
+Pep                  gold ring: none on an unticked box                           1
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2
@@ -653,6 +688,8 @@ Phone                phone illustration flag                                    
 Phone                phone illustration prop                                      1
 Phone                radio off look                                               1
 Phone                radio dot                                                    1
+Phone                gold ring: ticked box and chosen circle                      2
+Phone                gold ring: none on an unticked box                           1
 PhoneChange          Google Fonts link removed                                    1
 PhoneChange          font faces + theme css                                       1
 PhoneChange          font family                                                  2
@@ -673,6 +710,8 @@ PhoneChange          form title left                                            
 PhoneChange          bar: Change Number                                           1
 PhoneChange          radio off look                                               1
 PhoneChange          radio dot                                                    1
+PhoneChange          gold ring: ticked box and chosen circle                      2
+PhoneChange          gold ring: none on an unticked box                           1
 PhoneChangeResult    Google Fonts link removed                                    1
 PhoneChangeResult    font faces + theme css                                       1
 PhoneChangeResult    font family                                                  2
@@ -704,6 +743,8 @@ PhoneChangeResult    P-16 line EN                                               
 PhoneChangeResult    P-16 line ES                                                 1
 PhoneChangeResult    radio off look                                               1
 PhoneChangeResult    radio dot                                                    1
+PhoneChangeResult    gold ring: ticked box and chosen circle                      2
+PhoneChangeResult    gold ring: none on an unticked box                           1
 PinDone              Google Fonts link removed                                    1
 PinDone              font faces + theme css                                       1
 PinDone              font family                                                  2
@@ -724,6 +765,8 @@ PinDone              pale green                                                 
 PinDone              badge M green (96 disc)                                      1
 PinDone              radio off look                                               1
 PinDone              radio dot                                                    1
+PinDone              gold ring: ticked box and chosen circle                      2
+PinDone              gold ring: none on an unticked box                           1
 PinEnter             Google Fonts link removed                                    1
 PinEnter             font faces + theme css                                       1
 PinEnter             font family                                                  2
@@ -749,6 +792,8 @@ PinEnter             pin boxes                                                  
 PinEnter             form title left                                              1
 PinEnter             radio off look                                               1
 PinEnter             radio dot                                                    1
+PinEnter             gold ring: ticked box and chosen circle                      2
+PinEnter             gold ring: none on an unticked box                           1
 PinNew               Google Fonts link removed                                    1
 PinNew               font faces + theme css                                       1
 PinNew               font family                                                  2
@@ -776,6 +821,8 @@ PinNew               middleware line EN                                         
 PinNew               middleware line ES                                           1
 PinNew               radio off look                                               1
 PinNew               radio dot                                                    1
+PinNew               gold ring: ticked box and chosen circle                      2
+PinNew               gold ring: none on an unticked box                           1
 PrivacyLogin         Google Fonts link removed                                    1
 PrivacyLogin         font faces + theme css                                       1
 PrivacyLogin         font family                                                  1
@@ -799,6 +846,8 @@ PrivacyLogin         privacy continue                                           
 PrivacyLogin         form title left                                              1
 PrivacyLogin         radio off look                                               1
 PrivacyLogin         radio dot                                                    1
+PrivacyLogin         gold ring: ticked box and chosen circle                      2
+PrivacyLogin         gold ring: none on an unticked box                           1
 PrivacyLoginEs       Google Fonts link removed                                    1
 PrivacyLoginEs       font faces + theme css                                       1
 PrivacyLoginEs       font family                                                  1
@@ -822,6 +871,8 @@ PrivacyLoginEs       privacy continue                                           
 PrivacyLoginEs       form title left                                              1
 PrivacyLoginEs       radio off look                                               1
 PrivacyLoginEs       radio dot                                                    1
+PrivacyLoginEs       gold ring: ticked box and chosen circle                      2
+PrivacyLoginEs       gold ring: none on an unticked box                           1
 PrivacyRegister      Google Fonts link removed                                    1
 PrivacyRegister      font faces + theme css                                       1
 PrivacyRegister      font family                                                  1
@@ -847,6 +898,8 @@ PrivacyRegister      privacy continue                                           
 PrivacyRegister      form title left                                              1
 PrivacyRegister      radio off look                                               1
 PrivacyRegister      radio dot                                                    1
+PrivacyRegister      gold ring: ticked box and chosen circle                      2
+PrivacyRegister      gold ring: none on an unticked box                           1
 PrivacyRegisterEs    Google Fonts link removed                                    1
 PrivacyRegisterEs    font faces + theme css                                       1
 PrivacyRegisterEs    font family                                                  1
@@ -872,6 +925,8 @@ PrivacyRegisterEs    privacy continue                                           
 PrivacyRegisterEs    form title left                                              1
 PrivacyRegisterEs    radio off look                                               1
 PrivacyRegisterEs    radio dot                                                    1
+PrivacyRegisterEs    gold ring: ticked box and chosen circle                      2
+PrivacyRegisterEs    gold ring: none on an unticked box                           1
 Profile              Google Fonts link removed                                    1
 Profile              font faces + theme css                                       1
 Profile              font family                                                  2
@@ -896,6 +951,8 @@ Profile              white cards radius                                         
 Profile              pale green                                                   1
 Profile              radio off look                                               1
 Profile              radio dot                                                    1
+Profile              gold ring: ticked box and chosen circle                      2
+Profile              gold ring: none on an unticked box                           1
 ReviewStatus         Google Fonts link removed                                    1
 ReviewStatus         font faces + theme css                                       1
 ReviewStatus         font family                                                  2
@@ -920,6 +977,8 @@ ReviewStatus         pale amber                                                 
 ReviewStatus         badge M amber (review status)                                1
 ReviewStatus         radio off look                                               1
 ReviewStatus         radio dot                                                    1
+ReviewStatus         gold ring: ticked box and chosen circle                      2
+ReviewStatus         gold ring: none on an unticked box                           1
 Unlock               Google Fonts link removed                                    1
 Unlock               font faces + theme css                                       1
 Unlock               font family                                                  2
@@ -943,6 +1002,8 @@ Unlock               pin boxes (unlock)                                         
 Unlock               form title left                                              1
 Unlock               radio off look                                               1
 Unlock               radio dot                                                    1
+Unlock               gold ring: ticked box and chosen circle                      2
+Unlock               gold ring: none on an unticked box                           1
 Verifying            Google Fonts link removed                                    1
 Verifying            font faces + theme css                                       1
 Verifying            font family                                                  2
@@ -1027,6 +1088,8 @@ Verifying            case 8 login paragraph EN                                  
 Verifying            case 8 login paragraph ES                                    1
 Verifying            radio off look                                               1
 Verifying            radio dot                                                    1
+Verifying            gold ring: ticked box and chosen circle                      2
+Verifying            gold ring: none on an unticked box                           1
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1
