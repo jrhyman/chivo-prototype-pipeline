@@ -1,0 +1,72 @@
+[
+{
+"id": "R3",
+"lang": "en",
+"name": "R3_en",
+"wait": 1500
+},
+{
+"id": "R20",
+"lang": "en",
+"name": "R20_en",
+"wait": 9000
+},
+{
+"id": "R3",
+"lang": "es",
+"name": "R3_es",
+"wait": 1500
+},
+{
+"id": "R20",
+"lang": "es",
+"name": "R20_es",
+"wait": 9000
+},
+{
+"id": "L10",
+"lang": "en",
+"name": "locked_en",
+"steps": [
+"1",
+"2",
+"3",
+"4",
+"5",
+"6",
+1500
+]
+},
+{
+"id": "L10",
+"lang": "es",
+"name": "locked_es",
+"steps": [
+"1",
+"2",
+"3",
+"4",
+"5",
+"6",
+1500
+]
+},
+{
+"id": "C1",
+"lang": "en",
+"name": "phonechange_en",
+"steps": [
+"Continue",
+800
+]
+},
+{
+"id": "C1",
+"lang": "es",
+"name": "phonechange_es",
+"steps": [
+"Continuar",
+800
+]
+}
+]
