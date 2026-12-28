@@ -1864,6 +1864,25 @@ def verified_plain_847(t, b):
         t = rep(t, '/_blob/' + ILLUS_VERIFIED_POCKET, '/_blob/' + ILLUS_VERIFIED_PLAIN, b, '847 plain ID card', n=1)
     return t
 
+# ---- build 848: the General illustration is a fisherman in his boat before the sun ----------------------------------------
+ILLUS_FISHERMAN = 'cd37e0207ba5b87b93b6ac28aed560b3'  # fisherman_illus_alpha_tight@3x.png, 1074 x 935 (358 x 312 at 3x), transparent; uploaded to the master Dec 27, 2026
+def fisherman_848(t, b):
+    """Jeff, Dec 27, 2026: "I think the bird illustration with the sun is perfect. when i look at it next to the PEP illustration i think the PEP
+    illustration is very weak." Of four subjects drawn in the bird's style he took the first: "lets go with the fisherman for now". It replaces the
+    coast on R18 and L15. The drawing is taller than the coast, so its height limit goes from 226 to 320px; it still shrinks with the room.
+    """
+    if b in ('Pep', 'Main'):
+        t = rep(t, '/_blob/' + ILLUS_COAST + '" alt="" aria-hidden="true" data-illus="coast" style="display: block; width: 100%; max-width: 358px; height: 100%; max-height: 226px;',
+                '/_blob/' + ILLUS_FISHERMAN + '" alt="" aria-hidden="true" data-illus="fisherman" style="display: block; width: 100%; max-width: 358px; height: 100%; max-height: 320px;', b, '848 fisherman', n=1)
+    if b == 'Main':
+        # Jeff, Dec 27, 2026: "the legal text rule is to put it below the illustration": the links line of L15 goes under the drawing, 16px above Continue, as on R1 and L1.
+        def under(m):
+            legal = m.group(1).replace('margin: 20px 0 0;', 'margin: 0 0 16px; flex-shrink: 0;')
+            assert legal != m.group(1)
+            return m.group(2).replace('padding: 12px 0 4px', 'padding: 16px 0 8px') + legal
+        t = rx(t, r'(<p data-legal style="[^"]*"><span>\{\{duRead\}\}</span>[^\n]*</p>\n)(<!-- The General illustration [^\n]*\n<div style="flex: 1 1 0; min-height: 24px;[^\n]*</div>\n)', under, b, '848 updated terms: legal line under the illustration', n=1)
+    return t
+
 # ---- build 849 (Jeff, Dec 27, 2026). On C5's English line "…tap “Changed Your Number?”." (the period after the quoted question
 # mark, as he had typed it for build 840): "do it", to the recommendation to drop the period. The Spanish keeps its period, which is
 # the rule in Spanish. And: "on build 844 the trays can you make sure the phone icons are centered with the text to the right".
@@ -1942,6 +1961,7 @@ def main():
         t = umbrella_845(t, b)
         t = verified_pocket_846(t, b)
         t = verified_plain_847(t, b)
+        t = fisherman_848(t, b)
         t = row_optics_849(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
@@ -1952,7 +1972,7 @@ if __name__ == '__main__' and 'all' not in sys.argv:
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
 BUILD = 849
-STAMP = 'Dec 27, 2026 · 7:21 PM PT · 03:21 GMT'
+STAMP = 'Dec 27, 2026 · 7:33 PM PT · 03:33 GMT'
 SYNC_EN = 'Dec 27, 2026'
 SYNC_ES = '27 dic 2026'
 SPLASH26 = True  # the 00D26 opening animation, prototype/splash26 (replaces SPLASH, the build 803 attempt)
@@ -1976,6 +1996,8 @@ LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: tít
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
 LOG_849_EN = ('b849 · Your Phone Number Has Been Updated (C5), English: the sentence about the other account now ends with the quoted question mark, “Changed Your Number?”, with no period after it. The Spanish keeps its period, as Spanish requires. Support number rows (L14, P7, C6, the under-review result on R20 and the trays that list the numbers): the phone icon is centred in its circle by its ink, 0.6px up and to the right, and the text sits 1px lower, so the icon and the text beside it share one centre line. By their boxes they were centred already.')
 LOG_849_ES = ('b849 · Tu número de celular se actualizó (C5), en inglés: la frase sobre la otra cuenta termina ahora con la pregunta entre comillas, “Changed Your Number?”, sin punto después. El español conserva su punto, como exige la norma. Filas de los números de Soporte (L14, P7, C6, el resultado en revisión en R20 y las bandejas que muestran los números): el ícono de teléfono queda centrado en su círculo según su tinta, 0.6 px arriba y a la derecha, y el texto baja 1 px, de modo que el ícono y el texto a su lado comparten una misma línea central. Según sus cajas ya estaban centrados.')
+LOG_848_EN = 'b848 · Politically Exposed Person (R18) and We’ve Updated Our Terms (L15): a new illustration, a fisherman in his boat in front of the sun, replaces the coast with the boat and palms. It is taller on R18. On L15 the line with the links to the Privacy Policy and the Terms moves under the illustration, just above Continue, as on R1 and L1.'
+LOG_848_ES = 'b848 · Persona expuesta políticamente (R18) y Actualizamos nuestros términos (L15): una ilustración nueva, un pescador en su lancha frente al sol, reemplaza la costa con la lancha y las palmeras. En R18 es más alta. En L15 la línea con los enlaces a la Política de Privacidad y a los Términos pasa debajo de la ilustración, justo encima de Continuar, como en R1 y L1.'
 LOG_847_EN = 'b847 · Your Identity Is Verified (P4, C3, R14, R15): the ID card in the businessman’s hand is plain gold; the two lines on it are gone.'
 LOG_847_ES = 'b847 · Tu identidad está verificada (P4, C3, R14, R15): la tarjeta de identidad en la mano del hombre de negocios es dorada y lisa; ya no tiene las dos líneas.'
 LOG_846_EN = 'b846 · Your Identity Is Verified (P4, C3, R14, R15): a new drawing of the businessman. He faces forward and slides a real-size ID card back into his jacket, instead of holding up a large one with a hand in his pocket. Nothing else changed.'
@@ -2096,6 +2118,7 @@ ROWS_826 = {'register', 'phone', 'account', 'idDetails', 'idDetailsBusiness', 'p
 ROWS_827 = {'loginPin', 'rekycPin', 'pinCreate', 'pinNew'}  # build 827: Forgot Your PIN? left-aligned on L4 and L10; the status line left on the PIN screens
 ROWS_828 = {'register', 'rekycLogin', 'docsUpdate', 'fundsPersonal', 'fundsBusiness', 'contact', 'declaration', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'home', 'homeAbroad', 'outcome', 'pep', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'profile', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 828: the Funds title, 60px buttons in sheets, 14px text on Privacy and updated terms
 ROWS_849 = {'pcResult', 'reviewStatus', 'pinLimit', 'pcLimit', 'outcome', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 849: C5 period, Support row optics
+ROWS_848 = {'pep', 'docsUpdate'}  # build 848: the fisherman
 ROWS_847 = {'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 847: plain ID card
 ROWS_846 = {'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 846: the businessman puts his ID away
 ROWS_845 = {'netkiDui', 'netkiPassport', 'netkiBusiness', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 845: the larger umbrella drawing
@@ -2155,6 +2178,7 @@ ENG_IDS = {  # master asset id -> engineering copy asset id
     '9704200e7c8aa20e4639ab3a96d1cb24': '742325b98027838da42ee5e627ef59e1',
     '2fe8d38ea9242dfb2c01557612c2fb30': '556b6bfe2821590ec37ead00c1f9414e',
     '3a187590bceb924acf61277af85a8652': 'aa6e3468cb3de59e585a8ca11575576b',
+    'cd37e0207ba5b87b93b6ac28aed560b3': '8935e8978aa7295daeef8d5f5f932c00',
     '9ecedd055e109e498b9ce24d95e0e8c5': 'abe3ee319bc5b87cbd63e401a01eb244',
     '2c6288655c210692e13328f10802ffd0': 'a383af119619f0795a3a096e76b46f2d',
     '8bec8892c87a4b19f01db5ac3ec2e1a2': 'b1f8d4210a3ce820971985f43341e7e8',
@@ -2263,11 +2287,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_849_EN, LOG_849_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 849 if k.group(1) in ROWS_849 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):

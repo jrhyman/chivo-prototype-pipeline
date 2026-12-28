@@ -442,8 +442,8 @@ Document             844 first paragraph 14px under the title                   
 Document             844 first paragraph 14px under the title                     1
 Document             844 Support number row in a tray, in the account row style   6
 Document             844 Support rows in a tray 16px apart                        2
-Document             848 phone glyph centred in its circle by its ink             6
-Document             848 Support row text 1px lower, its ink on the icon centre line 6
+Document             849 phone glyph centred in its circle by its ink             6
+Document             849 Support row text 1px lower, its ink on the icon centre line 6
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -553,8 +553,8 @@ DocumentBusiness     844 first paragraph 14px under the title                   
 DocumentBusiness     844 first paragraph 14px under the title                     1
 DocumentBusiness     844 Support number row in a tray, in the account row style   6
 DocumentBusiness     844 Support rows in a tray 16px apart                        2
-DocumentBusiness     848 phone glyph centred in its circle by its ink             6
-DocumentBusiness     848 Support row text 1px lower, its ink on the icon centre line 6
+DocumentBusiness     849 phone glyph centred in its circle by its ink             6
+DocumentBusiness     849 Support row text 1px lower, its ink on the icon centre line 6
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -770,6 +770,8 @@ Main                 832 link tap area                                          
 Main                 832 link tap area                                            1
 Main                 840 C5 no longer takes the new number                        1
 Main                 844 first paragraph 14px under the title                     1
+Main                 848 fisherman                                                1
+Main                 848 updated terms: legal line under the illustration         1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
@@ -924,8 +926,8 @@ Outcome              844 tray text 14px under the tray title                    
 Outcome              844 first paragraph 14px under the title                     3
 Outcome              844 Support number row in the account row style              3
 Outcome              844 Support rows 16px apart, 20px under the text             1
-Outcome              848 phone glyph centred in its circle by its ink             3
-Outcome              848 Support row text 1px lower, its ink on the icon centre line 3
+Outcome              849 phone glyph centred in its circle by its ink             3
+Outcome              849 Support row text 1px lower, its ink on the icon centre line 3
 Pep                  Google Fonts link removed                                    1
 Pep                  font faces + theme css                                       1
 Pep                  font family                                                  2
@@ -998,6 +1000,7 @@ Pep                  842 tray body copy                                         
 Pep                  843 the way out of a tray is a link                          1
 Pep                  844 tray text 14px under the tray title                      1
 Pep                  844 first paragraph 14px under the title                     1
+Pep                  848 fisherman                                                1
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2
@@ -1080,8 +1083,8 @@ Phone                844 tray text 14px under the tray title                    
 Phone                844 first paragraph 14px under the title                     2
 Phone                844 Support number row in a tray, in the account row style   3
 Phone                844 Support rows in a tray 16px apart                        1
-Phone                848 phone glyph centred in its circle by its ink             3
-Phone                848 Support row text 1px lower, its ink on the icon centre line 3
+Phone                849 phone glyph centred in its circle by its ink             3
+Phone                849 Support row text 1px lower, its ink on the icon centre line 3
 PhoneChange          Google Fonts link removed                                    1
 PhoneChange          font faces + theme css                                       1
 PhoneChange          font family                                                  2
@@ -1180,9 +1183,9 @@ PhoneChangeResult    840 C5 drawing: the offset gives way before the drawing shr
 PhoneChangeResult    844 first paragraph 14px under the title                     2
 PhoneChangeResult    844 Support number row in the account row style              3
 PhoneChangeResult    844 Support rows 16px apart, 20px under the text             1
-PhoneChangeResult    848 C5 no period after the quoted question mark              1
-PhoneChangeResult    848 phone glyph centred in its circle by its ink             3
-PhoneChangeResult    848 Support row text 1px lower, its ink on the icon centre line 3
+PhoneChangeResult    849 C5 no period after the quoted question mark              1
+PhoneChangeResult    849 phone glyph centred in its circle by its ink             3
+PhoneChangeResult    849 Support row text 1px lower, its ink on the icon centre line 3
 PinDone              Google Fonts link removed                                    1
 PinDone              font faces + theme css                                       1
 PinDone              font family                                                  2
@@ -1532,8 +1535,8 @@ ReviewStatus         icon by status                                             
 ReviewStatus         844 first paragraph 14px under the title                     1
 ReviewStatus         844 Support number row in the account row style              3
 ReviewStatus         844 Support rows 16px apart, 20px under the text             1
-ReviewStatus         848 phone glyph centred in its circle by its ink             3
-ReviewStatus         848 Support row text 1px lower, its ink on the icon centre line 3
+ReviewStatus         849 phone glyph centred in its circle by its ink             3
+ReviewStatus         849 Support row text 1px lower, its ink on the icon centre line 3
 Unlock               Google Fonts link removed                                    1
 Unlock               font faces + theme css                                       1
 Unlock               font family                                                  2
@@ -1706,8 +1709,8 @@ Verifying            844 Support rows in a tray 16px apart                      
 Verifying            845 larger umbrella drawing                                  1
 Verifying            846 businessman puts his ID away                             1
 Verifying            847 plain ID card                                            1
-Verifying            848 phone glyph centred in its circle by its ink             3
-Verifying            848 Support row text 1px lower, its ink on the icon centre line 3
+Verifying            849 phone glyph centred in its circle by its ink             3
+Verifying            849 Support row text 1px lower, its ink on the icon centre line 3
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1
