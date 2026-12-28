@@ -151,10 +151,10 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <!-- Verify later tray: Keep going closes it; Exit for now leaves the flow. -->
 <sc-if value="{{draftOpen}}" hint-placeholder-val="{{ false }}">
 <button type="button" aria-label="{{t.close}}" onClick="{{keepGoing}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
-<div role="dialog" aria-modal="true" aria-labelledby="draftTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #EAECF5; border-radius: 24px 24px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column">
-<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
-<h2 id="draftTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{draftTitleText}}</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.5">{{draftBodyText}}</p>
+<div role="dialog" aria-modal="true" aria-labelledby="draftTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 12px 20px 20px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #D3D6E2; margin-bottom: 18px"></div>
+<h2 id="draftTitle" style="margin: 0 0 10px; font-size: 24px; line-height: 28px; font-weight: 600">{{draftTitleText}}</h2>
+<p style="margin: 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em">{{draftBodyText}}</p>
 <button type="button" onClick="{{keepGoing}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.keepGoing}}</button>
 <button type="button" onClick="{{exitForNow}}" style="margin-top: 12px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{exitLabel}}</button>
 </div>
@@ -162,48 +162,53 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <!-- Duplicate ID: Continue on ID details (or Scan document, when the details changed) asks the backend whether this document number already belongs to a Chivo account. If it does, the attempt ends with one sheet: log in to that account; Support only if they think it is a mistake. The message never names the other account or its phone number. -->
 <sc-if value="{{dupOpen}}" hint-placeholder-val="{{ false }}">
 <button type="button" aria-label="{{t.close}}" onClick="{{dupClose}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
-<div role="dialog" aria-modal="true" aria-labelledby="dupTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #EAECF5; border-radius: 24px 24px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column">
-<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
-<h2 id="dupTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{dupTitle}}</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.5">{{dupBody}}</p>
-<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px">
-<a href="tel:192" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 10px 16px; border-radius: 14px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); text-decoration: none; color: {{navy}}">
-<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{t.sv}}</span><span style="font-size: 13px; color: #5C6279">192</span></span>
+<div role="dialog" aria-modal="true" aria-labelledby="dupTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 12px 20px 20px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #D3D6E2; margin-bottom: 18px"></div>
+<h2 id="dupTitle" style="margin: 0 0 10px; font-size: 24px; line-height: 28px; font-weight: 600">{{dupTitle}}</h2>
+<p style="margin: 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em">{{dupBody}}</p>
+<div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px">
+<a href="tel:192" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; border-radius: 12px; background: linear-gradient(180deg, #F2F3F7 0%, #DCDFEA 100%); border: 0; box-shadow: 0 1px 1px rgba(16,39,95,0.25); text-decoration: none; color: {{navy}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.sv}}</span><span style="font-size: 14px; color: #5C6279">192</span></span>
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
 </a>
-<a href="tel:+12107562362" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 10px 16px; border-radius: 14px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); text-decoration: none; color: {{navy}}">
-<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{t.us}}</span><span style="font-size: 13px; color: #5C6279">+1 (210) 756-2362</span></span>
+<a href="tel:+12107562362" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; border-radius: 12px; background: linear-gradient(180deg, #F2F3F7 0%, #DCDFEA 100%); border: 0; box-shadow: 0 1px 1px rgba(16,39,95,0.25); text-decoration: none; color: {{navy}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.us}}</span><span style="font-size: 14px; color: #5C6279">+1 (210) 756-2362</span></span>
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
 </a>
-<a href="tel:+50322119990" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 10px 16px; border-radius: 14px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); text-decoration: none; color: {{navy}}">
-<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{t.intl}}</span><span style="font-size: 13px; color: #5C6279">+503 2211-9990</span></span>
+<a href="tel:+50322119990" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; border-radius: 12px; background: linear-gradient(180deg, #F2F3F7 0%, #DCDFEA 100%); border: 0; box-shadow: 0 1px 1px rgba(16,39,95,0.25); text-decoration: none; color: {{navy}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.intl}}</span><span style="font-size: 14px; color: #5C6279">+503 2211-9990</span></span>
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
 </a>
 </div>
 <sc-if value="{{dupSelfServe}}" hint-placeholder-val="{{ true }}">
 <button type="button" onClick="{{dupLogin}}" data-btn="primary" style="margin-top: 20px; padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.dupLogin}}</button>
 </sc-if>
-<button type="button" onClick="{{dupExit}}" style="margin-top: 12px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.dupClose}}</button>
+<sc-if value="{{dupSelfServe}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{dupExit}}" style="align-self: center; height: 44px; margin: 8px 0 -8px; padding: 0 14px; border: 0; background: transparent; font-size: 15px; font-weight: 600; color: #121A3A; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer">{{t.dupClose}}</button>
+</sc-if>
+<sc-if value="{{exitOnly}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{dupExit}}" style="margin-top: 20px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.dupClose}}</button>
+</sc-if>
 </div>
 </sc-if>
 <!-- Second account only: the document is not the phone number owner’s. The attempt stops; Support numbers and Close & Exit. -->
 <sc-if value="{{ownerOpen}}" hint-placeholder-val="{{ false }}">
 <button type="button" aria-label="{{t.close}}" onClick="{{ownerClose}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
-<div role="dialog" aria-modal="true" aria-labelledby="ownerTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #EAECF5; border-radius: 24px 24px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column">
-<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
-<h2 id="ownerTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{t.ownerTitle}}</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.5">{{t.ownerBody}}</p>
-<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px">
-<a href="tel:192" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 10px 16px; border-radius: 14px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); text-decoration: none; color: {{navy}}">
-<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{t.sv}}</span><span style="font-size: 13px; color: #5C6279">192</span></span>
+<div role="dialog" aria-modal="true" aria-labelledby="ownerTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 12px 20px 20px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #D3D6E2; margin-bottom: 18px"></div>
+<h2 id="ownerTitle" style="margin: 0 0 10px; font-size: 24px; line-height: 28px; font-weight: 600">{{t.ownerTitle}}</h2>
+<p style="margin: 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em">{{t.ownerBody}}</p>
+<div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px">
+<a href="tel:192" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; border-radius: 12px; background: linear-gradient(180deg, #F2F3F7 0%, #DCDFEA 100%); border: 0; box-shadow: 0 1px 1px rgba(16,39,95,0.25); text-decoration: none; color: {{navy}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.sv}}</span><span style="font-size: 14px; color: #5C6279">192</span></span>
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
 </a>
-<a href="tel:+12107562362" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 10px 16px; border-radius: 14px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); text-decoration: none; color: {{navy}}">
-<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{t.us}}</span><span style="font-size: 13px; color: #5C6279">+1 (210) 756-2362</span></span>
+<a href="tel:+12107562362" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; border-radius: 12px; background: linear-gradient(180deg, #F2F3F7 0%, #DCDFEA 100%); border: 0; box-shadow: 0 1px 1px rgba(16,39,95,0.25); text-decoration: none; color: {{navy}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.us}}</span><span style="font-size: 14px; color: #5C6279">+1 (210) 756-2362</span></span>
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
 </a>
-<a href="tel:+50322119990" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 10px 16px; border-radius: 14px; background: #FFFFFF; border: 0; box-shadow: 0 1px 1px rgba(27,39,87,0.25); text-decoration: none; color: {{navy}}">
-<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{t.intl}}</span><span style="font-size: 13px; color: #5C6279">+503 2211-9990</span></span>
+<a href="tel:+50322119990" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; border-radius: 12px; background: linear-gradient(180deg, #F2F3F7 0%, #DCDFEA 100%); border: 0; box-shadow: 0 1px 1px rgba(16,39,95,0.25); text-decoration: none; color: {{navy}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.intl}}</span><span style="font-size: 14px; color: #5C6279">+503 2211-9990</span></span>
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
 </a>
 </div>
@@ -213,10 +218,10 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <!-- Consent tray, opened by Scan document. I agree records the consent and goes to the camera step; Not now closes it. -->
 <sc-if value="{{consentOpen}}" hint-placeholder-val="{{ false }}">
 <button type="button" aria-label="{{t.close}}" onClick="{{consentClose}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
-<div role="dialog" aria-modal="true" aria-labelledby="consentTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #EAECF5; border-radius: 24px 24px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column">
-<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
-<h2 id="consentTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{t.consentTitle}}</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.5">{{consentBody}}</p>
+<div role="dialog" aria-modal="true" aria-labelledby="consentTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 12px 20px 20px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #D3D6E2; margin-bottom: 18px"></div>
+<h2 id="consentTitle" style="margin: 0 0 10px; font-size: 24px; line-height: 28px; font-weight: 600">{{t.consentTitle}}</h2>
+<p style="margin: 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em">{{consentBody}}</p>
 <p data-legal style="margin: 12px 0 0; font-size: 9px; line-height: 13px; color: #5C6279">{{t.consentLegal}}</p>
 <button type="button" onClick="{{consentAgree}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.agree}}</button>
 <button type="button" onClick="{{consentClose}}" style="margin-top: 12px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.notNow}}</button>
@@ -225,11 +230,11 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <!-- Camera denied sheet: shown when the OS has refused the camera (its prompt cannot be restyled or repeated). The steps differ for iOS and Android. -->
 <sc-if value="{{deniedOpen}}" hint-placeholder-val="{{ false }}">
 <button type="button" aria-label="{{t.close}}" onClick="{{deniedClose}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
-<div role="dialog" aria-modal="true" aria-labelledby="deniedTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #EAECF5; border-radius: 24px 24px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column">
-<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #CFC9BB; margin-bottom: 12px"></div>
-<h2 id="deniedTitle" style="margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 700">{{t.deniedTitle}}</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.5">{{t.deniedNeed}}</p>
-<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.5">{{deniedSteps}}</p>
+<div role="dialog" aria-modal="true" aria-labelledby="deniedTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 12px 20px 20px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #D3D6E2; margin-bottom: 18px"></div>
+<h2 id="deniedTitle" style="margin: 0 0 10px; font-size: 24px; line-height: 28px; font-weight: 600">{{t.deniedTitle}}</h2>
+<p style="margin: 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em">{{t.deniedNeed}}</p>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em">{{deniedSteps}}</p>
 <button type="button" onClick="{{deniedClose}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F7AD29; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.openSettings}}</button>
 <button type="button" onClick="{{deniedVerifyLater}}" style="margin-top: 12px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{laterLabel}}</button>
 </div>
@@ -524,7 +529,7 @@ class Component extends DCLogic {
       dupTitle: (s.dupOpen === 'other' && !loginPath) ? T.dupOtherTitle : T.dupTitle,
       dupBody: loginPath ? T.dupBodyLogin : T.dupBody,
       // Register: the Support numbers, Log in and Close & Exit. First 4.0 log in: the document is on a different account, so Support only.
-      dupSelfServe: !loginPath,
+      dupSelfServe: !loginPath, exitOnly: loginPath,
       dupClose: function () { self.setState({ dupOpen: null }); },
       dupExit: function () { self.setState({ dupOpen: null }); if (typeof self.props.exit === 'function') self.props.exit(); },
       // Log in: in the flow player, to the login page (the login prop); on its own the sheet just closes.

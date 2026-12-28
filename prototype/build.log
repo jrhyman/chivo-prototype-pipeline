@@ -253,6 +253,16 @@ Contact              headline: Contact and Address                              
 Contact              headline: Your Progress Is Saved                             1
 Contact              826 fade: ends in white                                      1
 Contact              828 buttons 60px tall                                        2
+Contact              842 white tray                                               1
+Contact              842 tray padding                                             1
+Contact              842 tray title                                               1
+Contact              842 tray body copy                                           1
+Contact              842 white tray                                               1
+Contact              842 picker title at 35px                                     1
+Contact              842 tray title                                               1
+Contact              842 close button in the palette                              1
+Contact              842 list as wide as the tray                                 1
+Contact              842 list lines in the palette                                1
 Declaration          Google Fonts link removed                                    1
 Declaration          font faces + theme css                                       1
 Declaration          font family                                                  2
@@ -306,6 +316,10 @@ Declaration          826 title at y 179 (no extra room for the test pill)       
 Declaration          826 body text 14 / 18                                        1
 Declaration          828 buttons 60px tall                                        2
 Declaration          841 first line 10px under the title                          1
+Declaration          842 white tray                                               1
+Declaration          842 tray padding                                             1
+Declaration          842 tray title                                               1
+Declaration          842 tray body copy                                           1
 Document             Google Fonts link removed                                    1
 Document             font faces + theme css                                       1
 Document             font family                                                  2
@@ -386,6 +400,34 @@ Document             828 buttons 60px tall                                      
 Document             832 consent legal copy 9px                                   1
 Document             832 legal marker                                             1
 Document             835 form: flexible gaps between groups (up to +20px)         4
+Document             842 white tray                                               1
+Document             842 tray padding                                             1
+Document             842 tray title                                               1
+Document             842 tray body copy                                           1
+Document             842 white tray                                               1
+Document             842 tray padding                                             1
+Document             842 tray title                                               1
+Document             842 tray body copy                                           1
+Document             842 support row as on the screens                            3
+Document             842 support row text                                         3
+Document             842 support rows                                             1
+Document             842 Close & Exit as a link                                   1
+Document             842 white tray                                               1
+Document             842 tray padding                                             1
+Document             842 tray title                                               1
+Document             842 tray body copy                                           1
+Document             842 support row as on the screens                            3
+Document             842 support row text                                         3
+Document             842 support rows                                             1
+Document             842 white tray                                               1
+Document             842 tray padding                                             1
+Document             842 tray title                                               1
+Document             842 tray body copy                                           1
+Document             842 white tray                                               1
+Document             842 tray padding                                             1
+Document             842 tray title                                               1
+Document             842 tray body copy                                           2
+Document             842 Close & Exit alone                                       1
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -457,6 +499,37 @@ DocumentBusiness     828 buttons 60px tall                                      
 DocumentBusiness     832 consent legal copy 9px                                   1
 DocumentBusiness     832 legal marker                                             1
 DocumentBusiness     835 form: flexible gaps between groups (up to +20px)         4
+DocumentBusiness     842 white tray                                               1
+DocumentBusiness     842 tray padding                                             1
+DocumentBusiness     842 tray title                                               1
+DocumentBusiness     842 tray body copy                                           1
+DocumentBusiness     842 white tray                                               1
+DocumentBusiness     842 tray padding                                             1
+DocumentBusiness     842 tray title                                               1
+DocumentBusiness     842 tray body copy                                           1
+DocumentBusiness     842 support row as on the screens                            3
+DocumentBusiness     842 support row text                                         3
+DocumentBusiness     842 support rows                                             1
+DocumentBusiness     842 Close & Exit as a link                                   1
+DocumentBusiness     842 white tray                                               1
+DocumentBusiness     842 tray padding                                             1
+DocumentBusiness     842 tray title                                               1
+DocumentBusiness     842 tray body copy                                           1
+DocumentBusiness     842 support row as on the screens                            3
+DocumentBusiness     842 support row text                                         3
+DocumentBusiness     842 support rows                                             1
+DocumentBusiness     842 white tray                                               1
+DocumentBusiness     842 tray padding                                             1
+DocumentBusiness     842 tray title                                               1
+DocumentBusiness     842 tray body copy                                           1
+DocumentBusiness     842 white tray                                               1
+DocumentBusiness     842 tray padding                                             1
+DocumentBusiness     842 tray title                                               1
+DocumentBusiness     842 tray body copy                                           1
+DocumentBusiness     842 white tray                                               1
+DocumentBusiness     842 tray padding                                             1
+DocumentBusiness     842 tray title                                               1
+DocumentBusiness     842 tray body copy                                           2
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -511,6 +584,10 @@ FundsBusiness        828 buttons 60px tall                                      
 FundsBusiness        840 sections 32px apart, like the other field forms          1
 FundsBusiness        840 the Other field stays with its question                  1
 FundsBusiness        840 intro: 10px under the title, 27px above the first question 1
+FundsBusiness        842 white tray                                               1
+FundsBusiness        842 tray padding                                             1
+FundsBusiness        842 tray title                                               1
+FundsBusiness        842 tray body copy                                           1
 FundsPersonal        Google Fonts link removed                                    1
 FundsPersonal        font faces + theme css                                       1
 FundsPersonal        font family                                                  2
@@ -561,6 +638,10 @@ FundsPersonal        828 title: Origen y uso de fondos                          
 FundsPersonal        828 buttons 60px tall                                        2
 FundsPersonal        840 sections 32px apart, like the other field forms          1
 FundsPersonal        840 the Other field stays with its question                  3
+FundsPersonal        842 white tray                                               1
+FundsPersonal        842 tray padding                                             1
+FundsPersonal        842 tray title                                               1
+FundsPersonal        842 tray body copy                                           1
 Home                 Google Fonts link removed                                    1
 Home                 font faces + theme css                                       1
 Home                 font family                                                  2
@@ -581,6 +662,10 @@ Home                 radio dot                                                  
 Home                 gold ring: ticked box and chosen circle                      2
 Home                 gold ring: none on an unticked box                           1
 Home                 828 buttons 60px tall                                        2
+Home                 842 white tray                                               1
+Home                 842 tray padding                                             1
+Home                 842 tray title                                               1
+Home                 842 tray body copy                                           1
 Main                 Google Fonts link removed                                    1
 Main                 font faces + theme css                                       1
 Main                 font family                                                  4
@@ -722,6 +807,8 @@ Otp                  bar title 20px                                             
 Otp                  headline: comment                                            1
 Otp                  headline: Verification Code                                  1
 Otp                  826 title at y 179                                           1
+Otp                  842 trayUp prop                                              1
+Otp                  842 number pad closed under a tray                           1
 Outcome              Google Fonts link removed                                    1
 Outcome              font faces + theme css                                       1
 Outcome              font family                                                  2
@@ -792,6 +879,10 @@ Outcome              icon: under review                                         
 Outcome              submitting illustration                                      1
 Outcome              account ready illustration                                   1
 Outcome              839 account ready 12px lower                                 1
+Outcome              842 white tray                                               1
+Outcome              842 tray padding                                             1
+Outcome              842 tray title                                               1
+Outcome              842 tray body copy                                           1
 Pep                  Google Fonts link removed                                    1
 Pep                  font faces + theme css                                       1
 Pep                  font family                                                  2
@@ -852,6 +943,15 @@ Pep                  841 sections 32px apart, like Source and Use of Funds      
 Pep                  841 first question 10px under the title                      1
 Pep                  841 the definition keeps 18px above and below                1
 Pep                  841 details intro 27px above the first field                 1
+Pep                  842 white tray                                               1
+Pep                  842 picker title at 35px                                     1
+Pep                  842 tray title                                               1
+Pep                  842 close button in the palette                              1
+Pep                  842 list as wide as the tray                                 1
+Pep                  842 white tray                                               1
+Pep                  842 tray padding                                             1
+Pep                  842 tray title                                               1
+Pep                  842 tray body copy                                           1
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2
@@ -907,6 +1007,29 @@ Phone                headline quoted: We Couldn’t Find a Chivo Account Wit    
 Phone                826 title at y 179                                           1
 Phone                826 Next 60px tall                                           1
 Phone                828 buttons 60px tall                                        8
+Phone                842 white tray                                               1
+Phone                842 tray padding                                             1
+Phone                842 tray title                                               1
+Phone                842 tray body copy                                           1
+Phone                842 support row as on the screens                            3
+Phone                842 support row text                                         3
+Phone                842 support rows                                             1
+Phone                842 Close & Exit as a link                                   1
+Phone                842 white tray                                               1
+Phone                842 tray padding                                             1
+Phone                842 tray title                                               1
+Phone                842 tray body copy                                           1
+Phone                842 Close & Exit as a link                                   1
+Phone                842 white tray                                               1
+Phone                842 tray padding                                             1
+Phone                842 tray title                                               1
+Phone                842 tray body copy                                           1
+Phone                842 Close & Exit as a link                                   1
+Phone                842 number pad closed under a tray                           1
+Phone                842 number pad closed under a tray                           1
+Phone                842 Close & Exit alone                                       1
+Phone                842 link under the text                                      1
+Phone                842 link under the text                                      1
 PhoneChange          Google Fonts link removed                                    1
 PhoneChange          font faces + theme css                                       1
 PhoneChange          font family                                                  2
@@ -1491,6 +1614,18 @@ Verifying            835 checklist spinner: the icon set                        
 Verifying            836 identity verified lifted                                 1
 Verifying            838 businessman, no checklist                                1
 Verifying            838 unused text removed                                      2
+Verifying            842 white tray                                               1
+Verifying            842 tray padding                                             1
+Verifying            842 tray title                                               1
+Verifying            842 tray body copy                                           1
+Verifying            842 support row as on the screens                            3
+Verifying            842 support row text                                         3
+Verifying            842 support rows                                             1
+Verifying            842 Close & Exit as a link                                   1
+Verifying            842 white tray                                               1
+Verifying            842 tray padding                                             1
+Verifying            842 tray title                                               1
+Verifying            842 tray body copy                                           1
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1

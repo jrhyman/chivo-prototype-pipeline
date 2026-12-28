@@ -180,7 +180,7 @@ body{margin:0}@font-face{font-family:'Articulat CF';font-weight:400;font-style:n
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"phone":{"editor":"text","default":"+503 7000-0000","section":"Sample data"},"demoWrongCode":{"editor":"text","default":"000000","section":"Demo"},"expiry":{"editor":"enum","options":["fresh","expired"],"default":"fresh","section":"Demo"},"autofill":{"editor":"enum","options":["on","off"],"default":"on","section":"Demo"},"platform":{"editor":"enum","options":["ios","android"],"default":"ios","section":"Flow"},"section":{"editor":null},"e164":{"editor":null},"backLabel":{"editor":null},"nextLabel":{"editor":null},"next":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"phone":{"editor":"text","default":"+503 7000-0000","section":"Sample data"},"demoWrongCode":{"editor":"text","default":"000000","section":"Demo"},"expiry":{"editor":"enum","options":["fresh","expired"],"default":"fresh","section":"Demo"},"autofill":{"editor":"enum","options":["on","off"],"default":"on","section":"Demo"},"trayUp":{"editor":null},"platform":{"editor":"enum","options":["ios","android"],"default":"ios","section":"Flow"},"section":{"editor":null},"e164":{"editor":null},"backLabel":{"editor":null},"nextLabel":{"editor":null},"next":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
 // The sixth digit verifies on its own. Prototype: every code verifies except demoWrongCode (error, boxes cleared). On success the boxes turn green and, after a short hold, next() runs. The real app checks the code with the SMS service.
 var VERIFY_DELAY = 700;   // ms standing in for the server round trip
 var SUCCESS_HOLD = 600;   // ms the confirmed state stays before the flow moves on
@@ -372,7 +372,7 @@ class Component extends DCLogic {
       // OS pill: iOS = system number pad + From Messages suggestion; Android = in-app keypad + zero-tap fill. Switching replays the SMS.
       platformLabel: (lang === 'es' ? 'SO: ' : 'OS: ') + (s.platform === 'android' ? 'ANDROID' : 'IOS'),
       togglePlatform: function () { self.setState({ platform: s.platform === 'android' ? 'ios' : 'android' }); self.sendSms(); },
-      isIos: s.platform !== 'android',
+      isIos: s.platform !== 'android' && !this.props.trayUp,
       isAndroid: s.platform === 'android',
       showSmsIos: s.smsShown && !s.confirmed && s.platform !== 'android',
       showSmsAndroid: s.smsShown && !s.confirmed && s.platform === 'android',

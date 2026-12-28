@@ -1,0 +1,928 @@
+[
+{
+"id": "R7",
+"lang": "en",
+"name": "01save_contact_en",
+"state": {
+"Contact": {
+"draftOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R7",
+"lang": "es",
+"name": "01save_contact_es",
+"state": {
+"Contact": {
+"draftOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R7",
+"lang": "en",
+"name": "02picker_contact_en",
+"state": {
+"Contact": {
+"pickerOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R7",
+"lang": "es",
+"name": "02picker_contact_es",
+"state": {
+"Contact": {
+"pickerOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R19",
+"lang": "en",
+"name": "03save_decl_en",
+"state": {
+"Declaration": {
+"draftOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R19",
+"lang": "es",
+"name": "03save_decl_es",
+"state": {
+"Declaration": {
+"draftOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R9",
+"lang": "en",
+"name": "04later_doc_en",
+"state": {
+"Document": {
+"draftOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R9",
+"lang": "es",
+"name": "04later_doc_es",
+"state": {
+"Document": {
+"draftOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R4",
+"lang": "en",
+"name": "05dup_doc_en",
+"state": {
+"Document": {
+"dupOpen": "x"
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R4",
+"lang": "es",
+"name": "05dup_doc_es",
+"state": {
+"Document": {
+"dupOpen": "x"
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "P3",
+"lang": "en",
+"name": "07owner_doc_en",
+"state": {
+"Document": {
+"ownerOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "P3",
+"lang": "es",
+"name": "07owner_doc_es",
+"state": {
+"Document": {
+"ownerOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R9",
+"lang": "en",
+"name": "08consent_en",
+"state": {
+"Document": {
+"consentOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R9",
+"lang": "es",
+"name": "08consent_es",
+"state": {
+"Document": {
+"consentOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R9",
+"lang": "en",
+"name": "09denied_en",
+"state": {
+"Document": {
+"deniedOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R9",
+"lang": "es",
+"name": "09denied_es",
+"state": {
+"Document": {
+"deniedOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R10",
+"lang": "en",
+"name": "10later_biz_en",
+"state": {
+"DocumentBusiness": {
+"draftOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R10",
+"lang": "es",
+"name": "10later_biz_es",
+"state": {
+"DocumentBusiness": {
+"draftOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R5",
+"lang": "en",
+"name": "11nit_biz_en",
+"state": {
+"DocumentBusiness": {
+"dupOpen": "nit"
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R5",
+"lang": "es",
+"name": "11nit_biz_es",
+"state": {
+"DocumentBusiness": {
+"dupOpen": "nit"
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R5",
+"lang": "en",
+"name": "12owner_biz_en",
+"state": {
+"DocumentBusiness": {
+"dupOpen": "owner"
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R5",
+"lang": "es",
+"name": "12owner_biz_es",
+"state": {
+"DocumentBusiness": {
+"dupOpen": "owner"
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R5",
+"lang": "en",
+"name": "13mismatch_biz_en",
+"state": {
+"DocumentBusiness": {
+"dupOpen": "mismatch"
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R5",
+"lang": "es",
+"name": "13mismatch_biz_es",
+"state": {
+"DocumentBusiness": {
+"dupOpen": "mismatch"
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R10",
+"lang": "en",
+"name": "14consent_biz_en",
+"state": {
+"DocumentBusiness": {
+"consentOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R10",
+"lang": "es",
+"name": "14consent_biz_es",
+"state": {
+"DocumentBusiness": {
+"consentOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R10",
+"lang": "en",
+"name": "15denied_biz_en",
+"state": {
+"DocumentBusiness": {
+"deniedOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R10",
+"lang": "es",
+"name": "15denied_biz_es",
+"state": {
+"DocumentBusiness": {
+"deniedOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R17",
+"lang": "en",
+"name": "16save_fb_en",
+"state": {
+"FundsBusiness": {
+"draftOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R17",
+"lang": "es",
+"name": "16save_fb_es",
+"state": {
+"FundsBusiness": {
+"draftOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R16",
+"lang": "en",
+"name": "17save_fp_en",
+"state": {
+"FundsPersonal": {
+"draftOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R16",
+"lang": "es",
+"name": "17save_fp_es",
+"state": {
+"FundsPersonal": {
+"draftOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "L7",
+"lang": "en",
+"name": "18notif_home_en",
+"state": {
+"Home": {
+"notifOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "L7",
+"lang": "es",
+"name": "18notif_home_es",
+"state": {
+"Home": {
+"notifOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R18",
+"lang": "en",
+"name": "20picker_pep_en",
+"state": {
+"Pep": {
+"pickerOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R18",
+"lang": "es",
+"name": "20picker_pep_es",
+"state": {
+"Pep": {
+"pickerOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R18",
+"lang": "en",
+"name": "21save_pep_en",
+"state": {
+"Pep": {
+"draftOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R18",
+"lang": "es",
+"name": "21save_pep_es",
+"state": {
+"Pep": {
+"draftOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "C4",
+"lang": "en",
+"name": "23taken_change_en",
+"state": {
+"Phone": {
+"takenOpen": true,
+"screen": "otp",
+"code": "503",
+"number": "76676222"
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "C4",
+"lang": "es",
+"name": "23taken_change_es",
+"state": {
+"Phone": {
+"takenOpen": true,
+"screen": "otp",
+"code": "503",
+"number": "76676222"
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R14",
+"lang": "en",
+"name": "27notif_verifying_en",
+"state": {
+"Verifying": {
+"notifOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R14",
+"lang": "es",
+"name": "27notif_verifying_es",
+"state": {
+"Verifying": {
+"notifOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R20",
+"lang": "en",
+"name": "19notif_outcome_en",
+"wait": 7000,
+"state": {
+"Outcome": {
+"resultOverride": "review",
+"notifOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R14",
+"lang": "en",
+"name": "26dup_verifying_en",
+"wait": 9000,
+"state": {
+"Verifying": {
+"lookupOverride": "match",
+"notif": "granted",
+"notifOpen": false
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R20",
+"lang": "es",
+"name": "19notif_outcome_es",
+"wait": 7000,
+"state": {
+"Outcome": {
+"resultOverride": "review",
+"notifOpen": true
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R14",
+"lang": "es",
+"name": "26dup_verifying_es",
+"wait": 9000,
+"state": {
+"Verifying": {
+"lookupOverride": "match",
+"notif": "granted",
+"notifOpen": false
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R2",
+"lang": "en",
+"name": "22taken_en",
+"pills": [
+"PHONE IN USE: YES"
+],
+"steps": [
+[
+"t",
+"Phone number",
+"76676222"
+],
+"Next",
+"1",
+"2ABC",
+"3DEF",
+"4GHI",
+"5JKL",
+"6MNO",
+3000
+],
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R2",
+"lang": "en",
+"name": "24draft_en",
+"pills": [
+"PHONE IN USE: DRAFT"
+],
+"steps": [
+[
+"t",
+"Phone number",
+"76676222"
+],
+"Next",
+"1",
+"2ABC",
+"3DEF",
+"4GHI",
+"5JKL",
+"6MNO",
+3000
+],
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "L2",
+"lang": "en",
+"name": "25notfound_en",
+"pills": [
+"ACCOUNT FOUND: NO"
+],
+"steps": [
+[
+"t",
+"Phone number",
+"76676222"
+],
+"Next",
+"1",
+"2ABC",
+"3DEF",
+"4GHI",
+"5JKL",
+"6MNO",
+3000
+],
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "L10",
+"lang": "en",
+"name": "06dup_doc_login_en",
+"steps": [
+"1",
+"2",
+"3",
+"4",
+"5",
+"6",
+1500,
+"Next",
+800
+],
+"state": {
+"Document": {
+"dupOpen": "x"
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R2",
+"lang": "es",
+"name": "22taken_es",
+"pills": [
+"N\u00daMERO EN USO: S\u00cd"
+],
+"steps": [
+[
+"t",
+"N\u00famero de celular",
+"76676222"
+],
+"Siguiente",
+"1",
+"2ABC",
+"3DEF",
+"4GHI",
+"5JKL",
+"6MNO",
+3000
+],
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R2",
+"lang": "es",
+"name": "24draft_es",
+"pills": [
+"N\u00daMERO EN USO: EN CURSO"
+],
+"steps": [
+[
+"t",
+"N\u00famero de celular",
+"76676222"
+],
+"Siguiente",
+"1",
+"2ABC",
+"3DEF",
+"4GHI",
+"5JKL",
+"6MNO",
+3000
+],
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "L2",
+"lang": "es",
+"name": "25notfound_es",
+"pills": [
+"CUENTA ENCONTRADA: NO"
+],
+"steps": [
+[
+"t",
+"N\u00famero de celular",
+"76676222"
+],
+"Siguiente",
+"1",
+"2ABC",
+"3DEF",
+"4GHI",
+"5JKL",
+"6MNO",
+3000
+],
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "L10",
+"lang": "es",
+"name": "06dup_doc_login_es",
+"steps": [
+"1",
+"2",
+"3",
+"4",
+"5",
+"6",
+1500,
+"Siguiente",
+800
+],
+"state": {
+"Document": {
+"dupOpen": "x"
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+}
+]

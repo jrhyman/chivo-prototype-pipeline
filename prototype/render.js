@@ -65,6 +65,8 @@ const open = (id, es) => { const w = ex.start(); if (es) w.click('ES'); if (id =
     }
     for (const st of (s.steps || [])) { if (typeof st === 'number') w.advance(st); else if (typeof st === 'string') w.click(st); else if (st[0] === 't') w.type(st[1], st[2]); }
     if (s.wait) w.advance(s.wait);
+    // build 842: optional s.state = {board: {key: value}}; sets a board's own state before the picture, to open a tray without playing its way there
+    if (s.state) for (const bn in s.state) { const inst = [...w.instances].find(i => i.__board && i.__board.name === bn); if (!inst) { console.log('board not on screen:', s.name, bn); continue; } inst.setState(s.state[bn]); w.advance(50); }
     let html = w.tree.map(v => ser(v, !!s.keepChrome)).join(''); const board = boardOf(w);
     // build 803: the emulator drops <style> nodes, so the Welcome splash styles (inside sc-if blocks in the real viewer) are re-added here from the board source according to the emulated state.
     { const inst = [...w.instances][0]; const st = inst && inst.state; if (st && board === 'Main' && st.screen === 'welcome' && st.splashOn && (st.splash === 'armed' || st.splash === 'playing')) { const src = fs.readFileSync(SRC + '/Main.dc.html', 'utf8'); const m = src.match(new RegExp('<sc-if value="\\{\\{' + (st.splash === 'armed' ? 'splashArmed' : 'splashPlaying') + '\\}\\}"[^>]*>\\s*<style>([\\s\\S]*?)</style>')); if (m) html = '<style>' + m[1] + '</style>' + html; } }
