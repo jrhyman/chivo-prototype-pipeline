@@ -1,0 +1,50 @@
+[
+{
+"id": "R1",
+"lang": "en",
+"name": "R1_en",
+"wait": 1500
+},
+{
+"id": "L1",
+"lang": "en",
+"name": "L1_en",
+"wait": 1500
+},
+{
+"id": "P2",
+"lang": "en",
+"name": "P2_en",
+"wait": 1500
+},
+{
+"id": "C1",
+"lang": "en",
+"name": "C1_en",
+"wait": 1500
+},
+{
+"id": "R1",
+"lang": "es",
+"name": "R1_es",
+"wait": 1500
+},
+{
+"id": "L1",
+"lang": "es",
+"name": "L1_es",
+"wait": 1500
+},
+{
+"id": "P2",
+"lang": "es",
+"name": "P2_es",
+"wait": 1500
+},
+{
+"id": "C1",
+"lang": "es",
+"name": "C1_es",
+"wait": 1500
+}
+]

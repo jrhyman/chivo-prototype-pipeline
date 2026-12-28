@@ -75,6 +75,8 @@ AccountType          826 title: Your Account Type                               
 AccountType          835 title: Choose an Account Type                            1
 AccountType          835 title (ES)                                               1
 AccountType          835 illustration in a flexible band, centred by its weight   1
+AccountType          839 accounts larger                                          1
+AccountType          839 accounts larger                                          1
 Accounts             Google Fonts link removed                                    1
 Accounts             font faces + theme css                                       1
 Accounts             font family                                                  2
@@ -776,6 +778,7 @@ Outcome              icon: success                                              
 Outcome              icon: under review                                           1
 Outcome              submitting illustration                                      1
 Outcome              account ready illustration                                   1
+Outcome              839 account ready 12px lower                                 1
 Pep                  Google Fonts link removed                                    1
 Pep                  font faces + theme css                                       1
 Pep                  font family                                                  2
@@ -916,6 +919,9 @@ PhoneChange          826 body text 14 / 18                                      
 PhoneChange          826 body text 14 / 18                                        4
 PhoneChange          identity check illustration                                  1
 PhoneChange          835 illustration centred by its weight                       1
+PhoneChange          839 ID card centred by weight                                1
+PhoneChange          839 wider slot                                               1
+PhoneChange          839 wider slot                                               1
 PhoneChangeResult    Google Fonts link removed                                    1
 PhoneChangeResult    font faces + theme css                                       1
 PhoneChangeResult    font family                                                  2
@@ -1102,6 +1108,8 @@ PrivacyLogin         836 check cards as Hello                                   
 PrivacyLogin         836 ID card, legal copy above Continue                       1
 PrivacyLogin         836 the art takes the open space                             1
 PrivacyLogin         837 second paragraph                                         1
+PrivacyLogin         839 ID card centred by weight                                1
+PrivacyLogin         839 4px higher                                               1
 PrivacyLoginEs       Google Fonts link removed                                    1
 PrivacyLoginEs       font faces + theme css                                       1
 PrivacyLoginEs       font family                                                  1
@@ -1142,6 +1150,8 @@ PrivacyLoginEs       836 check cards as Hello                                   
 PrivacyLoginEs       836 ID card, legal copy above Continue                       1
 PrivacyLoginEs       836 the art takes the open space                             1
 PrivacyLoginEs       837 second paragraph                                         1
+PrivacyLoginEs       839 ID card centred by weight                                1
+PrivacyLoginEs       839 4px higher                                               1
 PrivacyRegister      Google Fonts link removed                                    1
 PrivacyRegister      font faces + theme css                                       1
 PrivacyRegister      font family                                                  1
@@ -1179,6 +1189,8 @@ PrivacyRegister      832 legal copy 9px above Continue, ID card                 
 PrivacyRegister      832 the art takes the open space                             1
 PrivacyRegister      832 gap above the links                                      1
 PrivacyRegister      832 link tap area                                            2
+PrivacyRegister      839 ID card centred by weight                                1
+PrivacyRegister      839 4px higher                                               1
 PrivacyRegisterEs    Google Fonts link removed                                    1
 PrivacyRegisterEs    font faces + theme css                                       1
 PrivacyRegisterEs    font family                                                  1
@@ -1216,6 +1228,8 @@ PrivacyRegisterEs    832 legal copy 9px above Continue, ID card                 
 PrivacyRegisterEs    832 the art takes the open space                             1
 PrivacyRegisterEs    832 gap above the links                                      1
 PrivacyRegisterEs    832 link tap area                                            2
+PrivacyRegisterEs    839 ID card centred by weight                                1
+PrivacyRegisterEs    839 4px higher                                               1
 Profile              Google Fonts link removed                                    1
 Profile              font faces + theme css                                       1
 Profile              font family                                                  2
