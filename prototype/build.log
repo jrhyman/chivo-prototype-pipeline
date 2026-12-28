@@ -79,6 +79,9 @@ AccountType          835 title (ES)                                             
 AccountType          835 illustration in a flexible band, centred by its weight   1
 AccountType          839 accounts larger                                          1
 AccountType          839 accounts larger                                          1
+AccountType          850 keyframes of the bar edge                                1
+AccountType          850 the bar edge in place of the fade, no gap in the bar     1
+AccountType          850 bar note                                                 1
 Accounts             Google Fonts link removed                                    1
 Accounts             font faces + theme css                                       1
 Accounts             font family                                                  2
@@ -169,6 +172,9 @@ Address              bar title 20px                                             
 Address              headline: Current Address                                    1
 Address              826 fade: ends in white                                      1
 Address              844 first paragraph 14px under the title                     1
+Address              850 keyframes of the bar edge                                1
+Address              850 the bar edge in place of the fade, no gap in the bar     1
+Address              850 bar note                                                 1
 BiometricOffer       Google Fonts link removed                                    1
 BiometricOffer       font faces + theme css                                       1
 BiometricOffer       font family                                                  2
@@ -268,6 +274,10 @@ Contact              842 list as wide as the tray                               
 Contact              842 list lines in the palette                                1
 Contact              843 the way out of a tray is a link                          1
 Contact              844 tray text 14px under the tray title                      1
+Contact              850 keyframes of the bar edge                                1
+Contact              850 the bar edge in place of the fade, no gap in the bar     1
+Contact              850 bar note                                                 1
+Contact              850 the second action of the bar is a link                   1
 Declaration          Google Fonts link removed                                    1
 Declaration          font faces + theme css                                       1
 Declaration          font family                                                  2
@@ -328,6 +338,10 @@ Declaration          842 tray body copy                                         
 Declaration          843 the way out of a tray is a link                          1
 Declaration          844 tray text 14px under the tray title                      1
 Declaration          844 first paragraph 14px under the title                     1
+Declaration          850 keyframes of the bar edge                                1
+Declaration          850 the bar edge in place of the fade, no gap in the bar     1
+Declaration          850 bar note                                                 1
+Declaration          850 the second action of the bar is a link                   1
 Document             Google Fonts link removed                                    1
 Document             font faces + theme css                                       1
 Document             font family                                                  2
@@ -444,6 +458,11 @@ Document             844 Support number row in a tray, in the account row style 
 Document             844 Support rows in a tray 16px apart                        2
 Document             849 phone glyph centred in its circle by its ink             6
 Document             849 Support row text 1px lower, its ink on the icon centre line 6
+Document             850 keyframes of the bar edge                                1
+Document             850 the bar edge in place of the fade, no gap in the bar     1
+Document             850 bar note                                                 1
+Document             850 the second action of the bar is a link                   1
+Document             850 code note                                                1
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -555,6 +574,11 @@ DocumentBusiness     844 Support number row in a tray, in the account row style 
 DocumentBusiness     844 Support rows in a tray 16px apart                        2
 DocumentBusiness     849 phone glyph centred in its circle by its ink             6
 DocumentBusiness     849 Support row text 1px lower, its ink on the icon centre line 6
+DocumentBusiness     850 keyframes of the bar edge                                1
+DocumentBusiness     850 the bar edge in place of the fade, no gap in the bar     1
+DocumentBusiness     850 bar note                                                 1
+DocumentBusiness     850 the second action of the bar is a link                   1
+DocumentBusiness     850 code note                                                1
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -616,6 +640,10 @@ FundsBusiness        842 tray body copy                                         
 FundsBusiness        843 the way out of a tray is a link                          1
 FundsBusiness        844 tray text 14px under the tray title                      1
 FundsBusiness        844 first paragraph 14px under the title                     1
+FundsBusiness        850 keyframes of the bar edge                                1
+FundsBusiness        850 the bar edge in place of the fade, no gap in the bar     1
+FundsBusiness        850 bar note                                                 1
+FundsBusiness        850 the second action of the bar is a link                   1
 FundsPersonal        Google Fonts link removed                                    1
 FundsPersonal        font faces + theme css                                       1
 FundsPersonal        font family                                                  2
@@ -672,6 +700,10 @@ FundsPersonal        842 tray title                                             
 FundsPersonal        842 tray body copy                                           1
 FundsPersonal        843 the way out of a tray is a link                          1
 FundsPersonal        844 tray text 14px under the tray title                      1
+FundsPersonal        850 keyframes of the bar edge                                1
+FundsPersonal        850 the bar edge in place of the fade, no gap in the bar     1
+FundsPersonal        850 bar note                                                 1
+FundsPersonal        850 the second action of the bar is a link                   1
 Home                 Google Fonts link removed                                    1
 Home                 font faces + theme css                                       1
 Home                 font family                                                  2
@@ -928,6 +960,9 @@ Outcome              844 Support number row in the account row style            
 Outcome              844 Support rows 16px apart, 20px under the text             1
 Outcome              849 phone glyph centred in its circle by its ink             3
 Outcome              849 Support row text 1px lower, its ink on the icon centre line 3
+Outcome              850 keyframes of the bar edge                                1
+Outcome              850 the bar edge in place of the fade                        1
+Outcome              850 bar note                                                 1
 Pep                  Google Fonts link removed                                    1
 Pep                  font faces + theme css                                       1
 Pep                  font family                                                  2
@@ -1001,6 +1036,10 @@ Pep                  843 the way out of a tray is a link                        
 Pep                  844 tray text 14px under the tray title                      1
 Pep                  844 first paragraph 14px under the title                     1
 Pep                  848 fisherman                                                1
+Pep                  850 keyframes of the bar edge                                1
+Pep                  850 the bar edge in place of the fade, no gap in the bar     1
+Pep                  850 bar note                                                 1
+Pep                  850 the second action of the bar is a link                   1
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2
