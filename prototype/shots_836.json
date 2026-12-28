@@ -1,0 +1,106 @@
+[
+{
+"id": "P4",
+"lang": "en",
+"name": "P4_en",
+"wait": 9000
+},
+{
+"id": "P4",
+"lang": "es",
+"name": "P4_es",
+"wait": 9000
+},
+{
+"id": "C3",
+"lang": "en",
+"name": "C3_en",
+"wait": 9000
+},
+{
+"id": "C3",
+"lang": "es",
+"name": "C3_es",
+"wait": 9000
+},
+{
+"id": "R14",
+"lang": "en",
+"name": "R14_en",
+"steps": [
+"Not Now",
+500
+],
+"wait": 9000
+},
+{
+"id": "R14",
+"lang": "es",
+"name": "R14_es",
+"steps": [
+"Ahora no",
+500
+],
+"wait": 9000
+},
+{
+"id": "R15",
+"lang": "en",
+"name": "R15_en",
+"steps": [
+"Not Now",
+500
+],
+"wait": 9000
+},
+{
+"id": "R15",
+"lang": "es",
+"name": "R15_es",
+"steps": [
+"Ahora no",
+500
+],
+"wait": 9000
+},
+{
+"id": "L1",
+"lang": "en",
+"name": "L1_en",
+"measure": [
+"h1 + div p",
+"[data-check-card]",
+"[data-legal]"
+]
+},
+{
+"id": "R1",
+"lang": "en",
+"name": "R1_en",
+"measure": [
+"h1 + div p",
+"[data-check-card]",
+"[data-legal]"
+]
+},
+{
+"id": "L1",
+"lang": "es",
+"name": "L1_es",
+"measure": [
+"h1 + div p",
+"[data-check-card]",
+"[data-legal]"
+]
+},
+{
+"id": "R1",
+"lang": "es",
+"name": "R1_es",
+"measure": [
+"h1 + div p",
+"[data-check-card]",
+"[data-legal]"
+]
+}
+]

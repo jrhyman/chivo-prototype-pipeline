@@ -1096,6 +1096,11 @@ PrivacyLogin         828 Privacy text: second paragraph closes                  
 PrivacyLogin         832 legal copy 9px                                           1
 PrivacyLogin         832 gap above the links                                      1
 PrivacyLogin         832 link tap area                                            2
+PrivacyLogin         836 second paragraph as Hello                                1
+PrivacyLogin         836 check cards as Hello                                     1
+PrivacyLogin         836 check cards as Hello                                     1
+PrivacyLogin         836 ID card, legal copy above Continue                       1
+PrivacyLogin         836 the art takes the open space                             1
 PrivacyLoginEs       Google Fonts link removed                                    1
 PrivacyLoginEs       font faces + theme css                                       1
 PrivacyLoginEs       font family                                                  1
@@ -1130,6 +1135,11 @@ PrivacyLoginEs       828 Privacy text: second paragraph closes                  
 PrivacyLoginEs       832 legal copy 9px                                           1
 PrivacyLoginEs       832 gap above the links                                      1
 PrivacyLoginEs       832 link tap area                                            2
+PrivacyLoginEs       836 second paragraph as Hello                                1
+PrivacyLoginEs       836 check cards as Hello                                     1
+PrivacyLoginEs       836 check cards as Hello                                     1
+PrivacyLoginEs       836 ID card, legal copy above Continue                       1
+PrivacyLoginEs       836 the art takes the open space                             1
 PrivacyRegister      Google Fonts link removed                                    1
 PrivacyRegister      font faces + theme css                                       1
 PrivacyRegister      font family                                                  1
@@ -1424,6 +1434,7 @@ Verifying            835 Error drawing: its offset is a share of the room, centr
 Verifying            835 checklist check: the icon set                            7
 Verifying            835 checklist clock: with the ring                           1
 Verifying            835 checklist spinner: the icon set                          1
+Verifying            836 identity verified lifted                                 1
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1
