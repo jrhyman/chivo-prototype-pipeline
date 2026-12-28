@@ -263,6 +263,7 @@ Contact              842 tray title                                             
 Contact              842 close button in the palette                              1
 Contact              842 list as wide as the tray                                 1
 Contact              842 list lines in the palette                                1
+Contact              843 the way out of a tray is a link                          1
 Declaration          Google Fonts link removed                                    1
 Declaration          font faces + theme css                                       1
 Declaration          font family                                                  2
@@ -320,6 +321,7 @@ Declaration          842 white tray                                             
 Declaration          842 tray padding                                             1
 Declaration          842 tray title                                               1
 Declaration          842 tray body copy                                           1
+Declaration          843 the way out of a tray is a link                          1
 Document             Google Fonts link removed                                    1
 Document             font faces + theme css                                       1
 Document             font family                                                  2
@@ -428,6 +430,7 @@ Document             842 tray padding                                           
 Document             842 tray title                                               1
 Document             842 tray body copy                                           2
 Document             842 Close & Exit alone                                       1
+Document             843 the way out of a tray is a link                          3
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -530,6 +533,7 @@ DocumentBusiness     842 white tray                                             
 DocumentBusiness     842 tray padding                                             1
 DocumentBusiness     842 tray title                                               1
 DocumentBusiness     842 tray body copy                                           2
+DocumentBusiness     843 the way out of a tray is a link                          3
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -588,6 +592,7 @@ FundsBusiness        842 white tray                                             
 FundsBusiness        842 tray padding                                             1
 FundsBusiness        842 tray title                                               1
 FundsBusiness        842 tray body copy                                           1
+FundsBusiness        843 the way out of a tray is a link                          1
 FundsPersonal        Google Fonts link removed                                    1
 FundsPersonal        font faces + theme css                                       1
 FundsPersonal        font family                                                  2
@@ -642,6 +647,7 @@ FundsPersonal        842 white tray                                             
 FundsPersonal        842 tray padding                                             1
 FundsPersonal        842 tray title                                               1
 FundsPersonal        842 tray body copy                                           1
+FundsPersonal        843 the way out of a tray is a link                          1
 Home                 Google Fonts link removed                                    1
 Home                 font faces + theme css                                       1
 Home                 font family                                                  2
@@ -666,6 +672,7 @@ Home                 842 white tray                                             
 Home                 842 tray padding                                             1
 Home                 842 tray title                                               1
 Home                 842 tray body copy                                           1
+Home                 843 the way out of a tray is a link                          1
 Main                 Google Fonts link removed                                    1
 Main                 font faces + theme css                                       1
 Main                 font family                                                  4
@@ -883,6 +890,7 @@ Outcome              842 white tray                                             
 Outcome              842 tray padding                                             1
 Outcome              842 tray title                                               1
 Outcome              842 tray body copy                                           1
+Outcome              843 the way out of a tray is a link                          1
 Pep                  Google Fonts link removed                                    1
 Pep                  font faces + theme css                                       1
 Pep                  font family                                                  2
@@ -952,6 +960,7 @@ Pep                  842 white tray                                             
 Pep                  842 tray padding                                             1
 Pep                  842 tray title                                               1
 Pep                  842 tray body copy                                           1
+Pep                  843 the way out of a tray is a link                          1
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2
@@ -1626,6 +1635,7 @@ Verifying            842 white tray                                             
 Verifying            842 tray padding                                             1
 Verifying            842 tray title                                               1
 Verifying            842 tray body copy                                           1
+Verifying            843 the way out of a tray is a link                          1
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1
