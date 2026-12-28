@@ -44,11 +44,14 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <button type="button" onClick="{{fillValid}}" aria-label="Demo: fill the form with passing values" data-tip="Fills the form with valid sample values: an email, and residence outside El Salvador (United States)." data-tip-es="Llena el formulario con valores de muestra válidos: un correo y residencia fuera de El Salvador (Estados Unidos)." data-tip-at="side" style="position: absolute; right: 12px; top: 133px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{fillLabel}}</button>
 <!-- Prototype only: the account type chosen on Registration type, which sets the email rule. -->
 <button type="button" onClick="{{toggleAcct}}" aria-label="Demo: switch the account type this screen was reached with" data-tip="Simulates the type of account being registered.&#10;PERSONAL: the email is optional.&#10;BUSINESS: the email is required." data-tip-es="Simula el tipo de cuenta que se registra.&#10;PERSONAL: el correo es opcional.&#10;NEGOCIO: el correo es obligatorio." data-tip-at="side" style="position: absolute; right: 12px; top: 167px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F7AD29; background: rgba(8, 6, 40, 0.9); color: #F7AD29; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{acctLabel}}</button>
-<div style="position: relative; display: flex; align-items: center; gap: 12px; padding: 51px 20px 0">
+<div style="position: relative; display: flex; align-items: center; gap: 12px; min-height: 45px; padding: 51px 20px 0">
+<!-- Back: only when the flow passes a handler (first 4.0 log in). A registration passes none (build 853): the PIN is created and there is nothing to go back to. The row keeps its 45px either way, so the title does not move. -->
+<sc-if value="{{hasBack}}" hint-placeholder-val="{{ true }}">
 <button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="width: 45px; height: 45px; flex: none; border-radius: 12px; border: 0; background: rgba(255,255,255,0.12); box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
 <svg aria-hidden="true" width="27" height="27" viewBox="0 0 27 27" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg>
 </button>
-<h1 style="flex: 1; margin: 0; padding-right: 57px; text-align: center; color: #FFFFFF; font-size: 20px; line-height: 44px; font-weight: 400; letter-spacing: 0.01em; white-space: nowrap">{{t.bar}}</h1>
+</sc-if>
+<h1 style="flex: 1; margin: 0; padding-right: {{barPadRight}}; text-align: center; color: #FFFFFF; font-size: 20px; line-height: 44px; font-weight: 400; letter-spacing: 0.01em; white-space: nowrap">{{t.bar}}</h1>
 </div>
 <!-- Section progress: segment 2 of 4. The bar title is the section name. -->
 <div aria-hidden="true" style="position: absolute; left: 22px; right: 22px; bottom: 10px; display: flex; gap: 14px"><span style="flex: 1; height: 5px; border-radius: 999px; background: #F7AD29"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: #F7AD29"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.18)"></span><span style="flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.18)"></span></div>
@@ -59,7 +62,11 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <h2 style="margin: 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left">{{t.h2}}</h2>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="email" style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.email}}</label>
-<input id="email" type="email" autoComplete="email" aria-required="{{emailRequired}}" placeholder="{{emailPlaceholder}}" value="{{email}}" onChange="{{onEmail}}" onFocus="{{onEmailFocus}}" onBlur="{{onEmailBlur}}" style="height: 56px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(18,26,58,0.10); background: #EDEEF4; padding: 0 24px; font-size: 20px; color: #121A3A; box-shadow: inset 0 1px 1px rgba(16,40,95,0.22), 0 1px 1px #FFFFFF">
+<input id="email" type="email" autoComplete="email" aria-required="{{emailRequired}}" placeholder="{{emailPlaceholder}}" value="{{email}}" onChange="{{onEmail}}" onFocus="{{onEmailFocus}}" onBlur="{{onEmailBlur}}" aria-invalid="{{showEmailError}}" style="height: 56px; box-sizing: border-box; border-radius: 999px; border: 1px solid {{emailBorder}}; background: #EDEEF4; padding: 0 24px; font-size: 20px; color: #121A3A; box-shadow: inset 0 1px 1px rgba(16,40,95,0.22), 0 1px 1px #FFFFFF">
+<!-- Build 853: an address that is not valid. Shown once the person has left the field, above the help; cleared when the address is valid or the field is empty. -->
+<sc-if value="{{showEmailError}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; font-size: 13px; line-height: 1.4; color: #B3261E">{{t.emailInvalid}}</p>
+</sc-if>
 <!-- Email help. Personal: optional, why an email helps, a link confirms it. Business: required, a link confirms it. Neither waits on the confirmation. -->
 <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #5C6279">{{emailHelp}}</p>
 </div>
@@ -192,12 +199,12 @@ return first.concat(second);
 
 // Copy, both languages (Spanish is a draft).
 var STR = {
-  en: { bar: 'Your Information', back: 'Back', close: 'Close', h2: 'Contact and Address', email: 'Email address', emailPh: 'name@example.com', emailHelp: 'Optional. Add an email for extra security and more convenience. We’ll send a confirmation link to that email. You can confirm it later.', emailHelpBiz: 'An email address is required for business accounts. We’ll email you a link to confirm it.',
+  en: { bar: 'Your Information', back: 'Back', close: 'Close', h2: 'Contact and Address', email: 'Email address', emailPh: 'name@example.com', emailInvalid: 'Enter a valid email address.', emailHelp: 'Optional. Add an email for extra security and more convenience. We’ll send a confirmation link to that email. You can confirm it later.', emailHelpBiz: 'An email address is required for business accounts. We’ll email you a link to confirm it.',
     residence: 'Do you currently live in El Salvador?', optYes: 'Yes, I live in El Salvador', optNo: 'No, I live outside El Salvador', countryLabel: 'Country where you live', selectCountry: 'Select country', selectCountryTitle: 'Select Country',
     abroadNote: 'We need to review your residence. Please finish your identity verification. Chivo Support will contact you after you submit your application.',
     continue: 'Continue', saveDraft: 'Save Draft', draftTitle: 'Your Progress Is Saved', draftBody: 'Come back anytime and pick up where you left off.', keepGoing: 'Keep Going', exitForNow: 'Exit for Now',
     searchCountry: 'Search country', clearSearch: 'Clear search', countries: 'Countries', noResA: 'No countries match ', noResB: '. Check the spelling or try the country’s name in English.' },
-  es: { bar: 'Tu información', back: 'Atrás', close: 'Cerrar', h2: 'Contacto y dirección', email: 'Correo electrónico', emailPh: 'nombre@ejemplo.com', emailHelp: 'Opcional. Agrega un correo para mayor seguridad y más comodidad. Enviaremos un enlace de confirmación a ese correo. Puedes confirmarlo después.', emailHelpBiz: 'El correo electrónico es obligatorio para las cuentas de negocio. Te enviaremos un enlace para confirmarlo.',
+  es: { bar: 'Tu información', back: 'Atrás', close: 'Cerrar', h2: 'Contacto y dirección', email: 'Correo electrónico', emailPh: 'nombre@ejemplo.com', emailInvalid: 'Ingresa un correo válido.', emailHelp: 'Opcional. Agrega un correo para mayor seguridad y más comodidad. Enviaremos un enlace de confirmación a ese correo. Puedes confirmarlo después.', emailHelpBiz: 'El correo electrónico es obligatorio para las cuentas de negocio. Te enviaremos un enlace para confirmarlo.',
     residence: '¿Vives actualmente en El Salvador?', optYes: 'Sí, vivo en El Salvador', optNo: 'No, vivo fuera de El Salvador', countryLabel: 'País donde vives', selectCountry: 'Selecciona un país', selectCountryTitle: 'Selecciona un país',
     abroadNote: 'Necesitamos revisar tu residencia. Por favor completa la verificación de tu identidad. Soporte Chivo te contactará después de que envíes tu solicitud.',
     continue: 'Continuar', saveDraft: 'Guardar borrador', draftTitle: 'Tu progreso está guardado', draftBody: 'Vuelve cuando quieras y continúa donde lo dejaste.', keepGoing: 'Seguir', exitForNow: 'Salir por ahora',
@@ -207,7 +214,7 @@ var STR = {
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { residence: 'sv', email: '', emailFocused: false, country: '', pickerOpen: false, query: '', draftOpen: false };
+this.state = { residence: 'sv', email: '', emailFocused: false, emailChecked: false, country: '', pickerOpen: false, query: '', draftOpen: false };
 this.lastReport = '';
 }
 // Report this screen's rows to the DEV panel when they change.
@@ -225,11 +232,11 @@ var L = function (a, b) { return es ? b : a; };
 var rows = [
 { k: L('Screen', 'Pantalla'), v: L('Contact and address', 'Contacto y dirección') + ' · Contact.dc.html' + (s.draftOpen ? L(' (draft saved screen open)', ' (pantalla de borrador guardado abierta)') : '') },
 { k: L('Rule', 'Regla'), v: L('Continue disabled until the email is valid (Personal: may be empty) and residence is answered (abroad: a country chosen)', 'Continuar deshabilitado hasta que el correo sea válido (Personal: puede quedar vacío) y la residencia esté respondida (exterior: un país elegido)') },
-{ k: L('Email', 'Correo'), v: L('Personal: optional\nBusiness: required\nOn submit, a confirmation link is sent to the address. The flow continues without waiting for the user to confirm. The email tells a recipient who did not sign up to ignore it', 'Personal: opcional\nNegocio: obligatorio\nAl enviar, se manda un enlace de confirmación a la dirección. El flujo continúa sin esperar a que la persona confirme. El correo le dice a quien no se registró que lo ignore') },
+{ k: L('Email', 'Correo'), v: L('Personal: optional\nBusiness: required\nOn submit, a confirmation link is sent to the address. The flow continues without waiting for the user to confirm. The email tells a recipient who did not sign up to ignore it\nAn address that is not valid: the field turns red and “Enter a valid email address.” shows once the user has left the field. Both clear when the address is valid or the field is empty. Nothing shows while the first attempt is being typed', 'Personal: opcional\nNegocio: obligatorio\nAl enviar, se manda un enlace de confirmación a la dirección. El flujo continúa sin esperar a que la persona confirme. El correo le dice a quien no se registró que lo ignore\nUna dirección no válida: el campo se pone rojo y aparece “Ingresa un correo válido.” cuando la persona sale del campo. Ambos se quitan cuando la dirección es válida o el campo queda vacío. No aparece nada mientras se escribe el primer intento') },
 { k: L('Residence', 'Residencia'), v: L('Defaults to Yes. A user who lives abroad picks a country (United States pinned first; search works in both languages) and skips the address step. Support reviews the residence after identity verification\nA user who lives outside El Salvador always goes to review instead of automatic approval (see Goes to review on Results)', 'Sí por defecto. Quien vive en el exterior elige un país (Estados Unidos fijo al inicio; la búsqueda funciona en ambos idiomas) y omite el paso de dirección. Soporte revisa la residencia después de la verificación de identidad\nQuien vive fuera de El Salvador siempre pasa a revisión en lugar de la aprobación automática (ver Pasa a revisión en Resultados)') },
 { k: L('Save Draft', 'Guardar borrador'), v: L('Exit for Now saves the state and closes the app (prototype: → Welcome). Resuming lands here', 'Salir por ahora guarda el estado y cierra la app (prototipo: → Bienvenida). Al retomar se llega aquí') },
 { k: L('Should', 'Requisito'), v: L('Verify email deliverability server-side', 'Verificar en el servidor que el correo sea entregable') },
-{ k: L('Back', 'Atrás'), v: L('Register: Create your PIN\nFirst 4.0 log in: ID details', 'Registro: Crea tu PIN\nPrimer inicio de sesión en 4.0: Datos del documento') },
+{ k: L('Back', 'Atrás'), v: L('Register: none, and no back arrow. The PIN is created and the registration in progress is saved from that step on; Save Draft leaves\nFirst 4.0 log in: ID details, or the PIN screen when the document step was already passed', 'Registro: ninguno, y sin flecha de regreso. El PIN ya se creó y el registro en curso queda guardado desde ese paso; Guardar borrador permite salir\nPrimer inicio de sesión en 4.0: Datos del documento, o la pantalla del PIN cuando el paso del documento ya se aprobó') },
 { k: L('Next', 'Siguiente'), v: (s.residence === 'sv' ? L('Address in El Salvador · Address.dc.html', 'Dirección en El Salvador · Address.dc.html') : (biz ? L('Document verification, the scan, Business · DocumentBusiness.dc.html', 'Verificación de documento, el escaneo, Negocio · DocumentBusiness.dc.html') : L('Document verification, the scan · Document.dc.html', 'Verificación de documento, el escaneo · Document.dc.html')) + L(' (no address step for users abroad)', ' (sin paso de dirección para usuarios en el exterior)')) + L('\nDocument step already passed: Source & Use of Funds', '\nPaso de documento ya aprobado: Origen y uso de fondos') },
 { k: L('Payload', 'Datos enviados'), v: ready ? '{ "email": ' + (s.email.trim() ? '"' + s.email.trim() + '"' : 'null') + ', "lives_in_sv": ' + (s.residence === 'sv') + ', "country": "' + (s.residence === 'sv' ? 'SV' : s.country) + '" }' : L('nothing is sent until Continue', 'no se envía nada hasta Continuar') }
 ];
@@ -263,10 +270,13 @@ emailRequired: biz,
 
 
 emailHelp: biz ? T.emailHelpBiz : T.emailHelp,
+// Build 853: nothing shows while the first attempt is typed. After the field has been left once, the check is live.
+showEmailError: !!(s.emailChecked && hasEmail && !emailOk),
+emailBorder: (s.emailChecked && hasEmail && !emailOk) ? '#B3261E' : 'rgba(18,26,58,0.10)',
 onEmail: function (e) { self.setState({ email: e.target.value }); },
 emailPlaceholder: s.emailFocused ? '' : T.emailPh,
 onEmailFocus: function () { self.setState({ emailFocused: true }); },
-onEmailBlur: function () { self.setState({ emailFocused: false }); },
+onEmailBlur: function () { self.setState({ emailFocused: false, emailChecked: true }); },
 // FILL: VALID fills the abroad state (valid email, lives outside El Salvador, United States) so Continue is enabled.
 fillValid: function () { self.setState({ email: 'maria.h@example.com', residence: 'abroad', country: 'United States' }); },
 residence: s.residence,
@@ -290,6 +300,7 @@ return { name: nameOf(c, lang), selected: sel, weight: sel ? 700 : 400, divider:
 noResults: results.length === 0,
 continueDisabled: !ready,
 continueOpacity: ready ? 1 : 0.4,
+hasBack: hasBack, barPadRight: hasBack ? '57px' : '0px',
 back: function () { if (hasBack) self.props.back(); },
 draftOpen: s.draftOpen,
 saveDraft: function () { self.setState({ draftOpen: true, pickerOpen: false }); },

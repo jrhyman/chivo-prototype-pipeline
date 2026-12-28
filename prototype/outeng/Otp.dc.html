@@ -61,10 +61,8 @@ body{margin:0}@font-face{font-family:'Articulat CF';font-weight:400;font-style:n
 </div>
 
 <div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 35px 20px 20px; display: flex; flex-direction: column">
-<!-- Register: the bar names the section (Create Account), so the step name shows here as the heading. Log in and the PIN reset: the bar says Verification Code and there is no heading. -->
-<sc-if value="{{showStrip}}" hint-placeholder-val="{{ false }}">
+<!-- Every flow (build 853): the bar names the flow (Create Account, Log In, Reset Your PIN, Change Number) and the step name is the heading here. Until build 852 the bar said Verification Code outside Register and the page had no heading. -->
 <h2 style="margin: 0 0 14px; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left">{{headingText}}</h2>
-</sc-if>
 <p style="margin: 0 0 6px; text-align: left; font-size: 14px; line-height: 21px; color: #5C6279">{{sentToText}}</p>
 <p style="margin: 0; text-align: left; font-size: 16px; line-height: 22px; font-weight: 600; color: {{navy}}">{{phone}}</p>
 
@@ -180,7 +178,7 @@ body{margin:0}@font-face{font-family:'Articulat CF';font-weight:400;font-style:n
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"phone":{"editor":"text","default":"+503 7000-0000","section":"Sample data"},"demoWrongCode":{"editor":"text","default":"000000","section":"Demo"},"expiry":{"editor":"enum","options":["fresh","expired"],"default":"fresh","section":"Demo"},"autofill":{"editor":"enum","options":["on","off"],"default":"on","section":"Demo"},"trayUp":{"editor":null},"platform":{"editor":"enum","options":["ios","android"],"default":"ios","section":"Flow"},"section":{"editor":null},"e164":{"editor":null},"backLabel":{"editor":null},"nextLabel":{"editor":null},"next":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"phone":{"editor":"text","default":"+503 7000-0000","section":"Sample data"},"demoWrongCode":{"editor":"text","default":"000000","section":"Demo"},"expiry":{"editor":"enum","options":["fresh","expired"],"default":"fresh","section":"Demo"},"autofill":{"editor":"enum","options":["on","off"],"default":"on","section":"Demo"},"trayUp":{"editor":null},"platform":{"editor":"enum","options":["ios","android"],"default":"ios","section":"Flow"},"section":{"editor":null},"barLabel":{"editor":null},"e164":{"editor":null},"backLabel":{"editor":null},"nextLabel":{"editor":null},"next":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
 // The sixth digit verifies on its own. Prototype: every code verifies except demoWrongCode (error, boxes cleared). On success the boxes turn green and, after a short hold, next() runs. The real app checks the code with the SMS service.
 var VERIFY_DELAY = 700;   // ms standing in for the server round trip
 var SUCCESS_HOLD = 600;   // ms the confirmed state stays before the flow moves on
@@ -334,7 +332,8 @@ class Component extends DCLogic {
       seg2Bg: 'rgba(255,255,255,0.18)',
       headingText: T.title,
       // The bar and the body heading are both Title Case in English and sentence case in Spanish.
-      barTitle: (this.props.section || '') === 'account' ? (lang === 'es' ? 'Crear cuenta' : 'Create Account') : (lang === 'es' ? T.title : 'Verification Code'),
+      // The Phone board passes its own bar title (barLabel). On its own this artboard says Create Account (section account) or Log In.
+      barTitle: this.props.barLabel || ((this.props.section || '') === 'account' ? (lang === 'es' ? 'Crear cuenta' : 'Create Account') : (lang === 'es' ? 'Iniciar sesión' : 'Log In')),
       digits: s.digits,
       hasBack: hasBack,
       noBack: !hasBack,

@@ -103,7 +103,11 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 </div>
 
 <sc-if value="{{showError}}" hint-placeholder-val="{{ false }}">
-<p role="alert" style="margin: 10px 2px 0; font-size: 13px; line-height: 1.4; color: #B3261E; white-space: pre-line">{{errorText}}</p>
+<p role="alert" style="margin: 10px 2px 0; font-size: 13px; line-height: 1.4; color: #B3261E; white-space: pre-line; text-wrap: balance">{{errorText}}</p>
+</sc-if>
+<!-- Build 853: the help that belongs to the Salvadoran-number error, in grey: it is not an error. Until build 852 it was two more red paragraphs. -->
+<sc-if value="{{showSvHelp}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 6px 2px 0; font-size: 13px; line-height: 1.4; color: #5C6279">{{t.svHelp}}</p>
 </sc-if>
 
 <!-- Builds 817 and 819: the Phone number illustration (agency brief, slot 4) on Register, Log in, PIN reset and Change phone; centred between the field and the button, shrinks when there is less room. -->
@@ -122,7 +126,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <!-- Screen 2: the SMS code, shown with the number it went to. Back returns to the phone screen. -->
 <sc-if value="{{screenOtp}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
-<dc-import name="Otp" trayUp="{{trayUp}}" section="{{otpSection}}" lang="{{lang}}" langPill="{{noPill}}" navy="{{navy}}" phone="{{sentTo}}" e164="{{e164}}" next="{{otpNext}}" back="{{otpBack}}" nextLabel="{{otpNextLabel}}" report="{{report}}" hint-size="390px,844px"></dc-import>
+<dc-import name="Otp" trayUp="{{trayUp}}" section="{{otpSection}}" barLabel="{{barTitle}}" lang="{{lang}}" langPill="{{noPill}}" navy="{{navy}}" phone="{{sentTo}}" e164="{{e164}}" next="{{otpNext}}" back="{{otpBack}}" nextLabel="{{otpNextLabel}}" report="{{report}}" hint-size="390px,844px"></dc-import>
 </div>
 </sc-if>
 
@@ -306,7 +310,7 @@ var STR = {
     introRegister: 'Enter the mobile number you’ll use with Chivo. We’ll text you a code to confirm it.',
     codeAria: 'Country code', phoneField: 'Phone number', next: 'Next', changed: 'Changed Your Number?',
     us: 'United States', intl: 'International',
-    svHint: 'Salvadoran mobile numbers have 8 digits and start with 6 or 7.\n\nFrom another country?\n\nTap +503 to change the country code.',
+    svHint: 'Salvadoran mobile numbers have 8 digits and start with 6 or 7.', svHelp: 'Another country? Tap +503 to change the country code.',
     codeHint: 'We don’t recognize that country code.',
     takenTitle: 'Phone Number Already in Use',
     takenBody: 'This phone number is already linked to another Chivo account. Please contact Chivo Support to help resolve this issue.',
@@ -324,7 +328,7 @@ var STR = {
     introRegister: 'Ingresa el número de celular que usarás con Chivo. Te enviaremos un código por SMS para confirmarlo.',
     codeAria: 'Código de país', phoneField: 'Número de celular', next: 'Siguiente', changed: '¿Cambiaste de número?',
     us: 'Estados Unidos', intl: 'Internacional',
-    svHint: 'Los números de celular de El Salvador tienen 8 dígitos y empiezan con 6 o 7.\n\n¿Eres de otro país?\n\nToca +503 para cambiar el código de país.',
+    svHint: 'Los números de celular de El Salvador tienen 8 dígitos y empiezan con 6 o 7.', svHelp: '¿Otro país? Toca +503 para cambiar el código de país.',
     codeHint: 'No reconocemos ese código de país.',
     takenTitle: 'Número de celular ya en uso',
     takenBody: 'Este número de celular ya está vinculado a otra cuenta Chivo. Por favor contacta a Soporte Chivo para ayudarte a resolver este problema.',
@@ -366,7 +370,7 @@ class Component extends DCLogic {
     var path = this.props.path ?? 'login';
     var rows = [
       { k: L('Screen', 'Pantalla'), v: L('Your phone number', 'Tu número de celular') + ' · Phone.dc.html' + (s.takenOpen ? L(' (phone-in-use screen open)', ' (pantalla de número en uso abierta)') : '') + (s.nfOpen ? L(' (no-account screen open)', ' (pantalla de cuenta no encontrada abierta)') : '') + (s.draftOpen ? L(' (registration-in-progress screen open)', ' (pantalla de registro en curso abierta)') : '') },
-      { k: L('Rule', 'Regla'), v: S.next + L(' disabled until the number is complete for its country. El Salvador: 8 digits, mobile only (first digit 6 or 7). +503 by default; + or 00 typed at the start moves to the country code', ' deshabilitado hasta que el número esté completo para su país. El Salvador: 8 dígitos, solo celulares (primer dígito 6 o 7). +503 por defecto; + o 00 al inicio pasa al código de país') },
+      { k: L('Rule', 'Regla'), v: S.next + L(' disabled until the number is complete for its country. El Salvador: 8 digits, mobile only (first digit 6 or 7). +503 by default; + or 00 typed at the start moves to the country code\nA number that cannot be a Salvadoran mobile (a first digit other than 6 or 7, or a ninth digit) turns the field red with one error line; a grey line under it says how to change the country code', ' deshabilitado hasta que el número esté completo para su país. El Salvador: 8 dígitos, solo celulares (primer dígito 6 o 7). +503 por defecto; + o 00 al inicio pasa al código de país\nUn número que no puede ser un celular salvadoreño (primer dígito distinto de 6 o 7, o un noveno dígito) pone el campo en rojo con una línea de error; una línea gris debajo dice cómo cambiar el código de país') },
       path === 'login' ? { k: L('Link', 'Enlace'), v: '“' + S.changed + L('” → Change phone', '” → Cambio de número') } : null,
       path === 'register' ? { k: L('Phone in use', 'Número en uso'), v: L('A number in use is identified only after the SMS code is verified, never before. Has an account → “', 'Un número en uso se identifica solo después de verificar el código SMS, nunca antes. Tiene cuenta → “') + S.takenTitleAdd + L('”\nVerified in 4.0: ', '”\nVerificada en 4.0: ') + S.takenLogin + L(' (→ PIN, or Choose an account) or ', ' (→ PIN, o Elige una cuenta) o ') + S.takenPin + L(' (→ the PIN of an existing account, then Registration type)\nOld account not yet verified: ', ' (→ el PIN de una cuenta existente, luego Tipo de registro)\nCuenta antigua sin verificar: solo ') + S.takenLogin + L(' only (→ first 4.0 log in)\nRegistration in progress, no account yet → “', ' (→ primer inicio en 4.0)\nRegistro en curso, todavía sin cuenta → “') + S.draftTitle + L('”: ', '”: ') + S.takenLogin + L(' (→ the PIN created in that registration, then its first unfinished step) or Close & Exit. Register never continues a saved registration\nA declined application does not hold the number: Register starts a new registration with it', ' (→ el PIN creado en ese registro, luego su primer paso sin terminar) o Cerrar y salir. Registro nunca continúa un registro guardado\nUna solicitud rechazada no retiene el número: Registro empieza un registro nuevo con él') } : null,
       path === 'phoneChange' ? { k: L('Phone in use', 'Número en uso'), v: L('A number in use is identified only after the SMS code is verified\nIf it is on someone else’s Chivo account → “', 'Un número en uso se identifica solo después de verificar el código SMS\nSi está en la cuenta Chivo de otra persona → “') + S.takenTitle + L('” and the change stops; the user is told to contact Support\nIf it is on another account of the same person (for example their Business account) → the change goes through and both accounts use the number. A person who moves two accounts to a new number, one at a time, meets this on the second change (see Old number on Change phone, done · C5)\nSame person means that the identity check passed in this flow matches the owner of the account that holds the number (for a Business account, its legal representative)', '” y el cambio se detiene; se le indica a la persona que contacte a Soporte\nSi está en otra cuenta de la misma persona (por ejemplo, su cuenta de Negocio) → el cambio se completa y ambas cuentas usan el número. Quien pasa dos cuentas a un número nuevo, una a la vez, encuentra este caso en el segundo cambio\nMisma persona significa que la verificación de identidad aprobada en este flujo coincide con el titular de la cuenta que tiene el número (en una cuenta de Negocio, su representante legal)') } : null,
@@ -423,7 +427,7 @@ class Component extends DCLogic {
       showEmojiFlag: !!iso && iso !== 'SV',
       flagEmoji: flagOf(iso),
       showGlobe: !iso,
-      showError: !!error,
+      showError: !!error, showSvHelp: error === 'sv',
       errorText: error === 'code' ? T.codeHint : (error === 'sv' ? T.svHint : ''),
       t: T, lang: lang, noPill: false, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
       toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },

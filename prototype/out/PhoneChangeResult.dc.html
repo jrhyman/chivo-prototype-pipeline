@@ -38,12 +38,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #F7AD29;outline-offset:2p
 
 <div style="position: absolute; top: 0; left: 0; right: 0; height: 125px; background: {{navy}}">
 <div style="position: relative; display: flex; align-items: center; justify-content: center; padding: 51px 20px 0; height: 45px">
-<!-- Back only on the fail state, to the ID check. The ok state is final. -->
-<sc-if value="{{showBackArrow}}" hint-placeholder-val="{{ false }}">
-<button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="position: absolute; left: 20px; top: 51px; width: 45px; height: 45px; border-radius: 12px; border: 0; background: rgba(255,255,255,0.12); box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
-<svg aria-hidden="true" width="27" height="27" viewBox="0 0 27 27" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg>
-</button>
-</sc-if>
+<!-- No Back on either state (build 853). Both end the flow: the updated state leaves by Continue, the could-not-verify and limit states by Exit, under the Support numbers. Until build 852 the fail state had a back arrow that returned to the step that had just failed, which sent the person straight back here. -->
 <h1 style="margin: 0; text-align: center; color: #FFFFFF; font-size: 20px; line-height: 44px; font-weight: 400; letter-spacing: 0.01em; white-space: nowrap">{{barText}}</h1>
 </div>
 </div>
@@ -98,15 +93,15 @@ button:focus-visible,a:focus-visible{outline:2px solid #F7AD29;outline-offset:2p
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"result":{"editor":"enum","options":["ok","fail"],"default":"ok","section":"Flow"},"otherAccount":{"editor":"boolean","default":false,"section":"Flow"},"why":{"editor":null},"goal":{"editor":null},"barLabel":{"editor":null},"failBody":{"editor":null},"next":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"result":{"editor":"enum","options":["ok","fail"],"default":"ok","section":"Flow"},"otherAccount":{"editor":"boolean","default":false,"section":"Flow"},"why":{"editor":null},"goal":{"editor":null},"barLabel":{"editor":null},"failBody":{"editor":null},"next":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
 // Copy, both languages (Spanish is a draft).
 var STR = {
-  en: { bar: 'Change Number', back: 'Back',
+  en: { bar: 'Change Number',
     okH2: 'Your Phone Number Has Been Updated', okBody: 'We sent a notification of this change to your old phone number.', okOther: 'Your other account still uses your old number. To change it, go to Log In and tap “Changed Your Number?”',
     failH2: 'We Could Not Verify Your Identity', failBody: 'Please contact Chivo Support to help change your phone number.',
     sv: 'El Salvador', us: 'United States', intl: 'International',
     cont: 'Continue', exit: 'Exit' },
-  es: { bar: 'Cambia tu número', back: 'Atrás',
+  es: { bar: 'Cambia tu número',
     okH2: 'Tu número de celular se actualizó', okBody: 'Enviamos una notificación de este cambio a tu número anterior.', okOther: 'Tu otra cuenta todavía usa tu número anterior. Para cambiarlo, ve a Iniciar sesión y toca «¿Cambiaste de número?».',
     failH2: 'No pudimos verificar tu identidad', failBody: 'Por favor contacta a Soporte Chivo para ayudarte a cambiar tu número de celular.',
     sv: 'El Salvador', us: 'Estados Unidos', intl: 'Internacional',
@@ -137,6 +132,7 @@ class Component extends DCLogic {
       { k: L('Notify', 'Avisos'), v: L('After the change an SMS goes to the old number, and an email too when a confirmed address is on file: "Your Chivo phone number was changed. If this wasn’t you, contact Chivo Support immediately." There is no freeze or reversal window', 'Después del cambio se envía un SMS al número anterior, y también un correo si hay una dirección confirmada: "Tu número de celular Chivo fue cambiado. Si no fuiste tú, contacta a Soporte Chivo de inmediato." No hay periodo de congelamiento ni de reversión') },
       { k: L('Known defect', 'Defecto conocido'), v: L('In the current Chivo system a phone number change resets the account’s ATM withdrawal limit, so self-service changes would let a user withdraw past it. Engineering must fix this defect or otherwise prevent the reset\nNot a defect, and allowed: one person withdrawing against several phone numbers. A person may have a Personal account on one number and Business accounts on others, and may withdraw up to the limit on each. Do not add a limit per person across numbers (decided Dec 14, 2026)\nThe defect is only the reset: the same account must not get a fresh limit because its number changed', 'En el sistema actual de Chivo, un cambio de número de teléfono reinicia el límite de retiro en cajero automático de la cuenta, así que el cambio por autoservicio permitiría a un usuario retirar más del límite. Ingeniería debe corregir este defecto o impedir el reinicio de otra forma\nNo es un defecto, y está permitido: una misma persona retirando con varios números de teléfono. Una persona puede tener una cuenta Personal en un número y cuentas de Negocio en otros, y puede retirar hasta el límite en cada uno. No agregar un límite por persona entre números (decidido el 14 dic 2026)\nEl defecto es solo el reinicio: la misma cuenta no debe recibir un límite nuevo porque cambió su número') },
       { k: L('Should', 'Requisito'), v: L('Update the number only after the SMS code on the new number is verified, in one transaction with the identity result. Log the change, end the sessions on other devices and forget those devices. If the account is not yet verified, run the check at registration strength and store its result, the document data and the consent as the account’s 4.0 KYC record. On any failure, open a support case', 'Actualizar el número solo después de verificar el código SMS en el número nuevo, en una sola transacción con el resultado de identidad. Registrar el cambio, cerrar las sesiones en otros dispositivos y olvidar esos dispositivos. Si la cuenta aún no está verificada, ejecutar la verificación con el rigor del registro y guardar su resultado, los datos del documento y el consentimiento como el registro KYC 4.0 de la cuenta. Ante cualquier falla, abrir un caso de soporte') },
+      { k: L('Back', 'Atrás'), v: L('None. Number updated, could not verify and the limit all end the flow', 'Ninguno. Número actualizado, no se pudo verificar y el límite terminan el flujo') },
       { k: L('Next', 'Siguiente'), v: res === 'ok' ? L('Continue → Welcome · Main.dc.html, to log in with the new number', 'Continuar → Bienvenida · Main.dc.html, para iniciar sesión con el número nuevo') : L('Exit → Welcome · Main.dc.html', 'Salir → Bienvenida · Main.dc.html') },
       { k: L('Payload', 'Datos enviados'), v: L('none (the backend already holds the result)', 'ninguno (el backend ya tiene el resultado)') }
     ];
@@ -164,8 +160,6 @@ class Component extends DCLogic {
       ctaLabel: res === 'ok' ? T.cont : T.exit,
       resultLabel: lang === 'es' ? ('RESULTADO: ' + (res === 'ok' ? 'ACTUALIZADO' : 'FALLÓ')) : ('RESULT: ' + (res === 'ok' ? 'UPDATED' : 'FAILED')),
       toggleResult: function () { self.setState({ resultOverride: res === 'ok' ? 'fail' : 'ok' }); },
-      showBackArrow: res === 'fail' && typeof this.props.back === 'function',
-      back: function () { if (typeof self.props.back === 'function') self.props.back(); },
       next: function () { if (typeof self.props.next === 'function') self.props.next(); }
     };
   }

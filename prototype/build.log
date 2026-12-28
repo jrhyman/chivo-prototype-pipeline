@@ -282,6 +282,19 @@ Contact              850 the bar edge in place of the fade, no gap in the bar   
 Contact              850 bar note                                                 1
 Contact              850 the second action of the bar is a link                   1
 Contact              851 the abroad note is helper text under the country field   1
+Contact              853 back arrow only with a Back                              1
+Contact              853 title centred with or without the arrow                  1
+Contact              853 hasBack                                                  1
+Contact              853 Back note                                                1
+Contact              853 emailChecked                                             1
+Contact              853 the field is checked when it is left                     1
+Contact              853 the email field turns red                                1
+Contact              853 the email message                                        1
+Contact              853 email error bindings                                     1
+Contact              853 email message, English                                   1
+Contact              853 email message, Spanish                                   1
+Contact              853 Email note, English                                      1
+Contact              853 Email note, Spanish                                      1
 Declaration          Google Fonts link removed                                    1
 Declaration          font faces + theme css                                       1
 Declaration          font family                                                  2
@@ -471,6 +484,11 @@ Document             851 messages for a number that is not valid                
 Document             851 messages for a number that is not valid                  1
 Document             851 the message of the number field                          1
 Document             851 Validation note                                          1
+Document             853 no match: the date of birth turns red too                1
+Document             853 the Spanish no-match message fits two lines              1
+Document             853 the year list starts 18 years back                       1
+Document             853 Validation note, English                                 1
+Document             853 Validation note, Spanish                                 1
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -592,6 +610,12 @@ DocumentBusiness     851 messages for a number that is not valid                
 DocumentBusiness     851 the message of the NIT field                             1
 DocumentBusiness     851 the message of the DUI field                             1
 DocumentBusiness     851 Validation note                                          1
+DocumentBusiness     853 no match: the date of birth turns red too                1
+DocumentBusiness     853 no match: the DUI turns red too                          1
+DocumentBusiness     853 the Spanish no-match message fits two lines              1
+DocumentBusiness     853 the year list starts 18 years back                       1
+DocumentBusiness     853 Validation note, English                                 1
+DocumentBusiness     853 Validation note, Spanish                                 1
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -826,6 +850,19 @@ Main                 848 fisherman                                              
 Main                 848 updated terms: legal line under the illustration         1
 Main                 852 the language switch of Welcome is named in the language of the screen 1
 Main                 852 langAria                                                 1
+Main                 853 pcFail mounted without Back                              1
+Main                 853 pcFailBack removed                                       1
+Main                 853 pcBackTo, JUMP P7                                        1
+Main                 853 pcBackTo, JUMP C6                                        1
+Main                 853 pcBackTo, state                                          2
+Main                 853 pcBackTo, comment                                        1
+Main                 853 pcBackTo, PIN reset                                      1
+Main                 853 pcBackTo, Change phone                                   1
+Main                 853 Back from Contact                                        1
+Main                 853 ES named Español                                         1
+Main                 853 EN named English                                         1
+Main                 853 testing guide ES named                                   1
+Main                 853 testing guide EN named                                   1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
@@ -901,6 +938,9 @@ Otp                  826 title at y 179                                         
 Otp                  842 trayUp prop                                              1
 Otp                  842 number pad closed under a tray                           1
 Otp                  844 first paragraph 14px under the title                     1
+Otp                  853 the code screen always has its heading                   1
+Otp                  853 the bar keeps the flow name                              1
+Otp                  853 barLabel property                                        1
 Outcome              Google Fonts link removed                                    1
 Outcome              font faces + theme css                                       1
 Outcome              font family                                                  2
@@ -985,6 +1025,12 @@ Outcome              849 Support row text 1px lower, its ink on the icon centre 
 Outcome              850 keyframes of the bar edge                                1
 Outcome              850 the bar edge in place of the fade                        1
 Outcome              850 bar note                                                 1
+Outcome              853 bar under review, English                                1
+Outcome              853 bar under review, Spanish                                1
+Outcome              853 the bar follows the result                               1
+Outcome              853 line before the numbers, English                         1
+Outcome              853 line before the numbers, Spanish                         1
+Outcome              853 line before the numbers                                  1
 Pep                  Google Fonts link removed                                    1
 Pep                  font faces + theme css                                       1
 Pep                  font family                                                  2
@@ -1062,6 +1108,14 @@ Pep                  850 keyframes of the bar edge                              
 Pep                  850 the bar edge in place of the fade, no gap in the bar     1
 Pep                  850 bar note                                                 1
 Pep                  850 the second action of the bar is a link                   1
+Pep                  853 PINNED                                                   1
+Pep                  853 El Salvador first                                        1
+Pep                  853 the pinned row has the heavier divider                   1
+Pep                  853 divider binding                                          1
+Pep                  853 comment, field                                           1
+Pep                  853 comment, sheet                                           1
+Pep                  853 note, English                                            1
+Pep                  853 note, Spanish                                            1
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2
@@ -1146,6 +1200,13 @@ Phone                844 Support number row in a tray, in the account row style 
 Phone                844 Support rows in a tray 16px apart                        1
 Phone                849 phone glyph centred in its circle by its ink             3
 Phone                849 Support row text 1px lower, its ink on the icon centre line 3
+Phone                853 the code screen gets the flow name                       1
+Phone                853 phone error and help, English                            1
+Phone                853 phone error and help, Spanish                            1
+Phone                853 phone help in grey                                       1
+Phone                853 showSvHelp                                               1
+Phone                853 Rule note, English                                       1
+Phone                853 Rule note, Spanish                                       1
 PhoneChange          Google Fonts link removed                                    1
 PhoneChange          font faces + theme css                                       1
 PhoneChange          font family                                                  2
@@ -1250,6 +1311,12 @@ PhoneChangeResult    849 Support row text 1px lower, its ink on the icon centre 
 PhoneChangeResult    851 the back arrow is named in the language of the screen    1
 PhoneChangeResult    851 back, English                                            1
 PhoneChangeResult    851 back, Spanish                                            1
+PhoneChangeResult    853 no back arrow on the could-not-verify and limit screen   1
+PhoneChangeResult    853 back bindings removed                                    1
+PhoneChangeResult    853 back string removed, English                             1
+PhoneChangeResult    853 back string removed, Spanish                             1
+PhoneChangeResult    853 back property removed                                    1
+PhoneChangeResult    853 Back note                                                1
 PinDone              Google Fonts link removed                                    1
 PinDone              font faces + theme css                                       1
 PinDone              font family                                                  2
@@ -1353,6 +1420,14 @@ PinNew               826 PIN screen: pattern margins                            
 PinNew               826 PIN screen: intro in the pattern                         1
 PinNew               827 PIN status line: left                                    1
 PinNew               844 first paragraph 14px under the title                     1
+PinNew               853 Back on the confirmation returns to the first entry      1
+PinNew               853 Rule note, English                                       1
+PinNew               853 Rule note, Spanish                                       1
+PinNew               853 the mismatch message says how to start over              1
+PinNew               853 the mismatch message says how to start over              1
+PinNew               853 the mismatch message says how to start over              1
+PinNew               853 the mismatch message says how to start over              1
+PinNew               853 Back note                                                1
 PrivacyLogin         Google Fonts link removed                                    1
 PrivacyLogin         font faces + theme css                                       1
 PrivacyLogin         font family                                                  1
@@ -1604,6 +1679,9 @@ ReviewStatus         844 Support number row in the account row style            
 ReviewStatus         844 Support rows 16px apart, 20px under the text             1
 ReviewStatus         849 phone glyph centred in its circle by its ink             3
 ReviewStatus         849 Support row text 1px lower, its ink on the icon centre line 3
+ReviewStatus         853 line before the numbers, English                         1
+ReviewStatus         853 line before the numbers, Spanish                         1
+ReviewStatus         853 line before the numbers                                  1
 Unlock               Google Fonts link removed                                    1
 Unlock               font faces + theme css                                       1
 Unlock               font family                                                  2
@@ -1778,6 +1856,13 @@ Verifying            846 businessman puts his ID away                           
 Verifying            847 plain ID card                                            1
 Verifying            849 phone glyph centred in its circle by its ink             3
 Verifying            849 Support row text 1px lower, its ink on the icon centre line 3
+Verifying            853 bar names, English                                       1
+Verifying            853 bar names, Spanish                                       1
+Verifying            853 title, strip and problem icon bindings                   1
+Verifying            853 section progress only in a registration                  1
+Verifying            853 problem state: the review clock in a registration        1
+Verifying            853 no lone pending, English                                 1
+Verifying            853 no lone pendiente, Spanish                               1
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1

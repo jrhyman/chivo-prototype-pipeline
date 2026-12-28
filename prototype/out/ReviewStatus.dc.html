@@ -49,6 +49,10 @@ button:focus-visible,a:focus-visible{outline:2px solid #F7AD29;outline-offset:2p
 <div aria-hidden="true" style="width: 84px; height: 84px; flex: none"><sc-if value="{{isPend}}" hint-placeholder-val="{{ true }}"><svg width="84" height="84" viewBox="0 0 100 100" fill="none" aria-hidden="true" data-icon="review" style="display: block; flex: none"><circle cx="50" cy="50" r="50" fill="#FDEBC4"></circle><circle cx="50" cy="51.6" r="35" fill="#FFFFFF" fill-opacity="0.9"></circle><circle cx="50" cy="50" r="35" fill="#B97F00"></circle><circle cx="50" cy="51" r="34.2" fill="#F9AE00"></circle><circle cx="50" cy="50" r="18.5" stroke="#101A3C" stroke-width="5"></circle><path d="M50 40V50.5L57 55" stroke="#101A3C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{isDec}}" hint-placeholder-val="{{ false }}"><svg width="84" height="84" viewBox="0 0 100 100" fill="none" aria-hidden="true" data-icon="alert" style="display: block; flex: none"><circle cx="50" cy="50" r="50" fill="#F6DBD9"></circle><circle cx="50" cy="51.6" r="35" fill="#FFFFFF" fill-opacity="0.9"></circle><circle cx="50" cy="50" r="35" fill="#7D1510"></circle><circle cx="50" cy="51" r="34.2" fill="#B3261E"></circle><path d="M50 33.6V55.6" stroke="#FFFFFF" stroke-width="7.9" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="50" cy="68.2" r="4.7" fill="#FFFFFF"></circle></svg></sc-if></div>
 <h2 style="margin: 24px 0 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: center">{{h2}}</h2>
 <p style="margin: 14px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{body}}</p>
+<!-- Build 853, under review only: says why the numbers follow. The declined body already does. -->
+<sc-if value="{{isPend}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 14px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{t.pendHelp}}</p>
+</sc-if>
 <!-- Support numbers: tap-to-call cards. -->
 <div style="width: 100%; margin-top: 20px; text-align: left">
 <div style="display: flex; flex-direction: column; gap: 16px">
@@ -85,12 +89,12 @@ button:focus-visible,a:focus-visible{outline:2px solid #F7AD29;outline-offset:2p
 // Copy, both languages (drafts).
 var STR = {
   en: { bar: 'Your Application',
-    pendH2: 'Your Application Is Under Review', pendBody: 'We will let you know in the app and by SMS when we are done.',
+    pendH2: 'Your Application Is Under Review', pendBody: 'We will let you know in the app and by SMS when we are done.', pendHelp: 'If you have questions, contact Chivo Support:',
     decH2: 'We Cannot Open Your Account at This Time', decBody: 'If you have questions or would like us to review your case:',
     oldH2: 'There Was a Problem Validating Your Account', oldBody: 'Chivo Support will reach out to you.',
     sv: 'El Salvador', us: 'United States', intl: 'International', logout: 'Log Out' },
   es: { bar: 'Tu solicitud',
-    pendH2: 'Tu solicitud está en revisión', pendBody: 'Te avisaremos en la app y por SMS cuando terminemos.',
+    pendH2: 'Tu solicitud está en revisión', pendBody: 'Te avisaremos en la app y por SMS cuando terminemos.', pendHelp: 'Si tienes preguntas, contacta a Soporte Chivo:',
     decH2: 'No podemos abrir tu cuenta en este momento', decBody: 'Si tienes preguntas o quieres que revisemos tu caso:',
     oldH2: 'Hubo un problema al validar tu cuenta', oldBody: 'Soporte Chivo se pondrá en contacto contigo.',
     sv: 'El Salvador', us: 'Estados Unidos', intl: 'Internacional', logout: 'Cerrar sesión' }

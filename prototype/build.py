@@ -2063,6 +2063,218 @@ def reader_names_852(t, b):
             t = rep(t, old, new, b, '852 navMain', n=1)
     return t
 
+# ---- build 853: thirteen flow fixes from the review of build 849 (audit items 3, 10, 11, 13, 14, 15, 17, 18, 20, 24, 26, 27, 28) ------
+# Jeff, Dec 28, 2026, answering the audit list item by item (claude/chivo-ui-audit-2026-12-27.md):
+#  3  "Yes please fix"            No account matches (P3, C2, and the business document screen of those flows): every field the match used turns
+#                                 red, not only the first. The Spanish message is one line shorter, so the screen fits as it does in English.
+# 10  "agreed"                    The ES and EN buttons are announced as "Español" and "English" (Welcome and the testing guide). Names only.
+# 11  "ok"                        The ID check inside Reset Your PIN and Change Number (P4, C3) keeps the flow's name in the bar and has no
+#                                 section progress. It showed "Identity Check" and registration's bar at 3 of 4.
+# 13  "you are correct. lets fix" The could-not-verify and limit screen (P7, C6) has no back arrow. Back returned to the step that had just
+#                                 failed, which sent the person straight back. This replaces the build 764 rule for the limit screen.
+# 14  "I agree lets do it."       A problem with the documents in a registration or a first 4.0 log in (R14, R15) shows the review clock, not the
+#                                 red alert: the person continues and Support follows up. PIN reset and Change Number keep the alert (the flow
+#                                 stops there). "pending" no longer sits alone on its line in the checklist (a no-break space).
+# 15  "agreed"                    The SMS code screen of Log In, Reset Your PIN and Change Number keeps the flow's name in the bar and has
+#                                 "Verification Code" as its page title, as in Register.
+# 17  "it would be better if the back arrow took you back to the first PIN entry screen"
+#                                 Back on Confirm Your PIN returns to the first entry, emptied. Back on the first entry leaves the screen.
+# 18  "lets fix this"             Contact and Address (R7) has no back arrow in a registration: the PIN exists and the registration in progress is
+#                                 saved from that step on. Back used to open an empty Create Your PIN. First 4.0 log in keeps its Back.
+# 20  "Yes but it should only appear if someone enters a nonconforming email."
+#                                 R7: an address that is not valid turns the field red and shows "Enter a valid email address." once the person
+#                                 leaves the field. Both clear when the address is valid or the field is empty.
+# 24  "Approved"                  Phone number error: one red line; the help ("Another country? Tap +503 to change the country code.") is one
+#                                 grey line under it. It was three red paragraphs.
+# 26  "great catch. please fix"   Results under review (R20) is headed "Your Application", like L14, not "Submitting Application".
+# 27  "You are right lets fix."   Under review (L14, R20): "If you have questions, contact Chivo Support:" introduces the Support numbers.
+# 28  "You are right. lets pin ES" The country list of R18 starts with El Salvador, then alphabetical, as R7 pins United States.
+# 55  "Nobody under 18 can register. that is correct. fix"   The year list of the date of birth starts 18 years back.
+# 17, second answer: "good idea do it."   The mismatch message ends "or tap Back to start over."
+BACK_853 = ('<!-- Back only on the fail state, to the ID check. The ok state is final. -->\n'
+            '<sc-if value="{{showBackArrow}}" hint-placeholder-val="{{ false }}">\n'
+            '<button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="position: absolute; left: 20px; top: 51px; width: 45px; height: 45px; border-radius: 12px; border: 0; background: rgba(255,255,255,0.12); box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">\n'
+            '<svg aria-hidden="true" width="27" height="27" viewBox="0 0 27 27" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg>\n'
+            '</button>\n'
+            '</sc-if>\n',
+            '<!-- No Back on either state (build 853). Both end the flow: the updated state leaves by Continue, the could-not-verify and limit states by Exit, under the Support numbers. Until build 852 the fail state had a back arrow that returned to the step that had just failed, which sent the person straight back here. -->\n')
+P14 = '<p style="margin: 14px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">%s</p>\n'
+HELP_853 = ('If you have questions, contact Chivo Support:', 'Si tienes preguntas, contacta a Soporte Chivo:')
+NOMATCH_ES_853 = ("noMatch: 'No encontramos ninguna cuenta que coincida con la información proporcionada. Por favor inténtalo de nuevo o vuelve a iniciar sesión.',",
+                  "noMatch: 'No encontramos ninguna cuenta que coincida con estos datos. Inténtalo de nuevo o vuelve a iniciar sesión.',")
+
+def audit_flow_853(t, b):
+    from icons import icon
+    if b == 'PhoneChangeResult':   # 13
+        t = rep(t, BACK_853[0], BACK_853[1], b, '853 no back arrow on the could-not-verify and limit screen', n=1)
+        t = rep(t, "      showBackArrow: res === 'fail' && typeof this.props.back === 'function',\n      back: function () { if (typeof self.props.back === 'function') self.props.back(); },\n", '', b, '853 back bindings removed', n=1)
+        t = rep(t, "  en: { bar: 'Change Number', back: 'Back',\n", "  en: { bar: 'Change Number',\n", b, '853 back string removed, English', n=1)
+        t = rep(t, "  es: { bar: 'Cambia tu número', back: 'Atrás',\n", "  es: { bar: 'Cambia tu número',\n", b, '853 back string removed, Spanish', n=1)
+        t = rep(t, '"next":{"editor":null},"back":{"editor":null},"report":{"editor":null}', '"next":{"editor":null},"report":{"editor":null}', b, '853 back property removed', n=1)
+        t = rep(t, "      { k: L('Next', 'Siguiente'), v: res === 'ok' ? L('Continue → Welcome · Main.dc.html, to log in with the new number'",
+                "      { k: L('Back', 'Atrás'), v: L('None. Number updated, could not verify and the limit all end the flow', 'Ninguno. Número actualizado, no se pudo verificar y el límite terminan el flujo') },\n"
+                "      { k: L('Next', 'Siguiente'), v: res === 'ok' ? L('Continue → Welcome · Main.dc.html, to log in with the new number'", b, '853 Back note', n=1)
+        if 'showBackArrow' in t or '{{back}}' in t: raise SystemExit('PhoneChangeResult: a back binding is left after audit_flow_853')
+    if b == 'Main':
+        # 13: the could-not-verify and limit screen is mounted without a Back handler
+        t = rep(t, ' next="{{pcFinish}}" back="{{pcFailBack}}" report="{{devReport}}"', ' next="{{pcFinish}}" report="{{devReport}}"', b, '853 pcFail mounted without Back', n=1)
+        t = rep(t, "      pcFailBack: function () { self.setState({ screen: s.pcWhy === 'limit' ? (s.pcBackTo || 'pcIntro') : 'verifying', childRows: null }); },\n",
+                "      // The could-not-verify and limit screen (pcFail) has no Back (build 853): Exit is its way out.\n", b, '853 pcFailBack removed', n=1)
+        t = rep(t, "capPin: true, pcBackTo: 'pcIntro' } },", "capPin: true } },", b, '853 pcBackTo, JUMP P7', n=1)
+        t = rep(t, "capPhone: true, pcBackTo: 'pcDocP' } }", "capPhone: true } }", b, '853 pcBackTo, JUMP C6', n=1)
+        t = rep(t, "capPhone: false, pcBackTo: null, docsUpd: 'none'", "capPhone: false, docsUpd: 'none'", b, '853 pcBackTo, state', n=2)
+        t = rep(t, " (the ID CHECKS pill on the intro). pcBackTo: the screen the limit screen's Back returns to.", " (the ID CHECKS pill on the intro).", b, '853 pcBackTo, comment', n=1)
+        t = rep(t, "pcWhy: 'limit', pcBackTo: 'pcIntro', childRows: null", "pcWhy: 'limit', childRows: null", b, '853 pcBackTo, PIN reset', n=1)
+        t = rep(t, "pcWhy: 'limit', pcBackTo: s.screen === 'pcDocB' ? 'pcDocB' : 'pcDocP', childRows: null", "pcWhy: 'limit', childRows: null", b, '853 pcBackTo, Change phone', n=1)
+        if 'pcBackTo' in t or 'pcFailBack' in t: raise SystemExit('Main: pcBackTo or pcFailBack is left after audit_flow_853')
+        # 18: Contact and address has a Back only in a first 4.0 log in
+        t = rep(t, "      // Back from Contact and address. Registration: Create your PIN. First 4.0 log in: ID details, or the PIN screen when the document step was already passed.\n"
+                   "      contactBack: function () { self.setState({ screen: rk ? (s.idDone ? (s.fromUnlock ? 'unlock' : 'pinLegacy') : idScr(s.acctType)) : 'pinCreate', childRows: null }); },\n",
+                "      // Back from Contact and address. First 4.0 log in: ID details, or the PIN screen when the document step was already passed.\n"
+                "      // Registration (new, or resumed through Log in): none, so the board shows no back arrow (build 853). The PIN exists and the registration in progress is saved from that step on;\n"
+                "      // Back used to open Create your PIN again, empty. Save Draft is the way out.\n"
+                "      contactBack: rk ? function () { self.setState({ screen: s.idDone ? (s.fromUnlock ? 'unlock' : 'pinLegacy') : idScr(s.acctType), childRows: null }); } : null,\n", b, '853 Back from Contact', n=1)
+        # 10: the language buttons are named
+        t = rep(t, '<button type="button" aria-pressed="{{esPressed}}" onClick="{{pickEs}}" style="width: 46px; height: 38px;', '<button type="button" aria-label="Español" lang="es" aria-pressed="{{esPressed}}" onClick="{{pickEs}}" style="width: 46px; height: 38px;', b, '853 ES named Español', n=1)
+        t = rep(t, '<button type="button" aria-pressed="{{enPressed}}" onClick="{{pickEn}}" style="width: 46px; height: 38px;', '<button type="button" aria-label="English" lang="en" aria-pressed="{{enPressed}}" onClick="{{pickEn}}" style="width: 46px; height: 38px;', b, '853 EN named English', n=1)
+        t = rep(t, '<button id="tourEs" type="button" aria-pressed="{{esPressed}}"', '<button id="tourEs" type="button" aria-label="Español" lang="es" aria-pressed="{{esPressed}}"', b, '853 testing guide ES named', n=1)
+        t = rep(t, '<button id="tourEn" type="button" aria-pressed="{{enPressed}}"', '<button id="tourEn" type="button" aria-label="English" lang="en" aria-pressed="{{enPressed}}"', b, '853 testing guide EN named', n=1)
+    if b == 'Contact':
+        # 18: the back arrow shows only when the flow passes a Back
+        t = rep(t, '<div style="position: relative; display: flex; align-items: center; gap: 12px; padding: 51px 20px 0">\n<button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="width: 45px; height: 45px; flex: none;',
+                '<div style="position: relative; display: flex; align-items: center; gap: 12px; min-height: 45px; padding: 51px 20px 0">\n'
+                '<!-- Back: only when the flow passes a handler (first 4.0 log in). A registration passes none (build 853): the PIN is created and there is nothing to go back to. The row keeps its 45px either way, so the title does not move. -->\n'
+                '<sc-if value="{{hasBack}}" hint-placeholder-val="{{ true }}">\n<button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="width: 45px; height: 45px; flex: none;', b, '853 back arrow only with a Back', n=1)
+        t = rep(t, '<path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg>\n</button>\n<h1 style="flex: 1; margin: 0; padding-right: 57px; text-align: center;',
+                '<path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg>\n</button>\n</sc-if>\n<h1 style="flex: 1; margin: 0; padding-right: {{barPadRight}}; text-align: center;', b, '853 title centred with or without the arrow', n=1)
+        t = rep(t, "back: function () { if (hasBack) self.props.back(); },", "hasBack: hasBack, barPadRight: hasBack ? '57px' : '0px',\nback: function () { if (hasBack) self.props.back(); },", b, '853 hasBack', n=1)
+        t = rep(t, "v: L('Register: Create your PIN\\nFirst 4.0 log in: ID details', 'Registro: Crea tu PIN\\nPrimer inicio de sesión en 4.0: Datos del documento') },",
+                "v: L('Register: none, and no back arrow. The PIN is created and the registration in progress is saved from that step on; Save Draft leaves\\nFirst 4.0 log in: ID details, or the PIN screen when the document step was already passed', "
+                "'Registro: ninguno, y sin flecha de regreso. El PIN ya se creó y el registro en curso queda guardado desde ese paso; Guardar borrador permite salir\\nPrimer inicio de sesión en 4.0: Datos del documento, o la pantalla del PIN cuando el paso del documento ya se aprobó') },", b, '853 Back note', n=1)
+        # 20: an address that is not valid, once the person has left the field
+        t = rep(t, "email: '', emailFocused: false, country: ''", "email: '', emailFocused: false, emailChecked: false, country: ''", b, '853 emailChecked', n=1)
+        t = rep(t, "onEmailBlur: function () { self.setState({ emailFocused: false }); },", "onEmailBlur: function () { self.setState({ emailFocused: false, emailChecked: true }); },", b, '853 the field is checked when it is left', n=1)
+        t = rep(t, 'onBlur="{{onEmailBlur}}" style="height: 56px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(18,26,58,0.10);',
+                'onBlur="{{onEmailBlur}}" aria-invalid="{{showEmailError}}" style="height: 56px; box-sizing: border-box; border-radius: 999px; border: 1px solid {{emailBorder}};', b, '853 the email field turns red', n=1)
+        t = rep(t, '<!-- Email help. Personal: optional, why an email helps, a link confirms it.',
+                '<!-- Build 853: an address that is not valid. Shown once the person has left the field, above the help; cleared when the address is valid or the field is empty. -->\n'
+                '<sc-if value="{{showEmailError}}" hint-placeholder-val="{{ false }}">\n<p role="alert" style="margin: 0; font-size: 13px; line-height: 1.4; color: #B3261E">{{t.emailInvalid}}</p>\n</sc-if>\n'
+                '<!-- Email help. Personal: optional, why an email helps, a link confirms it.', b, '853 the email message', n=1)
+        t = rep(t, "emailHelp: biz ? T.emailHelpBiz : T.emailHelp,",
+                "emailHelp: biz ? T.emailHelpBiz : T.emailHelp,\n"
+                "// Build 853: nothing shows while the first attempt is typed. After the field has been left once, the check is live.\n"
+                "showEmailError: !!(s.emailChecked && hasEmail && !emailOk),\n"
+                "emailBorder: (s.emailChecked && hasEmail && !emailOk) ? '#B3261E' : 'rgba(18,26,58,0.10)',", b, '853 email error bindings', n=1)
+        t = rep(t, "emailPh: 'name@example.com', ", "emailPh: 'name@example.com', emailInvalid: 'Enter a valid email address.', ", b, '853 email message, English', n=1)
+        t = rep(t, "emailPh: 'nombre@ejemplo.com', ", "emailPh: 'nombre@ejemplo.com', emailInvalid: 'Ingresa un correo válido.', ", b, '853 email message, Spanish', n=1)
+        t = rep(t, "The email tells a recipient who did not sign up to ignore it', ",
+                "The email tells a recipient who did not sign up to ignore it\\nAn address that is not valid: the field turns red and “Enter a valid email address.” shows once the user has left the field. Both clear when the address is valid or the field is empty. Nothing shows while the first attempt is being typed', ", b, '853 Email note, English', n=1)
+        t = rep(t, "El correo le dice a quien no se registró que lo ignore') },",
+                "El correo le dice a quien no se registró que lo ignore\\nUna dirección no válida: el campo se pone rojo y aparece “Ingresa un correo válido.” cuando la persona sale del campo. Ambos se quitan cuando la dirección es válida o el campo queda vacío. No aparece nada mientras se escribe el primer intento') },", b, '853 Email note, Spanish', n=1)
+    if b == 'Verifying':
+        # 11: PIN reset and Change phone keep their own bar and have no section progress
+        t = rep(t, "  en: { title: 'Identity Check', ", "  en: { title: 'Identity Check', barPin: 'Reset Your PIN', barPhone: 'Change Number', ", b, '853 bar names, English', n=1)
+        t = rep(t, "  es: { title: 'Verificación', ", "  es: { title: 'Verificación', barPin: 'Restablece tu PIN', barPhone: 'Cambia tu número', ", b, '853 bar names, Spanish', n=1)
+        t = rep(t, "      title: T.title,\n      titlePad: '0px',\n",
+                "      // The bar names the flow. Registration and first 4.0 log in: Identity Check, with the section progress. PIN reset and Change phone (build 853): the flow's own name and no\n"
+                "      // section progress, like the screens before and after this one.\n"
+                "      title: rec ? (this.props.copy === 'pinReset' ? T.barPin : T.barPhone) : T.title,\n      titlePad: '0px',\n      showStrip: !rec,\n"
+                "      // 14, the large icon of the problem state (build 853). Registration and first 4.0 log in: the review clock, because the person continues and Support follows up.\n"
+                "      // PIN reset and Change phone: the alert, because the flow stops there.\n"
+                "      probReview: !rec, probAlert: rec,\n", b, '853 title, strip and problem icon bindings', n=1)
+        t = rx(t, r'<!-- Section progress: segment 3 of 4 \(Account · Your details · Identity · Final questions\)\. -->\n(<div aria-hidden="true" style="position: absolute; left: 22px; right: 22px; bottom: 10px; display: flex; gap: 14px">[^\n]*</div>)\n',
+               lambda m: '<!-- Section progress: segment 3 of 4 (Account · Your details · Identity · Final questions). Registration and first 4.0 log in only; PIN reset and Change phone have no section progress (build 853). -->\n'
+                         '<sc-if value="{{showStrip}}" hint-placeholder-val="{{ true }}">\n' + m.group(1) + '\n</sc-if>\n', b, '853 section progress only in a registration', n=1)
+        # 14: the review clock on the problem state of a registration; no lone "pending"
+        head = '<sc-if value="{{isProblem}}" hint-placeholder-val="{{ false }}">\n<div aria-hidden="true" style="margin-top: 35px; width: 84px; height: 84px; flex: none">'
+        t = rep(t, head + icon('alert', 84) + '</div>',
+                head + '<sc-if value="{{probReview}}" hint-placeholder-val="{{ true }}">' + icon('review', 84) + '</sc-if><sc-if value="{{probAlert}}" hint-placeholder-val="{{ false }}">' + icon('alert', 84) + '</sc-if></div>',
+                b, '853 problem state: the review clock in a registration', n=1)
+        t = rep(t, "pendingReview: 'Identity verification pending'", "pendingReview: 'Identity verification\\u00a0pending'", b, '853 no lone pending, English', n=1)
+        t = rep(t, "pendingReview: 'Verificación de identidad pendiente'", "pendingReview: 'Verificación de identidad\\u00a0pendiente'", b, '853 no lone pendiente, Spanish', n=1)
+    if b == 'Otp':   # 15
+        t = rep(t, '<!-- Register: the bar names the section (Create Account), so the step name shows here as the heading. Log in and the PIN reset: the bar says Verification Code and there is no heading. -->\n'
+                   '<sc-if value="{{showStrip}}" hint-placeholder-val="{{ false }}">\n'
+                   '<h2 style="margin: 0 0 14px; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left">{{headingText}}</h2>\n</sc-if>\n',
+                '<!-- Every flow (build 853): the bar names the flow (Create Account, Log In, Reset Your PIN, Change Number) and the step name is the heading here. Until build 852 the bar said Verification Code outside Register and the page had no heading. -->\n'
+                '<h2 style="margin: 0 0 14px; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left">{{headingText}}</h2>\n', b, '853 the code screen always has its heading', n=1)
+        t = rep(t, "      barTitle: (this.props.section || '') === 'account' ? (lang === 'es' ? 'Crear cuenta' : 'Create Account') : (lang === 'es' ? T.title : 'Verification Code'),",
+                "      // The Phone board passes its own bar title (barLabel). On its own this artboard says Create Account (section account) or Log In.\n"
+                "      barTitle: this.props.barLabel || ((this.props.section || '') === 'account' ? (lang === 'es' ? 'Crear cuenta' : 'Create Account') : (lang === 'es' ? 'Iniciar sesión' : 'Log In')),", b, '853 the bar keeps the flow name', n=1)
+        t = rep(t, '"section":{"editor":null},"e164":{"editor":null}', '"section":{"editor":null},"barLabel":{"editor":null},"e164":{"editor":null}', b, '853 barLabel property', n=1)
+    if b == 'Phone':
+        t = rep(t, '<dc-import name="Otp" trayUp="{{trayUp}}" section="{{otpSection}}" lang=', '<dc-import name="Otp" trayUp="{{trayUp}}" section="{{otpSection}}" barLabel="{{barTitle}}" lang=', b, '853 the code screen gets the flow name', n=1)
+        # 24: one red line, the help in grey
+        t = rep(t, "svHint: 'Salvadoran mobile numbers have 8 digits and start with 6 or 7.\\n\\nFrom another country?\\n\\nTap +503 to change the country code.',",
+                "svHint: 'Salvadoran mobile numbers have 8 digits and start with 6 or 7.', svHelp: 'Another country? Tap +503 to change the country code.',", b, '853 phone error and help, English', n=1)
+        t = rep(t, "svHint: 'Los números de celular de El Salvador tienen 8 dígitos y empiezan con 6 o 7.\\n\\n¿Eres de otro país?\\n\\nToca +503 para cambiar el código de país.',",
+                "svHint: 'Los números de celular de El Salvador tienen 8 dígitos y empiezan con 6 o 7.', svHelp: '¿Otro país? Toca +503 para cambiar el código de país.',", b, '853 phone error and help, Spanish', n=1)
+        t = rep(t, '<p role="alert" style="margin: 10px 2px 0; font-size: 13px; line-height: 1.4; color: #B3261E; white-space: pre-line">{{errorText}}</p>\n</sc-if>\n',
+                '<p role="alert" style="margin: 10px 2px 0; font-size: 13px; line-height: 1.4; color: #B3261E; white-space: pre-line; text-wrap: balance">{{errorText}}</p>\n</sc-if>\n'
+                '<!-- Build 853: the help that belongs to the Salvadoran-number error, in grey: it is not an error. Until build 852 it was two more red paragraphs. -->\n'
+                '<sc-if value="{{showSvHelp}}" hint-placeholder-val="{{ false }}">\n<p style="margin: 6px 2px 0; font-size: 13px; line-height: 1.4; color: #5C6279">{{t.svHelp}}</p>\n</sc-if>\n', b, '853 phone help in grey', n=1)
+        t = rep(t, "      showError: !!error,", "      showError: !!error, showSvHelp: error === 'sv',", b, '853 showSvHelp', n=1)
+        t = rep(t, "+503 by default; + or 00 typed at the start moves to the country code', ",
+                "+503 by default; + or 00 typed at the start moves to the country code\\nA number that cannot be a Salvadoran mobile (a first digit other than 6 or 7, or a ninth digit) turns the field red with one error line; a grey line under it says how to change the country code', ", b, '853 Rule note, English', n=1)
+        t = rep(t, "+503 por defecto; + o 00 al inicio pasa al código de país') },",
+                "+503 por defecto; + o 00 al inicio pasa al código de país\\nUn número que no puede ser un celular salvadoreño (primer dígito distinto de 6 o 7, o un noveno dígito) pone el campo en rojo con una línea de error; una línea gris debajo dice cómo cambiar el código de país') },", b, '853 Rule note, Spanish', n=1)
+    if b == 'PinNew':   # 17
+        t = rep(t, "      back: function () { if (hasBack) self.props.back(); },",
+                "      // Back (build 853). On the confirmation: to the first entry, emptied, so a slip in the first entry can be fixed. On the first entry: out of the screen. Not while the PIN is being saved.\n"
+                "      back: function () { if (locked) return; if (s.stage === 'confirm') { self.setState({ stage: 'new', first: '', digits: '', msg: '' }); return; } if (hasBack) self.props.back(); },", b, '853 Back on the confirmation returns to the first entry', n=1)
+        t = rep(t, "Confirmation: must equal the first entry; a mismatch clears this entry only', ",
+                "Confirmation: must equal the first entry; a mismatch clears this entry only\\nBack on the confirmation returns to the first entry, emptied, and both are typed again', ", b, '853 Rule note, English', n=1)
+        t = rep(t, "Confirmación: debe ser igual a la primera; si no coincide, se borra solo esta entrada') },",
+                "Confirmación: debe ser igual a la primera; si no coincide, se borra solo esta entrada\\nAtrás en la confirmación vuelve a la primera entrada, vacía, y se escriben las dos de nuevo') },", b, '853 Rule note, Spanish', n=1)
+        for a, z in (("mismatchCreate: 'The PINs don’t match. Enter your PIN again.'", "mismatchCreate: 'The PINs don’t match. Enter your PIN again, or tap Back to start over.'"),
+                     ("mismatch: 'The PINs don’t match. Enter your new PIN again.'", "mismatch: 'The PINs don’t match. Enter your new PIN again, or tap Back to start over.'"),
+                     ("mismatchCreate: 'Los PIN no coinciden. Ingresa tu PIN otra vez.'", "mismatchCreate: 'Los PIN no coinciden. Ingresa tu PIN otra vez, o toca Atrás para empezar de nuevo.'"),
+                     ("mismatch: 'Los PIN no coinciden. Ingresa tu PIN nuevo otra vez.'", "mismatch: 'Los PIN no coinciden. Ingresa tu PIN nuevo otra vez, o toca Atrás para empezar de nuevo.'")):
+            t = rep(t, a, z, b, '853 the mismatch message says how to start over', n=1)
+        t = rep(t, "      { k: L('Back', 'Atrás'), v: create ? L('ID details', 'Datos del documento') : ",
+                "      { k: L('Back', 'Atrás'), v: s.stage === 'confirm' ? L('The first entry, emptied', 'La primera entrada, vacía') : create ? L('ID details', 'Datos del documento') : ", b, '853 Back note', n=1)
+    if b == 'Outcome':   # 26, 27
+        t = rep(t, "  en: { bar: 'Submitting Application', barOk: 'Congratulations',", "  en: { bar: 'Submitting Application', barOk: 'Congratulations', barRev: 'Your Application',", b, '853 bar under review, English', n=1)
+        t = rep(t, "  es: { bar: 'Enviando solicitud', barOk: 'Felicidades',", "  es: { bar: 'Enviando solicitud', barOk: 'Felicidades', barRev: 'Tu solicitud',", b, '853 bar under review, Spanish', n=1)
+        t = rep(t, "      barTitle: isResult && res === 'approved' ? T.barOk : T.bar,",
+                "      // Submitting Application while the request is out; then Congratulations, or Your Application when it goes to review (build 853, the bar of L14).\n"
+                "      barTitle: isResult ? (res === 'approved' ? T.barOk : T.barRev) : T.bar,", b, '853 the bar follows the result', n=1)
+        t = rep(t, "revBody: 'We will let you know in the app and by SMS when we are done.',", "revBody: 'We will let you know in the app and by SMS when we are done.', revHelp: '%s'," % HELP_853[0], b, '853 line before the numbers, English', n=1)
+        t = rep(t, "revBody: 'Te avisaremos en la app y por SMS cuando terminemos.',", "revBody: 'Te avisaremos en la app y por SMS cuando terminemos.', revHelp: '%s'," % HELP_853[1], b, '853 line before the numbers, Spanish', n=1)
+        t = rep(t, P14 % '{{t.revBody}}', P14 % '{{t.revBody}}' + '<!-- Build 853: says why the numbers follow, as the declined screen does. -->\n' + P14 % '{{t.revHelp}}', b, '853 line before the numbers', n=1)
+    if b == 'ReviewStatus':   # 27
+        t = rep(t, "pendBody: 'We will let you know in the app and by SMS when we are done.',", "pendBody: 'We will let you know in the app and by SMS when we are done.', pendHelp: '%s'," % HELP_853[0], b, '853 line before the numbers, English', n=1)
+        t = rep(t, "pendBody: 'Te avisaremos en la app y por SMS cuando terminemos.',", "pendBody: 'Te avisaremos en la app y por SMS cuando terminemos.', pendHelp: '%s'," % HELP_853[1], b, '853 line before the numbers, Spanish', n=1)
+        t = rep(t, P14 % '{{body}}', P14 % '{{body}}' + '<!-- Build 853, under review only: says why the numbers follow. The declined body already does. -->\n'
+                '<sc-if value="{{isPend}}" hint-placeholder-val="{{ true }}">\n' + P14 % '{{t.pendHelp}}' + '</sc-if>\n', b, '853 line before the numbers', n=1)
+    if b == 'Pep':   # 28
+        t = rep(t, "// Rank 0: name, alias or a word in the name starts with the query. Rank 1: contains it. Alphabetical within each rank, in the current language. Nothing pinned.\nfunction searchCountries(query, lang) {",
+                "// Rank 0: name, alias or a word in the name starts with the query. Rank 1: contains it. Alphabetical within each rank, in the current language.\n"
+                "// No search text (build 853): El Salvador first, then alphabetical, as Contact and address pins United States. A search pins nothing.\n"
+                "var PINNED = \"El Salvador\";\nfunction searchCountries(query, lang) {", b, '853 PINNED', n=1)
+        t = rep(t, "  if (!q) return all.slice();", "  if (!q) return [PINNED].concat(all.filter(function (c) { return c !== PINNED; }));", b, '853 El Salvador first', n=1)
+        t = rep(t, "border: 0; border-bottom: 1px solid #DFE2EC; background: transparent; padding: 0 4px; font-size: 16px; font-family: inherit; font-weight: {{r.weight}};",
+                "border: 0; border-bottom: {{r.divider}}; background: transparent; padding: 0 4px; font-size: 16px; font-family: inherit; font-weight: {{r.weight}};", b, '853 the pinned row has the heavier divider', n=1)
+        t = rep(t, "results: results.map(function (c) { var sel = c === s.country; return { name: nameOf(c, lang), selected: sel, weight: sel ? 700 : 400, pick:",
+                "results: results.map(function (c, i) { var sel = c === s.country; var pinnedRow = !s.query.trim() && i === 0; return { name: nameOf(c, lang), selected: sel, weight: sel ? 700 : 400, divider: pinnedRow ? '2px solid #C9CDDB' : '1px solid #DFE2EC', pick:", b, '853 divider binding', n=1)
+        t = rep(t, "a field that opens a searchable sheet. Alphabetical, nothing pinned. -->", "a field that opens a searchable sheet. El Salvador first, then alphabetical (build 853). -->", b, '853 comment, field', n=1)
+        t = rep(t, "<!-- Country picker sheet, as on Contact and address without the pinned United States row. -->", "<!-- Country picker sheet, as on Contact and address. The pinned first row here is El Salvador (build 853). -->", b, '853 comment, sheet', n=1)
+        t = rep(t, "Country picker: nothing pinned', ", "Country picker: El Salvador pinned first, then alphabetical; search works in both languages', ", b, '853 note, English', n=1)
+        t = rep(t, "Selector de país: sin países fijos') },", "Selector de país: El Salvador fijo al inicio, luego en orden alfabético; la búsqueda funciona en ambos idiomas') },", b, '853 note, Spanish', n=1)
+    if b in ('Document', 'DocumentBusiness'):   # 3
+        t = rep(t, "      dobBorder: v.dobError ? '#B3261E' : 'rgba(18,26,58,0.12)',",
+                "      // Build 853: when no account matches, every field the match used is red, not only the first. The message does not say which one is wrong.\n"
+                "      dobBorder: (v.dobError || v.noMatch) ? '#B3261E' : 'rgba(18,26,58,0.12)',", b, '853 no match: the date of birth turns red too', n=1)
+        if b == 'DocumentBusiness':
+            t = rep(t, "      duiBorder: v.duiError ? '#B3261E' : 'rgba(18,26,58,0.12)',", "      duiBorder: (v.duiError || v.noMatch) ? '#B3261E' : 'rgba(18,26,58,0.12)',", b, '853 no match: the DUI turns red too', n=1)
+        t = rep(t, NOMATCH_ES_853[0], NOMATCH_ES_853[1], b, '853 the Spanish no-match message fits two lines', n=1)
+        # 55: nobody under 18 can register, so the year list starts 18 years back
+        t = rep(t, "var YEARS = []; for (var y = TODAY.getFullYear(); y >= TODAY.getFullYear() - 100; y--) YEARS.push(String(y));   // 100 years back; under 18 is rejected with a message, not hidden",
+                "var YEARS = []; for (var y = TODAY.getFullYear() - MIN_AGE; y >= TODAY.getFullYear() - 100; y--) YEARS.push(String(y));   // From 18 years back to 100 years back (build 853): nobody under 18 can register, so the years that cannot pass are not offered. A date in the first year that is still under 18 gets its message.", b, '853 the year list starts 18 years back', n=1)
+        t = rep(t, "Date of birth: a real date, 18 or older\\n", "Date of birth: a real date, 18 or older. The year list starts 18 years back, so only a date in that first year can still be under 18; it gets its message\\n", b, '853 Validation note, English', n=1)
+        t = rep(t, "Fecha de nacimiento: fecha real, 18 años o más\\n", "Fecha de nacimiento: fecha real, 18 años o más. La lista de años empieza 18 años atrás, así que solo una fecha de ese primer año puede ser de alguien menor de 18; recibe su mensaje\\n", b, '853 Validation note, Spanish', n=1)
+    return t
+
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -2123,6 +2335,7 @@ def main():
         t = button_bar_850(t, b)
         t = audit_fixes_851(t, b)
         t = reader_names_852(t, b)
+        t = audit_flow_853(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -2131,8 +2344,8 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 852
-STAMP = 'Dec 28, 2026 · 8:55 AM PT · 16:55 GMT'
+BUILD = 853
+STAMP = 'Dec 28, 2026 · 2:12 PM PT · 22:12 GMT'
 SYNC_EN = 'Dec 28, 2026'
 SYNC_ES = '28 dic 2026'
 SPLASH26 = True  # the 00D26 opening animation, prototype/splash26 (replaces SPLASH, the build 803 attempt)
@@ -2154,6 +2367,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
+LOG_853_EN = 'b853 · Fourteen fixes from the review of build 849. Headers: the ID check inside Reset Your PIN and Change Number (P4, C3) keeps the flow’s name and drops registration’s progress bar; the SMS code screen of Log In, Reset Your PIN and Change Number (L2, P1, C4) keeps the flow’s name in the bar and has “Verification Code” as its title, as in Register. Back: on the PIN confirmation (R6, P5) the back arrow returns to the first entry, and the message for PINs that differ says so; Contact and Address (R7) has no back arrow in a registration, where it opened an empty Create Your PIN; the could-not-verify and limit screen (P7, C6) has no back arrow. Errors: on R7 an email address that is not valid turns the field red with “Enter a valid email address.” once the person leaves the field; the phone number error (R2, L2, P1, C4) is one red line with the help in grey under it; when no account matches (P3, C2) the date of birth turns red together with the number. Status screens: a problem with the documents in a registration (R14, R15) shows the review clock, not the red alert, and “pending” no longer sits alone on its line; Results under review (R20) is headed “Your Application”; under review (L14, R20) a line introduces the Support numbers. Lists: the country list on R18 starts with El Salvador; the year of birth starts 18 years back (R4, R5, R9, R10, L12, P3, C2). The ES and EN buttons on Welcome are announced as “Español” and “English”.'
+LOG_853_ES = 'b853 · Catorce correcciones de la revisión de la compilación 849. Encabezados: la verificación de identidad dentro de Restablece tu PIN y Cambia tu número (P4, C3) conserva el nombre del flujo y ya no muestra la barra de progreso del registro; la pantalla del código SMS de Iniciar sesión, Restablece tu PIN y Cambia tu número (L2, P1, C4) conserva el nombre del flujo en la barra y lleva “Código de verificación” como título, igual que en Registro. Atrás: en la confirmación del PIN (R6, P5) la flecha de regreso vuelve a la primera entrada, y el mensaje de PIN distintos lo dice; Contacto y dirección (R7) no tiene flecha de regreso en un registro, donde abría Crea tu PIN vacío; la pantalla de no pudimos verificar y de límite (P7, C6) no tiene flecha de regreso. Errores: en R7 un correo que no es válido pone el campo en rojo con “Ingresa un correo válido.” cuando la persona sale del campo; el error del número de celular (R2, L2, P1, C4) es una línea roja con la ayuda en gris debajo; cuando ninguna cuenta coincide (P3, C2) la fecha de nacimiento se pone roja junto con el número, y el mensaje en español es más corto. Pantallas de estado: un problema con los documentos en un registro (R14, R15) muestra el reloj de revisión, no la alerta roja, y “pendiente” ya no queda sola en su línea; Resultados en revisión (R20) se titula “Tu solicitud”; en revisión (L14, R20) una línea presenta los números de Soporte. Listas: la lista de países de R18 empieza con El Salvador; el año de nacimiento empieza 18 años atrás (R4, R5, R9, R10, L12, P3, C2). Los botones ES y EN de Bienvenida se anuncian como “Español” y “English”.'
 LOG_852_EN = 'b852 · Names that only a screen reader reads, on the Spanish screens: the language switch on Welcome is now announced as “Idioma”, and the tab bar on Profile (A1) and Home (L7, L8) as “Principal”. They were “Language” and “Main” in both languages. With the back arrow of build 851 these were the last such names in English, apart from the scan screens that stand in for Netki. Nothing that is seen changed.'
 LOG_852_ES = 'b852 · Nombres que solo lee un lector de pantalla, en las pantallas en español: el selector de idioma de Bienvenida ahora se anuncia como “Idioma”, y la barra de pestañas de Perfil (A1) e Inicio (L7, L8) como “Principal”. Antes decían “Language” y “Main” en ambos idiomas. Con la flecha de regreso de la compilación 851, eran los últimos nombres de ese tipo en inglés, aparte de las pantallas de escaneo que representan a Netki. Nada de lo que se ve cambió.'
 LOG_851_EN = 'b851 · Five fixes from the review of build 849. Contact and Address (R7), for someone who lives outside El Salvador: the note under the country field no longer runs into the field. It is helper text now, in the style of the note under the email field, and the screen fits without scrolling in both languages. Choose an Account Type (R3) and the account lists: the screen no longer scrolls by 4px; nothing on it moved. Placeholders that were cut off at the end of their field are shorter: the district field of Current Address (R8) in Spanish, and the fields that open when the answer is Other on Source and Use of Funds (two on R16, one on R17) in both languages. Your ID Document, Company Details and Document Verification (R4, R5, R9, R10, L12, P3, C2): a number that is not valid now shows a real message under its field, “That DUI number isn’t valid. Check it and enter it again.”, with its own wording for a passport number and for a NIT, in place of the stand-in “Display error messages here.” The Spanish wording is a draft. We Could Not Verify Your Identity (P7, C6): in Spanish a screen reader now reads the back arrow as “Atrás”, not “Back”.'
@@ -2283,6 +2498,7 @@ ROWS_825 = {'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycIntro
 ROWS_826 = {'register', 'phone', 'account', 'idDetails', 'idDetailsBusiness', 'pinCreate', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'rekycLogin', 'loginPhone', 'loginPin', 'unlock', 'rekycPin', 'rekycResume', 'rekycRescan', 'docsUpdate', 'pinPhone', 'pinKycIntro', 'pinKycDoc', 'pinNew', 'pcIntro', 'pcDoc', 'pcPhone'}  # build 826: the alignment pass (titles at one height, PIN screens, 14px body text, the fade in white)
 ROWS_827 = {'loginPin', 'rekycPin', 'pinCreate', 'pinNew'}  # build 827: Forgot Your PIN? left-aligned on L4 and L10; the status line left on the PIN screens
 ROWS_828 = {'register', 'rekycLogin', 'docsUpdate', 'fundsPersonal', 'fundsBusiness', 'contact', 'declaration', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'home', 'homeAbroad', 'outcome', 'pep', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'profile', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 828: the Funds title, 60px buttons in sheets, 14px text on Privacy and updated terms
+ROWS_853 = {'welcome', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'pinCreate', 'pinNew', 'contact', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying', 'pinLimit', 'pcLimit', 'pinKycDoc', 'pcDoc', 'pep', 'outcome', 'reviewStatus', 'idDetails', 'idDetailsBusiness', 'document', 'documentBusiness', 'rekycRescan'}  # build 853: fourteen flow fixes from the audit (headers of P4, C3 and the SMS code screens; Back on the PIN confirmation, R7 and P7, C6; email, phone and no-match errors; the review clock on R14, R15; R20 and L14 under review; El Salvador first on R18; the year list; the ES and EN names)
 ROWS_852 = {'welcome', 'profile', 'home', 'homeAbroad'}  # build 852: the language switch of Welcome and the tab bar of Profile and Home named in the language of the screen (screen reader names only)
 ROWS_851 = {'contact', 'account', 'address', 'fundsPersonal', 'fundsBusiness', 'idDetails', 'idDetailsBusiness', 'document', 'documentBusiness', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'pinLimit', 'pcLimit'}  # build 851: five audit fixes (R7 note, R3 scroll, placeholders, messages for a number that is not valid, the back arrow's Spanish name)
 ROWS_850 = {'account', 'contact', 'declaration', 'document', 'documentBusiness', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'fundsPersonal', 'fundsBusiness', 'pep'}  # build 850: the button bar of a scrolling form, the second action as a link
@@ -2456,11 +2672,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_852_EN, LOG_852_ES), (LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_853_EN, LOG_853_ES), (LOG_852_EN, LOG_852_ES), (LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 852 if k.group(1) in ROWS_852 else 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 853 if k.group(1) in ROWS_853 else 852 if k.group(1) in ROWS_852 else 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):

@@ -71,6 +71,12 @@
   "xx": null,
   "build": 822
  },
+ "Contact.emailInvalid": {
+  "en": "Enter a valid email address.",
+  "es": "Ingresa un correo válido.",
+  "xx": null,
+  "build": 853
+ },
  "Contact.h2": {
   "en": "Contact and Address",
   "es": "Contacto y dirección",
@@ -143,6 +149,12 @@
   "xx": null,
   "build": 822
  },
+ "Document.noMatch": {
+  "en": "We did not find any accounts that match the information provided. Please try again or return to login.",
+  "es": "No encontramos ninguna cuenta que coincida con estos datos. Inténtalo de nuevo o vuelve a iniciar sesión.",
+  "xx": null,
+  "build": 853
+ },
  "Document.ownerTitle": {
   "en": "This Phone Number Belongs to Someone Else",
   "es": "Este número de teléfono pertenece a otra persona",
@@ -196,6 +208,12 @@
   "es": "Este NIT ya está en uso",
   "xx": null,
   "build": 822
+ },
+ "DocumentBusiness.noMatch": {
+  "en": "We did not find any accounts that match the information provided. Please try again or return to login.",
+  "es": "No encontramos ninguna cuenta que coincida con estos datos. Inténtalo de nuevo o vuelve a iniciar sesión.",
+  "xx": null,
+  "build": 853
  },
  "DocumentBusiness.ownerTitle": {
   "en": "This Phone Number Belongs to Someone Else",
@@ -269,6 +287,12 @@
   "xx": null,
   "build": 822
  },
+ "Outcome.barRev": {
+  "en": "Your Application",
+  "es": "Tu solicitud",
+  "xx": null,
+  "build": 853
+ },
  "Outcome.okH2": {
   "en": "Your Account Is Ready",
   "es": "Tu cuenta está lista",
@@ -280,6 +304,12 @@
   "es": "Tu solicitud está en revisión",
   "xx": null,
   "build": 822
+ },
+ "Outcome.revHelp": {
+  "en": "If you have questions, contact Chivo Support:",
+  "es": "Si tienes preguntas, contacta a Soporte Chivo:",
+  "xx": null,
+  "build": 853
  },
  "Outcome.sendH2": {
   "en": "Submitting Your Registration",
@@ -316,6 +346,18 @@
   "es": "No encontramos una cuenta Chivo con este número",
   "xx": null,
   "build": 822
+ },
+ "Phone.svHelp": {
+  "en": "Another country? Tap +503 to change the country code.",
+  "es": "¿Otro país? Toca +503 para cambiar el código de país.",
+  "xx": null,
+  "build": 853
+ },
+ "Phone.svHint": {
+  "en": "Salvadoran mobile numbers have 8 digits and start with 6 or 7.",
+  "es": "Los números de celular de El Salvador tienen 8 dígitos y empiezan con 6 o 7.",
+  "xx": null,
+  "build": 853
  },
  "Phone.takenTitle": {
   "en": "Phone Number Already in Use",
@@ -364,12 +406,6 @@
   "es": "Necesitarás tu pasaporte, buena iluminación y unos 5 minutos.",
   "xx": null,
   "build": 840
- },
- "PhoneChangeResult.back": {
-  "en": "Back",
-  "es": "Atrás",
-  "xx": null,
-  "build": 851
  },
  "PhoneChangeResult.failH2": {
   "en": "We Could Not Verify Your Identity",
@@ -430,6 +466,18 @@
   "es": "Crea un PIN nuevo",
   "xx": null,
   "build": 822
+ },
+ "PinNew.mismatch": {
+  "en": "The PINs don’t match. Enter your new PIN again, or tap Back to start over.",
+  "es": "Los PIN no coinciden. Ingresa tu PIN nuevo otra vez, o toca Atrás para empezar de nuevo.",
+  "xx": null,
+  "build": 853
+ },
+ "PinNew.mismatchCreate": {
+  "en": "The PINs don’t match. Enter your PIN again, or tap Back to start over.",
+  "es": "Los PIN no coinciden. Ingresa tu PIN otra vez, o toca Atrás para empezar de nuevo.",
+  "xx": null,
+  "build": 853
  },
  "PrivacyLogin.text:If your account isn’t verified yet, you’ll need your ID, good lighting and about 5 minutes.": {
   "en": "If your account isn’t verified yet, you’ll need your ID, good lighting and about 5 minutes.",
@@ -503,11 +551,29 @@
   "xx": null,
   "build": 822
  },
+ "ReviewStatus.pendHelp": {
+  "en": "If you have questions, contact Chivo Support:",
+  "es": "Si tienes preguntas, contacta a Soporte Chivo:",
+  "xx": null,
+  "build": 853
+ },
  "Unlock.h2": {
   "en": "Enter Your PIN",
   "es": "Ingresa tu PIN",
   "xx": null,
   "build": 822
+ },
+ "Verifying.barPhone": {
+  "en": "Change Number",
+  "es": "Cambia tu número",
+  "xx": null,
+  "build": 853
+ },
+ "Verifying.barPin": {
+  "en": "Reset Your PIN",
+  "es": "Restablece tu PIN",
+  "xx": null,
+  "build": 853
  },
  "Verifying.checkingH2": {
   "en": "We’re Verifying Your Identity",
@@ -532,6 +598,12 @@
   "es": "Ya tienes una cuenta Chivo",
   "xx": null,
   "build": 822
+ },
+ "Verifying.pendingReview": {
+  "en": "Identity verification pending",
+  "es": "Verificación de identidad pendiente",
+  "xx": null,
+  "build": 853
  },
  "Verifying.problemH2": {
   "en": "There Was a Problem Verifying Your Documents",

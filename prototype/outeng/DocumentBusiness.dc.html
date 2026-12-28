@@ -290,7 +290,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 var MIN_AGE = 18;
 var TODAY = new Date();
 var DAYS = []; for (var i = 1; i <= 31; i++) DAYS.push(String(i));
-var YEARS = []; for (var y = TODAY.getFullYear(); y >= TODAY.getFullYear() - 100; y--) YEARS.push(String(y));   // 100 years back; under 18 is rejected with a message, not hidden
+var YEARS = []; for (var y = TODAY.getFullYear() - MIN_AGE; y >= TODAY.getFullYear() - 100; y--) YEARS.push(String(y));   // From 18 years back to 100 years back (build 853): nobody under 18 can register, so the years that cannot pass are not offered. A date in the first year that is still under 18 gets its message.
 
 // Prototype rule in place of real validation, as on the Personal screen: a number made of 0s fails, anything else complete passes (1s are the documented success value).
 // The real app validates the NIT against the tax registry format and the DUI check digit (weights 9..2 over the first eight digits, mod 10).
@@ -331,7 +331,7 @@ var STR = {
   es: { bar: 'Verificación', back: 'Atrás', close: 'Cerrar', h2: 'Verificación de documento',
     intro: 'Ingresa tus datos exactamente como aparecen en tu documento de identidad. Después, usarás la cámara de tu teléfono para escanear tu documento y tomarte una selfie.',
     dob: 'Fecha de nacimiento', day: 'Día', month: 'Mes', year: 'Año', months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
-    errNit: 'Ese NIT no es válido. Revísalo y corrígelo.', errDui: 'Ese número de DUI no es válido. Revísalo y corrígelo.', noMatch: 'No encontramos ninguna cuenta que coincida con la información proporcionada. Por favor inténtalo de nuevo o vuelve a iniciar sesión.', returnLogin: 'Volver a iniciar sesión', dobNotReal: 'Esa fecha no existe.',
+    errNit: 'Ese NIT no es válido. Revísalo y corrígelo.', errDui: 'Ese número de DUI no es válido. Revísalo y corrígelo.', noMatch: 'No encontramos ninguna cuenta que coincida con estos datos. Inténtalo de nuevo o vuelve a iniciar sesión.', returnLogin: 'Volver a iniciar sesión', dobNotReal: 'Esa fecha no existe.',
     scan: 'Escanear documento', later: 'Verificar después',
     draftTitle: 'Tu progreso está guardado', draftBody: 'Vuelve cuando quieras y continúa donde lo dejaste.', keepGoing: 'Seguir', exitForNow: 'Salir por ahora',
     consentTitle: 'Necesitamos acceder a tu cámara', consentBody: 'Chivo necesita usar tu cámara para escanear tu documento de identidad y tomar tu selfie.', consentNext: ' Permite el acceso a la cámara en la siguiente pantalla.',
@@ -442,7 +442,7 @@ class Component extends DCLogic {
       consent: { k: L('Consent', 'Consentimiento'), v: S.scan + L(' → the consent screen, shown before the camera every time a selfie is requested\n', ' → la pantalla de consentimiento, que se muestra antes de la cámara cada vez que se pide una selfie\n') + S.agree + L(' → consentimiento_biometrico: true goes into the payload, then the camera permission is asked\n', ' → consentimiento_biometrico: true va en los datos enviados, y luego se pide el permiso de cámara\n') + S.notNow + L(' → nothing is recorded and no scan starts', ' → no se registra nada y no empieza ningún escaneo') },
       camera: { k: L('Camera', 'Cámara'), v: L('The OS asks for the camera permission in its own dialog. After a denial (two on Android) only Settings can grant it, so the app shows “', 'El sistema pide el permiso de cámara en su propio diálogo. Tras una negativa (dos en Android) solo Configuración puede concederlo, así que la app muestra “') + S.deniedTitle + L('” with ', '” con ') + S.openSettings },
       later: isChange ? { k: L('Cancel', 'Cancelar'), v: L('Cancel saves nothing', 'Cancelar no guarda nada') } : { k: L('Verify Later', 'Verificar después'), v: L('Exit for Now saves the state and closes the app (prototype: → Welcome). Resuming lands here', 'Salir por ahora guarda el estado y cierra la app (prototipo: → Bienvenida). Al retomar se llega aquí') },
-      real: { k: L('Validation', 'Validación'), v: L('Real app: NIT against the tax registry format; DUI check digit (weights 9 to 2 over the first eight digits, mod 10; confirm against real DUIs). Date of birth: a real date, 18 or older\nA number that fails shows its message under the field (STR errNit, errDui)', 'App real: NIT contra el formato del registro tributario; dígito verificador del DUI (pesos de 9 a 2 sobre los primeros ocho dígitos, mod 10; confirmar con DUI reales). Fecha de nacimiento: fecha real, 18 años o más\nUn número que no pasa muestra su mensaje bajo el campo (STR errNit, errDui)') },
+      real: { k: L('Validation', 'Validación'), v: L('Real app: NIT against the tax registry format; DUI check digit (weights 9 to 2 over the first eight digits, mod 10; confirm against real DUIs). Date of birth: a real date, 18 or older. The year list starts 18 years back, so only a date in that first year can still be under 18; it gets its message\nA number that fails shows its message under the field (STR errNit, errDui)', 'App real: NIT contra el formato del registro tributario; dígito verificador del DUI (pesos de 9 a 2 sobre los primeros ocho dígitos, mod 10; confirmar con DUI reales). Fecha de nacimiento: fecha real, 18 años o más. La lista de años empieza 18 años atrás, así que solo una fecha de ese primer año puede ser de alguien menor de 18; recibe su mensaje\nUn número que no pasa muestra su mensaje bajo el campo (STR errNit, errDui)') },
       shouldOs: { k: L('Should', 'Requisito'), v: L('Record the consent before the OS prompt. iOS purpose string: the simulated dialog’s text (STR iosBody). ', 'Registrar el consentimiento antes del aviso del sistema. Texto de propósito en iOS: el del diálogo simulado (STR iosBody). ') + S.openSettings + L(' → the app’s own settings page. Save the state first; when the user returns, check the permission again and resume here', ' → la página de configuración de la propia app. Guardar antes el estado; cuando la persona vuelve, revisar el permiso de nuevo y retomar aquí') },
       demo: { k: 'Demo', v: L('All 1s passes · all 0s: field error · ', 'Puros 1 pasa · puros 0: error en el campo · ') + (isChange ? L('all-5s NIT: no account', 'NIT de puros 5: sin cuenta') : L('all-2s NIT (Register): NIT in use · all-2s DUI (first 4.0 log in): DUI mismatch', 'NIT de puros 2 (Registro): NIT en uso · DUI de puros 2 (primer inicio en 4.0): el DUI no coincide')) + (second ? L(' · all-3s DUI: another person’s number', ' · DUI de puros 3: número de otra persona') : '') + L(' · any other complete number passes', ' · cualquier otro número completo pasa') },
       notBuilt: { k: L('Not built', 'No construido'), v: L('In scope for the first release: the ', 'En alcance para el primer lanzamiento: el enlace directo de ') + S.openSettings + L(' deep link, which opens Chivo’s page in the phone’s settings. It is the only way back after the camera is denied. The prototype’s button does not open them\nThe capture is Netki’s SDK (stand-in: Netki.dc.html)', ', que abre la página de Chivo en la configuración del teléfono. Es la única vuelta después de negar la cámara. El botón del prototipo no la abre\nLa captura es el SDK de Netki (simulado: Netki.dc.html)') },
@@ -537,7 +537,7 @@ class Component extends DCLogic {
       showNitError: !!v.nitError || v.noMatch,
       nitError: v.noMatch ? T.noMatch : (v.nitError ? T.errNit : ''),
       duiShown: formatDui(s.dui),
-      duiBorder: v.duiError ? '#B3261E' : 'rgba(18,26,58,0.12)',
+      duiBorder: (v.duiError || v.noMatch) ? '#B3261E' : 'rgba(18,26,58,0.12)',
       onDui: function (e) { self.setState({ dui: (e.target.value || '').replace(/\D/g, '').slice(0, 9) }); },
       showDuiError: !!v.duiError,
       duiError: v.duiError ? T.errDui : '',
@@ -548,7 +548,8 @@ class Component extends DCLogic {
       dayColor: s.day ? navy : navy,
       monthColor: s.month ? navy : navy,
       yearColor: s.year ? navy : navy,
-      dobBorder: v.dobError ? '#B3261E' : 'rgba(18,26,58,0.12)',
+      // Build 853: when no account matches, every field the match used is red, not only the first. The message does not say which one is wrong.
+      dobBorder: (v.dobError || v.noMatch) ? '#B3261E' : 'rgba(18,26,58,0.12)',
       onDay: function (e) { self.setState({ day: e.target.value }); },
       onMonth: function (e) { self.setState({ month: e.target.value }); },
       onYear: function (e) { self.setState({ year: e.target.value }); },

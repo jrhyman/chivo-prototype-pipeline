@@ -79,6 +79,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #F7AD29;outline-offset:2p
 <div aria-hidden="true" style="width: 84px; height: 84px; flex: none"><svg width="84" height="84" viewBox="0 0 100 100" fill="none" aria-hidden="true" data-icon="review" style="display: block; flex: none"><circle cx="50" cy="50" r="50" fill="#FDEBC4"></circle><circle cx="50" cy="51.6" r="35" fill="#FFFFFF" fill-opacity="0.9"></circle><circle cx="50" cy="50" r="35" fill="#B97F00"></circle><circle cx="50" cy="51" r="34.2" fill="#F9AE00"></circle><circle cx="50" cy="50" r="18.5" stroke="#101A3C" stroke-width="5"></circle><path d="M50 40V50.5L57 55" stroke="#101A3C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
 <h2 style="margin: 24px 0 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: center">{{t.revH2}}</h2>
 <p style="margin: 14px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{t.revBody}}</p>
+<!-- Build 853: says why the numbers follow, as the declined screen does. -->
+<p style="margin: 14px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{t.revHelp}}</p>
 <div style="width: 100%; margin-top: 20px; text-align: left">
 <div style="display: flex; flex-direction: column; gap: 16px">
 <a href="tel:192" target="_blank" rel="noopener" data-support-row style="display: flex; align-items: center; gap: 12px; min-height: 72px; box-sizing: border-box; padding: 12px 16px; border-radius: 12px; background: linear-gradient(180deg, #F2F3F7 0%, #DCDFEA 100%); border: 0; box-shadow: 0 1px 1px rgba(16,39,95,0.25); text-decoration: none; color: {{navy}}">
@@ -154,19 +156,19 @@ button:focus-visible,a:focus-visible{outline:2px solid #F7AD29;outline-offset:2p
 <script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"result":{"editor":"enum","options":["approved","review"],"default":"approved","section":"Flow"},"sendMs":{"editor":"number","default":1800,"section":"Flow"},"notifications":{"editor":"enum","options":["ask","granted","denied"],"default":"ask","section":"Flow"},"platform":{"editor":"enum","options":["ios","android"],"default":"ios","section":"Flow"},"onNotifications":{"editor":null},"next":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
 // Copy, both languages (Spanish is a draft).
 var STR = {
-  en: { bar: 'Submitting Application', barOk: 'Congratulations',
+  en: { bar: 'Submitting Application', barOk: 'Congratulations', barRev: 'Your Application',
     sendH2: 'Submitting Your Registration', sendBody: 'This takes just a moment.',
     okH2: 'Your Account Is Ready', okBody: 'Your identity is verified and your registration is complete. Welcome to Chivo.',
-    revH2: 'Your Application Is Under Review', revBody: 'We will let you know in the app and by SMS when we are done.',
+    revH2: 'Your Application Is Under Review', revBody: 'We will let you know in the app and by SMS when we are done.', revHelp: 'If you have questions, contact Chivo Support:',
     sv: 'El Salvador', us: 'United States', intl: 'International',
     notifTitle: 'Turn On Notifications', notifBody: 'We will notify you the moment your review is done, so you don’t have to keep checking the app.', notifNext: ' Allow notifications on the next screen.', notNow: 'Not Now', close: 'Close',
     iosTitle: '“Chivo” Would Like to Send You Notifications', iosBody: 'Notifications may include alerts, sounds, and icon badges. These can be configured in Settings.', iosDeny: 'Don’t Allow', iosAllow: 'Allow',
     andTitle: 'Allow Chivo to send you notifications?', andAllow: 'Allow', andDeny: 'Don’t allow',
     cont: 'Continue', done: 'Exit' },
-  es: { bar: 'Enviando solicitud', barOk: 'Felicidades',
+  es: { bar: 'Enviando solicitud', barOk: 'Felicidades', barRev: 'Tu solicitud',
     sendH2: 'Enviando tu registro', sendBody: 'Solo tomará un momento.',
     okH2: 'Tu cuenta está lista', okBody: 'Tu identidad está verificada y tu registro está completo. Te damos la bienvenida a Chivo.',
-    revH2: 'Tu solicitud está en revisión', revBody: 'Te avisaremos en la app y por SMS cuando terminemos.',
+    revH2: 'Tu solicitud está en revisión', revBody: 'Te avisaremos en la app y por SMS cuando terminemos.', revHelp: 'Si tienes preguntas, contacta a Soporte Chivo:',
     sv: 'El Salvador', us: 'Estados Unidos', intl: 'Internacional',
     notifTitle: 'Activa las notificaciones', notifBody: 'Te avisaremos en cuanto termine tu revisión, para que no tengas que estar revisando la app.', notifNext: ' Permite las notificaciones en la siguiente pantalla.', notNow: 'Ahora no', close: 'Cerrar',
     iosTitle: '“Chivo” quiere enviarte notificaciones', iosBody: 'Las notificaciones pueden incluir alertas, sonidos y globos en los íconos. Puedes configurarlas en Configuración.', iosDeny: 'No permitir', iosAllow: 'Permitir',
@@ -237,7 +239,8 @@ class Component extends DCLogic {
       t: T, lang: lang, noPill: false, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
       toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
       // Bar: Submitting Application while submitting and on needs review; Congratulations once the account is ready.
-      barTitle: isResult && res === 'approved' ? T.barOk : T.bar,
+      // Submitting Application while the request is out; then Congratulations, or Your Application when it goes to review (build 853, the bar of L14).
+      barTitle: isResult ? (res === 'approved' ? T.barOk : T.barRev) : T.bar,
       isSending: !isResult,
       isResult: isResult,
       isApproved: isResult && res === 'approved',
