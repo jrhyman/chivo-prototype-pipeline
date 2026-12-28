@@ -323,11 +323,11 @@
   "xx": null,
   "build": 822
  },
- "PrivacyLogin.text:First, let’s confirm it’s you. You’ll need your identity document, good lighting and about three minutes.": {
-  "en": "First, let’s confirm it’s you. You’ll need your identity document, good lighting and about three minutes.",
+ "PrivacyLogin.text:If your account isn’t verified yet, you’ll need your ID, good lighting and about three minutes.": {
+  "en": "If your account isn’t verified yet, you’ll need your ID, good lighting and about three minutes.",
   "es": null,
   "xx": null,
-  "build": 836
+  "build": 837
  },
  "PrivacyLogin.text:Welcome Back": {
   "en": "Welcome Back",
@@ -341,11 +341,11 @@
   "xx": null,
   "build": 822
  },
- "PrivacyLoginEs.text:Primero, confirmemos que eres tú. Necesitarás tu documento de identidad, buena iluminación y unos tres minutos.": {
+ "PrivacyLoginEs.text:Si tu cuenta aún no está verificada, necesitarás tu documento de identidad, buena iluminación y unos tres minutos.": {
   "en": null,
-  "es": "Primero, confirmemos que eres tú. Necesitarás tu documento de identidad, buena iluminación y unos tres minutos.",
+  "es": "Si tu cuenta aún no está verificada, necesitarás tu documento de identidad, buena iluminación y unos tres minutos.",
   "xx": null,
-  "build": 836
+  "build": 837
  },
  "PrivacyRegister.text:Hello": {
   "en": "Hello",
