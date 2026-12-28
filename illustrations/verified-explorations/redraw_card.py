@@ -1,5 +1,5 @@
 """Verified businessman, pose "putting it away" (Jeff, Dec 27, 2026: "agree lets do it"): the generated card was a lump with a broken edge. It is redrawn as a
-real ID card: straight edges, rounded corners, tilted 10 degrees, held by the fingertips (they stay in front), its far end behind the lapel, with two navy lines.
+real ID card: straight edges, rounded corners, tilted 10 degrees, held by the fingertips (they stay in front), its far end behind the lapel, with two navy lines unless --plain (Jeff, build 847: "i dont like the lines on the card lets remove them"; the placed file is --plain).
 Usage: redraw_card.py IN_up_snap.png OUT_up_snap.png [--plain]   Works on the 4096 px master only."""
 import sys,math
 from PIL import Image,ImageDraw,ImageFilter,ImageChops
