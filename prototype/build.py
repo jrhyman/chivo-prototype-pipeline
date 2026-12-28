@@ -1865,7 +1865,7 @@ def verified_plain_847(t, b):
     return t
 
 # ---- build 848: the General illustration is a fisherman in his boat before the sun ----------------------------------------
-ILLUS_FISHERMAN = 'd5ef1362c934d2454d0cf38acc4fa914'  # fisherman_illus_alpha_tight@3x.png, 1074 x 935 (358 x 312 at 3x), transparent; uploaded to the master Dec 27, 2026
+ILLUS_FISHERMAN = 'cd37e0207ba5b87b93b6ac28aed560b3'  # fisherman_illus_alpha_tight@3x.png, 1074 x 935 (358 x 312 at 3x), transparent; uploaded to the master Dec 27, 2026
 def fisherman_848(t, b):
     """Jeff, Dec 27, 2026: "I think the bird illustration with the sun is perfect. when i look at it next to the PEP illustration i think the PEP
     illustration is very weak." Of four subjects drawn in the bird's style he took the first: "lets go with the fisherman for now". It replaces the
@@ -1948,7 +1948,7 @@ if __name__ == '__main__' and 'all' not in sys.argv:
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
 BUILD = 848
-STAMP = 'Dec 27, 2026 · 7:21 PM PT · 03:21 GMT'
+STAMP = 'Dec 27, 2026 · 7:33 PM PT · 03:33 GMT'
 SYNC_EN = 'Dec 27, 2026'
 SYNC_ES = '27 dic 2026'
 SPLASH26 = True  # the 00D26 opening animation, prototype/splash26 (replaces SPLASH, the build 803 attempt)
@@ -2151,7 +2151,7 @@ ENG_IDS = {  # master asset id -> engineering copy asset id
     '9704200e7c8aa20e4639ab3a96d1cb24': '742325b98027838da42ee5e627ef59e1',
     '2fe8d38ea9242dfb2c01557612c2fb30': '556b6bfe2821590ec37ead00c1f9414e',
     '3a187590bceb924acf61277af85a8652': 'aa6e3468cb3de59e585a8ca11575576b',
-    'd5ef1362c934d2454d0cf38acc4fa914': '09fbbd430e8de52294ee35b0d3933c2f',
+    'cd37e0207ba5b87b93b6ac28aed560b3': '8935e8978aa7295daeef8d5f5f932c00',
     '9ecedd055e109e498b9ce24d95e0e8c5': 'abe3ee319bc5b87cbd63e401a01eb244',
     '2c6288655c210692e13328f10802ffd0': 'a383af119619f0795a3a096e76b46f2d',
     '8bec8892c87a4b19f01db5ac3ec2e1a2': 'b1f8d4210a3ce820971985f43341e7e8',
