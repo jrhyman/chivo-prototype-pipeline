@@ -2,7 +2,7 @@
 // Usage: CHIVO_SRC=/home/claude/b793/out node render.js shots.json outdir
 //   shots.json: [{id:'W', lang:'en', pills:['RESULT: SUCCESS'], wait:7000, name:'W_en', keepChrome:false, steps:[...]}]
 const fs = require('fs'); const path = require('path'); const { chromium } = require('playwright');
-const ex = require('/home/claude/suite/ex.js');
+const ex = require('/home/claude/suite/ex.js'); const { makeWorld } = require('/home/claude/suite/rt.js');
 const SRC = process.env.CHIVO_SRC || '/home/claude/b793/out';
 const VOID = new Set(['img', 'br', 'input', 'hr', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse', 'stop', 'use']);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -60,17 +60,18 @@ const open = (id, es) => { const w = ex.start(); if (es) w.click('ES'); if (id =
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
   const index = [];
   for (const s of shots) {
-    const w = open(s.id, s.lang === 'es'); w.advance(300);
+    // build 850: a shot may name a board instead of a JUMP row, {board: 'FundsPersonal', props: {...}}: the board is mounted on its own with those props, as the static suite does, so every state a prop can set is one shot away
+    const w = s.board ? (() => { const W = makeWorld(); W.mount(s.board, Object.assign({ lang: s.lang || 'en' }, s.props || {})); return W; })() : open(s.id, s.lang === 'es'); w.advance(300);
     for (const pill of (s.pills || [])) { // set a pill to a value: click until its label matches
       const name = pill.split(':')[0]; let ok = false;
       for (let i = 0; i < 8; i++) { const cur = w.clickables().map(w.label).find(l => l.startsWith(name + ':')); if (!cur) break; if (cur.replace(/\s+/g, ' ') === pill) { ok = true; break; } w.click(cur); w.advance(300); }
       if (!ok) console.log('pill not reached:', s.name, pill, '| have:', w.clickables().map(w.label).filter(l => l.startsWith(name + ':')).join(' / '));
     }
-    for (const st of (s.steps || [])) { if (typeof st === 'number') w.advance(st); else if (typeof st === 'string') w.click(st); else if (st[0] === 't') w.type(st[1], st[2]); }
+    for (const st of (s.steps || [])) { if (typeof st === 'number') w.advance(st); else if (typeof st === 'string') w.click(st); else if (st[0] === 't') w.type(st[1], st[2]); else if (st[0] === 'c') w.click(st[1], st[2]); }
     if (s.wait) w.advance(s.wait);
     // build 842: optional s.state = {board: {key: value}}; sets a board's own state before the picture, to open a tray without playing its way there
     if (s.state) for (const bn in s.state) { const inst = [...w.instances].find(i => i.__board && i.__board.name === bn); if (!inst) { console.log('board not on screen:', s.name, bn); continue; } inst.setState(s.state[bn]); w.advance(50); }
-    let html = w.tree.map(v => ser(v, !!s.keepChrome)).join(''); const board = boardOf(w);
+    let html = w.tree.map(v => ser(v, !!s.keepChrome)).join(''); const board = s.board || boardOf(w);
     // build 803: the emulator drops <style> nodes, so the Welcome splash styles (inside sc-if blocks in the real viewer) are re-added here from the board source according to the emulated state.
     { const inst = [...w.instances][0]; const st = inst && inst.state; if (st && board === 'Main' && st.screen === 'welcome' && st.splashOn && (st.splash === 'armed' || st.splash === 'playing')) { const src = fs.readFileSync(SRC + '/Main.dc.html', 'utf8'); const m = src.match(new RegExp('<sc-if value="\\{\\{' + (st.splash === 'armed' ? 'splashArmed' : 'splashPlaying') + '\\}\\}"[^>]*>\\s*<style>([\\s\\S]*?)</style>')); if (m) html = '<style>' + m[1] + '</style>' + html; } }
     const boards = board === 'Main' ? ['Main'] : ['Main', board];
@@ -81,9 +82,11 @@ const open = (id, es) => { const w = ex.start(); if (es) w.click('ES'); if (id =
     if (s.scroll != null) await p.evaluate(y => { const el = [...document.querySelectorAll('div')].find(d => /scroll-timeline-name: --body/.test(d.getAttribute('style') || '')); if (el) el.scrollTop = y; }, s.scroll);
     const file = path.join(outdir, s.name + '.png'); await p.screenshot({ path: file });
     const illus = await p.evaluate(() => [...document.querySelectorAll('img[data-illus]')].map(i => { const r = i.getBoundingClientRect(); return { illus: i.dataset.illus, x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), scrollable: i.closest('[style*="overflow-y: auto"]') ? (i.closest('[style*="overflow-y: auto"]').scrollHeight > i.closest('[style*="overflow-y: auto"]').clientHeight) : null }; }));
-    // build 822: optional s.measure = [css selectors]; the boxes of every match are recorded in index.json (x, y, w, h in CSS px, first 40 characters of text)
-    const meas = s.measure ? await p.evaluate(sels => Object.fromEntries(sels.map(q => [q, [...document.querySelectorAll(q)].map(e => { const r = e.getBoundingClientRect(); const f = n => Math.round(n * 10) / 10; return { x: f(r.left), y: f(r.top), w: f(r.width), h: f(r.height), t: (e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40) }; })])), s.measure) : undefined;
-    index.push({ name: s.name, board, where: w.where(), fonts: fonts.length, errors: w.errors.slice(0, 3), illus, meas });
+    // build 822: optional s.measure = [css selectors]; the boxes of every match are recorded in index.json (x, y, w, h in CSS px, first 40 characters of text; since build 850 also o, the computed opacity)
+    const meas = s.measure ? await p.evaluate(sels => Object.fromEntries(sels.map(q => [q, [...document.querySelectorAll(q)].map(e => { const r = e.getBoundingClientRect(); const f = n => Math.round(n * 10) / 10; return { x: f(r.left), y: f(r.top), w: f(r.width), h: f(r.height), o: Math.round(parseFloat(getComputedStyle(e).opacity) * 100) / 100, t: (e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40) }; })])), s.measure) : undefined;
+    // build 850: every scrolling area on the screen and how far it can scroll (sh = scrollHeight, ch = clientHeight, top = scrollTop; body = the form above the pinned buttons), so a page that is longer than the phone shows in index.json
+    const scrollers = await p.evaluate(() => [...document.querySelectorAll('div')].filter(d => /overflow-y: auto/.test(d.getAttribute('style') || '')).map(d => { const r = d.getBoundingClientRect(); return { body: /scroll-timeline-name: --body/.test(d.getAttribute('style')), y: Math.round(r.top), h: Math.round(r.height), sh: d.scrollHeight, ch: d.clientHeight, top: Math.round(d.scrollTop) }; }));
+    index.push({ name: s.name, board, where: w.where(), fonts: fonts.length, errors: w.errors.slice(0, 3), illus, meas, scrollers });
     if (w.errors.length) console.log('errors on', s.name, w.errors.slice(0, 3));
   }
   fs.writeFileSync(path.join(outdir, 'index.json'), JSON.stringify(index, null, 1));

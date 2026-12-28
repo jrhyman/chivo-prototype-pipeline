@@ -1906,6 +1906,59 @@ def row_optics_849(t, b):
         t = rep(t, ROW_TEXT_849[0], ROW_TEXT_849[1], b, '849 Support row text 1px lower, its ink on the icon centre line', n=n)
     return t
 
+# ---- build 850: the button bar of a scrolling form -------------------------------------------------------------
+# Jeff, Dec 28, 2026, on Source and Use of Funds: "When the page is longer than it fits on a phone I think its difficult to see
+# where the page needs to be scrolled down." Of the directions shown he chose C, the slim raised tray: "I agree C is the right
+# direction implement it everywhere."
+# 1. The white fade above the pinned buttons is gone (it hid the next question). In its place the bar's top edge shows while
+#    there is more of the form below: a hairline with a 20px soft shadow above it, so the form reads as passing under the buttons.
+#    Its strength follows the distance left to scroll: full at 32px or more, nothing at 8px or less (animation-range on the
+#    scroll timeline --body), so a form that overflows by a few pixels shows no edge and a form that fits shows none either.
+# 2. The second action under the gold button is a link in the trays' own style (LINK_842, the same string), not a white 60px
+#    button: Save Draft on Contact, Declaration, FundsBusiness, FundsPersonal and Pep; Verify Later on Document and
+#    DocumentBusiness, which reads Cancel in PIN reset and Change phone. The bar is 136px instead of 164px, so 28px more of the
+#    form is in view. The bars' own padding is unchanged, so a screen with one button keeps its layout to the pixel.
+# Exact counts per board: a later change to these bars updates the tables below.
+FADE_850 = ('<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: -56px; height: 56px; pointer-events: none; opacity: 0; '
+            'animation: chivoFade linear both; animation-timeline: --body; background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, '
+            'rgba(255, 255, 255, 0.85) 60%, #FFFFFF 100%); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); '
+            '-webkit-mask-image: linear-gradient(180deg, transparent, #000); mask-image: linear-gradient(180deg, transparent, #000)"></div>')
+EDGE_850 = ('<div aria-hidden="true" data-bar-edge style="position: absolute; left: 0; right: 0; top: -20px; height: 20px; box-sizing: content-box; '
+            'pointer-events: none; opacity: 0; animation: chivoEdge linear both; animation-timeline: --body; '
+            'animation-range: calc(100% - 32px) calc(100% - 8px); background: linear-gradient(180deg, rgba(18,26,58,0) 0%, rgba(18,26,58,0.035) 45%, '
+            'rgba(18,26,58,0.11) 100%); border-bottom: 1px solid rgba(18,26,58,0.13)"></div>')
+KEYFRAMES_850 = ('@keyframes chivoFade{0%,92%{opacity:1}100%{opacity:0}}', '@keyframes chivoEdge{0%{opacity:1}100%{opacity:0}}')
+BAR_850 = ('<div style="position: relative; padding: 12px 20px 20px; display: flex; flex-direction: column; gap: 12px">\n',
+           '<div style="position: relative; padding: 12px 20px 20px; display: flex; flex-direction: column">\n')
+BAR_NOTE_850 = ('<!-- Fade over content that scrolls under the buttons; shown only while the card can scroll further (scroll timeline). -->',
+                '<!-- Button bar. While the form can scroll further its top edge shows, a hairline with a soft shadow above it, so the form reads as '
+                'passing under the buttons; the edge fades out over the last 32px to 8px before the end of the form (scroll timeline --body). '
+                'A form that fits shows no edge. -->')
+WHITE_850 = ('style="height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; '
+             'font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)"')
+BARS_850 = ('AccountType', 'Address', 'Contact', 'Declaration', 'Document', 'DocumentBusiness', 'FundsBusiness', 'FundsPersonal', 'Outcome', 'Pep')
+BAR_LINK_850 = {'Contact': 'saveDraft', 'Declaration': 'saveDraft', 'FundsBusiness': 'saveDraft', 'FundsPersonal': 'saveDraft', 'Pep': 'saveDraft',
+                'Document': 'verifyLater', 'DocumentBusiness': 'verifyLater'}   # board: the handler of the bar's second action
+
+def button_bar_850(t, b):
+    if b not in BARS_850: return t
+    t = rep(t, KEYFRAMES_850[0], KEYFRAMES_850[1], b, '850 keyframes of the bar edge', n=1)
+    if b == 'Outcome':   # its bar has no gap and its own note
+        t = rep(t, FADE_850, EDGE_850, b, '850 the bar edge in place of the fade', n=1)
+        t = rep(t, 'The fade above it shows only while there is more content below the fold. -->',
+                'Its top edge, a hairline with a soft shadow above it, shows only while there is more content below the fold. -->', b, '850 bar note', n=1)
+    else:
+        t = rep(t, BAR_850[0] + FADE_850, BAR_850[1] + EDGE_850, b, '850 the bar edge in place of the fade, no gap in the bar', n=1)
+        t = rep(t, BAR_NOTE_850[0], BAR_NOTE_850[1], b, '850 bar note', n=1)
+    if b in BAR_LINK_850:
+        h = BAR_LINK_850[b]
+        t = rep(t, '<button type="button" onClick="{{%s}}" %s>' % (h, WHITE_850), '<button type="button" onClick="{{%s}}" data-bar-link style="%s">' % (h, LINK_842),
+                b, '850 the second action of the bar is a link', n=1)
+        if h == 'verifyLater':
+            t = rep(t, 'its secondary button is Cancel.', 'its second action is Cancel.', b, '850 code note', n=1)
+    if 'chivoFade' in t or WHITE_850 in t: raise SystemExit('%s: a fade or a white second button is left after button_bar_850' % b)
+    return t
+
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -1963,6 +2016,7 @@ def main():
         t = verified_plain_847(t, b)
         t = fisherman_848(t, b)
         t = row_optics_849(t, b)
+        t = button_bar_850(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -1971,10 +2025,10 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 849
+BUILD = 850
 STAMP = 'Dec 27, 2026 · 7:44 PM PT · 03:44 GMT'
-SYNC_EN = 'Dec 27, 2026'
-SYNC_ES = '27 dic 2026'
+SYNC_EN = 'Dec 28, 2026'
+SYNC_ES = '28 dic 2026'
 SPLASH26 = True  # the 00D26 opening animation, prototype/splash26 (replaces SPLASH, the build 803 attempt)
 SPLASH = False  # the build 803 opening animation: off since 805
 LOG_793_EN = ("b793 · New look on every screen, from the designer’s Figma (Chivo Visual Design, page V05): Articulat CF type, navy #121A3A and gold #F7AD29, "
@@ -1994,6 +2048,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
+LOG_850_EN = ('b850 · Forms that are longer than the screen now show it. The buttons at the bottom sit on a bar whose top edge appears, a thin line with a soft shadow above it, while there is more of the form below, so the form reads as passing under the buttons. The edge fades out as the end of the form comes near, and a form that fits shows no edge. It replaces the white fade, which hid the next question. On these screens the second action is now an underlined link under the gold button, as in the trays, which leaves 28px more of the form in view: Save Draft on Contact and Address (R7), Source and Use of Funds (R16, R17), Politically Exposed Person (R18) and One Last Step (R19); Verify Later on Document Verification (R9, R10, L12), and in Reset Your PIN and Change Number (P3, C2) that link reads Cancel. On Choose an Account Type (R3) the bottom of the drawing is no longer washed out by the fade. No text changed.')
+LOG_850_ES = ('b850 · Los formularios más largos que la pantalla ahora lo muestran. Los botones de abajo quedan sobre una barra cuyo borde superior aparece, una línea fina con una sombra suave encima, mientras quede formulario por debajo, de modo que el formulario se ve pasar bajo los botones. El borde se desvanece al acercarse el final del formulario, y un formulario que cabe en la pantalla no muestra borde. Reemplaza el degradado blanco, que ocultaba la siguiente pregunta. En estas pantallas la segunda acción es ahora un enlace subrayado bajo el botón dorado, como en las bandejas, lo que deja 28 px más de formulario a la vista: Guardar borrador en Contacto y dirección (R7), Origen y uso de fondos (R16, R17), Persona expuesta políticamente (R18) y Un último paso (R19); Verificar después en Verificación de documento (R9, R10, L12), y en Restablece tu PIN y Cambia tu número (P3, C2) ese enlace dice Cancelar. En Elige un tipo de cuenta (R3) la parte baja del dibujo ya no queda lavada por el degradado. Ningún texto cambió.')
 LOG_849_EN = ('b849 · Your Phone Number Has Been Updated (C5), English: the sentence about the other account now ends with the quoted question mark, “Changed Your Number?”, with no period after it. The Spanish keeps its period, as Spanish requires. Support number rows (L14, P7, C6, the under-review result on R20 and the trays that list the numbers): the phone icon is centred in its circle by its ink, 0.6px up and to the right, and the text sits 1px lower, so the icon and the text beside it share one centre line. By their boxes they were centred already.')
 LOG_849_ES = ('b849 · Tu número de celular se actualizó (C5), en inglés: la frase sobre la otra cuenta termina ahora con la pregunta entre comillas, “Changed Your Number?”, sin punto después. El español conserva su punto, como exige la norma. Filas de los números de Soporte (L14, P7, C6, el resultado en revisión en R20 y las bandejas que muestran los números): el ícono de teléfono queda centrado en su círculo según su tinta, 0.6 px arriba y a la derecha, y el texto baja 1 px, de modo que el ícono y el texto a su lado comparten una misma línea central. Según sus cajas ya estaban centrados.')
 LOG_848_EN = 'b848 · Politically Exposed Person (R18) and We’ve Updated Our Terms (L15): a new illustration, a fisherman in his boat in front of the sun, replaces the coast with the boat and palms. It is taller on R18. On L15 the line with the links to the Privacy Policy and the Terms moves under the illustration, just above Continue, as on R1 and L1.'
@@ -2117,6 +2173,7 @@ ROWS_825 = {'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycIntro
 ROWS_826 = {'register', 'phone', 'account', 'idDetails', 'idDetailsBusiness', 'pinCreate', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'rekycLogin', 'loginPhone', 'loginPin', 'unlock', 'rekycPin', 'rekycResume', 'rekycRescan', 'docsUpdate', 'pinPhone', 'pinKycIntro', 'pinKycDoc', 'pinNew', 'pcIntro', 'pcDoc', 'pcPhone'}  # build 826: the alignment pass (titles at one height, PIN screens, 14px body text, the fade in white)
 ROWS_827 = {'loginPin', 'rekycPin', 'pinCreate', 'pinNew'}  # build 827: Forgot Your PIN? left-aligned on L4 and L10; the status line left on the PIN screens
 ROWS_828 = {'register', 'rekycLogin', 'docsUpdate', 'fundsPersonal', 'fundsBusiness', 'contact', 'declaration', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'home', 'homeAbroad', 'outcome', 'pep', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'profile', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 828: the Funds title, 60px buttons in sheets, 14px text on Privacy and updated terms
+ROWS_850 = {'account', 'contact', 'declaration', 'document', 'documentBusiness', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'fundsPersonal', 'fundsBusiness', 'pep'}  # build 850: the button bar of a scrolling form, the second action as a link
 ROWS_849 = {'pcResult', 'reviewStatus', 'pinLimit', 'pcLimit', 'outcome', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 849: C5 period, Support row optics
 ROWS_848 = {'pep', 'docsUpdate'}  # build 848: the fisherman
 ROWS_847 = {'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 847: plain ID card
@@ -2287,11 +2344,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):
