@@ -800,6 +800,7 @@ Netki                comment                                                    
 Netki                error illustration                                           1
 Netki                835 Error drawing: its offset is a share of the room, centred by its weight 1
 Netki                844 first paragraph 14px under the title                     1
+Netki                845 larger umbrella drawing                                  1
 Otp                  Google Fonts link removed                                    1
 Otp                  font faces + theme css                                       1
 Otp                  font family                                                  2
@@ -1689,6 +1690,7 @@ Verifying            844 tray text 14px under the tray title                    
 Verifying            844 first paragraph 14px under the title                     4
 Verifying            844 Support number row in a tray, in the account row style   3
 Verifying            844 Support rows in a tray 16px apart                        1
+Verifying            845 larger umbrella drawing                                  1
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1
