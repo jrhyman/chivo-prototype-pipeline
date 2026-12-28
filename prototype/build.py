@@ -1669,6 +1669,76 @@ def pep_body_841(t, b):
         t = rep(t, d, d.replace('margin: 0; ', 'margin: -8px 0 0; '), b, '841 first line 10px under the title', n=1)
     return t
 
+# ---- build 842 (Jeff, Dec 27, 2026): "On every screen are we consistent in the whitespace or letting between the header and the
+# next paragraph of copy? Some places it feels too tight." Measured on every row: 10px on 30 screens, 8px on Your Phone Number,
+# 12px on the SMS code screen, 18px on PEP and One Last Step until 841. Shown at 10, 12, 14 and 16: "14px feels good to me."
+# One value wherever a paragraph follows a screen title. Paragraph to paragraph stays 10px. Sheets keep their own spacing.
+H2_LEFT_842 = r'(<h2 style="margin: 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left">[^<]*</h2>\n<p style="margin: )10px( 0 0;)'
+H2_STATUS_842 = r'(<h2 style="margin: 24px 0 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: center">[^<]*</h2>\n<p (?:role="alert" )?style="margin: )10px( 0 0;)'
+GAP_842 = {  # board: (kind, count) or a list of exact (old, new, count)
+    'Accounts': ('left', 1), 'BiometricOffer': ('left', 1), 'PinEnter': ('left', 1), 'PinNew': ('left', 1), 'Unlock': ('left', 1),
+    'Outcome': ('status', 3), 'PhoneChangeResult': ('status', 2), 'PinDone': ('status', 1), 'ReviewStatus': ('status', 1), 'Verifying': ('status', 4), 'Netki': ('status', 1),
+    # the intro follows the title, or the expired-ID notice when that shows
+    'Document': [('</sc-if>\n<p style="margin: 10px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; text-align: left; color: #121A3A">{{introText}}</p>',
+                  '</sc-if>\n<p style="margin: 14px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; text-align: left; color: #121A3A">{{introText}}</p>', 1),
+                 # under the expired-ID notice the intro keeps its 10px: the notice gives the 4px back
+                 ('<div role="alert" style="margin-top: 32px; display: flex; gap: 12px; padding: 14px 16px;', '<div role="alert" style="margin: 32px 0 -4px; display: flex; gap: 12px; padding: 14px 16px;', 1)],
+    # updated Privacy Policy or Terms (L15) is drawn by Main
+    'Main': [('<p style="margin: 10px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{duBody}}</p>',
+              '<p style="margin: 14px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{duBody}}</p>', 1)],
+    # the first paragraph is the account line or the body, so the title carries the 4px
+    'PhoneChange': [('<h2 style="margin: 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left">{{t.h2}}</h2>',
+                     '<h2 style="margin: 0 0 4px; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left">{{t.h2}}</h2>', 1)],
+    'Phone': [('<p style="margin: -4px 0 28px; ', '<p style="margin: 2px 0 28px; ', 2)],          # was 8px under a title with 12px of its own
+    'Otp': [('<h2 style="margin: 0 0 12px; ', '<h2 style="margin: 0 0 14px; ', 1)],               # was 12px
+    'Pep': [('<div style="margin-top: -22px; display: flex; flex-direction: column; gap: 12px">', '<div style="margin-top: -18px; display: flex; flex-direction: column; gap: 12px">', 1)],
+    'Declaration': [('<p style="margin: -8px 0 0; ', '<p style="margin: -4px 0 0; ', 1)],
+    'FundsBusiness': [('<p style="margin: -22px 0 -5px; ', '<p style="margin: -18px 0 -5px; ', 1)],
+    'Address': [('<p style="margin: -22px 0 -5px; ', '<p style="margin: -18px 0 -5px; ', 1)],
+}
+# The company form fills its screen on Document Verification (R10): 4px more under the title pushed the date fields under the
+# buttons' fade. Its first gap gave back up to 5px since 835 (27px down to 22px); it gives back up to 9px now.
+GAP_842['DocumentBusiness'] = GAP_842['Document'] + [('flex: 1 1 27px; min-height: 22px', 'flex: 1 1 27px; min-height: 18px', 1)]
+for _b in ('PrivacyRegister', 'PrivacyRegisterEs', 'PrivacyLogin', 'PrivacyLoginEs'):
+    GAP_842[_b] = [('<div style="margin: 10px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">',
+                    '<div style="margin: 14px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">', 1)]
+def title_gap_842(t, b):
+    g = GAP_842.get(b)
+    if g is None:
+        return t
+    if isinstance(g, tuple):
+        t = rx(t, H2_LEFT_842 if g[0] == 'left' else H2_STATUS_842, r'\g<1>14px\2', b, '842 first paragraph 14px under the title', n=g[1])
+    else:
+        for old, new, n in g:
+            t = rep(t, old, new, b, '842 first paragraph 14px under the title', n=n)
+    return t
+
+# Same build. Jeff on Choose an Account (L3) against Under Review (L14) and Could Not Verify (P7): "Notice in the login screen each
+# of the buttons have a small icon in a circle some text and then a right angle bracket. I like this. I want to change the other two
+# screens so it matches that style." The Support number rows on a screen take the account row's build: the white circle with a navy
+# line icon (a phone), the text, the chevron; 72px tall, 16px apart, 20px under the text. The application result (R20, under review)
+# lists the same numbers in the same rows, so it changes with them. The rows inside sheets are white sheet rows and are not touched.
+PHONE_PATH_842 = 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z'
+ROW_OLD_842 = (r'<a href="(tel:[^"]*)" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 12px; min-height: 64px; box-sizing: border-box; padding: 12px 18px; '
+               r'border-radius: 12px; background: linear-gradient\(180deg, #F2F3F7 0%, #DCDFEA 100%\); border: 0; box-shadow: 0 1px 1px rgba\(16,39,95,0\.25\); text-decoration: none; color: \{\{navy\}\}">\n'
+               r'<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0\.02em">(\{\{t\.\w+\}\})</span>'
+               r'<span style="font-size: 14px; color: #5C6279">([^<]*)</span></span>\n<svg aria-hidden="true" width="22" height="22"[^>]*><path d="M22 16\.9[^"]*"></path></svg>\n</a>')
+def row_842(m):
+    return ('<a href="' + m.group(1) + '" target="_blank" rel="noopener" data-support-row style="display: flex; align-items: center; gap: 12px; min-height: 72px; box-sizing: border-box; padding: 12px 16px; '
+            'border-radius: 12px; background: linear-gradient(180deg, #F2F3F7 0%, #DCDFEA 100%); border: 0; box-shadow: 0 1px 1px rgba(16,39,95,0.25); text-decoration: none; color: {{navy}}">\n'
+            '<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 999px; background: rgba(255,255,255,0.92); box-shadow: inset 0 1px 1px rgba(16,40,95,0.28), 0 1px 1px rgba(255,255,255,0.8); '
+            'display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block">'
+            '<path d="' + PHONE_PATH_842 + '"></path></svg></span>\n'
+            '<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 20px; font-weight: 600">' + m.group(2) + '</span>'
+            '<span style="font-size: 14px; line-height: 18px; color: #5C6279">' + m.group(3) + '</span></span>\n'
+            '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg>\n</a>')
+def support_rows_842(t, b):
+    if b in ('ReviewStatus', 'PhoneChangeResult', 'Outcome'):
+        t = rx(t, ROW_OLD_842, row_842, b, '842 Support number row in the account row style', n=3)
+        w = '<div style="width: 100%; margin-top: 22px; text-align: left">\n<div style="display: flex; flex-direction: column; gap: 10px">'
+        t = rep(t, w, w.replace('margin-top: 22px', 'margin-top: 20px').replace('gap: 10px', 'gap: 16px'), b, '842 Support rows 16px apart, 20px under the text', n=1)
+    return t
+
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -1717,6 +1787,8 @@ def main():
         t = idcheck_centred_839(t, b)
         t = notes_840(t, b)
         t = pep_body_841(t, b)
+        t = title_gap_842(t, b)
+        t = support_rows_842(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -1725,7 +1797,7 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 841
+BUILD = 842
 STAMP = 'Dec 27, 2026 · 6:38 PM PT · 02:38 GMT'
 SYNC_EN = 'Dec 27, 2026'
 SYNC_ES = '27 dic 2026'
@@ -1748,6 +1820,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
+LOG_842_EN = ("b842 · The first paragraph sits 14px under the screen title on every screen, one value. It was 10px on 30 screens, 8px on Your Phone Number (R2, L2, P1, C4) and 12px on the SMS code screen. Paragraphs stay 10px apart. On the company form of Document Verification (R10), which fills its screen, the gap under the intro gives the 4px back. The Support number rows on a screen are built like the account rows of Choose an Account: a small phone icon in a white circle, the text, a chevron; 72px tall and 16px apart. They are on Your Application Is Under Review (L14 and the result on R20) and We Could Not Verify Your Identity (P7, C6). The rows inside sheets are unchanged. No wording changed.")
+LOG_842_ES = ("b842 · El primer párrafo queda a 14 px del título en todas las pantallas, un solo valor. Estaba a 10 px en 30 pantallas, a 8 px en Tu número de celular (R2, L2, P1, C4) y a 12 px en la pantalla del código SMS. Los párrafos siguen a 10 px entre sí. En el formulario de empresa de Verificación de documento (R10), que llena su pantalla, el espacio bajo la introducción devuelve esos 4 px. Las filas de los números de Soporte en una pantalla se construyen como las filas de cuenta de Elige una cuenta: un ícono de teléfono en un círculo blanco, el texto y una flecha; 72 px de alto y 16 px entre sí. Están en Tu solicitud está en revisión (L14 y el resultado en R20) y No pudimos verificar tu identidad (P7, C6). Las filas dentro de las hojas no cambian. Ningún texto cambió.")
 LOG_841_EN = ("b841 · Politically Exposed Person (R18): the two questions are body copy (14px, regular) instead of 16px semibold, and the first one sits 10px under the title like body copy on every other screen. Sections sit 32px apart, the rhythm of Source and Use of Funds, so each question stays with its Yes and No. One Last Step (R19): the first line sits 10px under the title (it sat 18px under it). No wording changed.")
 LOG_841_ES = ("b841 · Persona expuesta políticamente (R18): las dos preguntas son texto de cuerpo (14 px, normal) en lugar de 16 px seminegrita, y la primera queda a 10 px del título, como el texto de cuerpo en las demás pantallas. Las secciones quedan a 32 px entre sí, el ritmo de Origen y uso de fondos, para que cada pregunta quede junto a su Sí y su No. Un último paso (R19): la primera línea queda a 10 px del título (estaba a 18 px). Ningún texto cambió.")
 LOG_840_EN = ("b840 · The identity check takes “about 5 minutes” everywhere it is mentioned: Hello (R1) and Welcome Back (L1) said “about three minutes”, the intro to the identity check (P2, C1) said “about 3 minutes”. On that intro the line with what to bring now carries the lighting and the time, “You’ll need your DUI, good lighting and about 5 minutes.” (the passport, or the company NIT and the legal representative’s DUI, by account type), and the separate line “The process takes about 3 minutes.” is gone; where the account type is not known yet, the last line reads “You’ll also need good lighting and about 5 minutes.” Your Phone Number Has Been Updated (C5): the text reads “We sent a notification of this change to your old phone number.”, without the sentence about logging in with the new number, and the line about another account no longer ends in “again”. Its drawing is larger: full size with one paragraph and about 17% larger with two, because the space above the drawing now gives way before the drawing shrinks. Log In Faster Next Time (L5) has no icon above the title, and its title and text start at the left margin like every screen without a status icon. Source and Use of Funds (R16, R17): sections sit 32px apart instead of 18, the rhythm of the other field forms; on the business form the intro sits 27px above the first question (it sat 13px above it); an “Other, specify” field stays 16px under its question. Choose an Account to Verify (L9): the second line ends “You can verify your other account after this.” (it began “If you want, you can” and ended “after this one”). Text links: Cancel on Profile (A1) and the two footer links of the web page for users abroad are underlined like every other text link.")
@@ -1855,6 +1929,7 @@ ROWS_825 = {'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycIntro
 ROWS_826 = {'register', 'phone', 'account', 'idDetails', 'idDetailsBusiness', 'pinCreate', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'rekycLogin', 'loginPhone', 'loginPin', 'unlock', 'rekycPin', 'rekycResume', 'rekycRescan', 'docsUpdate', 'pinPhone', 'pinKycIntro', 'pinKycDoc', 'pinNew', 'pcIntro', 'pcDoc', 'pcPhone'}  # build 826: the alignment pass (titles at one height, PIN screens, 14px body text, the fade in white)
 ROWS_827 = {'loginPin', 'rekycPin', 'pinCreate', 'pinNew'}  # build 827: Forgot Your PIN? left-aligned on L4 and L10; the status line left on the PIN screens
 ROWS_828 = {'register', 'rekycLogin', 'docsUpdate', 'fundsPersonal', 'fundsBusiness', 'contact', 'declaration', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'home', 'homeAbroad', 'outcome', 'pep', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'profile', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 828: the Funds title, 60px buttons in sheets, 14px text on Privacy and updated terms
+ROWS_842 = {'register', 'phone', 'idDetails', 'idDetailsBusiness', 'pinCreate', 'address', 'document', 'documentBusiness', 'netkiDui', 'netkiPassport', 'netkiBusiness', 'verifying', 'verifyingBiz', 'fundsBusiness', 'pep', 'declaration', 'outcome', 'rekycLogin', 'loginPhone', 'accounts', 'loginPin', 'bioOffer', 'unlock', 'rekycPick', 'rekycPin', 'rekycResume', 'acctMixed', 'reviewStatus', 'docsUpdate', 'pinPhone', 'pinKycIntro', 'pinKycDoc', 'pinKycVerifying', 'pinNew', 'pinDone', 'pinLimit', 'pcIntro', 'pcDoc', 'pcVerifying', 'pcPhone', 'pcResult', 'pcLimit'}  # build 842: the first paragraph 14px under the title (every row that has one); Support number rows in the account row style (L14, P7, C6, R20)
 ROWS_841 = {'pep', 'declaration'}  # build 841: PEP questions as body copy, 32px between sections; R19 first line 10px under the title
 ROWS_840 = {'register', 'rekycLogin', 'rekycPick', 'fundsPersonal', 'fundsBusiness', 'bioOffer', 'profile', 'pinKycIntro', 'pcIntro', 'pcResult'}  # build 840: about 5 minutes (R1, L1, P2, C1), C5 text and larger drawing, L5 left-aligned without its icon, room between the sections of Funds, Cancel underlined
 ROWS_839 = {'account', 'outcome', 'register', 'rekycLogin', 'pinKycIntro', 'pcIntro'}  # build 839: the ID card centred by weight
@@ -2013,11 +2088,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):

@@ -74,10 +74,10 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 <!-- The bar names the section (Create Account on Register, Log In otherwise); the step name is the heading here. -->
 <h2 style="margin: 0 0 12px; font-size: 24px; line-height: 28px; font-weight: 600; text-align: left">{{t.title}}</h2>
 <sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}">
-<p style="margin: -4px 0 28px; text-align: left; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{introLoginText}}</p>
+<p style="margin: 2px 0 28px; text-align: left; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{introLoginText}}</p>
 </sc-if>
 <sc-if value="{{isRegisterPath}}" hint-placeholder-val="{{ false }}">
-<p style="margin: -4px 0 28px; text-align: left; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{t.introRegister}}</p>
+<p style="margin: 2px 0 28px; text-align: left; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{t.introRegister}}</p>
 </sc-if>
 
 <!-- Two fields in one row: the country code (tap it to retype it) and the number. Typing + (or 00) at the start of the number also jumps to the code. -->
