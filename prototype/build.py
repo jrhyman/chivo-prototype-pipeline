@@ -1866,21 +1866,21 @@ def verified_plain_847(t, b):
 
 # ---- build 848: the General illustration is a fisherman in his boat before the sun ----------------------------------------
 ILLUS_FISHERMAN = 'd5ef1362c934d2454d0cf38acc4fa914'  # fisherman_illus_alpha_tight@3x.png, 1074 x 935 (358 x 312 at 3x), transparent; uploaded to the master Dec 27, 2026
-FISHERMAN_TOP = {'Pep': 0, 'Main': 12}
 def fisherman_848(t, b):
     """Jeff, Dec 27, 2026: "I think the bird illustration with the sun is perfect. when i look at it next to the PEP illustration i think the PEP
     illustration is very weak." Of four subjects drawn in the bird's style he took the first: "lets go with the fisherman for now". It replaces the
     coast on R18 and L15. The drawing is taller than the coast, so its height limit goes from 226 to 320px; it still shrinks with the room.
-    On L15 the last dot of the reflection stays clear of Continue."""
+    """
     if b in ('Pep', 'Main'):
         t = rep(t, '/_blob/' + ILLUS_COAST + '" alt="" aria-hidden="true" data-illus="coast" style="display: block; width: 100%; max-width: 358px; height: 100%; max-height: 226px;',
                 '/_blob/' + ILLUS_FISHERMAN + '" alt="" aria-hidden="true" data-illus="fisherman" style="display: block; width: 100%; max-width: 358px; height: 100%; max-height: 320px;', b, '848 fisherman', n=1)
-    if b == 'Pep':
-        a = 'box-sizing: border-box; margin: 0 -8px; display: flex; align-items: center; justify-content: center"><img src="/_blob/' + ILLUS_FISHERMAN
-        t = rep(t, a, a.replace('margin: 0 -8px;', 'margin: 0 -8px; padding: %dpx 0 0;' % FISHERMAN_TOP['Pep']), b, '848 fisherman centred by weight', n=1)
     if b == 'Main':
-        a = 'padding: 12px 0 4px; display: flex; align-items: center; justify-content: center"><img src="/_blob/' + ILLUS_FISHERMAN
-        t = rep(t, a, a.replace('padding: 12px 0 4px', 'padding: %dpx 0 10px' % FISHERMAN_TOP['Main']), b, '848 fisherman clear of the button', n=1)
+        # Jeff, Dec 27, 2026: "the legal text rule is to put it below the illustration": the links line of L15 goes under the drawing, 16px above Continue, as on R1 and L1.
+        def under(m):
+            legal = m.group(1).replace('margin: 20px 0 0;', 'margin: 0 0 16px; flex-shrink: 0;')
+            assert legal != m.group(1)
+            return m.group(2).replace('padding: 12px 0 4px', 'padding: 16px 0 8px') + legal
+        t = rx(t, r'(<p data-legal style="[^"]*"><span>\{\{duRead\}\}</span>[^\n]*</p>\n)(<!-- The General illustration [^\n]*\n<div style="flex: 1 1 0; min-height: 24px;[^\n]*</div>\n)', under, b, '848 updated terms: legal line under the illustration', n=1)
     return t
 
 def main():
@@ -1970,8 +1970,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
-LOG_848_EN = 'b848 · Politically Exposed Person (R18) and We’ve Updated Our Terms (L15): a new illustration, a fisherman in his boat in front of the sun, replaces the coast with the boat and palms. It is taller on R18. Nothing else changed.'
-LOG_848_ES = 'b848 · Persona expuesta políticamente (R18) y Actualizamos nuestros términos (L15): una ilustración nueva, un pescador en su lancha frente al sol, reemplaza la costa con la lancha y las palmeras. En R18 es más alta. Nada más cambió.'
+LOG_848_EN = 'b848 · Politically Exposed Person (R18) and We’ve Updated Our Terms (L15): a new illustration, a fisherman in his boat in front of the sun, replaces the coast with the boat and palms. It is taller on R18. On L15 the line with the links to the Privacy Policy and the Terms moves under the illustration, just above Continue, as on R1 and L1.'
+LOG_848_ES = 'b848 · Persona expuesta políticamente (R18) y Actualizamos nuestros términos (L15): una ilustración nueva, un pescador en su lancha frente al sol, reemplaza la costa con la lancha y las palmeras. En R18 es más alta. En L15 la línea con los enlaces a la Política de Privacidad y a los Términos pasa debajo de la ilustración, justo encima de Continuar, como en R1 y L1.'
 LOG_847_EN = 'b847 · Your Identity Is Verified (P4, C3, R14, R15): the ID card in the businessman’s hand is plain gold; the two lines on it are gone.'
 LOG_847_ES = 'b847 · Tu identidad está verificada (P4, C3, R14, R15): la tarjeta de identidad en la mano del hombre de negocios es dorada y lisa; ya no tiene las dos líneas.'
 LOG_846_EN = 'b846 · Your Identity Is Verified (P4, C3, R14, R15): a new drawing of the businessman. He faces forward and slides a real-size ID card back into his jacket, instead of holding up a large one with a hand in his pocket. Nothing else changed.'
