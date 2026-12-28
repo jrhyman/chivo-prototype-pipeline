@@ -121,9 +121,9 @@
  },
  "Document.dupTitle": {
   "en": "This ID Is Already in Use",
-  "es": "Este ID ya está en uso",
+  "es": "Este documento ya está en uso",
   "xx": null,
-  "build": 822
+  "build": 854
  },
  "Document.errDui": {
   "en": "That DUI number isn’t valid. Check it and enter it again.",
@@ -317,6 +317,78 @@
   "xx": null,
   "build": 822
  },
+ "Pep.defIntro": {
+  "en": "A Politically Exposed Person (PEP) is someone who holds or has held a prominent public role in El Salvador or another country, for example:",
+  "es": "Una Persona Expuesta Políticamente (PEP) es quien ocupa o ha ocupado un cargo público destacado en El Salvador u otro país, por ejemplo:",
+  "xx": null,
+  "build": 854
+ },
+ "Pep.defItems[0]": {
+  "en": "President",
+  "es": "Presidente",
+  "xx": null,
+  "build": 854
+ },
+ "Pep.defItems[1]": {
+  "en": "Minister",
+  "es": "Ministro",
+  "xx": null,
+  "build": 854
+ },
+ "Pep.defItems[2]": {
+  "en": "Member of the Legislative Assembly",
+  "es": "Diputado de la Asamblea Legislativa",
+  "xx": null,
+  "build": 854
+ },
+ "Pep.defItems[3]": {
+  "en": "Mayor or council member",
+  "es": "Alcalde o concejal",
+  "xx": null,
+  "build": 854
+ },
+ "Pep.defItems[4]": {
+  "en": "Judge or magistrate",
+  "es": "Juez o magistrado",
+  "xx": null,
+  "build": 854
+ },
+ "Pep.defItems[5]": {
+  "en": "Attorney General",
+  "es": "Fiscal General",
+  "xx": null,
+  "build": 854
+ },
+ "Pep.defItems[6]": {
+  "en": "Ambassador",
+  "es": "Embajador",
+  "xx": null,
+  "build": 854
+ },
+ "Pep.defItems[7]": {
+  "en": "Head of an autonomous institution or state-owned company",
+  "es": "Titular de una institución autónoma o empresa estatal",
+  "xx": null,
+  "build": 854
+ },
+ "Pep.defItems[8]": {
+  "en": "Political party leader",
+  "es": "Dirigente de partido político",
+  "xx": null,
+  "build": 854
+ },
+ "Pep.defItems[9]": {
+  "en": "General of the Armed Forces or Director of the PNC",
+  "es": "General de la Fuerza Armada o Director de la PNC",
+  "xx": null,
+  "build": 854
+ },
+ "Pep.defOutro": {
+  "en": "A person remains a PEP for 5 years after leaving the role.",
+  "es": "Una persona sigue siendo PEP durante 5 años después de dejar el cargo.",
+  "xx": null,
+  "build": 854
+ },
  "Pep.draftTitle": {
   "en": "Your Progress Is Saved",
   "es": "Tu progreso está guardado",
@@ -421,9 +493,9 @@
  },
  "PhoneChangeResult.okH2": {
   "en": "Your Phone Number Has Been Updated",
-  "es": "Tu número de celular se actualizó",
+  "es": "Tu número de celular se actualizó",
   "xx": null,
-  "build": 822
+  "build": 854
  },
  "PhoneChangeResult.okOther": {
   "en": "Your other account still uses your old number. To change it, go to Log In and tap “Changed Your Number?”",

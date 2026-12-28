@@ -2275,6 +2275,182 @@ def audit_flow_853(t, b):
         t = rep(t, "Fecha de nacimiento: fecha real, 18 años o más\\n", "Fecha de nacimiento: fecha real, 18 años o más. La lista de años empieza 18 años atrás, así que solo una fecha de ese primer año puede ser de alguien menor de 18; recibe su mensaje\\n", b, '853 Validation note, Spanish', n=1)
     return t
 
+# ---- build 854: look and copy fixes from the UI audit of build 849 (Jeff, Dec 28, 2026, 4:37 to 4:48 PM ET) ----------------
+# Audit items 31 to 36, 39 to 43, 47, 49 to 53 and 58 of claude/chivo-ui-audit-2026-12-27.md. No flow or rule changes.
+BARLINK_854 = ('align-self: center; height: 44px; margin: 8px 0 -8px; padding: 0 14px; border: 0; background: transparent; font-size: 15px; font-weight: 600; '
+               'color: #121A3A; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer')
+# Space between field groups, px. 32 is what Contact, Address, Funds and PEP already had; the two ID forms stretched to 52 when they had room and squeezed back to 32.
+# Tried on Dec 28: at 36 the Spanish company form (R5) scrolls by 10px; at 40 the company document form (R10) scrolls by 4px and R18 after Sí by 2px. At 32 nothing new scrolls.
+GAP_854 = 32
+TYPED_854 = {'Address': 3, 'Contact': 2, 'Document': 5, 'DocumentBusiness': 4, 'FundsBusiness': 4, 'FundsPersonal': 11, 'Pep': 3, 'Phone': 1, 'Profile': 1}
+PEP_DEF_854 = {
+    'en': ('A Politically Exposed Person (PEP) is someone who holds or has held a prominent public role in El Salvador or another country, for example:',
+           ['President', 'Minister', 'Member of the Legislative Assembly', 'Mayor or council member', 'Judge or magistrate', 'Attorney General', 'Ambassador',
+            'Head of an autonomous institution or state-owned company', 'Political party leader', 'General of the Armed Forces or Director of the PNC'],
+           'A person remains a PEP for 5 years after leaving the role.'),
+    'es': ('Una Persona Expuesta Políticamente (PEP) es quien ocupa o ha ocupado un cargo público destacado en El Salvador u otro país, por ejemplo:',
+           ['Presidente', 'Ministro', 'Diputado de la Asamblea Legislativa', 'Alcalde o concejal', 'Juez o magistrado', 'Fiscal General', 'Embajador',
+            'Titular de una institución autónoma o empresa estatal', 'Dirigente de partido político', 'General de la Fuerza Armada o Director de la PNC'],
+           'Una persona sigue siendo PEP durante 5 años después de dejar el cargo.'),
+}
+
+def audit_look_854(t, b):
+    # 31: one gold. Buttons, the progress bar, the focus ring and the selection ring take the gold of the illustrations and of the brand guide (#F9AE00).
+    # The disabled main button is the same 35% tint of it on white.
+    t = rep(t, '#F7AD29', '#F9AE00', b, '854 one gold')
+    t = rep(t, '#FCE2B4', '#FDE3A6', b, '854 disabled button, tint of the one gold')
+
+    # 35: typed and chosen text is 18px in every field (it was 20, 18, 17 and 16)
+    if b in TYPED_854:
+        cnt = [0]
+        def fix(m):
+            tag = m.group(0)
+            if 'type="checkbox"' in tag or 'type="radio"' in tag: return tag
+            new = re.sub(r'font-size: (?:16|17|20)px', 'font-size: 18px', tag)
+            if new != tag: cnt[0] += 1
+            return new
+        t = re.sub(r'<(?:input|select|textarea)\b[^>]*>', fix, t)
+        if cnt[0] != TYPED_854[b]: raise SystemExit('%s: expected %d fields to take 18px, changed %d' % (b, TYPED_854[b], cnt[0]))
+        note(b, '854 typed text 18px', cnt[0])
+    if b in ('Contact', 'Pep'):
+        t = rep(t, 'padding: 0 16px; font-size: 16px; font-family: inherit; color: {{countryColor}}', 'padding: 0 16px; font-size: 18px; font-family: inherit; color: {{countryColor}}', b, '854 country field 18px', n=1)
+
+    # 36: one space between field groups, GAP_854 (5 less after an intro paragraph, the forms' own rule there). The space is fixed: it no longer stretches or squeezes.
+    G = GAP_854
+    if G != 32:   # Contact, Address, Funds and PEP already sit at 32
+        if b in ('Contact', 'Address', 'FundsPersonal', 'FundsBusiness', 'Pep'):
+            t = rep(t, 'padding: 35px 20px 12px; display: flex; flex-direction: column; gap: 32px', 'padding: 35px 20px 12px; display: flex; flex-direction: column; gap: %dpx' % G, b, '854 space between field groups', n=1)
+        if b in ('Address', 'FundsBusiness'):
+            t = rep(t, 'margin: -18px 0 -5px;', 'margin: -%dpx 0 -5px;' % (G - 14), b, '854 intro keeps its 14px under the title', n=1)
+        if b == 'FundsPersonal':
+            t = rep(t, '<div style="margin-top: -16px; display: flex; flex-direction: column; gap: 8px">', '<div style="margin-top: -%dpx; display: flex; flex-direction: column; gap: 8px">' % (G - 16), b, '854 Other field keeps its 16px', n=3)
+        if b == 'FundsBusiness':
+            t = rep(t, '<div style="margin-top: -16px; display: flex; flex-direction: column; gap: 8px">', '<div style="margin-top: -%dpx; display: flex; flex-direction: column; gap: 8px">' % (G - 16), b, '854 Other field keeps its 16px', n=1)
+        if b == 'Pep':
+            t = rep(t, '<div role="note" style="margin: -14px 0 8px;', '<div role="note" style="margin: -%dpx 0 8px;' % (G - 18), b, '854 definition keeps its place', n=1)
+            t = rep(t, '<div style="margin-top: -18px; display: flex; flex-direction: column; gap: 12px">', '<div style="margin-top: -%dpx; display: flex; flex-direction: column; gap: 12px">' % (G - 14), b, '854 first question keeps its 14px', n=1)
+    if b in ('Document', 'DocumentBusiness'):
+        # 36, 43: the spacers no longer stretch and squeeze, so nothing moves when a message appears
+        first = '<div data-air aria-hidden="true" style="flex: 1 0 27px; max-height: 47px"></div>' if b == 'Document' else '<div data-air aria-hidden="true" style="flex: 1 1 27px; min-height: 18px; max-height: 47px"></div>'
+        t = rep(t, first, '<div data-air aria-hidden="true" style="flex: none; height: %dpx"></div>' % (G - 5), b, '854 space after the intro', n=1)
+        t = rep(t, '<div data-air aria-hidden="true" style="flex: 1 0 32px; max-height: 52px"></div>', '<div data-air aria-hidden="true" style="flex: none; height: %dpx"></div>' % G, b, '854 space between field groups', n=2)
+        # 34: three equal date fields; room for the month
+        t = rep(t, 'padding: 0 30px 0 16px; font-size: 18px;', 'padding: 0 26px 0 14px; font-size: 18px;', b, '854 date fields, room for the month', n=3)
+        t = rep(t, 'style="position: absolute; right: 14px; top: 24px; pointer-events: none"', 'style="position: absolute; right: 12px; top: 24px; pointer-events: none"', b, '854 date field chevrons', n=3)
+        if b == 'DocumentBusiness':
+            t = rep(t, '<div style="position: relative; flex: 1.2 1 0; min-width: 0">', '<div style="position: relative; flex: 1 1 0; min-width: 0">', b, '854 month field, equal width', n=1)
+            t = rep(t, '<div style="position: relative; flex: 1.25 1 0; min-width: 0">', '<div style="position: relative; flex: 1 1 0; min-width: 0">', b, '854 year field, equal width', n=1)
+        # 51: the month shows its number, as the document prints it, then its short name; the day has two digits
+        t = rep(t, "months: T.months.map(function (label, i) { return { v: String(i + 1), label: label }; }),",
+                "months: T.months.map(function (label, i) { return { v: String(i + 1), label: ('0' + (i + 1)).slice(-2) + ' ' + label }; }),   // build 854: 05 May, the number as the document prints it", b, '854 months with their number', n=1)
+        t = rep(t, '<option value="{{d}}">{{d}}</option>', '<option value="{{d.v}}">{{d.label}}</option>', b, '854 day option', n=1)
+        t = rep(t, "      days: DAYS,\n", "      days: DAYS.map(function (d) { return { v: d, label: ('0' + d).slice(-2) }; }),\n", b, '854 days with two digits', n=1)
+    if b == 'Document':
+        # 53: ID is not a Spanish noun
+        t = rep(t, 'Este ID ya está en uso', 'Este documento ya está en uso', b, '854 Spanish: documento, not ID', n=2)
+
+    # 33: a field with an error turns red on Source and Use of Funds too, and its help stays under the message
+    if b in ('FundsPersonal', 'FundsBusiness'):
+        t = rep(t, "        v[k + 'NoErr'] = !v[k + 'Err'];\n",
+                "        v[k + 'NoErr'] = !v[k + 'Err'];\n        v[k + 'Border'] = v[k + 'Err'] ? '#B3261E' : 'rgba(18,26,58,0.10)';   // build 854: an error turns the field red, as on the other forms\n", b, '854 border follows the error', n=1)
+        t = rep(t, "!touched[f.campo + '_otro'] && !s[f.campo + '_otro'].trim();\n",
+                "!touched[f.campo + '_otro'] && !s[f.campo + '_otro'].trim();\n        v[k + 'OtroBorder'] = v[k + 'OtroErr'] ? '#B3261E' : 'rgba(18,26,58,0.10)';\n", b, '854 border of Other follows the error', n=1)
+        cnt = [0]
+        def red(m):
+            tag = m.group(0)
+            k = re.sub(r'_([a-z])', lambda x: x.group(1).upper(), m.group(1))
+            if ('{{%sErr}}' % k) not in t: return tag
+            if tag.count('border: 1px solid rgba(18,26,58,0.10);') != 1: raise SystemExit('%s: field %s has no plain border to bind' % (b, m.group(1)))
+            cnt[0] += 1
+            return tag.replace('border: 1px solid rgba(18,26,58,0.10);', 'border: 1px solid {{%sBorder}};' % k).replace(' id="%s"' % m.group(1), ' id="%s" aria-invalid="{{%sErr}}"' % (m.group(1), k), 1)
+        t = re.sub(r'<(?:input|select)\b[^>]*\bid="([a-z_]+)"[^>]*>', red, t)
+        want = {'FundsPersonal': 11, 'FundsBusiness': 4}[b]
+        if cnt[0] != want: raise SystemExit('%s: expected %d fields with an error border, bound %d' % (b, want, cnt[0]))
+        note(b, '854 error border on each field', cnt[0])
+        t, c = re.subn(r'<sc-if value="\{\{\w+NoErr\}\}" hint-placeholder-val="\{\{ true \}\}">\n(<p style="margin: 0; font-size: 13px; line-height: 1\.45; color: #5C6279">\{\{t\.\w+\}\}</p>)\n</sc-if>', r'\1', t)
+        want = {'FundsPersonal': 5, 'FundsBusiness': 3}[b]
+        if c != want: raise SystemExit('%s: expected %d help lines to stay under the message, found %d' % (b, want, c))
+        note(b, '854 help stays under the message', c)
+
+    # 58: the PEP definition as a short list, at 14px
+    if b == 'Pep':
+        t = rep(t, '<p style="margin: 0; font-size: 13px; line-height: 1.5">{{t.definition}}</p>',
+                '<div style="min-width: 0; font-size: 14px; line-height: 20px">\n<p style="margin: 0">{{t.defIntro}}</p>\n<ul style="margin: 8px 0; padding: 0 0 0 18px">\n'
+                '<sc-for list="{{defItems}}" as="it" hint-placeholder-count="10"><li style="margin: 0; padding: 2px 0">{{it}}</li></sc-for>\n</ul>\n<p style="margin: 0">{{t.defOutro}}</p>\n</div>', b, '854 definition as a list', n=1)
+        for lang in ('en', 'es'):
+            intro, items, outro = PEP_DEF_854[lang]
+            old = re.search(r"    definition: '[^'\n]*',\n", t)
+            if not old: raise SystemExit('Pep: definition string not found (%s)' % lang)
+            new = "    defIntro: '%s',\n    defItems: [%s],\n    defOutro: '%s',\n" % (intro, ', '.join("'%s'" % i for i in items), outro)
+            t = t[:old.start()] + new + t[old.end():]
+        if "definition: '" in t: raise SystemExit('Pep: a definition string is left')
+        note(b, '854 definition strings split into intro, items and closing line', 2)
+        t = rx(t, r"(\n      toggleInfo: )", r"\n      defItems: T.defItems,\1", b, '854 definition items bound', n=1)
+
+    # 52: the Spanish title of Number updated breaks after celular
+    if b == 'PhoneChangeResult':
+        t = rep(t, "okH2: 'Tu número de celular se actualizó'", "okH2: 'Tu\\u00a0número\\u00a0de\\u00a0celular se\\u00a0actualizó'", b, '854 Spanish title breaks after celular', n=1)
+
+    # 47: success text and the success state of the code and PIN boxes take the green of Verified (6.5:1 on white; it was 2.5:1)
+    if b in ('Otp', 'PinEnter', 'PinNew', 'Unlock'):
+        t = rep(t, "var GREEN = '#11BB6F';", "var GREEN = '#1B6B45';   // build 854: the green of Verified, 6.5:1 on white (was #11BB6F, 2.5:1)", b, '854 success green', n=1)
+    if b == 'Otp':
+        t = rep(t, 'color: #11BB6F">{{t.confirmed}}', 'color: #1B6B45">{{t.confirmed}}', b, '854 Code confirmed green', n=1)
+        # 41: one left edge. The boxes span the panel; the status line, Resend and the resend note start at 20 like the text above.
+        t = rep(t, '<label for="otp" style="align-self: center; margin-top: 16px;', '<label for="otp" style="align-self: stretch; margin-top: 16px;', b, '854 code boxes span the panel', n=1)
+        t = rep(t, '<span style="width: 46px; height: 56px; box-sizing: border-box; border-radius: 12px; background: #EDEEF4; border: 2px solid {{b', '<span style="flex: 1 1 0; min-width: 0; height: 56px; box-sizing: border-box; border-radius: 12px; background: #EDEEF4; border: 2px solid {{b', b, '854 code box width', n=6)
+        t = rep(t, '<div style="min-height: 18px; margin: 6px 30px 0; font-size: 13px; line-height: 18px">', '<div style="min-height: 18px; margin: 6px 0 0; font-size: 13px; line-height: 18px">', b, '854 status line at the left edge', n=1)
+        t = rep(t, '<div style="display: flex; justify-content: space-between; align-items: center; margin: 2px 18px 0">', '<div style="display: flex; justify-content: space-between; align-items: center; margin: 2px 0 0">', b, '854 Resend row at the left edge', n=1)
+        t = rep(t, 'style="height: 44px; border: 0; background: transparent; padding: 0 12px; font-family: inherit; font-size: 15px;', 'style="height: 44px; border: 0; background: transparent; padding: 0; font-family: inherit; font-size: 15px;', b, '854 Resend at the left edge', n=1)
+        t = rep(t, '<a href="Phone.dc.html" style="height: 44px; padding: 0 12px;', '<a href="Phone.dc.html" style="height: 44px; padding: 0;', b, '854 Edit link at the right edge', n=1)
+        t = rep(t, '<div style="height: 18px; margin: -9px 30px 0; font-size: 13px; line-height: 18px">', '<div style="height: 18px; margin: -9px 0 0; font-size: 13px; line-height: 18px">', b, '854 resend note at the left edge', n=1)
+
+    # 40: Next on Log In and Reset Your PIN (L2, P1) sits where the first button of every button-and-link screen sits (720), with the link in the bar's place
+    if b == 'Phone':
+        t = rep(t, '<button type="button" onClick="{{changedTap}}" style="height: 44px; margin-top: 40px; border: 0; background: transparent; padding: 0 14px; text-align: center;',
+                '<button type="button" onClick="{{changedTap}}" data-bar-link style="align-self: center; height: 44px; margin: 8px 0 -8px; border: 0; background: transparent; padding: 0 14px; text-align: center;', b, '854 Changed Your Number? in the bar link place', n=1)
+
+    # 32: a way out that sits beside a main button is an underlined link, on screens as in trays
+    if b == 'BiometricOffer':
+        t = rx(t, r'<button type="button" onClick="\{\{decline\}\}" style="[^"]*">\{\{t\.notNow\}\}</button>', '<button type="button" onClick="{{decline}}" data-bar-link style="' + BARLINK_854 + '">{{t.notNow}}</button>', b, '854 Not Now is a link', n=1)
+    if b == 'PhoneChange':
+        t = rx(t, r'<button type="button" onClick="\{\{back\}\}" style="[^"]*">\{\{t\.cancel\}\}</button>', '<button type="button" onClick="{{back}}" data-bar-link style="' + BARLINK_854 + '">{{t.cancel}}</button>', b, '854 Cancel is a link', n=1)
+    if b == 'Netki':
+        t = rx(t, r'<button type="button" onClick="\{\{outExit\}\}" style="[^"]*">\{\{t\.exit\}\}</button>', '<button type="button" onClick="{{outExit}}" data-bar-link style="' + BARLINK_854 + '">{{t.exit}}</button>', b, '854 Exit is a link', n=1)
+    if b == 'Verifying':
+        t = rx(t, r'<button type="button" onClick="\{\{expExit\}\}" style="[^"]*">\{\{expExitLabel\}\}</button>', '<button type="button" onClick="{{expExit}}" data-bar-link style="' + BARLINK_854.replace('margin: 8px 0 -8px', 'margin: 8px 0 12px') + '">{{expExitLabel}}</button>', b, '854 Exit for Now is a link', n=1)
+        t = rep(t, "      expGap: rec ? '20px' : '12px',", "      expGap: rec ? '20px' : '0px',   // build 854: the way out under it is a link, 8px below", b, '854 gap under the main button', n=1)
+    if b == 'Main':
+        t = rx(t, r'<button type="button" onClick="\{\{doLogout\}\}" style="[^"]*">\{\{duLogout\}\}</button>', '<button type="button" onClick="{{doLogout}}" data-bar-link style="' + BARLINK_854 + '">{{duLogout}}</button>', b, '854 Log Out on Updated Terms is a link', n=1)
+        # 49: the language buttons are 44px tall to the finger and look as before (46 x 38)
+        for code, name, lang in (('Es', 'Español', 'es'), ('En', 'English', 'en')):
+            lo = code.lower()
+            t = rep(t, '<button type="button" aria-label="%s" lang="%s" aria-pressed="{{%sPressed}}" onClick="{{pick%s}}" style="width: 46px; height: 38px; padding: 0; border: 0; border-radius: 9px; background: {{%sBg}}; color: {{%sColor}}; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; cursor: pointer">%s</button>' % (name, lang, lo, code, lo, lo, code.upper()),
+                    '<button type="button" aria-label="%s" lang="%s" aria-pressed="{{%sPressed}}" onClick="{{pick%s}}" style="width: 46px; height: 44px; margin: -3px 0; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><span style="width: 46px; height: 38px; box-sizing: border-box; border-radius: 9px; background: {{%sBg}}; color: {{%sColor}}; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; display: flex; align-items: center; justify-content: center">%s</span></button>' % (name, lang, lo, code, lo, lo, code.upper()),
+                    b, '854 language button %s, 44px to the finger' % code.upper(), n=1)
+
+    # 49: Edit on Profile is 44px wide to the finger
+    if b == 'Profile':
+        t = rep(t, '<button type="button" onClick="{{startEdit}}" style="height: 44px; padding: 0; border: 0;', '<button type="button" onClick="{{startEdit}}" style="height: 44px; min-width: 44px; margin: 0 -9px; padding: 0 9px; border: 0;', b, '854 Edit, 44px to the finger', n=1)
+    # 50: inactive tab labels and icons take the muted text grey (6:1 on white; it was 2.8:1)
+    if b in ('Profile', 'Home'):
+        t = rep(t, 'color: #9A98A8; font-size: 12px; font-weight: 400;', 'color: #5C6279; font-size: 12px; font-weight: 400;', b, '854 inactive tab label', n=2)
+        t = rep(t, 'stroke="#9A98A8"', 'stroke="#5C6279"', b, '854 inactive tab icon', n=2)
+
+    # 39, 42: Unlock. The keypad sits where it sits on every PIN screen (first key at 542): Not you? Log Out moves from under the keypad to the account row.
+    # Use Face ID is a link like Forgot Your PIN? beside it, not a small outlined button.
+    if b == 'Unlock':
+        t = rep(t, '<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px; max-width: 240px">', '<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px">', b, '854 account row spans the panel', n=1)
+        t = rep(t, '<div style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 20px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{name}}</span><span style="font-size: 13px; line-height: 16px; color: #5C6279">{{phoneLine}}</span></div>\n</div>',
+                '<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 20px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{name}}</span><span style="font-size: 13px; line-height: 16px; color: #5C6279">{{phoneLine}}</span></div>\n'
+                '<!-- Not you? (known device only): the way out on a shared or handed-down phone, beside the name it is about (build 854; it sat under the keypad, which pushed the keypad 48px up). Logging out forgets the device, so the next log in asks for the phone number and the SMS code. The link is 44px tall to the finger: it reaches up over the words Not you? -->\n'
+                '<div style="flex: none; display: flex; flex-direction: column; align-items: flex-end">\n<span style="font-size: 13px; line-height: 20px; color: #5C6279">{{t.notYou}}</span>\n'
+                '<button type="button" onClick="{{logout}}" style="height: 44px; min-width: 44px; margin: -24px 0 -2px; padding: 24px 0 0; border: 0; background: transparent; color: {{navy}}; font-size: 15px; line-height: 20px; font-weight: 600; text-align: right; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{t.logout}}</button>\n</div>\n</div>', b, '854 Not you? Log Out beside the name', n=1)
+        t = rx(t, r'\n<!-- Not you\? \(known device only\): the way out on a shared or handed-down phone\. Logging out forgets the device, so the next log in asks for the phone number and the SMS code\. -->\n<sc-if value="\{\{showWho\}\}" hint-placeholder-val="\{\{ true \}\}">\n<div style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; margin-top: 4px; font-size: 14px; color: #5C6279">\n<span>\{\{t\.notYou\}\}</span>\n<button type="button" onClick="\{\{logout\}\}" style="[^"]*">\{\{t\.logout\}\}</button>\n</div>\n</sc-if>', '', b, '854 Log Out no longer under the keypad', n=1)
+        t = rx(t, r'<button type="button" onClick="\{\{startBio\}\}" style="[^"]*">\{\{bioButton\}\}</button>', '<button type="button" onClick="{{startBio}}" style="height: 44px; padding: 0; border: 0; background: transparent; color: {{navy}}; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{bioButton}}</button>', b, '854 Use Face ID is a link', n=1)
+    return t
+
+
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -2336,6 +2512,7 @@ def main():
         t = audit_fixes_851(t, b)
         t = reader_names_852(t, b)
         t = audit_flow_853(t, b)
+        t = audit_look_854(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -2344,8 +2521,8 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 853
-STAMP = 'Dec 28, 2026 · 2:12 PM PT · 22:12 GMT'
+BUILD = 854
+STAMP = 'Dec 28, 2026 · 3:12 PM PT · 23:12 GMT'
 SYNC_EN = 'Dec 28, 2026'
 SYNC_ES = '28 dic 2026'
 SPLASH26 = True  # the 00D26 opening animation, prototype/splash26 (replaces SPLASH, the build 803 attempt)
@@ -2367,6 +2544,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
+LOG_854_EN = 'b854 · Eighteen look and copy fixes from the review of build 849; no flow or rule changed. One gold: buttons, the progress bar, the focus ring and the selection ring use the gold of the illustrations and of the brand guide (#F9AE00; it was #F7AD29), on every screen. Ways out: a way out beside a main button is an underlined link on screens, as in trays: Not Now (L5), Log Out (L15), Cancel (P2, C1), Exit for Now (R14, R15 with an expired ID) and Exit when the ID scan cannot start (R11 to R13); the main button of those screens sits at 720, as on the forms. Next on L2 and P1 sits at 720 too, with Changed Your Number? in the link’s place. Forms: typed and chosen text is 18px in every field (it was 20, 18, 17 and 16); the space between field groups is 32px everywhere and no longer stretches or squeezes on the ID forms (R4, R5, R9, R10, L12, P3, C2), so the fields of R5 stay put when a message appears; the three date of birth fields are equal on the company forms too; the month shows its number and short name (05 May) and the day has two digits; on Source and Use of Funds (R16, R17) a field with an error turns red and its help stays under the message. PIN screens: on the known-device log in (L6, L11) Not you? Log Out sits beside the name, so the keypad sits where it sits on every PIN screen; Use Face ID is a link like Forgot Your PIN?. SMS code: the boxes, the status line and Resend SMS share the left edge of the text. Contrast and touch: success text and the success state of the code and PIN boxes use the green of Verified; the inactive tab labels of Profile and Home are darker; the language buttons of Welcome and Edit on Profile are 44px to the finger. Copy: the PEP definition (R18, the i beside the title) is a short list at 14px; Spanish: the title of C5 breaks after celular, and Este documento ya está en uso replaces Este ID ya está en uso.'
+LOG_854_ES = 'b854 · Dieciocho correcciones de aspecto y de texto de la revisión de la compilación 849; no cambia ningún flujo ni regla. Un solo dorado: los botones, la barra de progreso, el anillo de foco y el anillo de selección usan el dorado de las ilustraciones y de la guía de marca (#F9AE00; era #F7AD29), en todas las pantallas. Salidas: una salida junto a un botón principal es un enlace subrayado en las pantallas, como en las bandejas: Ahora no (L5), Cerrar sesión (L15), Cancelar (P2, C1), Salir por ahora (R14, R15 con documento vencido) y Salir cuando el escaneo no puede empezar (R11 a R13); el botón principal de esas pantallas queda en 720, como en los formularios. Siguiente en L2 y P1 también queda en 720, con ¿Cambiaste de número? en el lugar del enlace. Formularios: el texto escrito y el elegido mide 18 px en todos los campos (era 20, 18, 17 y 16); el espacio entre grupos de campos es de 32 px en todas partes y ya no se estira ni se encoge en los formularios de documento (R4, R5, R9, R10, L12, P3, C2), así que los campos de R5 no se mueven cuando aparece un mensaje; los tres campos de fecha de nacimiento son iguales también en los formularios de empresa; el mes muestra su número y su nombre corto (05 may) y el día tiene dos dígitos; en Origen y uso de fondos (R16, R17) un campo con error se pone rojo y su ayuda queda bajo el mensaje. Pantallas de PIN: en el inicio de sesión en un dispositivo conocido (L6, L11) ¿No eres tú? Cerrar sesión queda junto al nombre, así que el teclado queda donde está en todas las pantallas de PIN; Usar Face ID es un enlace como ¿Olvidaste tu PIN?. Código SMS: las casillas, la línea de estado y Reenviar SMS comparten el borde izquierdo del texto. Contraste y tacto: el texto de éxito y el estado de éxito de las casillas de código y de PIN usan el verde de Verificado; las etiquetas inactivas de la barra de pestañas de Perfil e Inicio son más oscuras; los botones de idioma de Bienvenida y Editar en Perfil miden 44 px para el dedo. Textos: la definición de PEP (R18, la i junto al título) es una lista corta a 14 px; en español, el título de C5 se corta después de celular, y Este documento ya está en uso reemplaza a Este ID ya está en uso.'
 LOG_853_EN = 'b853 · Fourteen fixes from the review of build 849. Headers: the ID check inside Reset Your PIN and Change Number (P4, C3) keeps the flow’s name and drops registration’s progress bar; the SMS code screen of Log In, Reset Your PIN and Change Number (L2, P1, C4) keeps the flow’s name in the bar and has “Verification Code” as its title, as in Register. Back: on the PIN confirmation (R6, P5) the back arrow returns to the first entry, and the message for PINs that differ says so; Contact and Address (R7) has no back arrow in a registration, where it opened an empty Create Your PIN; the could-not-verify and limit screen (P7, C6) has no back arrow. Errors: on R7 an email address that is not valid turns the field red with “Enter a valid email address.” once the person leaves the field; the phone number error (R2, L2, P1, C4) is one red line with the help in grey under it; when no account matches (P3, C2) the date of birth turns red together with the number. Status screens: a problem with the documents in a registration (R14, R15) shows the review clock, not the red alert, and “pending” no longer sits alone on its line; Results under review (R20) is headed “Your Application”; under review (L14, R20) a line introduces the Support numbers. Lists: the country list on R18 starts with El Salvador; the year of birth starts 18 years back (R4, R5, R9, R10, L12, P3, C2). The ES and EN buttons on Welcome are announced as “Español” and “English”.'
 LOG_853_ES = 'b853 · Catorce correcciones de la revisión de la compilación 849. Encabezados: la verificación de identidad dentro de Restablece tu PIN y Cambia tu número (P4, C3) conserva el nombre del flujo y ya no muestra la barra de progreso del registro; la pantalla del código SMS de Iniciar sesión, Restablece tu PIN y Cambia tu número (L2, P1, C4) conserva el nombre del flujo en la barra y lleva “Código de verificación” como título, igual que en Registro. Atrás: en la confirmación del PIN (R6, P5) la flecha de regreso vuelve a la primera entrada, y el mensaje de PIN distintos lo dice; Contacto y dirección (R7) no tiene flecha de regreso en un registro, donde abría Crea tu PIN vacío; la pantalla de no pudimos verificar y de límite (P7, C6) no tiene flecha de regreso. Errores: en R7 un correo que no es válido pone el campo en rojo con “Ingresa un correo válido.” cuando la persona sale del campo; el error del número de celular (R2, L2, P1, C4) es una línea roja con la ayuda en gris debajo; cuando ninguna cuenta coincide (P3, C2) la fecha de nacimiento se pone roja junto con el número, y el mensaje en español es más corto. Pantallas de estado: un problema con los documentos en un registro (R14, R15) muestra el reloj de revisión, no la alerta roja, y “pendiente” ya no queda sola en su línea; Resultados en revisión (R20) se titula “Tu solicitud”; en revisión (L14, R20) una línea presenta los números de Soporte. Listas: la lista de países de R18 empieza con El Salvador; el año de nacimiento empieza 18 años atrás (R4, R5, R9, R10, L12, P3, C2). Los botones ES y EN de Bienvenida se anuncian como “Español” y “English”.'
 LOG_852_EN = 'b852 · Names that only a screen reader reads, on the Spanish screens: the language switch on Welcome is now announced as “Idioma”, and the tab bar on Profile (A1) and Home (L7, L8) as “Principal”. They were “Language” and “Main” in both languages. With the back arrow of build 851 these were the last such names in English, apart from the scan screens that stand in for Netki. Nothing that is seen changed.'
@@ -2498,6 +2677,7 @@ ROWS_825 = {'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycIntro
 ROWS_826 = {'register', 'phone', 'account', 'idDetails', 'idDetailsBusiness', 'pinCreate', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'rekycLogin', 'loginPhone', 'loginPin', 'unlock', 'rekycPin', 'rekycResume', 'rekycRescan', 'docsUpdate', 'pinPhone', 'pinKycIntro', 'pinKycDoc', 'pinNew', 'pcIntro', 'pcDoc', 'pcPhone'}  # build 826: the alignment pass (titles at one height, PIN screens, 14px body text, the fade in white)
 ROWS_827 = {'loginPin', 'rekycPin', 'pinCreate', 'pinNew'}  # build 827: Forgot Your PIN? left-aligned on L4 and L10; the status line left on the PIN screens
 ROWS_828 = {'register', 'rekycLogin', 'docsUpdate', 'fundsPersonal', 'fundsBusiness', 'contact', 'declaration', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'home', 'homeAbroad', 'outcome', 'pep', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'profile', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 828: the Funds title, 60px buttons in sheets, 14px text on Privacy and updated terms
+ROWS_854 = {'welcome', 'register', 'phone', 'account', 'idDetails', 'idDetailsBusiness', 'pinCreate', 'contact', 'address', 'document', 'documentBusiness', 'netkiDui', 'netkiPassport', 'netkiBusiness', 'verifying', 'verifyingBiz', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'outcome', 'rekycLogin', 'loginPhone', 'accounts', 'loginPin', 'bioOffer', 'unlock', 'home', 'homeAbroad', 'rekycPick', 'rekycPin', 'rekycResume', 'rekycRescan', 'acctMixed', 'reviewStatus', 'docsUpdate', 'profile', 'pinPhone', 'pinKycIntro', 'pinKycDoc', 'pinKycVerifying', 'pinNew', 'pinDone', 'pinLimit', 'pcIntro', 'pcDoc', 'pcVerifying', 'pcPhone', 'pcResult', 'pcLimit'}  # build 854: every row (one gold on every screen), with the look and copy fixes of the UI audit on most of them
 ROWS_853 = {'welcome', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'pinCreate', 'pinNew', 'contact', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying', 'pinLimit', 'pcLimit', 'pinKycDoc', 'pcDoc', 'pep', 'outcome', 'reviewStatus', 'idDetails', 'idDetailsBusiness', 'document', 'documentBusiness', 'rekycRescan'}  # build 853: fourteen flow fixes from the audit (headers of P4, C3 and the SMS code screens; Back on the PIN confirmation, R7 and P7, C6; email, phone and no-match errors; the review clock on R14, R15; R20 and L14 under review; El Salvador first on R18; the year list; the ES and EN names)
 ROWS_852 = {'welcome', 'profile', 'home', 'homeAbroad'}  # build 852: the language switch of Welcome and the tab bar of Profile and Home named in the language of the screen (screen reader names only)
 ROWS_851 = {'contact', 'account', 'address', 'fundsPersonal', 'fundsBusiness', 'idDetails', 'idDetailsBusiness', 'document', 'documentBusiness', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'pinLimit', 'pcLimit'}  # build 851: five audit fixes (R7 note, R3 scroll, placeholders, messages for a number that is not valid, the back arrow's Spanish name)
@@ -2613,6 +2793,7 @@ def copy_entries():
     entries.sort(key=lambda e: (-e['build'], e['b'], e['k']))
     return entries, cur
 
+# Build 854: the boards reach this stage with the one gold (#F9AE00), so the strings below name it; until 853 they named #F7AD29.
 def copy_flag(t, entries, rows):
     """Main: the NEW COPY tab of the CHANGE LOG panel, its data, the pill's dot and tooltip, guide card 6."""
     b = 'Main'
@@ -2631,12 +2812,12 @@ def copy_flag(t, entries, rows):
             "      // NEW COPY tab (build 813): the texts added or changed since build COPY_BASE, for the translation check. One flat list of buttons, like the JUMP menu: a heading per text, a Go button per screen that shows it, then the English and the Spanish.\n"
             "      logTabOn: s.logTab !== 'copy', copyTab: s.logTab === 'copy',\n"
             "      showLogTab: function () { self.setState({ logTab: 'log' }); }, showCopyTab: function () { self.setState({ logTab: 'copy' }); },\n"
-            "      logTabStyle: s.logTab !== 'copy' ? 'background: #F7AD29; color: #121A3A' : 'background: transparent; color: #F7AD29',\n"
-            "      copyTabStyle: s.logTab === 'copy' ? 'background: #F7AD29; color: #121A3A' : 'background: transparent; color: #F7AD29',\n"
+            "      logTabStyle: s.logTab !== 'copy' ? 'background: #F9AE00; color: #121A3A' : 'background: transparent; color: #F9AE00',\n"
+            "      copyTabStyle: s.logTab === 'copy' ? 'background: #F9AE00; color: #121A3A' : 'background: transparent; color: #F9AE00',\n"
             "      logTabLabel: L('CHANGE LOG', 'CAMBIOS'), copyTabLabel: L('NEW COPY', 'TEXTOS NUEVOS') + (NEW_COPY.length ? ' · ' + NEW_COPY.length : ''),\n"
             "      logHintNow: s.logTab === 'copy' ? L('texts added or changed since build ' + COPY_BASE + ', for the translation check', 'textos nuevos o cambiados desde la compilación ' + COPY_BASE + ', para revisar la traducción') : L('one line per build, newest first', 'una línea por compilación, la más reciente primero'),\n"
             "      copyRows: (function () {\n"
-            "        var rows = [], head = 'display: block; width: 100%; margin-top: 8px; padding: 8px 0 2px; border-top: 1px solid rgba(255,255,255,0.12); background: transparent; color: #F7AD29; font-weight: 600; cursor: default', txt = 'display: block; width: 100%; padding: 2px 0; background: transparent; color: #E8E6FF; cursor: default', go = 'display: inline-block; width: auto; margin: 3px 6px 3px 0; padding: 2px 8px; border-radius: 999px; background: rgba(249, 174, 0, 0.16); color: #FFD66B; cursor: pointer', tool = 'display: inline-block; width: auto; margin: 2px 0 6px; padding: 3px 9px; border-radius: 999px; border: 1px solid #F7AD29; background: transparent; color: #F7AD29; font-weight: 600; letter-spacing: 0.08em; font-size: 9px; cursor: pointer';\n"
+            "        var rows = [], head = 'display: block; width: 100%; margin-top: 8px; padding: 8px 0 2px; border-top: 1px solid rgba(255,255,255,0.12); background: transparent; color: #F9AE00; font-weight: 600; cursor: default', txt = 'display: block; width: 100%; padding: 2px 0; background: transparent; color: #E8E6FF; cursor: default', go = 'display: inline-block; width: auto; margin: 3px 6px 3px 0; padding: 2px 8px; border-radius: 999px; background: rgba(249, 174, 0, 0.16); color: #FFD66B; cursor: pointer', tool = 'display: inline-block; width: auto; margin: 2px 0 6px; padding: 3px 9px; border-radius: 999px; border: 1px solid #F9AE00; background: transparent; color: #F9AE00; font-weight: 600; letter-spacing: 0.08em; font-size: 9px; cursor: pointer';\n"
             "        var noop = function () {};\n"
             "        if (!NEW_COPY.length) { rows.push({ text: L('No new copy since build ' + COPY_BASE + '.', 'No hay textos nuevos desde la compilación ' + COPY_BASE + '.'), go: noop, st: txt }); return rows; }\n"
             "        rows.push({ text: s.copyCopied ? L('COPIED', 'COPIADO') : L('COPY LIST', 'COPIAR LISTA'), st: tool, go: function () { var lines = NEW_COPY.map(function (e) { return ['b' + e.build, e.st, e.k, (COPY_ROWS[e.b] || []).join(' '), e.en || e.xx || '', e.es || ''].join('\\t'); }); copyText(L('build\\tchange\\tkey\\tscreens\\tEN\\tES', 'compilación\\tcambio\\tclave\\tpantallas\\tEN\\tES') + '\\n' + lines.join('\\n')); if (self.copyTimer) clearTimeout(self.copyTimer); self.copyTimer = setTimeout(function () { self.setState({ copyCopied: false }); }, 1400); self.setState({ copyCopied: true }); } });\n"
@@ -2652,9 +2833,9 @@ def copy_flag(t, entries, rows):
             "      })(),", b, 'copy bindings', n=1)
     # panel header: tabs instead of the title; the hint follows the tab
     t = rep(t, '<div role="region" aria-label="Change log" style=', '<div role="region" aria-label="Prototype only: change log and new copy" style=', b, 'copy panel aria', n=1)
-    t = rep(t, '<span style="font-weight: 600; color: #F7AD29; font-size: 10px; letter-spacing: 0.08em">{{logPillLabel}}</span>\n<span style="flex: 1; color: #9B98C6">{{logHint}}</span>\n<button type="button" onClick="{{openTour}}"',
-            '<button type="button" onClick="{{showLogTab}}" aria-label="Prototype only: show the change log" style="flex: none; height: 22px; padding: 0 8px; border-radius: 999px; border: 1px solid #F7AD29; font-family: inherit; font-size: 9px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer; {{logTabStyle}}">{{logTabLabel}}</button>\n'
-            '<button type="button" onClick="{{showCopyTab}}" aria-label="Prototype only: show the texts added or changed since the baseline build, for the translation check" style="flex: none; height: 22px; padding: 0 8px; border-radius: 999px; border: 1px solid #F7AD29; font-family: inherit; font-size: 9px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer; {{copyTabStyle}}">{{copyTabLabel}}</button>\n'
+    t = rep(t, '<span style="font-weight: 600; color: #F9AE00; font-size: 10px; letter-spacing: 0.08em">{{logPillLabel}}</span>\n<span style="flex: 1; color: #9B98C6">{{logHint}}</span>\n<button type="button" onClick="{{openTour}}"',
+            '<button type="button" onClick="{{showLogTab}}" aria-label="Prototype only: show the change log" style="flex: none; height: 22px; padding: 0 8px; border-radius: 999px; border: 1px solid #F9AE00; font-family: inherit; font-size: 9px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer; {{logTabStyle}}">{{logTabLabel}}</button>\n'
+            '<button type="button" onClick="{{showCopyTab}}" aria-label="Prototype only: show the texts added or changed since the baseline build, for the translation check" style="flex: none; height: 22px; padding: 0 8px; border-radius: 999px; border: 1px solid #F9AE00; font-family: inherit; font-size: 9px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer; {{copyTabStyle}}">{{copyTabLabel}}</button>\n'
             '<span style="flex: 1; min-width: 0; color: #9B98C6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{logHintNow}}</span>\n<button type="button" onClick="{{openTour}}"', b, 'copy panel header', n=1)
     # panel body: the change log list only on its tab; the copy list on the other
     t = rep(t, '<sc-for list="{{logRows}}" as="r" hint-placeholder-count="4">\n<div style="padding: 2px 0; white-space: pre-wrap; word-break: break-word">{{r}}</div>\n</sc-for>\n',
@@ -2672,11 +2853,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_853_EN, LOG_853_ES), (LOG_852_EN, LOG_852_ES), (LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_854_EN, LOG_854_ES), (LOG_853_EN, LOG_853_ES), (LOG_852_EN, LOG_852_ES), (LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 853 if k.group(1) in ROWS_853 else 852 if k.group(1) in ROWS_852 else 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 854 if k.group(1) in ROWS_854 else 853 if k.group(1) in ROWS_853 else 852 if k.group(1) in ROWS_852 else 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):
@@ -2688,7 +2869,7 @@ def eng_main(t):
     hook = 'data-splash="fade" ' if SPLASH or SPLASH26 else ''
     t = rep(t, '<p aria-hidden="true" ' + hook + 'style="position: absolute; left: 0; right: 0; top: 468px; margin: 0; text-align: center; color: #A7AEC7; font-size: {{buildFont}}; line-height: 16px; white-space: nowrap">{{buildLine}}</p>',
             '<!-- Engineering copy only: the yellow line says which build this copy is; the line under it says when it was last synced with the master. -->\n'
-            '<p aria-hidden="true" ' + hook + 'style="position: absolute; left: 0; right: 0; top: 468px; margin: 0; text-align: center; color: #F7AD29; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap">{{engLabel}}</p>\n'
+            '<p aria-hidden="true" ' + hook + 'style="position: absolute; left: 0; right: 0; top: 468px; margin: 0; text-align: center; color: #F9AE00; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap">{{engLabel}}</p>\n'
             '<p aria-hidden="true" ' + hook + 'style="position: absolute; left: 0; right: 0; top: 490px; margin: 0; text-align: center; color: #A7AEC7; font-size: {{buildFont}}; line-height: 16px; white-space: nowrap">{{buildLine}}</p>', b, 'eng build lines', n=1)
     t = rep(t, "buildLine: en ? BUILD_LINE : buildLineEs(BUILD_LINE), buildFont: L('12px', '11px'),",
             "buildLine: en ? 'Last Synced: ' + BUILD_LINE.split(' · ').slice(1).join(' · ') : 'Última sincronización: ' + buildLineEs(BUILD_LINE.split(' · ').slice(1).join(' · ')), engLabel: L('ENG COPY: BUILD %d', 'COPIA ING: COMPILACIÓN %d'), buildFont: L('12px', '11px')," % (BUILD, BUILD), b, 'eng build vals', n=1)

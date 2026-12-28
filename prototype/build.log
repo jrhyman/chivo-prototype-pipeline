@@ -18,6 +18,8 @@ AbroadWeb            825 title: Abre Chivo en tu teléfono                      
 AbroadWeb            icon: mobile phone                                           1
 AbroadWeb            840 footer link underlined                                   1
 AbroadWeb            840 footer link underlined                                   1
+AbroadWeb            854 one gold                                                 6
+AbroadWeb            854 disabled button, tint of the one gold                    1
 AccountType          Google Fonts link removed                                    1
 AccountType          font faces + theme css                                       1
 AccountType          font family                                                  2
@@ -84,6 +86,8 @@ AccountType          850 the bar edge in place of the fade, no gap in the bar   
 AccountType          850 bar note                                                 1
 AccountType          851 the form no longer scrolls by 4px                        1
 AccountType          851 code note                                                1
+AccountType          854 one gold                                                 17
+AccountType          854 disabled button, tint of the one gold                    1
 Accounts             Google Fonts link removed                                    1
 Accounts             font faces + theme css                                       1
 Accounts             font family                                                  2
@@ -131,6 +135,8 @@ Accounts             831 icon holes                                             
 Accounts             840 L9: the other account can be verified after this         1
 Accounts             840 L9: the other account can be verified after this         1
 Accounts             844 first paragraph 14px under the title                     1
+Accounts             854 one gold                                                 8
+Accounts             854 disabled button, tint of the one gold                    1
 Address              Google Fonts link removed                                    1
 Address              font faces + theme css                                       1
 Address              font family                                                  2
@@ -178,6 +184,9 @@ Address              850 keyframes of the bar edge                              
 Address              850 the bar edge in place of the fade, no gap in the bar     1
 Address              850 bar note                                                 1
 Address              851 placeholder that fits its field                          1
+Address              854 one gold                                                 12
+Address              854 disabled button, tint of the one gold                    1
+Address              854 typed text 18px                                          3
 BiometricOffer       Google Fonts link removed                                    1
 BiometricOffer       font faces + theme css                                       1
 BiometricOffer       font family                                                  2
@@ -212,6 +221,9 @@ BiometricOffer       835 illustration centred by its weight                     
 BiometricOffer       840 no icon above the title                                  1
 BiometricOffer       840 title and text left-aligned                              1
 BiometricOffer       844 first paragraph 14px under the title                     1
+BiometricOffer       854 one gold                                                 11
+BiometricOffer       854 disabled button, tint of the one gold                    1
+BiometricOffer       854 Not Now is a link                                        1
 Contact              Google Fonts link removed                                    1
 Contact              font faces + theme css                                       1
 Contact              font family                                                  2
@@ -295,6 +307,10 @@ Contact              853 email message, English                                 
 Contact              853 email message, Spanish                                   1
 Contact              853 Email note, English                                      1
 Contact              853 Email note, Spanish                                      1
+Contact              854 one gold                                                 15
+Contact              854 disabled button, tint of the one gold                    1
+Contact              854 typed text 18px                                          2
+Contact              854 country field 18px                                       1
 Declaration          Google Fonts link removed                                    1
 Declaration          font faces + theme css                                       1
 Declaration          font family                                                  2
@@ -359,6 +375,8 @@ Declaration          850 keyframes of the bar edge                              
 Declaration          850 the bar edge in place of the fade, no gap in the bar     1
 Declaration          850 bar note                                                 1
 Declaration          850 the second action of the bar is a link                   1
+Declaration          854 one gold                                                 15
+Declaration          854 disabled button, tint of the one gold                    1
 Document             Google Fonts link removed                                    1
 Document             font faces + theme css                                       1
 Document             font family                                                  2
@@ -489,6 +507,17 @@ Document             853 the Spanish no-match message fits two lines            
 Document             853 the year list starts 18 years back                       1
 Document             853 Validation note, English                                 1
 Document             853 Validation note, Spanish                                 1
+Document             854 one gold                                                 29
+Document             854 disabled button, tint of the one gold                    1
+Document             854 typed text 18px                                          5
+Document             854 space after the intro                                    1
+Document             854 space between field groups                               2
+Document             854 date fields, room for the month                          3
+Document             854 date field chevrons                                      3
+Document             854 months with their number                                 1
+Document             854 day option                                               1
+Document             854 days with two digits                                     1
+Document             854 Spanish: documento, not ID                               2
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -616,6 +645,18 @@ DocumentBusiness     853 the Spanish no-match message fits two lines            
 DocumentBusiness     853 the year list starts 18 years back                       1
 DocumentBusiness     853 Validation note, English                                 1
 DocumentBusiness     853 Validation note, Spanish                                 1
+DocumentBusiness     854 one gold                                                 30
+DocumentBusiness     854 disabled button, tint of the one gold                    1
+DocumentBusiness     854 typed text 18px                                          4
+DocumentBusiness     854 space after the intro                                    1
+DocumentBusiness     854 space between field groups                               2
+DocumentBusiness     854 date fields, room for the month                          3
+DocumentBusiness     854 date field chevrons                                      3
+DocumentBusiness     854 month field, equal width                                 1
+DocumentBusiness     854 year field, equal width                                  1
+DocumentBusiness     854 months with their number                                 1
+DocumentBusiness     854 day option                                               1
+DocumentBusiness     854 days with two digits                                     1
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -683,6 +724,13 @@ FundsBusiness        850 bar note                                               
 FundsBusiness        850 the second action of the bar is a link                   1
 FundsBusiness        851 placeholder that fits its field                          1
 FundsBusiness        851 placeholder that fits its field                          1
+FundsBusiness        854 one gold                                                 14
+FundsBusiness        854 disabled button, tint of the one gold                    1
+FundsBusiness        854 typed text 18px                                          4
+FundsBusiness        854 border follows the error                                 1
+FundsBusiness        854 border of Other follows the error                        1
+FundsBusiness        854 error border on each field                               4
+FundsBusiness        854 help stays under the message                             3
 FundsPersonal        Google Fonts link removed                                    1
 FundsPersonal        font faces + theme css                                       1
 FundsPersonal        font family                                                  2
@@ -745,6 +793,13 @@ FundsPersonal        850 bar note                                               
 FundsPersonal        850 the second action of the bar is a link                   1
 FundsPersonal        851 placeholder that fits its field                          1
 FundsPersonal        851 placeholder that fits its field                          1
+FundsPersonal        854 one gold                                                 14
+FundsPersonal        854 disabled button, tint of the one gold                    1
+FundsPersonal        854 typed text 18px                                          11
+FundsPersonal        854 border follows the error                                 1
+FundsPersonal        854 border of Other follows the error                        1
+FundsPersonal        854 error border on each field                               11
+FundsPersonal        854 help stays under the message                             5
 Home                 Google Fonts link removed                                    1
 Home                 font faces + theme css                                       1
 Home                 font family                                                  2
@@ -774,6 +829,10 @@ Home                 844 tray text 14px under the tray title                    
 Home                 852 the tab bar is named in the language of the screen       1
 Home                 852 navMain                                                  1
 Home                 852 navMain                                                  1
+Home                 854 one gold                                                 21
+Home                 854 disabled button, tint of the one gold                    1
+Home                 854 inactive tab label                                       2
+Home                 854 inactive tab icon                                        2
 Main                 Google Fonts link removed                                    1
 Main                 font faces + theme css                                       1
 Main                 font family                                                  4
@@ -863,6 +922,11 @@ Main                 853 ES named Español                                      
 Main                 853 EN named English                                         1
 Main                 853 testing guide ES named                                   1
 Main                 853 testing guide EN named                                   1
+Main                 854 one gold                                                 58
+Main                 854 disabled button, tint of the one gold                    1
+Main                 854 Log Out on Updated Terms is a link                       1
+Main                 854 language button ES, 44px to the finger                   1
+Main                 854 language button EN, 44px to the finger                   1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
@@ -898,6 +962,9 @@ Netki                error illustration                                         
 Netki                835 Error drawing: its offset is a share of the room, centred by its weight 1
 Netki                844 first paragraph 14px under the title                     1
 Netki                845 larger umbrella drawing                                  1
+Netki                854 one gold                                                 12
+Netki                854 disabled button, tint of the one gold                    1
+Netki                854 Exit is a link                                           1
 Otp                  Google Fonts link removed                                    1
 Otp                  font faces + theme css                                       1
 Otp                  font family                                                  2
@@ -941,6 +1008,17 @@ Otp                  844 first paragraph 14px under the title                   
 Otp                  853 the code screen always has its heading                   1
 Otp                  853 the bar keeps the flow name                              1
 Otp                  853 barLabel property                                        1
+Otp                  854 one gold                                                 13
+Otp                  854 disabled button, tint of the one gold                    1
+Otp                  854 success green                                            1
+Otp                  854 Code confirmed green                                     1
+Otp                  854 code boxes span the panel                                1
+Otp                  854 code box width                                           6
+Otp                  854 status line at the left edge                             1
+Otp                  854 Resend row at the left edge                              1
+Otp                  854 Resend at the left edge                                  1
+Otp                  854 Edit link at the right edge                              1
+Otp                  854 resend note at the left edge                             1
 Outcome              Google Fonts link removed                                    1
 Outcome              font faces + theme css                                       1
 Outcome              font family                                                  2
@@ -1031,6 +1109,8 @@ Outcome              853 the bar follows the result                             
 Outcome              853 line before the numbers, English                         1
 Outcome              853 line before the numbers, Spanish                         1
 Outcome              853 line before the numbers                                  1
+Outcome              854 one gold                                                 14
+Outcome              854 disabled button, tint of the one gold                    1
 Pep                  Google Fonts link removed                                    1
 Pep                  font faces + theme css                                       1
 Pep                  font family                                                  2
@@ -1116,6 +1196,13 @@ Pep                  853 comment, field                                         
 Pep                  853 comment, sheet                                           1
 Pep                  853 note, English                                            1
 Pep                  853 note, Spanish                                            1
+Pep                  854 one gold                                                 15
+Pep                  854 disabled button, tint of the one gold                    1
+Pep                  854 typed text 18px                                          3
+Pep                  854 country field 18px                                       1
+Pep                  854 definition as a list                                     1
+Pep                  854 definition strings split into intro, items and closing line 2
+Pep                  854 definition items bound                                   1
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2
@@ -1207,6 +1294,10 @@ Phone                853 phone help in grey                                     
 Phone                853 showSvHelp                                               1
 Phone                853 Rule note, English                                       1
 Phone                853 Rule note, Spanish                                       1
+Phone                854 one gold                                                 22
+Phone                854 disabled button, tint of the one gold                    1
+Phone                854 typed text 18px                                          1
+Phone                854 Changed Your Number? in the bar link place               1
 PhoneChange          Google Fonts link removed                                    1
 PhoneChange          font faces + theme css                                       1
 PhoneChange          font family                                                  2
@@ -1249,6 +1340,9 @@ PhoneChange          840 the document line carries the lighting and the time    
 PhoneChange          840 the document line carries the lighting and the time      1
 PhoneChange          840 closing line only where the account type is not known    1
 PhoneChange          844 first paragraph 14px under the title                     1
+PhoneChange          854 one gold                                                 7
+PhoneChange          854 disabled button, tint of the one gold                    1
+PhoneChange          854 Cancel is a link                                         1
 PhoneChangeResult    Google Fonts link removed                                    1
 PhoneChangeResult    font faces + theme css                                       1
 PhoneChangeResult    font family                                                  2
@@ -1317,6 +1411,9 @@ PhoneChangeResult    853 back string removed, English                           
 PhoneChangeResult    853 back string removed, Spanish                             1
 PhoneChangeResult    853 back property removed                                    1
 PhoneChangeResult    853 Back note                                                1
+PhoneChangeResult    854 one gold                                                 9
+PhoneChangeResult    854 disabled button, tint of the one gold                    1
+PhoneChangeResult    854 Spanish title breaks after celular                       1
 PinDone              Google Fonts link removed                                    1
 PinDone              font faces + theme css                                       1
 PinDone              font family                                                  2
@@ -1348,6 +1445,8 @@ PinDone              icon: success                                              
 PinDone              PIN reset illustration                                       1
 PinDone              835 illustration centred by its weight                       1
 PinDone              844 first paragraph 14px under the title                     1
+PinDone              854 one gold                                                 7
+PinDone              854 disabled button, tint of the one gold                    1
 PinEnter             Google Fonts link removed                                    1
 PinEnter             font faces + theme css                                       1
 PinEnter             font family                                                  2
@@ -1382,6 +1481,9 @@ PinEnter             826 PIN screen: intro in the pattern                       
 PinEnter             827 Forgot Your PIN?: left, as on L6                         1
 PinEnter             827 PIN status line: left                                    1
 PinEnter             844 first paragraph 14px under the title                     1
+PinEnter             854 one gold                                                 8
+PinEnter             854 disabled button, tint of the one gold                    1
+PinEnter             854 success green                                            1
 PinNew               Google Fonts link removed                                    1
 PinNew               font faces + theme css                                       1
 PinNew               font family                                                  2
@@ -1428,6 +1530,9 @@ PinNew               853 the mismatch message says how to start over            
 PinNew               853 the mismatch message says how to start over              1
 PinNew               853 the mismatch message says how to start over              1
 PinNew               853 Back note                                                1
+PinNew               854 one gold                                                 8
+PinNew               854 disabled button, tint of the one gold                    1
+PinNew               854 success green                                            1
 PrivacyLogin         Google Fonts link removed                                    1
 PrivacyLogin         font faces + theme css                                       1
 PrivacyLogin         font family                                                  1
@@ -1472,6 +1577,8 @@ PrivacyLogin         839 ID card centred by weight                              
 PrivacyLogin         839 4px higher                                               1
 PrivacyLogin         840 about 5 minutes                                          1
 PrivacyLogin         844 first paragraph 14px under the title                     1
+PrivacyLogin         854 one gold                                                 3
+PrivacyLogin         854 disabled button, tint of the one gold                    1
 PrivacyLoginEs       Google Fonts link removed                                    1
 PrivacyLoginEs       font faces + theme css                                       1
 PrivacyLoginEs       font family                                                  1
@@ -1516,6 +1623,8 @@ PrivacyLoginEs       839 ID card centred by weight                              
 PrivacyLoginEs       839 4px higher                                               1
 PrivacyLoginEs       840 about 5 minutes                                          1
 PrivacyLoginEs       844 first paragraph 14px under the title                     1
+PrivacyLoginEs       854 one gold                                                 3
+PrivacyLoginEs       854 disabled button, tint of the one gold                    1
 PrivacyRegister      Google Fonts link removed                                    1
 PrivacyRegister      font faces + theme css                                       1
 PrivacyRegister      font family                                                  1
@@ -1557,6 +1666,8 @@ PrivacyRegister      839 ID card centred by weight                              
 PrivacyRegister      839 4px higher                                               1
 PrivacyRegister      840 about 5 minutes                                          1
 PrivacyRegister      844 first paragraph 14px under the title                     1
+PrivacyRegister      854 one gold                                                 4
+PrivacyRegister      854 disabled button, tint of the one gold                    1
 PrivacyRegisterEs    Google Fonts link removed                                    1
 PrivacyRegisterEs    font faces + theme css                                       1
 PrivacyRegisterEs    font family                                                  1
@@ -1598,6 +1709,8 @@ PrivacyRegisterEs    839 ID card centred by weight                              
 PrivacyRegisterEs    839 4px higher                                               1
 PrivacyRegisterEs    840 about 5 minutes                                          1
 PrivacyRegisterEs    844 first paragraph 14px under the title                     1
+PrivacyRegisterEs    854 one gold                                                 4
+PrivacyRegisterEs    854 disabled button, tint of the one gold                    1
 Profile              Google Fonts link removed                                    1
 Profile              font faces + theme css                                       1
 Profile              font family                                                  2
@@ -1634,6 +1747,12 @@ Profile              840 Cancel underlined like Edit and Remove                 
 Profile              852 the tab bar is named in the language of the screen       1
 Profile              852 navMain                                                  1
 Profile              852 navMain                                                  1
+Profile              854 one gold                                                 11
+Profile              854 disabled button, tint of the one gold                    1
+Profile              854 typed text 18px                                          1
+Profile              854 Edit, 44px to the finger                                 1
+Profile              854 inactive tab label                                       2
+Profile              854 inactive tab icon                                        2
 ReviewStatus         Google Fonts link removed                                    1
 ReviewStatus         font faces + theme css                                       1
 ReviewStatus         font family                                                  2
@@ -1682,6 +1801,8 @@ ReviewStatus         849 Support row text 1px lower, its ink on the icon centre 
 ReviewStatus         853 line before the numbers, English                         1
 ReviewStatus         853 line before the numbers, Spanish                         1
 ReviewStatus         853 line before the numbers                                  1
+ReviewStatus         854 one gold                                                 9
+ReviewStatus         854 disabled button, tint of the one gold                    1
 Unlock               Google Fonts link removed                                    1
 Unlock               font faces + theme css                                       1
 Unlock               font family                                                  2
@@ -1718,6 +1839,13 @@ Unlock               headline: Enter Your PIN                                   
 Unlock               826 PIN screen: pattern margins                              1
 Unlock               826 PIN screen: intro in the pattern                         1
 Unlock               844 first paragraph 14px under the title                     1
+Unlock               854 one gold                                                 11
+Unlock               854 disabled button, tint of the one gold                    1
+Unlock               854 success green                                            1
+Unlock               854 account row spans the panel                              1
+Unlock               854 Not you? Log Out beside the name                         1
+Unlock               854 Log Out no longer under the keypad                       1
+Unlock               854 Use Face ID is a link                                    1
 Verifying            Google Fonts link removed                                    1
 Verifying            font faces + theme css                                       1
 Verifying            font family                                                  2
@@ -1863,6 +1991,10 @@ Verifying            853 section progress only in a registration                
 Verifying            853 problem state: the review clock in a registration        1
 Verifying            853 no lone pending, English                                 1
 Verifying            853 no lone pendiente, Spanish                               1
+Verifying            854 one gold                                                 25
+Verifying            854 disabled button, tint of the one gold                    1
+Verifying            854 Exit for Now is a link                                   1
+Verifying            854 gap under the main button                                1
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1
