@@ -40,7 +40,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #F7AD29;outline-offset:2p
 <div style="position: relative; display: flex; align-items: center; justify-content: center; padding: 51px 20px 0; height: 45px">
 <!-- Back only on the fail state, to the ID check. The ok state is final. -->
 <sc-if value="{{showBackArrow}}" hint-placeholder-val="{{ false }}">
-<button type="button" aria-label="Back" onClick="{{back}}" style="position: absolute; left: 20px; top: 51px; width: 45px; height: 45px; border-radius: 12px; border: 0; background: rgba(255,255,255,0.12); box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<button type="button" aria-label="{{t.back}}" onClick="{{back}}" style="position: absolute; left: 20px; top: 51px; width: 45px; height: 45px; border-radius: 12px; border: 0; background: rgba(255,255,255,0.12); box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
 <svg aria-hidden="true" width="27" height="27" viewBox="0 0 27 27" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg>
 </button>
 </sc-if>
@@ -101,12 +101,12 @@ button:focus-visible,a:focus-visible{outline:2px solid #F7AD29;outline-offset:2p
 <script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"result":{"editor":"enum","options":["ok","fail"],"default":"ok","section":"Flow"},"otherAccount":{"editor":"boolean","default":false,"section":"Flow"},"why":{"editor":null},"goal":{"editor":null},"barLabel":{"editor":null},"failBody":{"editor":null},"next":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
 // Copy, both languages (Spanish is a draft).
 var STR = {
-  en: { bar: 'Change Number',
+  en: { bar: 'Change Number', back: 'Back',
     okH2: 'Your Phone Number Has Been Updated', okBody: 'We sent a notification of this change to your old phone number.', okOther: 'Your other account still uses your old number. To change it, go to Log In and tap “Changed Your Number?”',
     failH2: 'We Could Not Verify Your Identity', failBody: 'Please contact Chivo Support to help change your phone number.',
     sv: 'El Salvador', us: 'United States', intl: 'International',
     cont: 'Continue', exit: 'Exit' },
-  es: { bar: 'Cambia tu número',
+  es: { bar: 'Cambia tu número', back: 'Atrás',
     okH2: 'Tu número de celular se actualizó', okBody: 'Enviamos una notificación de este cambio a tu número anterior.', okOther: 'Tu otra cuenta todavía usa tu número anterior. Para cambiarlo, ve a Iniciar sesión y toca «¿Cambiaste de número?».',
     failH2: 'No pudimos verificar tu identidad', failBody: 'Por favor contacta a Soporte Chivo para ayudarte a cambiar tu número de celular.',
     sv: 'El Salvador', us: 'Estados Unidos', intl: 'Internacional',

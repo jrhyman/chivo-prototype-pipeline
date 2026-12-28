@@ -47,6 +47,12 @@
   "xx": null,
   "build": 840
  },
+ "Address.distPh": {
+  "en": "Select or start typing your district",
+  "es": "Selecciona o escribe tu distrito",
+  "xx": null,
+  "build": 851
+ },
  "Address.h2": {
   "en": "Current Address",
   "es": "Dirección actual",
@@ -113,6 +119,18 @@
   "xx": null,
   "build": 822
  },
+ "Document.errDui": {
+  "en": "That DUI number isn’t valid. Check it and enter it again.",
+  "es": "Ese número de DUI no es válido. Revísalo y corrígelo.",
+  "xx": null,
+  "build": 851
+ },
+ "Document.errPassport": {
+  "en": "That passport number isn’t valid. Check it and enter it again.",
+  "es": "Ese número de pasaporte no es válido. Revísalo y corrígelo.",
+  "xx": null,
+  "build": 851
+ },
  "Document.h2": {
   "en": "Document Verification",
   "es": "Verificación de documento",
@@ -142,6 +160,18 @@
   "es": "Tu progreso está guardado",
   "xx": null,
   "build": 822
+ },
+ "DocumentBusiness.errDui": {
+  "en": "That DUI number isn’t valid. Check it and enter it again.",
+  "es": "Ese número de DUI no es válido. Revísalo y corrígelo.",
+  "xx": null,
+  "build": 851
+ },
+ "DocumentBusiness.errNit": {
+  "en": "That NIT isn’t valid. Check it and enter it again.",
+  "es": "Ese NIT no es válido. Revísalo y corrígelo.",
+  "xx": null,
+  "build": 851
  },
  "DocumentBusiness.h2": {
   "en": "Document Verification",
@@ -185,6 +215,12 @@
   "xx": null,
   "build": 828
  },
+ "FundsBusiness.otro_ph": {
+  "en": "The business, in a few words",
+  "es": "El negocio, en pocas palabras",
+  "xx": null,
+  "build": 851
+ },
  "FundsPersonal.draftTitle": {
   "en": "Your Progress Is Saved",
   "es": "Tu progreso está guardado",
@@ -196,6 +232,18 @@
   "es": "Origen y uso de fondos",
   "xx": null,
   "build": 828
+ },
+ "FundsPersonal.otro_ph_negocio": {
+  "en": "Your business, in a few words",
+  "es": "Tu negocio, en pocas palabras",
+  "xx": null,
+  "build": 851
+ },
+ "FundsPersonal.otro_ph_sector": {
+  "en": "Your work, in a few words",
+  "es": "Tu trabajo, en pocas palabras",
+  "xx": null,
+  "build": 851
  },
  "Main.L:duH1:We’ve Updated Our Terms": {
   "en": "We’ve Updated Our Terms",
@@ -310,6 +358,12 @@
   "es": "Necesitarás tu pasaporte, buena iluminación y unos 5 minutos.",
   "xx": null,
   "build": 840
+ },
+ "PhoneChangeResult.back": {
+  "en": "Back",
+  "es": "Atrás",
+  "xx": null,
+  "build": 851
  },
  "PhoneChangeResult.failH2": {
   "en": "We Could Not Verify Your Identity",

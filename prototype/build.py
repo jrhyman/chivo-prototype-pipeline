@@ -1959,6 +1959,83 @@ def button_bar_850(t, b):
     if 'chivoFade' in t or WHITE_850 in t: raise SystemExit('%s: a fade or a white second button is left after button_bar_850' % b)
     return t
 
+# ---- build 851: five fixes from the UI audit of build 849 ------------------------------------------------------
+# Jeff, Dec 28, 2026, on the audit list (claude/chivo-ui-audit-2026-12-27.md), items 1, 5, 7, 8 and 10: "please fix".
+# 1. Contact (R7), someone who lives abroad: the note under the country field ran into the field. The 793 look pass restyles
+#    every paragraph written 'margin 0, 14px, 1.45, muted' as a screen intro (margin -22px 0 -5px, navy), and on Contact the
+#    only such paragraph is this note, so it sat 22px too high, over the bottom of the field. It is helper text again, in the
+#    style of the email help on the same screen (13px, 1.45, muted), 8px under the field, with a 16px icon. With the 28px that
+#    build 850 gave the form, the state fits without scrolling in both languages (three lines of note in each).
+# 5. AccountType (R3, and the account lists of L10 and C1): the form scrolled by 4px. The drawing's box ends 16px under the
+#    form's content box (its -16px margin), 4px more than the form's 12px bottom padding. The form now has 16px of bottom
+#    padding and reaches 4px under the bar (margin-bottom -4px), so its content box is the one it had: nothing moves, and
+#    nothing is left to scroll.
+# 7. Placeholders that were cut off at the end of their field. A pill field leaves 300px for its 20px text, the district
+#    field 276px for its 18px text. Widths in Articulat CF, before -> after: Address, Spanish district 329 -> 243;
+#    FundsBusiness Other 360 / 339 -> 252 / 261 (English / Spanish); FundsPersonal Other of the work sector 338 / 357 ->
+#    226 / 258, Other of the business activity 371 / 366 -> 259 / 267.
+# 8. Document, DocumentBusiness: a number that is not valid showed the stand-in 'Display error messages here.' Real messages
+#    now, one per kind of number (DUI, passport, NIT), in the voice of the other field errors on these screens ('That date
+#    doesn't exist.'). The trigger stays the prototype's own (a number of all 0s); the real rule is in the Validation note.
+# 10. PhoneChangeResult (P7, C6): the back arrow's accessible name was 'Back' in both languages; it follows the language.
+NOTE_851 = ('<sc-if value="{{hasCountry}}" hint-placeholder-val="{{ false }}">\n'
+            '<div role="status" style="display: flex; gap: 10px; align-items: flex-start; padding: 2px 2px 0">\n'
+            '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="' + MUTED + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5v.5"></path></svg>\n'
+            '<p style="margin: -22px 0 -5px; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; text-align: left; color: ' + NAVY + '">{{t.abroadNote}}</p>',
+            '<!-- Build 851: the note is helper text, in the style of the email help above (13px, 1.45, muted), 8px under the country field. -->\n'
+            '<sc-if value="{{hasCountry}}" hint-placeholder-val="{{ false }}">\n'
+            '<div role="status" style="display: flex; gap: 8px; align-items: flex-start; padding: 0 2px">\n'
+            '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="' + MUTED + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1.5px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5v.5"></path></svg>\n'
+            '<p style="margin: 0; font-size: 13px; line-height: 1.45; color: ' + MUTED + '">{{t.abroadNote}}</p>')
+BODY_851 = ('padding: {{bodyPadTop}} 20px 12px; display: flex; flex-direction: column; gap: 32px">',
+            'padding: {{bodyPadTop}} 20px 16px; margin-bottom: -4px; display: flex; flex-direction: column; gap: 32px">')
+PH_851 = {   # board: [(old, new)], each found once
+    'Address': [("distPh: 'Selecciona o empieza a escribir tu distrito'", "distPh: 'Selecciona o escribe tu distrito'")],
+    'FundsBusiness': [("otro_ph: 'e.g. Describe the business in a few words'", "otro_ph: 'The business, in a few words'"),
+                      ("otro_ph: 'Describe el negocio en pocas palabras'", "otro_ph: 'El negocio, en pocas palabras'")],
+    'FundsPersonal': [("otro_ph_sector: 'e.g. Describe your work in a few words', otro_ph_negocio: 'e.g. Describe your business in a few words'",
+                       "otro_ph_sector: 'Your work, in a few words', otro_ph_negocio: 'Your business, in a few words'"),
+                      ("otro_ph_sector: 'Ej. Describe tu trabajo en pocas palabras', otro_ph_negocio: 'Ej. Describe tu negocio en pocas palabras'",
+                       "otro_ph_sector: 'Tu trabajo, en pocas palabras', otro_ph_negocio: 'Tu negocio, en pocas palabras'")],
+}
+ERR_851 = {  # kind of number: (English, Spanish)
+    'Dui': ('That DUI number isn’t valid. Check it and enter it again.', 'Ese número de DUI no es válido. Revísalo y corrígelo.'),
+    'Passport': ('That passport number isn’t valid. Check it and enter it again.', 'Ese número de pasaporte no es válido. Revísalo y corrígelo.'),
+    'Nit': ('That NIT isn’t valid. Check it and enter it again.', 'Ese NIT no es válido. Revísalo y corrígelo.'),
+}
+
+def audit_fixes_851(t, b):
+    if b == 'Contact':
+        t = rep(t, NOTE_851[0], NOTE_851[1], b, '851 the abroad note is helper text under the country field', n=1)
+    if b == 'AccountType':
+        t = rep(t, BODY_851[0], BODY_851[1], b, '851 the form no longer scrolls by 4px', n=1)
+        t = rep(t, '8px margin + 12px body padding + 12px button padding below). -->',
+                '8px margin + 12px body padding + 12px button padding below). Build 851: this box ends 16px under the form\'s content box, so the form has 16px of '
+                'bottom padding and a -4px bottom margin; with 12px the form scrolled by 4px. The content box is unchanged. -->', b, '851 code note', n=1)
+    for old, new in PH_851.get(b, []):
+        t = rep(t, old, new, b, '851 placeholder that fits its field', n=1)
+    if b in ('Document', 'DocumentBusiness'):
+        kinds = ('Dui', 'Passport') if b == 'Document' else ('Nit', 'Dui')
+        for lang, old in ((0, "demoError: 'Display error messages here.', "), (1, "demoError: 'Muestra los mensajes de error aquí.', ")):
+            t = rep(t, old, ''.join("err%s: '%s', " % (k, ERR_851[k][lang]) for k in kinds), b, '851 messages for a number that is not valid', n=1)
+        if b == 'Document':
+            t = rep(t, "numError: v.noMatch ? T.noMatch : (v.numError ? T.demoError : ''),", "numError: v.noMatch ? T.noMatch : (v.numError ? (v.isDui ? T.errDui : T.errPassport) : ''),", b, '851 the message of the number field', n=1)
+            t = rep(t, "Date of birth: a real date, 18 or older', 'App real: dígito verificador del DUI (pesos de 9 a 2 sobre los primeros ocho dígitos, mod 10; confirmar con DUI reales); formato de pasaporte, sin país emisor ni vencimiento. Fecha de nacimiento: fecha real, 18 años o más')",
+                    "Date of birth: a real date, 18 or older\\nA number that fails shows its message under the field (STR errDui, errPassport)', 'App real: dígito verificador del DUI (pesos de 9 a 2 sobre los primeros ocho dígitos, mod 10; confirmar con DUI reales); formato de pasaporte, sin país emisor ni vencimiento. Fecha de nacimiento: fecha real, 18 años o más\\nUn número que no pasa muestra su mensaje bajo el campo (STR errDui, errPassport)')",
+                    b, '851 Validation note', n=1)
+        else:
+            t = rep(t, "nitError: v.noMatch ? T.noMatch : (v.nitError ? T.demoError : ''),", "nitError: v.noMatch ? T.noMatch : (v.nitError ? T.errNit : ''),", b, '851 the message of the NIT field', n=1)
+            t = rep(t, "duiError: v.duiError ? T.demoError : '',", "duiError: v.duiError ? T.errDui : '',", b, '851 the message of the DUI field', n=1)
+            t = rep(t, "Date of birth: a real date, 18 or older', 'App real: NIT contra el formato del registro tributario; dígito verificador del DUI (pesos de 9 a 2 sobre los primeros ocho dígitos, mod 10; confirmar con DUI reales). Fecha de nacimiento: fecha real, 18 años o más')",
+                    "Date of birth: a real date, 18 or older\\nA number that fails shows its message under the field (STR errNit, errDui)', 'App real: NIT contra el formato del registro tributario; dígito verificador del DUI (pesos de 9 a 2 sobre los primeros ocho dígitos, mod 10; confirmar con DUI reales). Fecha de nacimiento: fecha real, 18 años o más\\nUn número que no pasa muestra su mensaje bajo el campo (STR errNit, errDui)')",
+                    b, '851 Validation note', n=1)
+        if 'demoError' in t: raise SystemExit('%s: the stand-in error text is still referenced after audit_fixes_851' % b)
+    if b == 'PhoneChangeResult':
+        t = rep(t, '<button type="button" aria-label="Back" onClick="{{back}}"', '<button type="button" aria-label="{{t.back}}" onClick="{{back}}"', b, '851 the back arrow is named in the language of the screen', n=1)
+        t = rep(t, "  en: { bar: 'Change Number',\n", "  en: { bar: 'Change Number', back: 'Back',\n", b, '851 back, English', n=1)
+        t = rep(t, "  es: { bar: 'Cambia tu número',\n", "  es: { bar: 'Cambia tu número', back: 'Atrás',\n", b, '851 back, Spanish', n=1)
+    return t
+
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -2017,6 +2094,7 @@ def main():
         t = fisherman_848(t, b)
         t = row_optics_849(t, b)
         t = button_bar_850(t, b)
+        t = audit_fixes_851(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -2025,7 +2103,7 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 850
+BUILD = 851
 STAMP = 'Dec 28, 2026 · 7:14 AM PT · 15:14 GMT'
 SYNC_EN = 'Dec 28, 2026'
 SYNC_ES = '28 dic 2026'
@@ -2048,6 +2126,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
+LOG_851_EN = 'b851 · Five fixes from the review of build 849. Contact and Address (R7), for someone who lives outside El Salvador: the note under the country field no longer runs into the field. It is helper text now, in the style of the note under the email field, and the screen fits without scrolling in both languages. Choose an Account Type (R3) and the account lists: the screen no longer scrolls by 4px; nothing on it moved. Placeholders that were cut off at the end of their field are shorter: the district field of Current Address (R8) in Spanish, and the fields that open when the answer is Other on Source and Use of Funds (two on R16, one on R17) in both languages. Your ID Document, Company Details and Document Verification (R4, R5, R9, R10, L12, P3, C2): a number that is not valid now shows a real message under its field, “That DUI number isn’t valid. Check it and enter it again.”, with its own wording for a passport number and for a NIT, in place of the stand-in “Display error messages here.” The Spanish wording is a draft. We Could Not Verify Your Identity (P7, C6): in Spanish a screen reader now reads the back arrow as “Atrás”, not “Back”.'
+LOG_851_ES = 'b851 · Cinco correcciones de la revisión de la compilación 849. Contacto y dirección (R7), para quien vive fuera de El Salvador: la nota bajo el campo de país ya no se monta sobre el campo. Ahora es texto de ayuda, con el estilo de la nota bajo el campo de correo, y la pantalla cabe sin desplazarse en ambos idiomas. Elige un tipo de cuenta (R3) y las listas de cuentas: la pantalla ya no se desplaza 4 px; nada en ella se movió. Los textos de ejemplo que quedaban cortados al final de su campo son más cortos: el campo de distrito de Dirección actual (R8) en español, y los campos que se abren al responder Otro en Origen y uso de fondos (dos en R16, uno en R17) en ambos idiomas. Tu documento de identidad, Datos de la empresa y Verificación de documento (R4, R5, R9, R10, L12, P3, C2): un número que no es válido muestra ahora un mensaje real bajo su campo, “Ese número de DUI no es válido. Revísalo y corrígelo.”, con su propia redacción para un número de pasaporte y para un NIT, en lugar del texto provisional “Muestra los mensajes de error aquí.” La redacción en español es un borrador. No pudimos verificar tu identidad (P7, C6): en español un lector de pantalla lee ahora la flecha de regreso como “Atrás”, no “Back”.'
 LOG_850_EN = ('b850 · Forms that are longer than the screen now show it. The buttons at the bottom sit on a bar whose top edge appears, a thin line with a soft shadow above it, while there is more of the form below, so the form reads as passing under the buttons. The edge fades out as the end of the form comes near, and a form that fits shows no edge. It replaces the white fade, which hid the next question. On these screens the second action is now an underlined link under the gold button, as in the trays, which leaves 28px more of the form in view: Save Draft on Contact and Address (R7), Source and Use of Funds (R16, R17), Politically Exposed Person (R18) and One Last Step (R19); Verify Later on Document Verification (R9, R10, L12), and in Reset Your PIN and Change Number (P3, C2) that link reads Cancel. On Choose an Account Type (R3) the bottom of the drawing is no longer washed out by the fade. No text changed.')
 LOG_850_ES = ('b850 · Los formularios más largos que la pantalla ahora lo muestran. Los botones de abajo quedan sobre una barra cuyo borde superior aparece, una línea fina con una sombra suave encima, mientras quede formulario por debajo, de modo que el formulario se ve pasar bajo los botones. El borde se desvanece al acercarse el final del formulario, y un formulario que cabe en la pantalla no muestra borde. Reemplaza el degradado blanco, que ocultaba la siguiente pregunta. En estas pantallas la segunda acción es ahora un enlace subrayado bajo el botón dorado, como en las bandejas, lo que deja 28 px más de formulario a la vista: Guardar borrador en Contacto y dirección (R7), Origen y uso de fondos (R16, R17), Persona expuesta políticamente (R18) y Un último paso (R19); Verificar después en Verificación de documento (R9, R10, L12), y en Restablece tu PIN y Cambia tu número (P3, C2) ese enlace dice Cancelar. En Elige un tipo de cuenta (R3) la parte baja del dibujo ya no queda lavada por el degradado. Ningún texto cambió.')
 LOG_849_EN = ('b849 · Your Phone Number Has Been Updated (C5), English: the sentence about the other account now ends with the quoted question mark, “Changed Your Number?”, with no period after it. The Spanish keeps its period, as Spanish requires. Support number rows (L14, P7, C6, the under-review result on R20 and the trays that list the numbers): the phone icon is centred in its circle by its ink, 0.6px up and to the right, and the text sits 1px lower, so the icon and the text beside it share one centre line. By their boxes they were centred already.')
@@ -2173,6 +2253,7 @@ ROWS_825 = {'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycIntro
 ROWS_826 = {'register', 'phone', 'account', 'idDetails', 'idDetailsBusiness', 'pinCreate', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'rekycLogin', 'loginPhone', 'loginPin', 'unlock', 'rekycPin', 'rekycResume', 'rekycRescan', 'docsUpdate', 'pinPhone', 'pinKycIntro', 'pinKycDoc', 'pinNew', 'pcIntro', 'pcDoc', 'pcPhone'}  # build 826: the alignment pass (titles at one height, PIN screens, 14px body text, the fade in white)
 ROWS_827 = {'loginPin', 'rekycPin', 'pinCreate', 'pinNew'}  # build 827: Forgot Your PIN? left-aligned on L4 and L10; the status line left on the PIN screens
 ROWS_828 = {'register', 'rekycLogin', 'docsUpdate', 'fundsPersonal', 'fundsBusiness', 'contact', 'declaration', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'home', 'homeAbroad', 'outcome', 'pep', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'profile', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 828: the Funds title, 60px buttons in sheets, 14px text on Privacy and updated terms
+ROWS_851 = {'contact', 'account', 'address', 'fundsPersonal', 'fundsBusiness', 'idDetails', 'idDetailsBusiness', 'document', 'documentBusiness', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'pinLimit', 'pcLimit'}  # build 851: five audit fixes (R7 note, R3 scroll, placeholders, messages for a number that is not valid, the back arrow's Spanish name)
 ROWS_850 = {'account', 'contact', 'declaration', 'document', 'documentBusiness', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'fundsPersonal', 'fundsBusiness', 'pep'}  # build 850: the button bar of a scrolling form, the second action as a link
 ROWS_849 = {'pcResult', 'reviewStatus', 'pinLimit', 'pcLimit', 'outcome', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 849: C5 period, Support row optics
 ROWS_848 = {'pep', 'docsUpdate'}  # build 848: the fisherman
@@ -2344,11 +2425,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):

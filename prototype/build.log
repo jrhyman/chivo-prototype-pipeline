@@ -82,6 +82,8 @@ AccountType          839 accounts larger                                        
 AccountType          850 keyframes of the bar edge                                1
 AccountType          850 the bar edge in place of the fade, no gap in the bar     1
 AccountType          850 bar note                                                 1
+AccountType          851 the form no longer scrolls by 4px                        1
+AccountType          851 code note                                                1
 Accounts             Google Fonts link removed                                    1
 Accounts             font faces + theme css                                       1
 Accounts             font family                                                  2
@@ -175,6 +177,7 @@ Address              844 first paragraph 14px under the title                   
 Address              850 keyframes of the bar edge                                1
 Address              850 the bar edge in place of the fade, no gap in the bar     1
 Address              850 bar note                                                 1
+Address              851 placeholder that fits its field                          1
 BiometricOffer       Google Fonts link removed                                    1
 BiometricOffer       font faces + theme css                                       1
 BiometricOffer       font family                                                  2
@@ -278,6 +281,7 @@ Contact              850 keyframes of the bar edge                              
 Contact              850 the bar edge in place of the fade, no gap in the bar     1
 Contact              850 bar note                                                 1
 Contact              850 the second action of the bar is a link                   1
+Contact              851 the abroad note is helper text under the country field   1
 Declaration          Google Fonts link removed                                    1
 Declaration          font faces + theme css                                       1
 Declaration          font family                                                  2
@@ -463,6 +467,10 @@ Document             850 the bar edge in place of the fade, no gap in the bar   
 Document             850 bar note                                                 1
 Document             850 the second action of the bar is a link                   1
 Document             850 code note                                                1
+Document             851 messages for a number that is not valid                  1
+Document             851 messages for a number that is not valid                  1
+Document             851 the message of the number field                          1
+Document             851 Validation note                                          1
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -579,6 +587,11 @@ DocumentBusiness     850 the bar edge in place of the fade, no gap in the bar   
 DocumentBusiness     850 bar note                                                 1
 DocumentBusiness     850 the second action of the bar is a link                   1
 DocumentBusiness     850 code note                                                1
+DocumentBusiness     851 messages for a number that is not valid                  1
+DocumentBusiness     851 messages for a number that is not valid                  1
+DocumentBusiness     851 the message of the NIT field                             1
+DocumentBusiness     851 the message of the DUI field                             1
+DocumentBusiness     851 Validation note                                          1
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -644,6 +657,8 @@ FundsBusiness        850 keyframes of the bar edge                              
 FundsBusiness        850 the bar edge in place of the fade, no gap in the bar     1
 FundsBusiness        850 bar note                                                 1
 FundsBusiness        850 the second action of the bar is a link                   1
+FundsBusiness        851 placeholder that fits its field                          1
+FundsBusiness        851 placeholder that fits its field                          1
 FundsPersonal        Google Fonts link removed                                    1
 FundsPersonal        font faces + theme css                                       1
 FundsPersonal        font family                                                  2
@@ -704,6 +719,8 @@ FundsPersonal        850 keyframes of the bar edge                              
 FundsPersonal        850 the bar edge in place of the fade, no gap in the bar     1
 FundsPersonal        850 bar note                                                 1
 FundsPersonal        850 the second action of the bar is a link                   1
+FundsPersonal        851 placeholder that fits its field                          1
+FundsPersonal        851 placeholder that fits its field                          1
 Home                 Google Fonts link removed                                    1
 Home                 font faces + theme css                                       1
 Home                 font family                                                  2
@@ -1225,6 +1242,9 @@ PhoneChangeResult    844 Support rows 16px apart, 20px under the text           
 PhoneChangeResult    849 C5 no period after the quoted question mark              1
 PhoneChangeResult    849 phone glyph centred in its circle by its ink             3
 PhoneChangeResult    849 Support row text 1px lower, its ink on the icon centre line 3
+PhoneChangeResult    851 the back arrow is named in the language of the screen    1
+PhoneChangeResult    851 back, English                                            1
+PhoneChangeResult    851 back, Spanish                                            1
 PinDone              Google Fonts link removed                                    1
 PinDone              font faces + theme css                                       1
 PinDone              font family                                                  2
