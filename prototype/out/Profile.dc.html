@@ -106,7 +106,7 @@ button:focus-visible{outline:2px solid #F7AD29;outline-offset:2px}
 </div>
 
 <!-- Tab bar as on Home; Profile is current. Home returns to Home; Convert does nothing. -->
-<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: #FFFFFF; border-top: 1px solid #ECE8DF; display: flex; align-items: stretch">
+<nav aria-label="{{t.navMain}}" style="position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: #FFFFFF; border-top: 1px solid #ECE8DF; display: flex; align-items: stretch">
 <button type="button" onClick="{{back}}" style="flex: 1; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #9A98A8; font-size: 12px; font-weight: 400; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A98A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>{{t.home}}</button>
 <button type="button" style="flex: 1; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #9A98A8; font-size: 12px; font-weight: 400; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A98A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14"></path><path d="M15 5l3 3-3 3"></path><path d="M20 16H6"></path><path d="M9 13l-3 3 3 3"></path></svg>{{t.convert}}</button>
 <button type="button" aria-current="page" style="flex: 1; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{navy}}; font-size: 12px; font-weight: 600; cursor: pointer; position: relative"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>{{t.profile}}<span aria-hidden="true" style="position: absolute; bottom: 8px; width: 22px; height: 3px; border-radius: 999px; background: #F7AD29"></span></button>
@@ -126,14 +126,14 @@ function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
 
 // Copy, both languages (drafts). Tab labels match Home.
 var STR = {
-  en: { bar: 'Profile', home: 'Home', convert: 'Convert', profile: 'Profile',
+  en: { bar: 'Profile', navMain: 'Main', home: 'Home', convert: 'Convert', profile: 'Profile',
     personal: 'Personal account', business: 'Business account', phoneLabel: 'Phone number', phoneValue: 'Ending in {n}',
     emailLabel: 'Email address', none: 'No email added', confirmed: 'Confirmed', unconfirmed: 'Not confirmed',
     sentLine: 'We sent a confirmation link to this address. Links expire after ' + LINK_HOURS + ' hours.', resent: 'Link sent. Check your inbox.',
     edit: 'Edit', addEmail: 'Add an Email', resend: 'Resend Link',
     editTitle: 'Email address', helpPersonal: 'We’ll send a link to confirm this address.',
     invalid: 'Enter a valid email address.', save: 'Save', cancel: 'Cancel', remove: 'Remove Email', logout: 'Log Out' },
-  es: { bar: 'Perfil', home: 'Inicio', convert: 'Convertir', profile: 'Perfil',
+  es: { bar: 'Perfil', navMain: 'Principal', home: 'Inicio', convert: 'Convertir', profile: 'Perfil',
     personal: 'Cuenta Personal', business: 'Cuenta de Negocio', phoneLabel: 'Número de celular', phoneValue: 'Terminado en {n}',
     emailLabel: 'Correo electrónico', none: 'Sin correo', confirmed: 'Confirmado', unconfirmed: 'Sin confirmar',
     sentLine: 'Enviamos un enlace de confirmación a este correo. Los enlaces vencen después de ' + LINK_HOURS + ' horas.', resent: 'Enlace enviado. Revisa tu correo.',

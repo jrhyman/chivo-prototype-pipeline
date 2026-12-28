@@ -747,6 +747,9 @@ Home                 842 tray title                                             
 Home                 842 tray body copy                                           1
 Home                 843 the way out of a tray is a link                          1
 Home                 844 tray text 14px under the tray title                      1
+Home                 852 the tab bar is named in the language of the screen       1
+Home                 852 navMain                                                  1
+Home                 852 navMain                                                  1
 Main                 Google Fonts link removed                                    1
 Main                 font faces + theme css                                       1
 Main                 font family                                                  4
@@ -821,6 +824,8 @@ Main                 840 C5 no longer takes the new number                      
 Main                 844 first paragraph 14px under the title                     1
 Main                 848 fisherman                                                1
 Main                 848 updated terms: legal line under the illustration         1
+Main                 852 the language switch of Welcome is named in the language of the screen 1
+Main                 852 langAria                                                 1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
@@ -1551,6 +1556,9 @@ Profile              825 profile: phone number box                              
 Profile              825 profile: email box                                       1
 Profile              828 buttons 60px tall                                        1
 Profile              840 Cancel underlined like Edit and Remove                   1
+Profile              852 the tab bar is named in the language of the screen       1
+Profile              852 navMain                                                  1
+Profile              852 navMain                                                  1
 ReviewStatus         Google Fonts link removed                                    1
 ReviewStatus         font faces + theme css                                       1
 ReviewStatus         font family                                                  2

@@ -245,6 +245,12 @@
   "xx": null,
   "build": 851
  },
+ "Home.navMain": {
+  "en": "Main",
+  "es": "Principal",
+  "xx": null,
+  "build": 852
+ },
  "Main.L:duH1:We’ve Updated Our Terms": {
   "en": "We’ve Updated Our Terms",
   "es": "Actualizamos nuestros términos",
@@ -472,6 +478,12 @@
   "es": "Primero, confirmemos que eres tú. Necesitarás tu documento de identidad, buena iluminación y unos 5 minutos.",
   "xx": null,
   "build": 840
+ },
+ "Profile.navMain": {
+  "en": "Main",
+  "es": "Principal",
+  "xx": null,
+  "build": 852
  },
  "ReviewStatus.decH2": {
   "en": "We Cannot Open Your Account at This Time",
