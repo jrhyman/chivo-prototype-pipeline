@@ -45,6 +45,7 @@ const BLOBS = {
   '9704200e7c8aa20e4639ab3a96d1cb24': B64('/home/claude/halftone/prod/verified_illus_alpha_tight@3x.png', 'image/png'),
   '35095e9bd484924c46de3b2288965fae': B64('/home/claude/halftone/prod/idcheck_illus_alpha_tight@3x.png', 'image/png'),
   '8bec8892c87a4b19f01db5ac3ec2e1a2': B64('/home/claude/halftone/prod/ready_illus_alpha_tight@3x.png', 'image/png'),
+  '04400cb4052d49a621e3937443e6e06b': B64('/home/claude/halftone/prod/error_illus_cloud_behind_alpha@3x.png', 'image/png'),
   '88267c5336f5df165145e5dfae4c03a6': B64('/home/claude/halftone/prod/error_illus_alpha_tight@3x.png', 'image/png'),
   'c42500cfed54a086c9c38caf28f42a4e': B64('/home/claude/halftone/prod/coast_illus_alpha_tight@3x.png', 'image/png'),
 };
