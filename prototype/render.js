@@ -71,7 +71,7 @@ const open = (id, es) => { const w = ex.start(); if (es) w.click('ES'); if (id =
     await p.setContent(page_html(html, boards), { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
     const fonts = await p.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family + ' ' + f.weight));
     if (s.anim != null) await p.evaluate(t => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; }); }, s.anim); // build 803: freeze the CSS animations at t ms
-    // build 839: optional s.scroll = px; scrolls the screen's own scrolling area (the form above the buttons) before the picture, to see what is below the fold
+    // build 840: optional s.scroll = px; scrolls the screen's own scrolling area (the form above the buttons) before the picture, to see what is below the fold
     if (s.scroll != null) await p.evaluate(y => { const el = [...document.querySelectorAll('div')].find(d => /scroll-timeline-name: --body/.test(d.getAttribute('style') || '')); if (el) el.scrollTop = y; }, s.scroll);
     const file = path.join(outdir, s.name + '.png'); await p.screenshot({ path: file });
     const illus = await p.evaluate(() => [...document.querySelectorAll('img[data-illus]')].map(i => { const r = i.getBoundingClientRect(); return { illus: i.dataset.illus, x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), scrollable: i.closest('[style*="overflow-y: auto"]') ? (i.closest('[style*="overflow-y: auto"]').scrollHeight > i.closest('[style*="overflow-y: auto"]').clientHeight) : null }; }));
