@@ -1437,6 +1437,8 @@ Verifying            835 checklist check: the icon set                          
 Verifying            835 checklist clock: with the ring                           1
 Verifying            835 checklist spinner: the icon set                          1
 Verifying            836 identity verified lifted                                 1
+Verifying            838 businessman, no checklist                                1
+Verifying            838 unused text removed                                      2
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1
