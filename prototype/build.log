@@ -305,6 +305,7 @@ Declaration          826 fade: ends in white                                    
 Declaration          826 title at y 179 (no extra room for the test pill)         1
 Declaration          826 body text 14 / 18                                        1
 Declaration          828 buttons 60px tall                                        2
+Declaration          841 first line 10px under the title                          1
 Document             Google Fonts link removed                                    1
 Document             font faces + theme css                                       1
 Document             font family                                                  2
@@ -845,6 +846,12 @@ Pep                  825 pattern: button bar                                    
 Pep                  826 fade: ends in white                                      1
 Pep                  826 body text 14 / 18                                        1
 Pep                  828 buttons 60px tall                                        2
+Pep                  841 question in the body copy style                          1
+Pep                  841 question in the body copy style                          1
+Pep                  841 sections 32px apart, like Source and Use of Funds        1
+Pep                  841 first question 10px under the title                      1
+Pep                  841 the definition keeps 18px above and below                1
+Pep                  841 details intro 27px above the first field                 1
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2

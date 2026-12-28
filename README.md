@@ -19,6 +19,7 @@ are on claude.ai; this repository holds the sources and tools that produce them.
 | Folder | What it is | Key entry points |
 | --- | --- | --- |
 | `prototype/` | The build pipeline for the master prototype (Design artifact `56538118-0422-4284-a4b1-fa709c5c24f6`) and its engineering copy (`a6055b49-55ca-41fc-8724-dc70b0308c97`). `src/` = the 31 boards at build 792, `build.py` applies every pass from 793 to the current build and writes `out/` (master) and `outeng/` (engineering copy). `copy/` = the NEW COPY registry (base 812, log, per-build registries). `splash/` = the Welcome opening animation data and generator (designer's 1,248-dot timing, prototype dots, hand-off CSVs). `illus/` = snap.py, check.py, screen.py (retired), centre.py (measures where each drawing sits between its neighbours on rendered screens; the rule of build 835 is in its header, the state shots in `shots_centring.json`) and the Dec 25 sources. `fig/` = the Figma export builder. `render.js` renders screens with Playwright. | `python3 build.py all`; constants at the top of build.py (`BUILD`, `STAMP`, `SPLASH`, `COPY_BASE`, `SUITE`); `node render.js shots.json outdir` (renders `out/`) |
+| `buildsync.py` | Keeps chats that build at the same time out of each other's way: notice, check, renumber, verify, done. See "Building alongside another chat". | `python3 buildsync.py check` |
 | `suite/` | The test rig: journeys, JUMP coverage, English-on-Spanish, the 748 suite, static checks, fuzz, the copy registry extractor and the board-to-JUMP map. It tests `prototype/out` unless told otherwise; see "Testing" below. | `node s_journeys.js` and the other four suites; `node copy_registry.js` |
 | `agency-board/` | The tooling that produced the agency brief "Chivo 4.0: screens with space for illustrations" (`21d57156-108e-49cb-8402-118787e91c8a`): captures, measurements, board builders. | `build13.py` |
 | `illustrations/` | The Añil y Oro halftone set. `masters/` = crisp-upscaled, ink-snapped delivery masters (C1, C4, C5 at 2766×4096; the P1 lock L2 and the Accounts 4b scene at 4096×4096; `accounts_illus_alpha_tight@3x.png` is the file placed in the prototype since build 815; the Phone number scene G2 at 4096×4096, `PHONE_G2_up_snap.png` and the transparent `PHONE_G2_up_alpha.png`, with `phone_illus_alpha_tight@3x.png` the file placed in the prototype since build 817 (R2, L2) and build 819 (P1, C4)). Placed since build 829, each with its `_up_snap`, `_up_alpha` and `..._alpha_tight@3x.png` files: ERROR_UMBRELLA_C1 (R11 and the expired ID screens), IDCHECK_A (P2, C1), READY_TOAST1 (R20), PINRESET_A (P6), NEWNUMBER_MAN (C5); since build 830 BIOMETRIC_GLANCE (L5) and SUBMITTING_SUN (R20 submitting). The large icons are `prototype/icons.py`; `icons/` holds them as SVG files, and since build 831 the two account type icons of the account lists (`chivo-icon-account-personal.svg`, `chivo-icon-account-business.svg`; the same paths as in `account_icons_831` in `prototype/build.py`). `production-1024/` = the release set at 1024 px wide as placed in Figma (F4, C1 to C5, P1; `C4_1024.png` is the chosen C4, option 1, and `C4_option2_G7_1024.png` the one not chosen, Dec 27, 2026; `PHONE_G2_1024.png` is the Phone number scene; `P1_stipple_superseded_1024.png` is the replaced lock). `originals-as-generated/` = the seven Figma originals before any change. `figure-candidates/`, `lock-candidates/`, `accounts-explorations/`, `phone-explorations/` = the Recraft outputs (full files) behind the choices. | Procedure: the Claude Doc "Chivo 4.0 illustration production workflow" (https://claude.ai/artifact/TmwexS5D7JVEhXBG2CzyqJ); scripts in `prototype/illus/` |
@@ -31,18 +32,18 @@ Not included: rendered screenshot folders (`prototype/p797/` is ignored; regener
 In `suite/`: `node s_journeys.js`, `node s_jump.js`, `node s_748.js`, `node s_static.js`, `node s_fuzz.js`.
 
 Every suite tests `prototype/out`, the boards `build.py` just wrote, and says which build it is testing
-(`rig: testing build 840 · …`, on stderr). `CHIVO_SRC=<folder>` tests another folder of boards, for example
+(`rig: testing build 841 · …`, on stderr). `CHIVO_SRC=<folder>` tests another folder of boards, for example
 `CHIVO_SRC=../prototype/outeng` or `CHIVO_SRC=../prototype/copy/boards_812`. The default is set in one place, `suite/rt.js`.
 
-| Suite | Must hold | Counts at build 840 |
+| Suite | Must hold | Counts at build 841 |
 | --- | --- | --- |
-| Journeys | 0 with failures | 80 journeys, 764 checks. The check count rises by one with every build, because one journey checks that the change log names every build since 739. Build 825 added a journey (11 checks) for the titles reworded in it, build 831 one (9 checks) for the account type icons on the account lists, build 833 one (8 checks) for the person in the ID check icon, and build 835 one (20 checks) for the Registration type headline, the checklist icons with their ring, the form gaps that open when a screen has room, and the drawings centred between their neighbours. Build 840 added a journey (45 checks) for the 5 minutes wording, the C5 text and drawing, L5 left-aligned without its icon, the room in Funds, the L9 line and the underlined links. |
+| Journeys | 0 with failures | 81 journeys, 778 checks. The check count rises by one with every build, because one journey checks that the change log names every build since 739. Build 825 added a journey (11 checks) for the titles reworded in it, build 831 one (9 checks) for the account type icons on the account lists, build 833 one (8 checks) for the person in the ID check icon, and build 835 one (20 checks) for the Registration type headline, the checklist icons with their ring, the form gaps that open when a screen has room, and the drawings centred between their neighbours. Build 840 added a journey (45 checks) for the 5 minutes wording, the C5 text and drawing, L5 left-aligned without its icon, the room in Funds, the L9 line and the underlined links, and build 841 one (13 checks) for the PEP questions as body copy and the first line of One Last Step. |
 | JUMP | 0 failures, and `English left on Spanish screens: 0` | 50 rows in 2 languages, 1,945 checks |
 | 748 suite | 0 failures | 54 checks |
 | Static | exactly 384 distinct failures, all known: buttons with no action on Home, Profile and Main (Point of Sale), and two DEV rows with the same name on the Document board | 31 boards, 684 variants, 36,819 checks |
 | Fuzz | 0 distinct problems | 300 runs, 24,000 actions |
 
-`python3 build.py all` prints `new copy since 812: 80 entries` at build 840 (the screen and sheet titles that went to title case in 822; two of them reworded in 825).
+`python3 build.py all` prints `new copy since 812: 80 entries` at build 841 (the screen and sheet titles that went to title case in 822; two of them reworded in 825).
 
 The counts change only when a build is made or journeys, boards or checks are added; update this table in the
 same commit as such a change. On the engineering copy (`outeng`) one journey fails by design: the change-log check.
@@ -56,6 +57,32 @@ same commit as such a change. On the engineering copy (`outeng`) one journey fai
 5. Commit and push.
 
 The master's `project/canvas.json` (board labels and the flow note on the canvas) is not generated: `prototype/canvas.master.json` is the file as last published (build 825; unchanged in 826). The engineering copy's is generated into `outeng/canvas.json` from `src/canvas.json.eng`. A change to the canvas texts goes into both.
+
+## Building alongside another chat
+
+Several chats build this prototype at the same time and cannot talk to each other. What they share is this repository and
+the live prototype. On Dec 27, 2026 two chats built the same build number five times; the last time, two builds landed
+within four minutes of each other while a third was in test. `buildsync.py` (in the root) and four rules prevent the damage:
+
+1. **Say that you are building.** `python3 buildsync.py start <chat> <topic> "<what, which screens>"` pushes a branch
+   `wip/<chat>-<topic>` with a notice. A notice informs; it reserves nothing and nobody waits for one.
+2. **Look before every full test pass and again right before the update**, not only before the update:
+   `python3 buildsync.py check` (exit code 1 when main moved; it lists the landed builds, their screens, the overlap with
+   yours and the other notices), and `get_artifact` on the master and the engineering copy. Git cannot see the live
+   prototype: a version you have not seen means a build is landing, even if main has not moved yet. Fetch again in a minute.
+3. **Whoever is ready goes first.** A long build never asks a short one to wait: it merges the short one.
+4. **The build number is final only at release.** If another build landed first: `python3 buildsync.py renumber` (moves your
+   number up on your own lines only), commit, `git merge origin/main`, settle `prototype/build.py` by the recipe the
+   command prints, `python3 buildsync.py verify`, rebuild, run the whole rig, render every row against the landed build.
+
+After the release is on main: `python3 buildsync.py done`.
+
+Two things a merge of `prototype/build.py` gets wrong without any error, both caught by `verify`: the change log line and
+the CHANGED_IN chain must stay ONE line each (keeping both sides silently drops a build's entry), and two passes added at
+the same place share their closing `return t`, which git keeps once, so the first pass loses it.
+
+The clones the chats work in are single-branch: `git fetch` alone does not see the `wip/` branches. `buildsync.py` fetches
+them by name.
 
 A tree that comes from a chat that cannot push (a zip hand-off) is merged, never copied over a clone; the procedure is in `claude/chivo-pipeline-repo-setup.md`.
 
