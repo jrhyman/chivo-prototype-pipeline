@@ -60,7 +60,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #F7AD29;outline-offset:2p
 <p style="margin: 10px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{t.okOther}}</p>
 </sc-if>
 <!-- The phone number updated illustration (agency brief); shrinks when there is less room. -->
-<div style="flex: 999 1 0; min-height: 0; width: 100%; box-sizing: border-box; padding: 37px 0 8px; display: flex; align-items: center; justify-content: center"><img src="/_blob/fbf93d40747b0df14d3d7971741c485e" alt="" aria-hidden="true" data-illus="phone-number-updated" style="display: block; width: 100%; max-width: 342px; height: 100%; max-height: 328px; object-fit: contain; object-position: center center; pointer-events: none"></div>
+<div style="flex: 999 1 0; min-height: 0; width: 100%; box-sizing: border-box; padding: 0 0 8px; display: flex; flex-direction: column; align-items: center"><div aria-hidden="true" style="flex: 0 100 37px; min-height: 12px"></div><div style="flex: 1 1 328px; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center"><img src="/_blob/fbf93d40747b0df14d3d7971741c485e" alt="" aria-hidden="true" data-illus="phone-number-updated" style="display: block; width: 100%; max-width: 342px; height: 100%; max-height: 328px; object-fit: contain; object-position: center center; pointer-events: none"></div></div>
 </sc-if>
 
 <sc-if value="{{isFail}}" hint-placeholder-val="{{ false }}">
@@ -95,16 +95,16 @@ button:focus-visible,a:focus-visible{outline:2px solid #F7AD29;outline-offset:2p
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"result":{"editor":"enum","options":["ok","fail"],"default":"ok","section":"Flow"},"otherAccount":{"editor":"boolean","default":false,"section":"Flow"},"newPhone":{"editor":"text","default":"","section":"Flow"},"why":{"editor":null},"goal":{"editor":null},"barLabel":{"editor":null},"failBody":{"editor":null},"next":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"result":{"editor":"enum","options":["ok","fail"],"default":"ok","section":"Flow"},"otherAccount":{"editor":"boolean","default":false,"section":"Flow"},"why":{"editor":null},"goal":{"editor":null},"barLabel":{"editor":null},"failBody":{"editor":null},"next":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
 // Copy, both languages (Spanish is a draft).
 var STR = {
   en: { bar: 'Change Number',
-    okH2: 'Your Phone Number Has Been Updated', okBody: 'From now on, use this number to log in to Chivo. We have sent a notification of this change to your old phone number.', okBodyNum: 'From now on, use {n} to log in to Chivo. We have sent a notification of this change to your old phone number.', okOther: 'Your other account still uses your old number. To change it, go to Log In and tap “Changed Your Number?” again.',
+    okH2: 'Your Phone Number Has Been Updated', okBody: 'We sent a notification of this change to your old phone number.', okOther: 'Your other account still uses your old number. To change it, go to Log In and tap “Changed Your Number?”.',
     failH2: 'We Could Not Verify Your Identity', failBody: 'Please contact Chivo Support to help change your phone number.',
     sv: 'El Salvador', us: 'United States', intl: 'International',
     cont: 'Continue', exit: 'Exit' },
   es: { bar: 'Cambia tu número',
-    okH2: 'Tu número de celular se actualizó', okBody: 'Desde ahora, usa este número para entrar a Chivo. Enviamos una notificación de este cambio a tu número anterior.', okBodyNum: 'Desde ahora, usa el {n} para entrar a Chivo. Enviamos una notificación de este cambio a tu número anterior.', okOther: 'Tu otra cuenta todavía usa tu número anterior. Para cambiarlo, ve a Iniciar sesión y toca «¿Cambiaste de número?» otra vez.',
+    okH2: 'Tu número de celular se actualizó', okBody: 'Enviamos una notificación de este cambio a tu número anterior.', okOther: 'Tu otra cuenta todavía usa tu número anterior. Para cambiarlo, ve a Iniciar sesión y toca «¿Cambiaste de número?».',
     failH2: 'No pudimos verificar tu identidad', failBody: 'Por favor contacta a Soporte Chivo para ayudarte a cambiar tu número de celular.',
     sv: 'El Salvador', us: 'Estados Unidos', intl: 'Internacional',
     cont: 'Continuar', exit: 'Salir' }
@@ -152,8 +152,7 @@ class Component extends DCLogic {
       t: T, lang: lang, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
       toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
       isOk: res === 'ok',
-      // newPhone: set when the number was carried over from Log in, so the sentence names it.
-      okBody: this.props.newPhone ? T.okBodyNum.replace('{n}', this.props.newPhone) : T.okBody,
+      okBody: T.okBody,
       showOther: this.props.otherAccount === true || this.props.otherAccount === 'true',
       isFail: res === 'fail',
       // barLabel and failBody: optional overrides; the flow uses the defaults.

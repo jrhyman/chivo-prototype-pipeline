@@ -16,6 +16,8 @@ AbroadWeb            headline: Para usar este sitio web debes estar en un d     
 AbroadWeb            825 title: Open Chivo on Your Phone                          1
 AbroadWeb            825 title: Abre Chivo en tu teléfono                         1
 AbroadWeb            icon: mobile phone                                           1
+AbroadWeb            838 footer link underlined                                   1
+AbroadWeb            838 footer link underlined                                   1
 AccountType          Google Fonts link removed                                    1
 AccountType          font faces + theme css                                       1
 AccountType          font family                                                  2
@@ -192,6 +194,8 @@ BiometricOffer       icons: Face ID and fingerprint                             
 BiometricOffer       biometric illustration                                       1
 BiometricOffer       title height like the other result screens                   1
 BiometricOffer       835 illustration centred by its weight                       1
+BiometricOffer       838 no icon above the title                                  1
+BiometricOffer       838 title and text left-aligned                              1
 Contact              Google Fonts link removed                                    1
 Contact              font faces + theme css                                       1
 Contact              font family                                                  2
@@ -499,6 +503,9 @@ FundsBusiness        826 fade: ends in white                                    
 FundsBusiness        828 title: Source and Use of Funds                           1
 FundsBusiness        828 title: Origen y uso de fondos                            1
 FundsBusiness        828 buttons 60px tall                                        2
+FundsBusiness        838 sections 32px apart, like the other field forms          1
+FundsBusiness        838 the Other field stays with its question                  1
+FundsBusiness        838 intro: 10px under the title, 27px above the first question 1
 FundsPersonal        Google Fonts link removed                                    1
 FundsPersonal        font faces + theme css                                       1
 FundsPersonal        font family                                                  2
@@ -547,6 +554,8 @@ FundsPersonal        826 fade: ends in white                                    
 FundsPersonal        828 title: Source and Use of Funds                           1
 FundsPersonal        828 title: Origen y uso de fondos                            1
 FundsPersonal        828 buttons 60px tall                                        2
+FundsPersonal        838 sections 32px apart, like the other field forms          1
+FundsPersonal        838 the Other field stays with its question                  3
 Home                 Google Fonts link removed                                    1
 Home                 font faces + theme css                                       1
 Home                 font family                                                  2
@@ -637,6 +646,7 @@ Main                 828 updated terms text 14 / 18                             
 Main                 832 updated terms links 9px                                  1
 Main                 832 link tap area                                            1
 Main                 832 link tap area                                            1
+Main                 838 C5 no longer takes the new number                        1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
@@ -916,6 +926,13 @@ PhoneChange          826 body text 14 / 18                                      
 PhoneChange          826 body text 14 / 18                                        4
 PhoneChange          identity check illustration                                  1
 PhoneChange          835 illustration centred by its weight                       1
+PhoneChange          838 the document line carries the lighting and the time      1
+PhoneChange          838 the document line carries the lighting and the time      1
+PhoneChange          838 the document line carries the lighting and the time      1
+PhoneChange          838 the document line carries the lighting and the time      1
+PhoneChange          838 the document line carries the lighting and the time      1
+PhoneChange          838 the document line carries the lighting and the time      1
+PhoneChange          838 closing line only where the account type is not known    1
 PhoneChangeResult    Google Fonts link removed                                    1
 PhoneChangeResult    font faces + theme css                                       1
 PhoneChangeResult    font family                                                  2
@@ -962,6 +979,13 @@ PhoneChangeResult    icon: success                                              
 PhoneChangeResult    icon: alert                                                  1
 PhoneChangeResult    phone number updated illustration                            1
 PhoneChangeResult    835 illustration centred by its weight                       1
+PhoneChangeResult    838 C5 copy                                                  1
+PhoneChangeResult    838 C5 copy                                                  1
+PhoneChangeResult    838 C5 copy                                                  1
+PhoneChangeResult    838 C5 copy                                                  1
+PhoneChangeResult    838 C5 copy                                                  1
+PhoneChangeResult    838 C5 copy                                                  1
+PhoneChangeResult    838 C5 drawing: the offset gives way before the drawing shrinks 1
 PinDone              Google Fonts link removed                                    1
 PinDone              font faces + theme css                                       1
 PinDone              font family                                                  2
@@ -1102,6 +1126,7 @@ PrivacyLogin         836 check cards as Hello                                   
 PrivacyLogin         836 ID card, legal copy above Continue                       1
 PrivacyLogin         836 the art takes the open space                             1
 PrivacyLogin         837 second paragraph                                         1
+PrivacyLogin         838 about 5 minutes                                          1
 PrivacyLoginEs       Google Fonts link removed                                    1
 PrivacyLoginEs       font faces + theme css                                       1
 PrivacyLoginEs       font family                                                  1
@@ -1142,6 +1167,7 @@ PrivacyLoginEs       836 check cards as Hello                                   
 PrivacyLoginEs       836 ID card, legal copy above Continue                       1
 PrivacyLoginEs       836 the art takes the open space                             1
 PrivacyLoginEs       837 second paragraph                                         1
+PrivacyLoginEs       838 about 5 minutes                                          1
 PrivacyRegister      Google Fonts link removed                                    1
 PrivacyRegister      font faces + theme css                                       1
 PrivacyRegister      font family                                                  1
@@ -1179,6 +1205,7 @@ PrivacyRegister      832 legal copy 9px above Continue, ID card                 
 PrivacyRegister      832 the art takes the open space                             1
 PrivacyRegister      832 gap above the links                                      1
 PrivacyRegister      832 link tap area                                            2
+PrivacyRegister      838 about 5 minutes                                          1
 PrivacyRegisterEs    Google Fonts link removed                                    1
 PrivacyRegisterEs    font faces + theme css                                       1
 PrivacyRegisterEs    font family                                                  1
@@ -1216,6 +1243,7 @@ PrivacyRegisterEs    832 legal copy 9px above Continue, ID card                 
 PrivacyRegisterEs    832 the art takes the open space                             1
 PrivacyRegisterEs    832 gap above the links                                      1
 PrivacyRegisterEs    832 link tap area                                            2
+PrivacyRegisterEs    838 about 5 minutes                                          1
 Profile              Google Fonts link removed                                    1
 Profile              font faces + theme css                                       1
 Profile              font family                                                  2
@@ -1248,6 +1276,7 @@ Profile              825 profile: initials disc                                 
 Profile              825 profile: phone number box                                1
 Profile              825 profile: email box                                       1
 Profile              828 buttons 60px tall                                        1
+Profile              838 Cancel underlined like Edit and Remove                   1
 ReviewStatus         Google Fonts link removed                                    1
 ReviewStatus         font faces + theme css                                       1
 ReviewStatus         font family                                                  2

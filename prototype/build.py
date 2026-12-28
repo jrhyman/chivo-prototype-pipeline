@@ -1496,6 +1496,101 @@ def welcome_back_837(t, b):
         t = rep(t, 'Primero, confirmemos que eres tú. Necesitarás tu documento', 'Si tu cuenta aún no está verificada, necesitarás tu documento', b, '837 second paragraph', n=1)
     return t
 
+# ---- build 838 (Jeff, Dec 27, 2026). On Source and Use of Funds: "there needs to be more breathing space between the sections
+# here. its too tight." On L5: "Do you tihnk this screen even needs the icon at the top?" And: "Are we consistent in our usage of
+# text buttons / links being underlined throughout the entire app?"
+# On P2: "Lets change the text here to: To keep your money and your information safe, we need to first verify your identity.
+# You’ll need your DUI, good lighting and about 3 minutes."
+# On C5: "THis illustration is too small. Lets also change the text to. We sent a notification of this change to your old phone
+# number. Your other account still uses your old number. To change it, go to Log In and tap “Changed Your Number?"."
+# A draft first: "let me see a draft of your improvements before you publish".
+COPY_838_C5 = [  # Your Phone Number Has Been Updated (C5): (old, new)
+    ("okBody: 'From now on, use this number to log in to Chivo. We have sent a notification of this change to your old phone number.', "
+     "okBodyNum: 'From now on, use {n} to log in to Chivo. We have sent a notification of this change to your old phone number.', ",
+     "okBody: 'We sent a notification of this change to your old phone number.', "),
+    ("tap “Changed Your Number?” again.'", "tap “Changed Your Number?”.'"),
+    ("okBody: 'Desde ahora, usa este número para entrar a Chivo. Enviamos una notificación de este cambio a tu número anterior.', "
+     "okBodyNum: 'Desde ahora, usa el {n} para entrar a Chivo. Enviamos una notificación de este cambio a tu número anterior.', ",
+     "okBody: 'Enviamos una notificación de este cambio a tu número anterior.', "),
+    ("toca «¿Cambiaste de número?» otra vez.'", "toca «¿Cambiaste de número?».'"),
+    # the sentence no longer names the new number, so the screen no longer takes it
+    ("      // newPhone: set when the number was carried over from Log in, so the sentence names it.\n"
+     "      okBody: this.props.newPhone ? T.okBodyNum.replace('{n}', this.props.newPhone) : T.okBody,\n",
+     "      okBody: T.okBody,\n"),
+    ('"newPhone":{"editor":"text","default":"","section":"Flow"},', ''),
+]
+# "lets change it everywhere to say about 5 minutes": Hello (R1) and Welcome Back (L1) said "three", P2 and C1 said "3".
+MIN_838 = {
+    'PrivacyRegister': ('good lighting and about three minutes.', 'good lighting and about 5 minutes.'),
+    'PrivacyLogin': ('good lighting and about three minutes.', 'good lighting and about 5 minutes.'),
+    'PrivacyRegisterEs': ('buena iluminación y unos tres minutos.', 'buena iluminación y unos 5 minutos.'),
+    'PrivacyLoginEs': ('buena iluminación y unos tres minutos.', 'buena iluminación y unos 5 minutos.'),
+}
+COPY_838 = [  # the identity check intro (P2, C1): the document line now carries the lighting and the time; (old, new) per language
+    ("onlyDui: 'You’ll need your DUI.', onlyPassport: 'You’ll need your passport.',",
+     "onlyDui: 'You’ll need your DUI, good lighting and about 5 minutes.', onlyPassport: 'You’ll need your passport, good lighting and about 5 minutes.',"),
+    ("onlyBusiness: 'You’ll need the company NIT and the legal representative’s DUI.',",
+     "onlyBusiness: 'You’ll need the company NIT, the legal representative’s DUI, good lighting and about 5 minutes.',"),
+    ("body4: 'The process takes about 3 minutes.',", "body4: 'You’ll also need good lighting and about 5 minutes.',"),
+    ("onlyDui: 'Necesitarás tu DUI.', onlyPassport: 'Necesitarás tu pasaporte.',",
+     "onlyDui: 'Necesitarás tu DUI, buena iluminación y unos 5 minutos.', onlyPassport: 'Necesitarás tu pasaporte, buena iluminación y unos 5 minutos.',"),
+    ("onlyBusiness: 'Necesitarás el NIT de la empresa y el DUI del representante legal.',",
+     "onlyBusiness: 'Necesitarás el NIT de la empresa, el DUI del representante legal, buena iluminación y unos 5 minutos.',"),
+    ("body4: 'El proceso toma unos 3 minutos.',", "body4: 'También necesitarás buena iluminación y unos 5 minutos.',"),
+]
+def notes_838(t, b):
+    if b in MIN_838:
+        t = rep(t, MIN_838[b][0], MIN_838[b][1], b, '838 about 5 minutes', n=1)
+    if b == 'Main':
+        t = rep(t, 'otherAccount="{{pcOtherAcct}}" newPhone="{{pcNewShown}}" next="{{pcFinish}}"', 'otherAccount="{{pcOtherAcct}}" next="{{pcFinish}}"',
+                b, '838 C5 no longer takes the new number', n=1)
+    if b in ('FundsPersonal', 'FundsBusiness'):
+        # The other field forms (Contact, Address, the ID forms) keep 32px between sections; these two had 18px, so the
+        # helper text under one field sat almost as close to the next question as to its own field.
+        old = 'padding: 35px 20px 12px; display: flex; flex-direction: column; gap: 18px">'
+        t = rep(t, old, old.replace('gap: 18px', 'gap: 32px'), b, '838 sections 32px apart, like the other field forms', n=1)
+        # "Other, specify" is part of the question above it, not a section of its own: 16px under it.
+        t = rx(t, r'(<sc-if value="\{\{\w+Otro\}\}"[^>]*>\s*<div style=")(display: flex; flex-direction: column; gap: 8px")', r'\1margin-top: -16px; \2',
+               b, '838 the Other field stays with its question', n=1 if b == 'FundsBusiness' else 3)
+    if b == 'FundsBusiness':
+        t = rep(t, '<p style="margin: -8px 0 -5px; ', '<p style="margin: -22px 0 -5px; ', b, '838 intro: 10px under the title, 27px above the first question', n=1)
+    if b == 'BiometricOffer':
+        # The large icon states a status on result screens (done, problem, in progress). This screen only offers something and
+        # its drawing already shows it, so the icon goes and the title starts where every screen's first element starts.
+        t = rx(t, r'<div aria-hidden="true" style="width: 84px; height: 84px; flex: none">.*?</sc-if>\n</div>\n\n<h2 style="margin: 24px 0 0; ', '<h2 style="margin: 0; ',
+               b, '838 no icon above the title', n=1, flags=re.S)
+        # "now that we go rid of the icon in the log in faster screen, i think we should now left justify the text": without
+        # a status icon this is an ordinary page, so its title and text start at the left margin like every other page.
+        c = 'display: flex; flex-direction: column; align-items: center; padding: 35px 20px 20px; box-sizing: border-box; text-align: center">\n\n<h2 style="margin: 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: center">{{t.title}}'
+        t = rep(t, c, c.replace('align-items: center; padding', 'padding').replace('box-sizing: border-box; text-align: center">', 'box-sizing: border-box">').replace('font-weight: 600; text-align: center">', 'font-weight: 600; text-align: left">'),
+                b, '838 title and text left-aligned', n=1)
+    if b == 'PhoneChange':
+        for old, new in COPY_838:
+            t = rep(t, old, new, b, '838 the document line carries the lighting and the time', n=1)
+        # With the account known (P2) the time is in the document line, so the closing line shows only where the account type
+        # is not known yet (C1), after the two lines for personal and business accounts.
+        para = '<p style="margin: 10px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{t.body4}}</p>'
+        t = rep(t, para, '<sc-if value="{{showB3}}" hint-placeholder-val="{{ true }}">\n' + para + '\n</sc-if>', b, '838 closing line only where the account type is not known', n=1)
+    if b == 'PhoneChangeResult':
+        for old, new in COPY_838_C5:
+            t = rep(t, old, new, b, '838 C5 copy', n=1)
+        # Size first. Build 835 centred this drawing with a fixed offset above it, which cost size where the text is long (two
+        # paragraphs when another account stays on the old number). Now the offset gives way before the drawing does: an
+        # empty block of 37px above it shrinks to 12px first, and only then does the drawing get smaller. With room to spare
+        # nothing changes: 37px above, 8px below, centred by its weight.
+        t = rx(t, r'<div style="flex: 999 1 0; ' + re.escape(WRAP_835 % '37px 0 8px') + r'(<img [^>]*data-illus="phone-number-updated"[^>]*>)</div>',
+               lambda m: '<div style="flex: 999 1 0; min-height: 0; width: 100%; box-sizing: border-box; padding: 0 0 8px; display: flex; flex-direction: column; align-items: center">'
+                         '<div aria-hidden="true" style="flex: 0 100 37px; min-height: 12px"></div>'
+                         '<div style="flex: 1 1 328px; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center">' + m.group(1) + '</div></div>',
+               b, '838 C5 drawing: the offset gives way before the drawing shrinks', n=1)
+    if b == 'Profile':
+        a = 'font-size: 15px; font-weight: 600; cursor: pointer">{{t.cancel}}'
+        t = rep(t, a, a.replace('font-weight: 600; cursor', 'font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor'), b, '838 Cancel underlined like Edit and Remove', n=1)
+    if b == 'AbroadWeb':
+        for hole in ('{{t.privacy}}', '{{t.terms}}'):
+            t = rep(t, 'style="color: {{navy}}">' + hole, 'style="color: {{navy}}; font-weight: 600; text-decoration: underline; text-underline-offset: 2px">' + hole, b, '838 footer link underlined', n=1)
+    return t
+
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -1540,6 +1635,7 @@ def main():
         t = look_835(t, b)
         t = welcome_back_836(t, b)
         t = welcome_back_837(t, b)
+        t = notes_838(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -1548,7 +1644,7 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 837
+BUILD = 838
 STAMP = 'Dec 27, 2026 · 5:47 PM PT · 01:47 GMT'
 SYNC_EN = 'Dec 27, 2026'
 SYNC_ES = '27 dic 2026'
@@ -1571,6 +1667,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
+LOG_838_EN = ("b838 · The identity check takes “about 5 minutes” everywhere it is mentioned: Hello (R1) and Welcome Back (L1) said “about three minutes”, the intro to the identity check (P2, C1) said “about 3 minutes”. On that intro the line with what to bring now carries the lighting and the time, “You’ll need your DUI, good lighting and about 5 minutes.” (the passport, or the company NIT and the legal representative’s DUI, by account type), and the separate line “The process takes about 3 minutes.” is gone; where the account type is not known yet, the last line reads “You’ll also need good lighting and about 5 minutes.” Your Phone Number Has Been Updated (C5): the text reads “We sent a notification of this change to your old phone number.”, without the sentence about logging in with the new number, and the line about another account no longer ends in “again”. Its drawing is larger: full size with one paragraph and about 17% larger with two, because the space above the drawing now gives way before the drawing shrinks. Log In Faster Next Time (L5) has no icon above the title, and its title and text start at the left margin like every screen without a status icon. Source and Use of Funds (R16, R17): sections sit 32px apart instead of 18, the rhythm of the other field forms; on the business form the intro sits 27px above the first question (it sat 13px above it); an “Other, specify” field stays 16px under its question. Text links: Cancel on Profile (A1) and the two footer links of the web page for users abroad are underlined like every other text link.")
+LOG_838_ES = ("b838 · La verificación de identidad toma “unos 5 minutos” en todos los lugares donde se menciona: Hola (R1) y Hola de nuevo (L1) decían “unos tres minutos”, la introducción a la verificación de identidad (P2, C1) decía “unos 3 minutos”. En esa introducción, la línea de lo que hay que tener a mano ahora incluye la iluminación y el tiempo, “Necesitarás tu DUI, buena iluminación y unos 5 minutos.” (el pasaporte, o el NIT de la empresa y el DUI del representante legal, según el tipo de cuenta), y la línea aparte “El proceso toma unos 3 minutos.” desaparece; donde aún no se conoce el tipo de cuenta, la última línea dice “También necesitarás buena iluminación y unos 5 minutos.” Tu número de celular se actualizó (C5): el texto dice “Enviamos una notificación de este cambio a tu número anterior.”, sin la frase sobre entrar con el número nuevo, y la línea sobre la otra cuenta ya no termina en “otra vez”. Su dibujo es más grande: a tamaño completo con un párrafo y cerca de un 17% más grande con dos, porque el espacio sobre el dibujo ahora cede antes de que el dibujo se reduzca. Inicia sesión más rápido la próxima vez (L5) no tiene ícono sobre el título, y su título y su texto empiezan en el margen izquierdo, como toda pantalla sin ícono de estado. Origen y uso de fondos (R16, R17): las secciones quedan a 32 px entre sí en lugar de 18, el ritmo de los demás formularios; en el formulario de empresa la introducción queda a 27 px de la primera pregunta (estaba a 13 px); un campo “Otro, especifica” queda a 16 px de su pregunta. Enlaces de texto: Cancelar en Perfil (A1) y los dos enlaces del pie de la página web para usuarios en el exterior van subrayados como los demás enlaces de texto.")
 LOG_837_EN = "b837 · Welcome Back (L1): the second paragraph now reads “If your account isn’t verified yet, you’ll need your ID, good lighting and about three minutes.” It replaces the paragraph shared with Hello in b836, because people who are already verified also see this screen and need no ID. Nothing else changed."
 LOG_837_ES = "b837 · Hola de nuevo (L1): el segundo párrafo ahora dice “Si tu cuenta aún no está verificada, necesitarás tu documento de identidad, buena iluminación y unos tres minutos.” Reemplaza el párrafo compartido con Hola en b836, porque las personas ya verificadas también ven esta pantalla y no necesitan su documento. Nada más cambió."
 LOG_836_EN = "b836 · Welcome Back (L1) now matches Hello (R1). Its second paragraph is the same as on Hello: “First, let’s confirm it’s you. You’ll need your identity document, good lighting and about three minutes.” The gold ID card sits between the second checkbox and the legal copy at the same size, and the legal copy moves down to just above Continue. Your Identity Is Verified (P4, C3, R14, R15): the illustration sits a little higher, clear of Continue."
@@ -1670,6 +1768,7 @@ ROWS_825 = {'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycIntro
 ROWS_826 = {'register', 'phone', 'account', 'idDetails', 'idDetailsBusiness', 'pinCreate', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'rekycLogin', 'loginPhone', 'loginPin', 'unlock', 'rekycPin', 'rekycResume', 'rekycRescan', 'docsUpdate', 'pinPhone', 'pinKycIntro', 'pinKycDoc', 'pinNew', 'pcIntro', 'pcDoc', 'pcPhone'}  # build 826: the alignment pass (titles at one height, PIN screens, 14px body text, the fade in white)
 ROWS_827 = {'loginPin', 'rekycPin', 'pinCreate', 'pinNew'}  # build 827: Forgot Your PIN? left-aligned on L4 and L10; the status line left on the PIN screens
 ROWS_828 = {'register', 'rekycLogin', 'docsUpdate', 'fundsPersonal', 'fundsBusiness', 'contact', 'declaration', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'home', 'homeAbroad', 'outcome', 'pep', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'profile', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 828: the Funds title, 60px buttons in sheets, 14px text on Privacy and updated terms
+ROWS_838 = {'register', 'rekycLogin', 'fundsPersonal', 'fundsBusiness', 'bioOffer', 'profile', 'pinKycIntro', 'pcIntro', 'pcResult'}  # build 838: about 5 minutes (R1, L1, P2, C1), C5 text and larger drawing, L5 left-aligned without its icon, room between the sections of Funds, Cancel underlined
 ROWS_837 = {'rekycLogin'}  # build 837: Welcome Back's second paragraph
 ROWS_836 = {'rekycLogin', 'pinKycVerifying', 'pcVerifying', 'verifying', 'verifyingBiz'}  # build 836: Welcome Back as Hello, the verified drawing lifted
 ROWS_835 = {'account', 'pinKycIntro', 'pcIntro', 'bioOffer', 'netkiDui', 'netkiPassport', 'netkiBusiness', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying', 'pcResult', 'pinDone', 'idDetails', 'idDetailsBusiness', 'document', 'documentBusiness', 'pinKycDoc', 'pcDoc'}  # build 835: centring by weight, room in the ID forms, the R3 headline, the checklist icons
@@ -1822,11 +1921,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):

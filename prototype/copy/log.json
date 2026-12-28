@@ -269,11 +269,35 @@
   "xx": null,
   "build": 822
  },
+ "PhoneChange.body4": {
+  "en": "You’ll also need good lighting and about 5 minutes.",
+  "es": "También necesitarás buena iluminación y unos 5 minutos.",
+  "xx": null,
+  "build": 838
+ },
  "PhoneChange.h2": {
   "en": "First Let’s Verify Your Identity",
   "es": "Primero verifiquemos tu identidad",
   "xx": null,
   "build": 822
+ },
+ "PhoneChange.onlyBusiness": {
+  "en": "You’ll need the company NIT, the legal representative’s DUI, good lighting and about 5 minutes.",
+  "es": "Necesitarás el NIT de la empresa, el DUI del representante legal, buena iluminación y unos 5 minutos.",
+  "xx": null,
+  "build": 838
+ },
+ "PhoneChange.onlyDui": {
+  "en": "You’ll need your DUI, good lighting and about 5 minutes.",
+  "es": "Necesitarás tu DUI, buena iluminación y unos 5 minutos.",
+  "xx": null,
+  "build": 838
+ },
+ "PhoneChange.onlyPassport": {
+  "en": "You’ll need your passport, good lighting and about 5 minutes.",
+  "es": "Necesitarás tu pasaporte, buena iluminación y unos 5 minutos.",
+  "xx": null,
+  "build": 838
  },
  "PhoneChangeResult.failH2": {
   "en": "We Could Not Verify Your Identity",
@@ -281,11 +305,23 @@
   "xx": null,
   "build": 822
  },
+ "PhoneChangeResult.okBody": {
+  "en": "We sent a notification of this change to your old phone number.",
+  "es": "Enviamos una notificación de este cambio a tu número anterior.",
+  "xx": null,
+  "build": 838
+ },
  "PhoneChangeResult.okH2": {
   "en": "Your Phone Number Has Been Updated",
   "es": "Tu número de celular se actualizó",
   "xx": null,
   "build": 822
+ },
+ "PhoneChangeResult.okOther": {
+  "en": "Your other account still uses your old number. To change it, go to Log In and tap “Changed Your Number?”.",
+  "es": "Tu otra cuenta todavía usa tu número anterior. Para cambiarlo, ve a Iniciar sesión y toca «¿Cambiaste de número?».",
+  "xx": null,
+  "build": 838
  },
  "PinDone.h2": {
   "en": "Your PIN Has Been Reset",
@@ -323,11 +359,11 @@
   "xx": null,
   "build": 822
  },
- "PrivacyLogin.text:If your account isn’t verified yet, you’ll need your ID, good lighting and about three minutes.": {
-  "en": "If your account isn’t verified yet, you’ll need your ID, good lighting and about three minutes.",
+ "PrivacyLogin.text:If your account isn’t verified yet, you’ll need your ID, good lighting and about 5 minutes.": {
+  "en": "If your account isn’t verified yet, you’ll need your ID, good lighting and about 5 minutes.",
   "es": null,
   "xx": null,
-  "build": 837
+  "build": 838
  },
  "PrivacyLogin.text:Welcome Back": {
   "en": "Welcome Back",
@@ -341,11 +377,17 @@
   "xx": null,
   "build": 822
  },
- "PrivacyLoginEs.text:Si tu cuenta aún no está verificada, necesitarás tu documento de identidad, buena iluminación y unos tres minutos.": {
+ "PrivacyLoginEs.text:Si tu cuenta aún no está verificada, necesitarás tu documento de identidad, buena iluminación y unos 5 minutos.": {
   "en": null,
-  "es": "Si tu cuenta aún no está verificada, necesitarás tu documento de identidad, buena iluminación y unos tres minutos.",
+  "es": "Si tu cuenta aún no está verificada, necesitarás tu documento de identidad, buena iluminación y unos 5 minutos.",
   "xx": null,
-  "build": 837
+  "build": 838
+ },
+ "PrivacyRegister.text:First, let’s confirm it’s you. You’ll need your identity document, good lighting and about 5 minutes.": {
+  "en": "First, let’s confirm it’s you. You’ll need your identity document, good lighting and about 5 minutes.",
+  "es": null,
+  "xx": null,
+  "build": 838
  },
  "PrivacyRegister.text:Hello": {
   "en": "Hello",
@@ -358,6 +400,12 @@
   "es": "Hola",
   "xx": null,
   "build": 822
+ },
+ "PrivacyRegisterEs.text:Primero, confirmemos que eres tú. Necesitarás tu documento de identidad, buena iluminación y unos 5 minutos.": {
+  "en": null,
+  "es": "Primero, confirmemos que eres tú. Necesitarás tu documento de identidad, buena iluminación y unos 5 minutos.",
+  "xx": null,
+  "build": 838
  },
  "ReviewStatus.decH2": {
   "en": "We Cannot Open Your Account at This Time",
