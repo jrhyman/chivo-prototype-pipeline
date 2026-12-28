@@ -1,3 +1,5 @@
+# The Error illustration with the cloud behind the umbrella (build 845). Run umbrella_layers.py first (writes layers.npz in the current folder), then this.
+# Writes oC2.png, kept as illustrations/masters/ERROR_UMBRELLA_C1_cloud_behind_up_alpha.png; resized to 990 px tall it is error_illus_cloud_behind_alpha@3x.png.
 import numpy as np, sys
 from PIL import Image
 from scipy import ndimage as nd
@@ -22,4 +24,4 @@ def make(name,dx,dy,cx):
     base=Image.fromarray(s); base.alpha_composite(Image.fromarray(fg)); out[:,ox:ox+W]=np.asarray(base)
     r=np.where(fg[G,:,3]>128)[0]; th=np.where(fg[:,r.min()+40,3]>128)[0]; prof=fg[th.min()-2:th.max()+3,r.min()+40].copy(); out[th.min()-2:th.max()+3,:ox+r.min()+30]=prof[:,None]; out[th.min()-2:th.max()+3,ox+r.max()-30:]=prof[:,None]
     al=out[...,3]; top=np.where((al>40).any(1))[0].min()-6; bot=Y(832); c=ox+X(cx); hw=int(560*K); im=Image.fromarray(out[top:bot,max(0,c-hw):c+hw]); im.save(name+'.png'); print(name,im.size,'units high',round((bot-top)/K),'kept rain',int(keep.sum()))
-make('oC2',118,108,508)
+make('oC2',118,108,508)  # cloud moved right and down, centre of the picture (units of the first placed file)
