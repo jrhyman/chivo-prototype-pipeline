@@ -330,10 +330,10 @@
   "build": 822
  },
  "PhoneChangeResult.okOther": {
-  "en": "Your other account still uses your old number. To change it, go to Log In and tap “Changed Your Number?”.",
+  "en": "Your other account still uses your old number. To change it, go to Log In and tap “Changed Your Number?”",
   "es": "Tu otra cuenta todavía usa tu número anterior. Para cambiarlo, ve a Iniciar sesión y toca «¿Cambiaste de número?».",
   "xx": null,
-  "build": 840
+  "build": 848
  },
  "PinDone.h2": {
   "en": "Your PIN Has Been Reset",
