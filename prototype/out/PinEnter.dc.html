@@ -64,11 +64,14 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 </label>
 <p role="status" aria-live="polite" style="margin: 14px 0 0; min-height: 20px; font-size: 13px; line-height: 1.45; color: {{msgColor}}">{{msg}}</p>
 <!-- Forgot your PIN?: hands off to the PIN reset. -->
+<sc-if value="{{pinOpen}}" hint-placeholder-val="{{ true }}">
 <button type="button" onClick="{{forgot}}" style="align-self: flex-start; height: 44px; padding: 0; border: 0; background: transparent; color: {{navy}}; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{t.forgot}}</button>
+</sc-if>
 
 <div style="flex: 1"></div>
 
 <!-- In-app numeric keypad. -->
+<sc-if value="{{pinOpen}}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 18px; padding: 0 12px">
 <button type="button" onClick="{{k1}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 600; cursor: {{keyCursor}}">1</button>
 <button type="button" onClick="{{k2}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 600; cursor: {{keyCursor}}">2</button>
@@ -83,6 +86,11 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 <button type="button" onClick="{{k0}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 600; cursor: {{keyCursor}}">0</button>
 <button type="button" onClick="{{kDel}}" aria-label="{{t.del}}" style="height: 56px; border: 0; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: {{keyCursor}}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{keyColor}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><path d="M18 9l-6 6"></path><path d="M12 9l6 6"></path></svg></button>
 </div>
+</sc-if>
+<!-- PIN locked (build 860): the PIN reset is the only way forward, so it is the main button, where every main button sits. The keypad and the link are not drawn in this state. -->
+<sc-if value="{{pinLocked}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{forgot}}" data-btn="primary" style="position: absolute; left: 20px; right: 20px; bottom: 20px; height: 60px; padding: 0; border-radius: 12px; border: 0; background: #F9AE00; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.resetPin}}</button>
+</sc-if>
 </div>
 
 <!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->
@@ -102,13 +110,13 @@ function wrong(p) { return /^0+$/.test(p); }
 
 // Copy, both languages (Spanish is a draft).
 var STR = {
-  en: { bar: 'Log In', back: 'Back', del: 'Delete last digit', forgot: 'Forgot Your PIN?',
+  en: { bar: 'Log In', back: 'Back', del: 'Delete last digit', forgot: 'Forgot Your PIN?', resetPin: 'Reset Your PIN',
     h2: 'Enter Your PIN', intro: 'Enter the 6-digit PIN you use to open Chivo.', introFor: 'Enter the 6-digit PIN for {a}.',
     barAdd: 'Create Account', introAdd: 'Enter the 6-digit PIN of your Chivo account to open another account.', introAddFor: 'Enter the 6-digit PIN for {a} to open another account.',
     okLegacy: 'PIN confirmed.',
     introRekyc: 'Enter your 6-digit PIN to continue your verification.', introRekycFor: 'Enter the 6-digit PIN for {a} to continue your verification.',
     bad: 'Incorrect PIN. Try again.', badLeft: 'Incorrect PIN. 1 attempt left.', locked: 'Too many attempts. Reset your PIN to continue.', checking: 'Checking…', ok: 'Welcome back.' },
-  es: { bar: 'Iniciar sesión', back: 'Atrás', del: 'Borrar el último dígito', forgot: '¿Olvidaste tu PIN?',
+  es: { bar: 'Iniciar sesión', back: 'Atrás', del: 'Borrar el último dígito', forgot: '¿Olvidaste tu PIN?', resetPin: 'Restablece tu PIN',
     h2: 'Ingresa tu PIN', intro: 'Ingresa el PIN de 6 dígitos con el que abres Chivo.', introFor: 'Ingresa el PIN de 6 dígitos de {a}.',
     barAdd: 'Crear cuenta', introAdd: 'Ingresa el PIN de 6 dígitos de tu cuenta Chivo para abrir otra cuenta.', introAddFor: 'Ingresa el PIN de 6 dígitos de {a} para abrir otra cuenta.',
     okLegacy: 'PIN confirmado.',
@@ -148,7 +156,7 @@ class Component extends DCLogic {
     var none = L('nothing is sent until all ', 'no se envía nada hasta ingresar los ') + len + L(' digits are entered', ' dígitos');
     var sent = L('  (sent once, over TLS, with the session token from the SMS code step)', '  (se envía una vez, por TLS, con el token de sesión del paso del código SMS)');
     var S = STR[es ? 'es' : 'en'];
-    var lock = MAX_TRIES + L(' wrong PINs lock the keypad. After that only ', ' PIN incorrectos bloquean el teclado. Después solo funciona ') + S.forgot + L(' still works\nThe lock does not expire: it stays until the PIN is reset\nThe count is per account, kept on the server, and returns to zero after a correct PIN\nA failed or cancelled biometric check does not count', '\nEl bloqueo no vence: se mantiene hasta que se restablece el PIN\nEl conteo es por cuenta, se lleva en el servidor y vuelve a cero tras un PIN correcto\nUna verificación biométrica fallida o cancelada no cuenta');
+    var lock = MAX_TRIES + L(' wrong PINs lock the PIN. The keypad and ', ' PIN incorrectos bloquean el PIN. El teclado y ') + S.forgot + L(' then give way to one gold button, ', ' dan paso a un solo botón dorado, ') + S.resetPin + L(', which opens the PIN reset\nThe lock does not expire: it stays until the PIN is reset\nThe count is per account, kept on the server, and returns to zero after a correct PIN\nA failed or cancelled biometric check does not count', ', que abre el restablecimiento de PIN\nEl bloqueo no vence: se mantiene hasta que se restablece el PIN\nEl conteo es por cuenta, se lleva en el servidor y vuelve a cero tras un PIN correcto\nUna verificación biométrica fallida o cancelada no cuenta');
     var demo = { k: 'Demo', v: L('000000 is the wrong PIN; any other 6 digits pass · server check: ', '000000 es el PIN incorrecto; cualquier otro de 6 dígitos pasa · verificación del servidor: ') + CHECK_MS + L(' ms stand-in', ' ms simulados') };
     var should = { k: L('Should', 'Requisito'), v: L('Verify server-side against the phone number just confirmed; rate-limit; lock after 5 wrong PINs; never echo whether the account exists', 'Verificar en el servidor contra el número recién confirmado; límite de frecuencia; bloqueo tras 5 PIN incorrectos; nunca revelar si la cuenta existe') };
     var rows = rekyc ? [
@@ -234,6 +242,7 @@ class Component extends DCLogic {
       msgColor: s.msg === 'bad' || s.msg === 'locked' ? '#B3261E' : (s.msg === 'ok' ? GREEN : '#5C6279'),
       keyColor: locked ? '#A3A4BD' : navy,
       keyCursor: locked ? 'default' : 'pointer',
+      pinLocked: s.msg === 'locked', pinOpen: s.msg !== 'locked',
       back: function () { if (hasBack) self.props.back(); },
       kDel: function () { self.setDigits(self.state.digits.slice(0, -1)); },
       // On its own the link does nothing.

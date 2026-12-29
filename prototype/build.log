@@ -1554,6 +1554,13 @@ PinEnter             844 first paragraph 14px under the title                   
 PinEnter             854 one gold                                                 8
 PinEnter             854 disabled button, tint of the one gold                    1
 PinEnter             854 success green                                            1
+PinEnter             860 Forgot Your PIN? only while the PIN is not locked        1
+PinEnter             860 keypad only while the PIN is not locked; gold Reset Your PIN when it is 1
+PinEnter             860 values pinLocked and pinOpen                             1
+PinEnter             860 button label, English                                    1
+PinEnter             860 button label, Spanish                                    1
+PinEnter             860 DEV note: what the lock shows                            1
+PinEnter             860 DEV note: what the lock shows                            1
 PinNew               Google Fonts link removed                                    1
 PinNew               font faces + theme css                                       1
 PinNew               font family                                                  2
@@ -1919,6 +1926,15 @@ Unlock               854 account row spans the panel                            
 Unlock               854 Not you? Log Out beside the name                         1
 Unlock               854 Log Out no longer under the keypad                       1
 Unlock               854 Use Face ID is a link                                    1
+Unlock               860 Forgot Your PIN? only while the PIN is not locked        1
+Unlock               860 keypad only while the PIN is not locked; gold Reset Your PIN when it is 1
+Unlock               860 values pinLocked and pinOpen                             1
+Unlock               860 button label, English                                    1
+Unlock               860 button label, Spanish                                    1
+Unlock               860 DEV note: what the lock shows                            1
+Unlock               860 DEV note: what the lock shows                            1
+Unlock               860 DEV note: what the lock shows                            1
+Unlock               860 DEV note: what the lock shows                            1
 Verifying            Google Fonts link removed                                    1
 Verifying            font faces + theme css                                       1
 Verifying            font family                                                  2

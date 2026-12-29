@@ -15,7 +15,7 @@ t('one account', W => {
 });
 t('one account: Back, lock, Forgot', W => {
   toSheet(W); go(W, ['Open Another Account', 300, 'Back', 300]); ok(W.where() === 'phone' && !W.root.state.addGate, 'Back from PIN → phone, gate cleared');
-  const W2 = ex.start(); toSheet(W2); go(W2, ['Open Another Account', 300]); for (let i = 0; i < 5; i++) go(W2, ['0', '0', '0', '0', '0', '0', 3000]); ok(/Too many attempts/.test(W2.pageText()), 'locks on 5th'); go(W2, [...p.pin, 3000]); ok(W2.where() === 'pinEnter', 'locked keypad holds'); go(W2, ['Forgot Your PIN?', 500]); ok(W2.where() === 'pcIntro' && !W2.root.state.addGate, 'Forgot → reset, gate cleared'); ok(W2.errors.length === 0, 'errors');
+  const W2 = ex.start(); toSheet(W2); go(W2, ['Open Another Account', 300]); for (let i = 0; i < 5; i++) go(W2, ['0', '0', '0', '0', '0', '0', 3000]); ok(/Too many attempts/.test(W2.pageText()), 'locks on 5th'); ok(W2.where() === 'pinEnter' && !W2.clickables().map(W2.label).includes('1'), 'locked: stays on the PIN screen and the keypad is not drawn'); go(W2, ['Reset Your PIN', 500]); ok(W2.where() === 'pcIntro' && !W2.root.state.addGate, 'Reset Your PIN → reset, gate cleared'); ok(W2.errors.length === 0, 'errors');
 });
 t('three accounts', W => {
   toSheet(W, true); ok(W.root.state.acctCount === 3, 'ACCOUNTS: 3 set'); go(W, ['Open Another Account', 300]); ok(W.where() === 'accounts', 'goes to the account list, got ' + W.where());

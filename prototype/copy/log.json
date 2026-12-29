@@ -599,6 +599,12 @@
   "xx": null,
   "build": 822
  },
+ "PinEnter.resetPin": {
+  "en": "Reset Your PIN",
+  "es": "Restablece tu PIN",
+  "xx": null,
+  "build": 860
+ },
  "PinNew.h2Confirm": {
   "en": "Confirm Your New PIN",
   "es": "Confirma tu PIN nuevo",
@@ -724,6 +730,12 @@
   "es": "Ingresa tu PIN",
   "xx": null,
   "build": 822
+ },
+ "Unlock.resetPin": {
+  "en": "Reset Your PIN",
+  "es": "Restablece tu PIN",
+  "xx": null,
+  "build": 860
  },
  "Verifying.barPhone": {
   "en": "Change Number",

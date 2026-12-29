@@ -76,7 +76,9 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 <p role="status" style="margin: 8px 0 0; min-height: 20px; font-size: 13px; line-height: 20px; color: {{msgColor}}">{{msg}}</p>
 
 <div style="display: flex; align-items: center; gap: 8px; min-height: 44px">
+<sc-if value="{{pinOpen}}" hint-placeholder-val="{{ true }}">
 <button type="button" onClick="{{forgot}}" style="height: 44px; padding: 0; border: 0; background: transparent; color: {{navy}}; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{t.forgot}}</button>
+</sc-if>
 <div style="flex: 1"></div>
 <sc-if value="{{showBioButton}}" hint-placeholder-val="{{ false }}">
 <button type="button" onClick="{{startBio}}" style="height: 44px; padding: 0; border: 0; background: transparent; color: {{navy}}; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{bioButton}}</button>
@@ -86,6 +88,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 <div style="flex: 1"></div>
 
 <!-- In-app keypad, as on the other PIN screens; a computer keyboard works too. -->
+<sc-if value="{{pinOpen}}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 18px; padding: 0 12px">
 <button type="button" onClick="{{k1}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 600; cursor: {{keyCursor}}">1</button>
 <button type="button" onClick="{{k2}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 600; cursor: {{keyCursor}}">2</button>
@@ -100,6 +103,11 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 <button type="button" onClick="{{k0}}" style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 600; cursor: {{keyCursor}}">0</button>
 <button type="button" onClick="{{kDel}}" aria-label="{{t.del}}" style="height: 56px; border: 0; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: {{keyCursor}}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{keyColor}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><path d="M18 9l-6 6"></path><path d="M12 9l6 6"></path></svg></button>
 </div>
+</sc-if>
+<!-- PIN locked (build 860): the PIN reset is the only way forward, so it is the main button, where every main button sits. The keypad and the link are not drawn in this state. -->
+<sc-if value="{{pinLocked}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{forgot}}" data-btn="primary" style="position: absolute; left: 20px; right: 20px; bottom: 20px; height: 60px; padding: 0; border-radius: 12px; border: 0; background: #F9AE00; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.resetPin}}</button>
+</sc-if>
 
 </div>
 
@@ -144,7 +152,7 @@ function initials(name) { return (name || '').trim().split(/\s+/).slice(0, 2).ma
 
 // Copy, both languages (Spanish is a draft). The PIN strings match the log-in PIN screen.
 var STR = {
-  en: { bar: 'Log In', back: 'Back', del: 'Delete last digit', forgot: 'Forgot Your PIN?',
+  en: { bar: 'Log In', back: 'Back', del: 'Delete last digit', forgot: 'Forgot Your PIN?', resetPin: 'Reset Your PIN',
     h2: 'Enter Your PIN', intro: 'Enter the 6-digit PIN you use to open Chivo.',
     phoneLine: 'Phone ending in {n}', boxes: '{n} of 6 digits entered',
     useFace: 'Use Face ID', useBio: 'Use Fingerprint or Face',
@@ -152,7 +160,7 @@ var STR = {
     bad: 'Incorrect PIN. Try again.', badLeft: 'Incorrect PIN. 1 attempt left.', locked: 'Too many attempts. Reset your PIN to continue.', checking: 'Checking…', ok: 'Welcome back.',
     notYou: 'Not you?', logout: 'Log Out',
     andSubtitle: 'Log in with your fingerprint or face', andHint: 'Touch the fingerprint sensor', andUsePin: 'Use PIN' },
-  es: { bar: 'Iniciar sesión', back: 'Atrás', del: 'Borrar el último dígito', forgot: '¿Olvidaste tu PIN?',
+  es: { bar: 'Iniciar sesión', back: 'Atrás', del: 'Borrar el último dígito', forgot: '¿Olvidaste tu PIN?', resetPin: 'Restablece tu PIN',
     h2: 'Ingresa tu PIN', intro: 'Ingresa el PIN de 6 dígitos con el que abres Chivo.',
     phoneLine: 'Celular terminado en {n}', boxes: '{n} de 6 dígitos ingresados',
     useFace: 'Usar Face ID', useBio: 'Usar huella o rostro',
@@ -216,7 +224,7 @@ class Component extends DCLogic {
       { k: L('Known device', 'Dispositivo conocido'), v: L('A device is known once the SMS code and the PIN have both been passed on it (at log in, in a registration that created its PIN, at the first 4.0 log in, or in a PIN reset). It is forgotten on Log Out, on reinstall, after 90 days unused, and when the PIN is reset or the phone number is changed from another device. This screen is also the lock screen after the session times out', 'Un dispositivo es conocido cuando el código SMS y el PIN se aprobaron en él (al iniciar sesión, en un registro que creó su PIN, en el primer inicio en 4.0 o en un restablecimiento de PIN). Se olvida al cerrar sesión, al reinstalar, tras 90 días sin uso y cuando el PIN se restablece o el número se cambia desde otro dispositivo. Esta pantalla es también la pantalla de bloqueo tras el tiempo límite de la sesión') },
       { k: L('ID check', 'Verificación de ID'), v: L('A passed ID check belongs to the account, not to the device. It stays valid on any device until the PIN is reset or the phone number is changed (each runs its own identity check, which replaces it), or until Support invalidates it (the user then does the document step again)\nA document that expires before the registration is submitted also ends it, so the user scans a valid one (see ID expiry on the Declaration)', 'Una verificación de identidad aprobada pertenece a la cuenta, no al dispositivo. Sigue vigente en cualquier dispositivo hasta que se restablezca el PIN o se cambie el número de celular (cada uno hace su propia verificación de identidad, que la reemplaza), o hasta que Soporte la invalide (la persona hace entonces de nuevo el paso de documento)\nUn documento que vence antes de enviar el registro también la termina, así que la persona escanea uno vigente (ver Vigencia del documento en la Declaración)') },
       { k: L('Biometrics', 'Biometría'), v: L('Biometrics replace typing the PIN on this screen only; step-up actions such as sending money still ask for the PIN. If the biometric check fails, is cancelled or is unavailable, the user enters the PIN; the SMS code is never the fallback\nBiometric login is set per account on each device. The stored credential belongs to one account and can open only that account\nLog out deletes the credential along with the device token. Logging in again, to the same account or another, shows the offer again\nA device holds one account at a time, so biometrics never has to choose between accounts', 'La biometría reemplaza escribir el PIN solo en esta pantalla; las acciones sensibles, como enviar dinero, siguen pidiendo el PIN. Si la verificación biométrica falla, se cancela o no está disponible, la persona ingresa el PIN; el código SMS nunca es la alternativa\nEl inicio con biometría se configura por cuenta en cada dispositivo. La credencial guardada pertenece a una cuenta y solo puede abrir esa cuenta\nCerrar sesión borra la credencial junto con el token del dispositivo. Al iniciar sesión de nuevo, en la misma cuenta o en otra, la oferta se muestra otra vez\nUn dispositivo tiene una cuenta a la vez, así que la biometría nunca tiene que elegir entre cuentas') },
-      { k: L('Forgot', 'PIN olvidado'), v: S.forgot + L(' → the full reset: phone number → SMS code → identity check for the account this device opens → new PIN. 5 wrong PINs lock the keypad', ' → el restablecimiento completo: número de celular → código SMS → verificación de identidad de la cuenta que abre este dispositivo → PIN nuevo. 5 PIN incorrectos bloquean el teclado') + L('. After that only this link still works\nThe lock does not expire: it stays until the PIN is reset\nThe count is per account, kept on the server, and returns to zero after a correct PIN\nA failed or cancelled biometric check does not count', '. Después solo funciona este enlace\nEl bloqueo no vence: se mantiene hasta que se restablece el PIN\nEl conteo es por cuenta, se lleva en el servidor y vuelve a cero tras un PIN correcto\nUna verificación biométrica fallida o cancelada no cuenta') },
+      { k: L('Forgot', 'PIN olvidado'), v: S.forgot + L(' → the full reset: phone number → SMS code → identity check for the account this device opens → new PIN. 5 wrong PINs lock the PIN', ' → el restablecimiento completo: número de celular → código SMS → verificación de identidad de la cuenta que abre este dispositivo → PIN nuevo. 5 PIN incorrectos bloquean el PIN') + L('. The keypad and this link then give way to one gold button, Reset Your PIN, which opens the same reset\nThe lock does not expire: it stays until the PIN is reset\nThe count is per account, kept on the server, and returns to zero after a correct PIN\nA failed or cancelled biometric check does not count', '. El teclado y este enlace dan paso a un solo botón dorado, Restablece tu PIN, que abre el mismo restablecimiento\nEl bloqueo no vence: se mantiene hasta que se restablece el PIN\nEl conteo es por cuenta, se lleva en el servidor y vuelve a cero tras un PIN correcto\nUna verificación biométrica fallida o cancelada no cuenta') },
       { k: L('Log Out', 'Cerrar sesión'), v: S.notYou + ' ' + S.logout + L(' → Welcome; the device is forgotten and the biometric credential is deleted. No PIN needed', ' → Bienvenida; el dispositivo se olvida y la credencial biométrica se borra. No pide PIN') },
       { k: L('Updated terms', 'Términos actualizados'), v: L('After the PIN or biometrics, when a version of the Privacy Policy or of the Terms & Conditions that must be accepted again is pending for the phone number → the updated-terms screen (L15) first; the log in continues from its Continue. This screen is the only place that check runs, because a known device skips the privacy notice', 'Después del PIN o la biometría, cuando el número de celular tiene pendiente una versión de la Política de Privacidad o de los Términos y Condiciones que debe aceptarse otra vez → primero la pantalla de términos actualizados (L15); el inicio de sesión continúa desde su Continuar. Esta pantalla es el único lugar donde corre esa verificación, porque un dispositivo conocido se salta el aviso de privacidad') },
       { k: L('Should', 'Requisito'), v: L('Device token in the Keychain / Keystore, verified server-side with the PIN or the biometric-unlocked key. Rate-limit; lock after 5 wrong PINs. A person can have several known devices', 'Token del dispositivo en Keychain / Keystore, verificado en el servidor con el PIN o con la llave desbloqueada por biometría. Límite de frecuencia; bloqueo tras 5 PIN incorrectos. Una persona puede tener varios dispositivos conocidos') },
@@ -277,6 +285,7 @@ class Component extends DCLogic {
       msgColor: s.msg === 'bad' || s.msg === 'locked' ? '#B3261E' : (s.msg === 'ok' ? GREEN : '#5C6279'),
       keyColor: locked ? '#A3A4BD' : navy,
       keyCursor: locked ? 'default' : 'pointer',
+      pinLocked: s.msg === 'locked', pinOpen: s.msg !== 'locked',
       kDel: function () { self.setDigits(self.state.digits.slice(0, -1)); },
       forgot: function () { if (typeof self.props.forgot === 'function') self.props.forgot(); },
       logout: function () { if (typeof self.props.logout === 'function') self.props.logout(); },
