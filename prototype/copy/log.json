@@ -173,6 +173,12 @@
   "xx": null,
   "build": 851
  },
+ "Document.exitBody": {
+  "en": "Nothing has changed. You can start over anytime.",
+  "es": "No ha cambiado nada. Puedes empezar de nuevo cuando quieras.",
+  "xx": null,
+  "build": 866
+ },
  "Document.exitTitle": {
   "en": "Exit the Identity Check",
   "es": "Salir de la verificación de identidad",
@@ -232,6 +238,12 @@
   "es": "Ese NIT no es válido. Revísalo y corrígelo.",
   "xx": null,
   "build": 851
+ },
+ "DocumentBusiness.exitBody": {
+  "en": "Nothing has changed. You can start over anytime.",
+  "es": "No ha cambiado nada. Puedes empezar de nuevo cuando quieras.",
+  "xx": null,
+  "build": 866
  },
  "DocumentBusiness.exitTitle": {
   "en": "Exit the Identity Check",
@@ -346,6 +358,36 @@
   "es": "Actualizamos nuestra Política de Privacidad",
   "xx": null,
   "build": 859
+ },
+ "Main.L:pcFailBody:Please contact Chivo Support to help reset your PIN.": {
+  "en": "Please contact Chivo Support to help reset your PIN.",
+  "es": "Por favor contacta a Soporte Chivo para ayudarte a restablecer tu PIN.",
+  "xx": null,
+  "build": 866
+ },
+ "Main.L:pcFailBody:You have reached the limit of identity checks for this account. Try again in 24 hours, or contact Chivo Support to change your phone number.": {
+  "en": "You have reached the limit of identity checks for this account. Try again in 24 hours, or contact Chivo Support to change your phone number.",
+  "es": "Alcanzaste el límite de verificaciones de identidad para esta cuenta. Inténtalo de nuevo en 24 horas, o contacta a Soporte Chivo para cambiar tu número de celular.",
+  "xx": null,
+  "build": 866
+ },
+ "Main.L:pcFailBody:You have reached the limit of identity checks for this account. Try again in 24 hours, or contact Chivo Support to reset your PIN.": {
+  "en": "You have reached the limit of identity checks for this account. Try again in 24 hours, or contact Chivo Support to reset your PIN.",
+  "es": "Alcanzaste el límite de verificaciones de identidad para esta cuenta. Inténtalo de nuevo en 24 horas, o contacta a Soporte Chivo para restablecer tu PIN.",
+  "xx": null,
+  "build": 866
+ },
+ "Main.L:pcFailBody:Your ID has expired. Renew it and try again, or contact Chivo Support to change your phone number.": {
+  "en": "Your ID has expired. Renew it and try again, or contact Chivo Support to change your phone number.",
+  "es": "Tu documento está vencido. Renuévalo e inténtalo de nuevo, o contacta a Soporte Chivo para cambiar tu número de celular.",
+  "xx": null,
+  "build": 866
+ },
+ "Main.L:pcFailBody:Your ID has expired. Renew it and try again, or contact Chivo Support to reset your PIN.": {
+  "en": "Your ID has expired. Renew it and try again, or contact Chivo Support to reset your PIN.",
+  "es": "Tu documento está vencido. Renuévalo e inténtalo de nuevo, o contacta a Soporte Chivo para restablecer tu PIN.",
+  "xx": null,
+  "build": 866
  },
  "Main.text:CHIVO, S.A. de C.V. · v4.00": {
   "en": null,
@@ -502,6 +544,12 @@
   "es": "Tienes un registro en curso",
   "xx": null,
   "build": 822
+ },
+ "Phone.introNewNumber": {
+  "en": "Enter your new mobile number. We’ll text you a code to confirm it.",
+  "es": "Ingresa tu nuevo número de celular. Te enviaremos un código por SMS para confirmarlo.",
+  "xx": null,
+  "build": 866
  },
  "Phone.nfTitle": {
   "en": "We Couldn’t Find a Chivo Account With This Number",
@@ -809,11 +857,29 @@
   "xx": null,
   "build": 860
  },
+ "Verifying.problemBodyLogin": {
+  "en": "Please finish the verification process. Chivo Support will contact you after you’re done.",
+  "es": "Por favor completa el proceso de verificación. Soporte Chivo se pondrá en contacto contigo cuando termines.",
+  "xx": null,
+  "build": 866
+ },
  "Verifying.problemH2": {
   "en": "There Was a Problem Verifying Your Documents",
   "es": "Hubo un problema al verificar tus documentos",
   "xx": null,
   "build": 822
+ },
+ "Verifying.successBodyPhone": {
+  "en": "Let’s go ahead and change your phone number.",
+  "es": "Ahora cambiemos tu número de celular.",
+  "xx": null,
+  "build": 866
+ },
+ "Verifying.successBodyPin": {
+  "en": "Now create your new PIN.",
+  "es": "Ahora crea tu PIN nuevo.",
+  "xx": null,
+  "build": 866
  },
  "Verifying.successH2": {
   "en": "Your Identity Is Verified",

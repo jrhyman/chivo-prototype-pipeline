@@ -25,7 +25,7 @@ ordinary screen here (the PIN screens have no build line), so its count must be 
 
 Things to know:
 - Every click is made by script, as in look_viewer.py. Pictures are the viewer's whole window, 1100 x 1040; the phone
-  screen is (355, 122) to (745, 966). The yellow test pills are on, so they cover the lower edge of a bottom button.
+  screen is (355, 122) to (745, 966). The yellow test pills are on; since build 866 their row is at the top of these screens.
 - The testing guide shows on the first load of a run only. A second load (the script loads again to change the
   language) opens straight on Welcome.
 - The viewer puts a bound text into a span of its own, so a button is found as the closest button around its text. It

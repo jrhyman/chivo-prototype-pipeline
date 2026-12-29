@@ -2995,6 +2995,122 @@ def small_fixes_865(t, b):
             t = rep(t, a, z, b, '865 a title into the STR table, for the NEW COPY list', n=1)
     return t
 
+# Build 866 (Jeff, Dec 29, 2026, 5:35 PM ET: "yes" to the test pills move, "do ti" to the ten sentences).
+# 1. The row of five test pills (JUMP, SCREEN NAME, PILLS at the left; CHANGE LOG, DEV at the right) sat at the bottom of every
+#    screen, on top of the link under a main button (Verify Later, Save Draft, Not Now, Cancel, Changed Your Number?). It moves to
+#    the navy strip at the top, above the title bar, where nothing is drawn. Where the top is taken it stays at the bottom:
+#    Welcome (the language switch and Point of Sale), the ID scan (Netki's own pills) and the home screen (its own pills).
+#    A tooltip opens away from the edge the row is on: `above …` at the bottom, the style sheet's default (below) at the top.
+ROW_WRAP_866 = ('<div style="position: absolute; left: 12px; bottom: 12px; display: flex; gap: 5px">',
+                '<div style="position: absolute; left: 12px; {{rowAt}}; display: flex; gap: 5px">')
+ROW_DEV_866 = ('data-tip-at="above" style="position: absolute; right: 12px; bottom: 12px; z-index: 35;',
+               'data-tip-at="{{tipRight}}" style="position: absolute; right: 12px; {{rowAt}}; z-index: 35;')
+ROW_LOG_866 = ('data-tip-at="above" style="position: absolute; right: {{logRight}}; bottom: 12px; z-index: 35;',
+               'data-tip-at="{{tipRight}}" style="position: absolute; right: {{logRight}}; {{rowAt}}; z-index: 35;')
+ROW_TIP_LEFT_866 = ('data-tip-at="above left" style="z-index: 40;', 'data-tip-at="{{tipLeft}}" style="z-index: 40;')
+ROW_TIP_CENTER_866 = ('data-tip-at="above center" style="z-index: 40;', 'data-tip-at="{{tipCenter}}" style="z-index: 40;')
+ROW_VAR_866 = ("    return {\n      navy: this.props.navy ?? '#121A3A',\n      devClosed:",
+               "    // Build 866: where the row of five test pills sits. At the top, on the navy strip above the title bar, it covers nothing.\n"
+               "    // Where the top is taken it stays at the bottom: Welcome (the language switch, Point of Sale), the ID scan and the home\n"
+               "    // screen (their own pills). The SMS banner of the code screen is drawn above the row (z-index 41 in Otp).\n"
+               "    var rowLow = s.screen === 'welcome' || s.screen === 'netki' || s.screen === 'home';\n"
+               "    return {\n      navy: this.props.navy ?? '#121A3A',\n      devClosed:")
+# With the row at the top the DEV pill is no longer under the JUMP menu, so it is hidden while the menu is open, as CHANGE LOG is.
+ROW_DEV_CLOSED_866 = ('      devClosed: devOn && !s.devOpen && !s.logOpen && !s.pillsOff,\n',
+                      '      devClosed: devOn && !s.devOpen && !s.logOpen && !s.jumpOpen && !s.pillsOff,\n')
+ROW_BIND_866 = ("      screenMinW: L('90px', '70px'), logRight: '56px',\n",
+                "      screenMinW: L('90px', '70px'), logRight: '56px',\n"
+                "      rowAt: rowLow ? 'bottom: 12px' : 'top: 12px', tipLeft: rowLow ? 'above left' : 'left', tipCenter: rowLow ? 'above center' : 'center', tipRight: rowLow ? 'above' : '',\n")
+# The testing guide said that PILLS is at the bottom. It names the row instead, and card 2 says where the row is.
+GUIDE_866 = [
+    ("PILLS at the bottom hides every yellow pill when you want a clean view of a screen.",
+     "PILLS, in the row with JUMP and DEV, hides every yellow pill when you want a clean view of a screen."),
+    ("PILLS at the bottom hides every yellow pill, this row included,",
+     "PILLS, in the row with JUMP and DEV, hides every yellow pill, this row included,"),
+    ("PÍLDORAS, abajo, oculta todas las píldoras amarillas cuando quieres ver una pantalla limpia.",
+     "PÍLDORAS, en la fila de IR A y DEV, oculta todas las píldoras amarillas cuando quieres ver una pantalla limpia."),
+    ("PÍLDORAS, abajo, oculta todas las píldoras amarillas, esta fila incluida,",
+     "PÍLDORAS, en la fila de IR A y DEV, oculta todas las píldoras amarillas, esta fila incluida,"),
+    ("Rows tagged NEW changed recently, and the tag clears once you have viewed the screen.' },",
+     "Rows tagged NEW changed recently, and the tag clears once you have viewed the screen.\\n\\nThe row with JUMP sits at the top of most screens. On Welcome, the ID scan and the app home screen it sits at the bottom, where the top is taken.' },"),
+    ("Las filas marcadas NUEVO cambiaron hace poco, y la marca se quita cuando ya viste la pantalla.' },",
+     "Las filas marcadas NUEVO cambiaron hace poco, y la marca se quita cuando ya viste la pantalla.\\n\\nLa fila de IR A está arriba en casi todas las pantallas. En Bienvenida, en el escaneo del documento y en la pantalla de inicio de la app está abajo, porque arriba no hay lugar.' },"),
+]
+# The two SMS banners of the code screen slide in at the top for six seconds. They are drawn above the row of pills (35 and 40
+# in Main), as a notification covers an app, and stay under the pills-back hotspots (45).
+OTP_BANNERS_866 = [
+    ('style="position: absolute; left: 10px; right: 10px; top: 12px; z-index: 25;', 'style="position: absolute; left: 10px; right: 10px; top: 12px; z-index: 41;'),
+    ('style="position: absolute; left: 8px; right: 8px; top: 10px; z-index: 25;', 'style="position: absolute; left: 8px; right: 8px; top: 10px; z-index: 41;'),
+]
+# 2. Ten sentences were written inline (lang === 'es' ? … : …), where the copy registry does not look, so no list held them for
+#    the translation review. In the boards they become keys of the STR tables; in Main, L('en', 'es') pairs of pcFailBody, which
+#    suite/copy_registry.js reads since this build. No word on a screen changes.
+INLINE_866 = {
+    'Document': [
+        ("draftBodyText: isChange ? (lang === 'es' ? 'No ha cambiado nada. Puedes empezar de nuevo cuando quieras.' : 'Nothing has changed. You can start over anytime.') : T.draftBody,",
+         "draftBodyText: isChange ? T.exitBody : T.draftBody,"),
+        ("exitTitle: 'Exit the Identity Check',", "exitTitle: 'Exit the Identity Check', exitBody: 'Nothing has changed. You can start over anytime.',"),
+        ("exitTitle: 'Salir de la verificación de identidad',", "exitTitle: 'Salir de la verificación de identidad', exitBody: 'No ha cambiado nada. Puedes empezar de nuevo cuando quieras.',"),
+    ],
+    'Phone': [
+        ("introLoginText: (this.props.path ?? 'login') === 'phoneChange' ? (lang === 'es' ? 'Ingresa tu nuevo número de celular. Te enviaremos un código por SMS para confirmarlo.' : 'Enter your new mobile number. We’ll text you a code to confirm it.') : T.introLogin,",
+         "introLoginText: (this.props.path ?? 'login') === 'phoneChange' ? T.introNewNumber : T.introLogin,"),
+        ("    codeHint: 'We don’t recognize that country code.',\n", "    codeHint: 'We don’t recognize that country code.',\n    introNewNumber: 'Enter your new mobile number. We’ll text you a code to confirm it.',\n"),
+        ("    codeHint: 'No reconocemos ese código de país.',\n", "    codeHint: 'No reconocemos ese código de país.',\n    introNewNumber: 'Ingresa tu nuevo número de celular. Te enviaremos un código por SMS para confirmarlo.',\n"),
+    ],
+    'Verifying': [
+        ("probBody: ((((this.props.path || 'register') === 'login') ? (lang === 'es' ? 'Por favor completa el proceso de verificación. Soporte Chivo se pondrá en contacto contigo cuando termines.' : 'Please finish the verification process. Chivo Support will contact you after you’re done.') : T.problemBody)),",
+         "probBody: ((((this.props.path || 'register') === 'login') ? T.problemBodyLogin : T.problemBody)),"),
+        ("succBody: (this.props.copy === 'pinReset' ? (lang === 'es' ? 'Ahora crea tu PIN nuevo.' : 'Now create your new PIN.') : this.props.copy === 'phoneChange' ? (lang === 'es' ? 'Ahora cambiemos tu número de celular.' : 'Let’s go ahead and change your phone number.') : T.successBody),",
+         "succBody: (this.props.copy === 'pinReset' ? T.successBodyPin : this.props.copy === 'phoneChange' ? T.successBodyPhone : T.successBody),"),
+        ("problemBody: 'Please finish the account creation process. Chivo Support will contact you after you’re done.',",
+         "problemBody: 'Please finish the account creation process. Chivo Support will contact you after you’re done.', problemBodyLogin: 'Please finish the verification process. Chivo Support will contact you after you’re done.', successBodyPin: 'Now create your new PIN.', successBodyPhone: 'Let’s go ahead and change your phone number.',"),
+        ("problemBody: 'Por favor completa el proceso de creación de tu cuenta. Soporte Chivo se pondrá en contacto contigo cuando termines.',",
+         "problemBody: 'Por favor completa el proceso de creación de tu cuenta. Soporte Chivo se pondrá en contacto contigo cuando termines.', problemBodyLogin: 'Por favor completa el proceso de verificación. Soporte Chivo se pondrá en contacto contigo cuando termines.', successBodyPin: 'Ahora crea tu PIN nuevo.', successBodyPhone: 'Ahora cambiemos tu número de celular.',"),
+    ],
+}
+INLINE_866['DocumentBusiness'] = INLINE_866['Document']
+INLINE_KEYS_866 = {'Document': ['exitBody'], 'DocumentBusiness': ['exitBody'], 'Phone': ['introNewNumber'], 'Verifying': ['problemBodyLogin', 'successBodyPin', 'successBodyPhone']}
+# Main, pcFailBody: (English, Spanish) of the five texts of the could-not-verify screen of Reset Your PIN and Change Number.
+PCFAIL_866 = [
+    ('You have reached the limit of identity checks for this account. Try again in 24 hours, or contact Chivo Support to reset your PIN.',
+     'Alcanzaste el límite de verificaciones de identidad para esta cuenta. Inténtalo de nuevo en 24 horas, o contacta a Soporte Chivo para restablecer tu PIN.'),
+    ('You have reached the limit of identity checks for this account. Try again in 24 hours, or contact Chivo Support to change your phone number.',
+     'Alcanzaste el límite de verificaciones de identidad para esta cuenta. Inténtalo de nuevo en 24 horas, o contacta a Soporte Chivo para cambiar tu número de celular.'),
+    ('Your ID has expired. Renew it and try again, or contact Chivo Support to reset your PIN.',
+     'Tu documento está vencido. Renuévalo e inténtalo de nuevo, o contacta a Soporte Chivo para restablecer tu PIN.'),
+    ('Your ID has expired. Renew it and try again, or contact Chivo Support to change your phone number.',
+     'Tu documento está vencido. Renuévalo e inténtalo de nuevo, o contacta a Soporte Chivo para cambiar tu número de celular.'),
+    ('Please contact Chivo Support to help reset your PIN.',
+     'Por favor contacta a Soporte Chivo para ayudarte a restablecer tu PIN.'),
+]
+
+def pills_top_inline_copy_866(t, b):
+    if b == 'Main':
+        t = rep(t, ROW_WRAP_866[0], ROW_WRAP_866[1], b, '866 the left group of the pill row, top or bottom', n=1)
+        t = rep(t, ROW_DEV_866[0], ROW_DEV_866[1], b, '866 the DEV pill, top or bottom', n=1)
+        t = rep(t, ROW_LOG_866[0], ROW_LOG_866[1], b, '866 the CHANGE LOG pill, top or bottom', n=1)
+        t = rep(t, ROW_TIP_LEFT_866[0], ROW_TIP_LEFT_866[1], b, '866 tooltips of JUMP and SCREEN NAME', n=2)
+        t = rep(t, ROW_TIP_CENTER_866[0], ROW_TIP_CENTER_866[1], b, '866 tooltip of PILLS', n=1)
+        t = rep(t, ROW_VAR_866[0], ROW_VAR_866[1], b, '866 rowLow', n=1)
+        t = rep(t, ROW_BIND_866[0], ROW_BIND_866[1], b, '866 rowAt and the tooltip sides', n=1)
+        t = rep(t, ROW_DEV_CLOSED_866[0], ROW_DEV_CLOSED_866[1], b, '866 DEV hidden while the JUMP menu is open', n=1)
+        for a, z in GUIDE_866:
+            t = rep(t, a, z, b, '866 testing guide: where the row is', n=1)
+        if 'data-tip-at="above' in t: raise SystemExit('Main: a tooltip of the pill row still opens upward only')
+        for en, es in PCFAIL_866:
+            t = rep(t, "(s.lang === 'es' ? '%s' : '%s')" % (es, en), "L('%s', '%s')" % (en, es), b, '866 pcFailBody as an L pair', n=1)
+        if "s.lang === 'es' ? '" in t.split('pcFailBody:')[1].split('\n')[0]: raise SystemExit('Main: pcFailBody still holds inline text')
+    if b == 'Otp':
+        for a, z in OTP_BANNERS_866:
+            t = rep(t, a, z, b, '866 SMS banner above the row of pills', n=1)
+    if b in INLINE_866:
+        for k in INLINE_KEYS_866[b]:
+            if re.search(r'\b%s\b' % k, t): raise SystemExit('%s: the key %s that build 866 adds is already in use' % (b, k))
+        for a, z in INLINE_866[b]:
+            t = rep(t, a, z, b, '866 an inline sentence into the STR table, for the NEW COPY list', n=1)
+    return t
+
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -3068,6 +3184,7 @@ def main():
         t = keypad_863(t, b)
         t = white_and_keypad_notes_864(t, b)
         t = small_fixes_865(t, b)
+        t = pills_top_inline_copy_866(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -3076,8 +3193,8 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 865
-STAMP = 'Dec 29, 2026 · 2:14 PM PT · 22:14 GMT'
+BUILD = 866
+STAMP = 'Dec 29, 2026 · 3:13 PM PT · 23:13 GMT'
 SYNC_EN = 'Dec 29, 2026'
 SYNC_ES = '29 dic 2026'
 SPLASH26 = True  # the 00D26 opening animation, prototype/splash26 (replaces SPLASH, the build 803 attempt)
@@ -3099,6 +3216,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
+LOG_866_EN = 'b866 · Test pills: the row of five (JUMP, SCREEN NAME, PILLS, CHANGE LOG, DEV) sits at the top of the screen now, on the navy strip above the title bar. At the bottom it covered the link under a main button (Verify Later, Save Draft, Not Now, Cancel, Changed Your Number?). On Welcome, the ID scan (R11 to R13) and the home screen (L7, L8) the top is taken, so there the row stays at the bottom. At the top its tooltips open downward, and on the SMS code screen the SMS banner slides over the row for the seconds it shows. The testing guide says where the row is. No screen of the app changed. Copy list: ten sentences that were written outside the copy tables are in them now, so the NEW COPY tab lists them for the translation review: the tray behind Cancel on the ID check (P3, C2), the new number screen (C4), the ID check results of Reset Your PIN, Change Number and the first 4.0 log in, and the messages of the could-not-verify screen (P7, C6). Their words did not change.'
+LOG_866_ES = 'b866 · Píldoras de prueba: la fila de cinco (IR A, PANTALLA, PÍLDORAS, CAMBIOS, DEV) ahora está arriba, en la franja azul marino sobre la barra del título. Abajo tapaba el enlace que está bajo el botón principal (Verificar después, Guardar borrador, Ahora no, Cancelar, ¿Cambiaste de número?). En Bienvenida, en el escaneo del documento (R11 a R13) y en la pantalla de inicio (L7, L8) no hay lugar arriba, así que ahí la fila sigue abajo. Arriba, sus descripciones se abren hacia abajo, y en la pantalla del código SMS el aviso del SMS pasa por encima de la fila durante los segundos que se muestra. La guía de pruebas dice dónde está la fila. Ninguna pantalla de la app cambió. Lista de textos: diez frases que estaban escritas fuera de las tablas de textos ahora están en ellas, así que la pestaña TEXTOS NUEVOS las lista para la revisión de la traducción: la bandeja de Cancelar en la verificación de identidad (P3, C2), la pantalla del número nuevo (C4), los resultados de la verificación de identidad en Restablece tu PIN, Cambia tu número y el primer inicio de sesión en 4.0, y los mensajes de la pantalla de no pudimos verificar (P7, C6). Sus palabras no cambiaron.'
 LOG_865_EN = 'b865 · Known-device log in (L6, L11): the PIN boxes sit 32px under the intro and the message line 14px under the boxes, as on the other PIN screens; they were 24px and 8px. SMS code screen (R2, L2, P1, C4): “Enter the code sent by SMS to:” is body text, navy on an 18px line; it was grey on a looser line. Two titles joined the NEW COPY list, with nothing changed on a screen: “Your Account Type” (Change Number) and “Exit the Identity Check” (the tray of the identity check in PIN reset and Change Number).'
 LOG_865_ES = 'b865 · Inicio de sesión en un dispositivo conocido (L6, L11): las casillas del PIN quedan a 32px de la introducción y la línea de mensaje a 14px de las casillas, como en las demás pantallas de PIN; estaban a 24px y 8px. Pantalla del código SMS (R2, L2, P1, C4): “Ingresa el código que enviamos por SMS a:” es texto de cuerpo, azul marino en una línea de 18px; era gris en una línea más abierta. Dos títulos entraron a la lista TEXTOS NUEVOS, sin cambios en pantalla: “Tu tipo de cuenta” (Cambia tu número) y “Salir de la verificación de identidad” (la bandeja de la verificación de identidad en Restablece tu PIN y Cambia tu número).'
 LOG_864_EN = 'b864 · DEV notes, new row Keypad on the screens with the in-app keypad (Create Your PIN, R6; Create a New PIN, P5; Enter Your PIN, L4, L10, L6 and L11; and the SMS code screen for its Android keypad, R2, L2, P1 and C4): every key has a spoken name for VoiceOver and TalkBack, a press gives the system key sound or a light vibration, a pressed key darkens slightly and never flashes, and on Android the PIN screens block screenshots. These are requirements for engineering; nothing a screen does changed. White buttons: Log Out on Profile (A1) and the white buttons in the trays of the phone number and ID screens (Register, Open Another Account, Close & Exit) now carry the outline of the keypad’s keys, 1.5px in navy at 50%, in place of the faint 1px line, so the app has one white button. No copy changed.'
@@ -3256,6 +3375,7 @@ ROWS_827 = {'loginPin', 'rekycPin', 'pinCreate', 'pinNew'}  # build 827: Forgot 
 ROWS_828 = {'register', 'rekycLogin', 'docsUpdate', 'fundsPersonal', 'fundsBusiness', 'contact', 'declaration', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'home', 'homeAbroad', 'outcome', 'pep', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'profile', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 828: the Funds title, 60px buttons in sheets, 14px text on Privacy and updated terms
 ROWS_860 = {'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 860: the checklist row reads Verification pending
 ROWS_859 = {'contact', 'pep', 'fundsPersonal', 'fundsBusiness', 'rekycPin', 'pcIntro', 'reviewStatus', 'idDetails', 'idDetailsBusiness', 'document', 'documentBusiness', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'verifying', 'verifyingBiz', 'pinDone', 'outcome', 'docsUpdate'}  # build 859: Jeff's decisions of Dec 29 on the audit (Yes / No on R7, the country field, the list sheets, the account type statement after L10 and the plain cards after C1, the L14 line, five copy pairs)
+ROWS_866 = set()  # build 866: the row of test pills moved and ten sentences moved into the copy tables; no screen of the app changed, so no row is marked
 ROWS_865 = {'unlock', 'rekycResume', 'phone', 'loginPhone', 'pinPhone', 'pcPhone'}  # build 865: the PIN boxes' spacing on L6 and L11; the line above the number on the SMS code step of the four phone rows
 ROWS_864 = {'pinCreate', 'pinNew', 'loginPin', 'rekycPin', 'unlock', 'rekycResume', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'idDetails', 'idDetailsBusiness', 'pinKycDoc', 'pcDoc', 'profile'}  # build 864: the DEV row Keypad on the PIN screens and the SMS code step; the white buttons on Profile and in the trays of the phone number and ID screens
 ROWS_863 = {'pinCreate', 'pinNew', 'loginPin', 'rekycPin', 'unlock', 'rekycResume', 'phone', 'loginPhone', 'pinPhone', 'pcPhone'}  # build 863 (rekycResume, the row L11, added at 864: it had been left out): the keypad as white keys (the SMS code step of the four phone rows in Android mode); the name box on L6 and L11
@@ -3444,11 +3564,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_865_EN, LOG_865_ES), (LOG_864_EN, LOG_864_ES), (LOG_863_EN, LOG_863_ES), (LOG_862_EN, LOG_862_ES), (LOG_861_EN, LOG_861_ES), (LOG_860_EN, LOG_860_ES), (LOG_859_EN, LOG_859_ES), (LOG_858_EN, LOG_858_ES), (LOG_857_EN, LOG_857_ES), (LOG_856_EN, LOG_856_ES), (LOG_855_EN, LOG_855_ES), (LOG_854_EN, LOG_854_ES), (LOG_853_EN, LOG_853_ES), (LOG_852_EN, LOG_852_ES), (LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_866_EN, LOG_866_ES), (LOG_865_EN, LOG_865_ES), (LOG_864_EN, LOG_864_ES), (LOG_863_EN, LOG_863_ES), (LOG_862_EN, LOG_862_ES), (LOG_861_EN, LOG_861_ES), (LOG_860_EN, LOG_860_ES), (LOG_859_EN, LOG_859_ES), (LOG_858_EN, LOG_858_ES), (LOG_857_EN, LOG_857_ES), (LOG_856_EN, LOG_856_ES), (LOG_855_EN, LOG_855_ES), (LOG_854_EN, LOG_854_ES), (LOG_853_EN, LOG_853_ES), (LOG_852_EN, LOG_852_ES), (LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 865 if k.group(1) in ROWS_865 else 864 if k.group(1) in ROWS_864 else 863 if k.group(1) in ROWS_863 else 862 if k.group(1) in ROWS_862 else 861 if k.group(1) in ROWS_861 else 860 if k.group(1) in ROWS_860 else 859 if k.group(1) in ROWS_859 else 858 if k.group(1) in ROWS_858 else 857 if k.group(1) in ROWS_857 else 856 if k.group(1) in ROWS_856 else 855 if k.group(1) in ROWS_855 else 854 if k.group(1) in ROWS_854 else 853 if k.group(1) in ROWS_853 else 852 if k.group(1) in ROWS_852 else 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 866 if k.group(1) in ROWS_866 else 865 if k.group(1) in ROWS_865 else 864 if k.group(1) in ROWS_864 else 863 if k.group(1) in ROWS_863 else 862 if k.group(1) in ROWS_862 else 861 if k.group(1) in ROWS_861 else 860 if k.group(1) in ROWS_860 else 859 if k.group(1) in ROWS_859 else 858 if k.group(1) in ROWS_858 else 857 if k.group(1) in ROWS_857 else 856 if k.group(1) in ROWS_856 else 855 if k.group(1) in ROWS_855 else 854 if k.group(1) in ROWS_854 else 853 if k.group(1) in ROWS_853 else 852 if k.group(1) in ROWS_852 else 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):

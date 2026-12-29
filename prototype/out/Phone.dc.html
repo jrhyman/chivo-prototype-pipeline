@@ -312,6 +312,7 @@ var STR = {
     us: 'United States', intl: 'International',
     svHint: 'Salvadoran mobile numbers have 8 digits and start with 6 or 7.', svHelp: 'Another country? Tap +503 to change the country code.',
     codeHint: 'We don’t recognize that country code.',
+    introNewNumber: 'Enter your new mobile number. We’ll text you a code to confirm it.',
     takenTitle: 'Phone Number Already in Use',
     takenBody: 'This phone number is already linked to another Chivo account. Please contact Chivo Support to help resolve this issue.',
     takenTitleAdd: 'This Number Already Has a Chivo Account',
@@ -330,6 +331,7 @@ var STR = {
     us: 'Estados Unidos', intl: 'Internacional',
     svHint: 'Los números de celular de El Salvador tienen 8 dígitos y empiezan con 6 o 7.', svHelp: '¿Otro país? Toca +503 para cambiar el código de país.',
     codeHint: 'No reconocemos ese código de país.',
+    introNewNumber: 'Ingresa tu nuevo número de celular. Te enviaremos un código por SMS para confirmarlo.',
     takenTitle: 'Número de celular ya en uso',
     takenBody: 'Este número de celular ya está vinculado a otra cuenta Chivo. Por favor contacta a Soporte Chivo para ayudarte a resolver este problema.',
     takenTitleAdd: 'Este número ya tiene una cuenta Chivo',
@@ -417,7 +419,7 @@ class Component extends DCLogic {
       // The bar names the section. Register: Create Account; Log in: Log In; the PIN reset and Change phone pass barLabel.
       barTitle: (this.props.path ?? 'login') === 'register' ? (lang === 'es' ? 'Crear cuenta' : 'Create Account') : (this.props.barLabel || (lang === 'es' ? 'Iniciar sesión' : 'Log In')),
       // Change phone: the intro asks for the new number.
-      introLoginText: (this.props.path ?? 'login') === 'phoneChange' ? (lang === 'es' ? 'Ingresa tu nuevo número de celular. Te enviaremos un código por SMS para confirmarlo.' : 'Enter your new mobile number. We’ll text you a code to confirm it.') : T.introLogin,
+      introLoginText: (this.props.path ?? 'login') === 'phoneChange' ? T.introNewNumber : T.introLogin,
       code: s.code,
       codeWidth: (Math.max(s.code.length, 1) * 9.5 + 3) + 'px',
       codeBorder: error === 'code' ? '#B3261E' : (s.codeFocused ? '#F9AE00' : 'rgba(18,26,58,0.12)'),

@@ -57,6 +57,13 @@ function mainL(code) {
     const en = m[2].replace(/\\'/g, "'"), es = m[3].replace(/\\'/g, "'");
     put('Main.L:' + key + ':' + en, 'en', en); put('Main.L:' + key + ':' + en, 'es', es);
   }
+  // pcFailBody (build 866): the texts of the could-not-verify screen of Reset Your PIN and Change Number. One expression holds
+  // several L() pairs, and every pair on that line is copy. Until 866 they were written inline, where no list saw them.
+  for (const line of code.split('\n')) {
+    const k = /^\s*(pcFailBody):/.exec(line); if (!k) continue;
+    const pp = /L\('((?:[^'\\]|\\.)*)',\s*'((?:[^'\\]|\\.)*)'\)/g; let q;
+    while ((q = pp.exec(line))) { const en = q[1].replace(/\\'/g, "'"), es = q[2].replace(/\\'/g, "'"); put('Main.L:' + k[1] + ':' + en, 'en', en); put('Main.L:' + k[1] + ':' + en, 'es', es); }
+  }
   // account labels: L('your Personal account', 'tu cuenta Personal') and the Business one, bound inside a function
   for (const pair of [['your Personal account', 'tu cuenta Personal'], ['your Business account', 'tu cuenta de Negocio']]) {
     if (code.indexOf("L('" + pair[0] + "', '" + pair[1] + "')") >= 0) { put('Main.L:acct:' + pair[0], 'en', pair[0]); put('Main.L:acct:' + pair[0], 'es', pair[1]); }
