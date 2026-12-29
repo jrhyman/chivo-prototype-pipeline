@@ -774,10 +774,10 @@
   "build": 859
  },
  "Verifying.pendingReview": {
-  "en": "Identity verification pending",
-  "es": "Verificación de identidad pendiente",
+  "en": "Verification pending",
+  "es": "Verificación pendiente",
   "xx": null,
-  "build": 853
+  "build": 860
  },
  "Verifying.problemH2": {
   "en": "There Was a Problem Verifying Your Documents",
