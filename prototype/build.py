@@ -2762,6 +2762,82 @@ def pin_locked_861(t, b):
         t = rep(t, a, z, b, '861 DEV note: what the lock shows', n=1)
     return t
 
+# Build 863 (Jeff, Dec 29, 2026). The keypad as buttons, and the name on the known-device log in in a box.
+# 2:43 PM ET, on Create Your PIN: "should we handle the number pad differently here? can it be stylized more attractively? should it move up?"
+# The digits stood bare on the white panel: nothing looked tappable. He saw five rounds of mock-ups on the real screens (a tray, round keys,
+# three finishes of round keys, then the app's own button styles, then four outline weights). 2:54 PM, of the round ones: "none of these work
+# for me. What is the design pattern we are using for buttons?" 2:56 PM, of the keys built as the app's white button (60px tall, 12px corners,
+# white, the 1px shadow): "C1 feels better but the stroke feels too light". 3:08 PM: "lets go with D2 Medium and the the name in a light blue box".
+# D2: the white button with a 1.5px outline in navy at 50% (3.3:1 on white; the white button's own outline, navy at 10%, is 1.2:1).
+# The keypad stays custom on both platforms (PIN screens) and stays at the bottom; the keys span the panel like the PIN boxes and the main buttons.
+#   - Keys: 60px tall, 10px apart, 110px wide; first key at y 540, last row ends at 810, which is the edge of the iPhone's home indicator zone.
+#     The digits were 56px tall and started at 542.
+#   - {{keyEdge}} is the outline: navy at 50%, and at 20% for the moment the keys do not answer (a PIN being checked or saved, a code confirmed).
+#   - Backspace keeps its drawing and has no outline: it is not a digit.
+#   - The Android keypad of the SMS code screen (Otp) is the same keypad now: same keys, same backspace drawing (it had its own, thinner),
+#     same place. It sat right under Resend SMS, at 433 to 633, with the rest of the screen empty below it. The iPhone's number pad there is
+#     the phone's own and is not touched.
+#   - No pressed state: no button of the prototype has one. Proposed to Jeff for the DEV notes and not decided: a key darkens slightly and
+#     gives a short vibration when pressed, never a bright flash, which makes a PIN easier to read over a shoulder.
+# 2:59 PM, on the known-device log in (L6, L11): "i don't l;ike the way we handle the user's name. it gets lost and blended. I feel like it
+# needs to framed in its own graphical element." The row shared the title's left edge and colour, 16px above it. Of two mock-ups (the row in
+# the app's box for things that are not tappable; the row in the navy bar in place of the bar title, which was the recommendation) he chose the box.
+#   - The box is the standing one for things that are not tappable: #EAECF5, 12px corners, no shadow, as on Profile. 72px tall, 24px above
+#     the title, so the title, the boxes and the link sit 36px lower than before; the keypad does not move.
+#   - The circle with the initials is white inside the box, 40px. The phone line stays 13px: at 14px, as in the mock-up, the Spanish line
+#     ("Celular terminado en 4567") filled its column to the pixel beside "Cerrar sesión".
+KEY_OLD_863 = 'style="height: 56px; border: 0; border-radius: 14px; background: #FFFFFF; color: {{keyColor}}; font-size: 24px; font-weight: 600; cursor: {{keyCursor}}"'
+KEY_OTP_OLD_863 = 'style="height: 50px; border: 0; background: transparent; padding: 0; font-family: inherit; font-size: 28px; font-weight: 600; color: {{keyColor}}; cursor: {{keyCursor}}"'
+KEY_863 = 'style="height: 60px; padding: 0; box-sizing: border-box; border: 1.5px solid {{keyEdge}}; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 1px rgba(0,0,0,0.16); color: {{keyColor}}; font-size: 24px; font-weight: 600; letter-spacing: 0.01em; cursor: {{keyCursor}}"'
+DEL_OLD_863 = 'style="height: 56px; border: 0; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: {{keyCursor}}"'
+DEL_863 = 'style="height: 60px; padding: 0; border: 0; border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: {{keyCursor}}"'
+DEL_ICON_863 = '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{keyColor}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><path d="M18 9l-6 6"></path><path d="M12 9l6 6"></path></svg>'
+DEL_OTP_OLD_863 = ('<button type="button" aria-label="{{t.del}}" onClick="{{kDel}}" style="height: 50px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: {{keyCursor}}">\n'
+                   '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{keyColor}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 5.5H9.2a1 1 0 0 0-.75.34L3.2 11.3a1 1 0 0 0 0 1.4l5.25 5.46a1 1 0 0 0 .75.34h11.3a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1z"></path><path d="M17 9.5l-5 5"></path><path d="M12 9.5l5 5"></path></svg>\n'
+                   '</button>')
+GRID_OLD_863 = '<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 18px; padding: 0 12px">'
+# The panel of the PIN screens ends 48px above the bottom edge; -14px brings the last row to 810. `style` stays the first attribute:
+# the journey of build 861 finds the keypad by the start of this tag.
+GRID_863 = '<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: -14px" data-keypad>'
+GRID_OTP_OLD_863 = '<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 12px 9px 0">'
+# The panel of the SMS code screen ends 20px above the bottom edge: `auto` above pushes the keypad down, 14px below ends it at 810.
+GRID_OTP_863 = '<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: auto 0 14px" data-keypad>'
+EDGE_AT_863 = "      keyColor: locked ? '#A3A4BD' : navy,\n"
+EDGE_863 = EDGE_AT_863 + "      keyEdge: locked ? 'rgba(18,26,58,0.2)' : 'rgba(18,26,58,0.5)',\n"
+NOTE_OLD_863 = {
+    'PinNew': '<!-- In-app numeric keypad. -->',
+    'PinEnter': '<!-- In-app numeric keypad. -->',
+    'Unlock': '<!-- In-app keypad, as on the other PIN screens; a computer keyboard works too. -->',
+    'Otp': '<!-- In-app keypad (Android mode; on iOS the system number pad shows instead). Greyed and inert once the code is confirmed. -->',
+}
+NOTE_863 = (' Since build 863 each digit is a key drawn as the app’s white button: 60px tall, 12px corners, a 1.5px outline ({{keyEdge}}: navy at 50%, at 20% while the keys do not answer), 10px apart, as wide as the panel. '
+            'The last row ends at y 810, so the first key is at 540 on every screen that has this keypad. Backspace has no outline. -->')
+WHO_OLD_863 = ('<!-- Whose account this device opens. -->\n'
+               '<sc-if value="{{showWho}}" hint-placeholder-val="{{ true }}">\n'
+               '<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px">\n'
+               '<div aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 999px; background: #EAECF5; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">{{initials}}</div>')
+WHO_863 = ('<!-- Whose account this device opens. Since build 863 in a box of its own, the one for things that are not tappable (light blue, 12px corners, no shadow), so the name does not read as part of the title under it. Not you? Log Out is inside the box. -->\n'
+           '<sc-if value="{{showWho}}" hint-placeholder-val="{{ true }}">\n'
+           '<div data-who style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px; min-height: 72px; box-sizing: border-box; padding: 14px 16px; border-radius: 12px; background: #EAECF5">\n'
+           '<div aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">{{initials}}</div>')
+
+def keypad_863(t, b):
+    if b not in NOTE_OLD_863: return t
+    if b == 'Otp':
+        t = rep(t, GRID_OTP_OLD_863, GRID_OTP_863, b, '863 Android keypad: as wide as the panel, at the bottom', n=1)
+        t = rep(t, KEY_OTP_OLD_863, KEY_863, b, '863 keys as white buttons with the 1.5px outline', n=10)
+        t = rep(t, DEL_OTP_OLD_863, '<button type="button" aria-label="{{t.del}}" onClick="{{kDel}}" ' + DEL_863 + '>' + DEL_ICON_863 + '</button>', b, '863 backspace: the drawing of the PIN screens', n=1)
+    else:
+        t = rep(t, GRID_OLD_863, GRID_863, b, '863 keypad: as wide as the panel, last row at 810', n=1)
+        t = rep(t, KEY_OLD_863, KEY_863, b, '863 keys as white buttons with the 1.5px outline', n=10)
+        t = rep(t, DEL_OLD_863 + '>' + DEL_ICON_863, DEL_863 + '>' + DEL_ICON_863, b, '863 backspace: 60px, no outline', n=1)
+    t = rep(t, EDGE_AT_863, EDGE_863, b, '863 value keyEdge', n=1)
+    old = NOTE_OLD_863[b]
+    t = rep(t, old, old[:-len(' -->')] + NOTE_863, b, '863 comment on the keypad', n=1)
+    if b == 'Unlock':
+        t = rep(t, WHO_OLD_863, WHO_863, b, '863 the name in a light blue box', n=1)
+    return t
+
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -2831,6 +2907,7 @@ def main():
         t = audit_decisions_859(t, b)
         t = pending_row_860(t, b)
         t = pin_locked_861(t, b)
+        t = keypad_863(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -2839,7 +2916,7 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 861
+BUILD = 863
 STAMP = 'Dec 29, 2026 · 11:51 AM PT · 19:51 GMT'
 SYNC_EN = 'Dec 29, 2026'
 SYNC_ES = '29 dic 2026'
@@ -2862,6 +2939,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
+LOG_863_EN = 'b863 · The keypad of the PIN screens (Create Your PIN and Confirm Your PIN, R6; Create a New PIN, P5; Enter Your PIN, L4, L10, L6 and L11) and the Android keypad of the SMS code screen: each digit is now a key drawn as the app’s white button, 60px tall with 12px corners and a 1.5px outline, where the digits stood bare on the white panel. The keys span the panel and sit at the bottom, in the same place on every one of these screens; on the Android SMS code screen the keypad moved down to that place. Known-device log in (L6, L11): the name, the phone line and Not you? Log Out sit in a light blue box above the title, so the name no longer reads as part of the title. No copy and no behaviour changed.'
+LOG_863_ES = 'b863 · El teclado de las pantallas de PIN (Crea tu PIN y Confirma tu PIN, R6; Crea un PIN nuevo, P5; Ingresa tu PIN, L4, L10, L6 y L11) y el teclado de Android de la pantalla del código SMS: cada dígito es ahora una tecla dibujada como el botón blanco de la app, de 60 px de alto, con esquinas de 12 px y un contorno de 1.5 px, donde antes los dígitos estaban sueltos sobre el panel blanco. Las teclas ocupan el ancho del panel y quedan al pie, en el mismo lugar en todas estas pantallas; en la pantalla del código SMS de Android el teclado bajó a ese lugar. Inicio de sesión en un dispositivo conocido (L6, L11): el nombre, la línea del celular y ¿No eres tú? Cerrar sesión quedan en un recuadro azul claro sobre el título, para que el nombre ya no se lea como parte del título. No cambió ningún texto ni el comportamiento.'
 LOG_861_EN = 'b861 · PIN locked after 5 wrong PINs (Enter Your PIN in Log In, on a new device and on a known one): the keypad and the link Forgot Your PIN? are no longer shown in that state. In their place is one gold button at the bottom, Reset Your PIN, which opens the PIN reset. Until now the only thing to tap was a small link above a grey keypad that did nothing. Every other state of these screens is unchanged.'
 LOG_861_ES = 'b861 · PIN bloqueado tras 5 PIN incorrectos (Ingresa tu PIN en Iniciar sesión, en un dispositivo nuevo y en uno conocido): el teclado y el enlace ¿Olvidaste tu PIN? ya no se muestran en ese estado. En su lugar hay un solo botón dorado al pie, Restablece tu PIN, que abre el restablecimiento de PIN. Hasta ahora lo único que se podía tocar era un enlace pequeño sobre un teclado gris que no hacía nada. Los demás estados de estas pantallas no cambian.'
 LOG_860_EN = 'b860 · Identity Check, the result that needs a review (R14, R15, and the same step in Reset Your PIN and Change Number): the third row of the checklist reads “Verification pending” in place of “Identity verification pending”, which broke into two lines. One line in both languages. Nothing else changed.'
@@ -3011,6 +3090,7 @@ ROWS_827 = {'loginPin', 'rekycPin', 'pinCreate', 'pinNew'}  # build 827: Forgot 
 ROWS_828 = {'register', 'rekycLogin', 'docsUpdate', 'fundsPersonal', 'fundsBusiness', 'contact', 'declaration', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'home', 'homeAbroad', 'outcome', 'pep', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'profile', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 828: the Funds title, 60px buttons in sheets, 14px text on Privacy and updated terms
 ROWS_860 = {'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 860: the checklist row reads Verification pending
 ROWS_859 = {'contact', 'pep', 'fundsPersonal', 'fundsBusiness', 'rekycPin', 'pcIntro', 'reviewStatus', 'idDetails', 'idDetailsBusiness', 'document', 'documentBusiness', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'verifying', 'verifyingBiz', 'pinDone', 'outcome', 'docsUpdate'}  # build 859: Jeff's decisions of Dec 29 on the audit (Yes / No on R7, the country field, the list sheets, the account type statement after L10 and the plain cards after C1, the L14 line, five copy pairs)
+ROWS_863 = {'pinCreate', 'pinNew', 'loginPin', 'rekycPin', 'unlock', 'phone', 'loginPhone', 'pinPhone', 'pcPhone'}  # build 863: the keypad as white keys (the SMS code step of the four phone rows in Android mode); the name box on L6 and L11
 ROWS_861 = {'loginPin', 'rekycPin', 'unlock'}  # build 861: PIN locked shows a gold Reset Your PIN button, no keypad
 ROWS_858 = {'welcome'}  # build 858: the app's version number on the footer line
 ROWS_857 = {'pep', 'docsUpdate', 'outcome'}  # build 857: true mirrors
@@ -3195,11 +3275,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_861_EN, LOG_861_ES), (LOG_860_EN, LOG_860_ES), (LOG_859_EN, LOG_859_ES), (LOG_858_EN, LOG_858_ES), (LOG_857_EN, LOG_857_ES), (LOG_856_EN, LOG_856_ES), (LOG_855_EN, LOG_855_ES), (LOG_854_EN, LOG_854_ES), (LOG_853_EN, LOG_853_ES), (LOG_852_EN, LOG_852_ES), (LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_863_EN, LOG_863_ES), (LOG_861_EN, LOG_861_ES), (LOG_860_EN, LOG_860_ES), (LOG_859_EN, LOG_859_ES), (LOG_858_EN, LOG_858_ES), (LOG_857_EN, LOG_857_ES), (LOG_856_EN, LOG_856_ES), (LOG_855_EN, LOG_855_ES), (LOG_854_EN, LOG_854_ES), (LOG_853_EN, LOG_853_ES), (LOG_852_EN, LOG_852_ES), (LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 861 if k.group(1) in ROWS_861 else 860 if k.group(1) in ROWS_860 else 859 if k.group(1) in ROWS_859 else 858 if k.group(1) in ROWS_858 else 857 if k.group(1) in ROWS_857 else 856 if k.group(1) in ROWS_856 else 855 if k.group(1) in ROWS_855 else 854 if k.group(1) in ROWS_854 else 853 if k.group(1) in ROWS_853 else 852 if k.group(1) in ROWS_852 else 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 863 if k.group(1) in ROWS_863 else 861 if k.group(1) in ROWS_861 else 860 if k.group(1) in ROWS_860 else 859 if k.group(1) in ROWS_859 else 858 if k.group(1) in ROWS_858 else 857 if k.group(1) in ROWS_857 else 856 if k.group(1) in ROWS_856 else 855 if k.group(1) in ROWS_855 else 854 if k.group(1) in ROWS_854 else 853 if k.group(1) in ROWS_853 else 852 if k.group(1) in ROWS_852 else 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):
