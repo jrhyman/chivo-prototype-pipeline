@@ -45,7 +45,7 @@ groups=[
 ('Figures and objects',E('figure-candidates',('C1_ref_b_full.png','Businessman, second version'),('C4_ref_a_full.png','Mother and child, second version'),('C5_ref_b_full.png','Young woman, second version'))+E('originals-as-generated',('C1.png','Businessman, original'),('C4.png','Mother and child, original'),('C5.png','Young woman, original'),('P1.png','Padlock and key, original'))+E('lock-candidates',('L1_snap.png','Padlock with a dotted key'),('L3_snap.png','Padlock, coarse dots'))),
 ]
 n=0
-GONE={'Businessman holding up his ID','Waiting out the rain, smaller'}   # N13 and N15, Dec 29, 2026
+GONE={13,15,*range(21,37)}   # codes N.. Jeff took off the sheet, Dec 29, 2026; never reused
 def pic(p):
     global n;n+=1
     i=Image.open(p).convert('RGBA');b=Image.new('RGBA',i.size,'white');b.alpha_composite(i);b=b.convert('RGB')
@@ -56,14 +56,13 @@ def cards(L,k):
     o=[]
     for p,t,s in L:
         cnt[k]+=1
-        if t in GONE:
+        if k=='N' and cnt[k] in GONE:
             global n;n+=1;continue   # taken off the sheet by Jeff; its code is not reused
         c=f'{k}{cnt[k]}';f,(w,h)=pic(p)
         o.append(f'<li><button type="button" id="{c}" data-src="{f}"><span class="pic"><img src="{f}" width="{w}" height="{h}" alt="" loading="{"eager" if k=="U" and cnt[k]<7 else "lazy"}"></span><b>{html.escape(t)}</b><span class="s"><i>{c}</i>{html.escape(s)}</span></button></li>')
     return '<ul>'+''.join(o)+'</ul>'
 U=cards(used,'U');R=cards(ready,'N');B=cards(before,'N');G=''.join(f'<h3>{t}</h3>'+cards(L,'N').replace('<ul>','<ul class="sm">') for t,L in groups)
-left=lambda L:sum(t not in GONE for _,t,_ in L)
-nr,nb,ne=left(ready),left(before),sum(left(L) for _,L in groups);cnt['N']=nr+nb+ne;print(cnt,nr,nb,ne)
+import re;C=lambda h:len(re.findall('<li>',h));nr,nb,ne=C(R),C(B),C(G);cnt['N']=nr+nb+ne;print(cnt,nr,nb,ne)
 t=open('t.html').read()
 for k,v in dict(USED=U,READY=R,BEFORE=B,REST=G,NU=cnt['U'],NN=cnt['N'],NR=nr,NB=nb,NE=ne).items(): t=t.replace('%'+k+'%',str(v))
 open('index.html','w').write(t)
