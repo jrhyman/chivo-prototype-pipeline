@@ -111,7 +111,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 </div>
 </div>
 
-<!-- Build 858: the list sheet. A question whose answers are longer than the field opens it in place of a standard dropdown. It is the sheet of the country list without the search: rows wrap to two lines, the chosen row is bold with a tick, a tap stores the answer and closes. -->
+<!-- Build 859: the list sheet. A question whose answers are longer than the field opens it in place of a standard dropdown. It is the sheet of the country list without the search: rows wrap to two lines, the chosen row is bold with a tick, a tap stores the answer and closes. -->
 <sc-if value="{{listOpen}}" hint-placeholder-val="{{ false }}">
 <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(12, 11, 48, 0.5)"></div>
 <div role="dialog" aria-modal="true" aria-labelledby="listTitle" data-list-sheet style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 720px; background: #FFFFFF; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; padding: 27px 20px 0; box-sizing: border-box">
@@ -156,7 +156,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 var FIELDS = [{"campo": "ingreso_mensual_empresa_rango", "tipo": "select", "otro": false, "vis": null, "opts": [["lte_5000", "Up to $5,000", "Hasta $5,000"], ["5001_15000", "$5,001 to $15,000", "De $5,001 a $15,000"], ["15001_50000", "$15,001 to $50,000", "De $15,001 a $50,000"], ["50001_150000", "$50,001 to $150,000", "De $50,001 a $150,000"], ["gt_150000", "More than $150,000", "Más de $150,000"]]}, {"campo": "movimiento_mensual_rango", "tipo": "select", "otro": false, "vis": null, "opts": [["lte_5000", "Up to $5,000", "Hasta $5,000"], ["5001_15000", "$5,001 to $15,000", "De $5,001 a $15,000"], ["15001_50000", "$15,001 to $50,000", "De $15,001 a $50,000"], ["50001_150000", "$50,001 to $150,000", "De $50,001 a $150,000"], ["gt_150000", "More than $150,000", "Más de $150,000"]]}, {"campo": "actividad_negocio", "tipo": "select", "otro": true, "vis": null, "opts": [["agro_pesca", "Farming, livestock or fishing", "Agricultura, ganadería o pesca"], ["manufactura_mineria_energia", "Manufacturing, mining or energy", "Manufactura, minería o energía"], ["construccion", "Construction", "Construcción"], ["comercio", "Trade: shop, wholesale, vehicles or online", "Comercio: tienda, mayoreo, vehículos o en línea"], ["restaurante_alimentos_hospedaje", "Restaurant, food or lodging", "Restaurante, comida o hospedaje"], ["transporte_mensajeria", "Transport or courier", "Transporte o mensajería"], ["servicios_profesionales", "Professional services, technology, education or health", "Servicios profesionales, tecnología, educación o salud"], ["servicios_personales_reparaciones", "Personal services, repairs, arts or sport", "Servicios personales, reparaciones, arte o deporte"], ["legal_contable_corporativo", "Legal, accounting or company services", "Servicios legales, contables o corporativos"], ["inmuebles_joyeria_oro", "Real estate, jewelry or gold", "Bienes raíces, joyería u oro"], ["financiero", "Finance: lending, pawn, insurance, remittances or currency exchange", "Finanzas: préstamos, empeño, seguros, remesas o cambio de divisas"], ["bitcoin_activos_digitales", "Bitcoin or digital assets", "Bitcoin o activos digitales"], ["casino_apuestas_loteria", "Casino, betting or lottery", "Casino, apuestas o lotería"], ["iglesia_ong_asociacion_politica", "Church, NGO, foundation, association or political party", "Iglesia, ONG, fundación, asociación o partido político"], ["otro", "Other", "Otro"]]}];
 function camel(c) { var p = c.split('_'); return p[0] + p.slice(1).map(function (x) { return x.charAt(0).toUpperCase() + x.slice(1); }).join(''); }
 function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-// Build 858: the questions whose answers are longer than the field. They open a list sheet in place of a standard dropdown. campo: the key of the question's label in STR.
+// Build 859: the questions whose answers are longer than the field. They open a list sheet in place of a standard dropdown. campo: the key of the question's label in STR.
 var LISTS = { actividad_negocio: 'q_negocio' };
 
 // Copy, both languages (the spec build's strings).
@@ -273,7 +273,7 @@ class Component extends DCLogic {
         v[k + 'Opts'] = f.opts.map(function (o) { return { v: o[0], label: lang === 'es' ? o[2] : o[1] }; });
         v[k + 'Color'] = s[f.campo] ? navy : navy;
         v['on' + K] = function (e) { var o = {}; o[f.campo] = e.target.value; self.setState(o); };
-        if (LISTS[f.campo]) {   // build 858: the field shows the chosen answer and opens the list sheet. Leaving it does not count while the sheet is open.
+        if (LISTS[f.campo]) {   // build 859: the field shows the chosen answer and opens the list sheet. Leaving it does not count while the sheet is open.
           var cur = f.opts.filter(function (o) { return o[0] === s[f.campo]; })[0];
           v[k + 'Shown'] = cur ? (lang === 'es' ? cur[2] : cur[1]) : T.phOpt;
           v['open' + K] = function () { self.setState({ listOpen: f.campo }); };
@@ -297,7 +297,7 @@ class Component extends DCLogic {
         });
       }
     });
-    // Build 858: the list sheet. A tap on a row stores the answer and closes. Closing without an answer counts as leaving the field empty, so its error shows.
+    // Build 859: the list sheet. A tap on a row stores the answer and closes. Closing without an answer counts as leaving the field empty, so its error shows.
     var lf = FIELDS.filter(function (f) { return LISTS[f.campo] && f.campo === s.listOpen; })[0];
     v.listOpen = !!lf;
     v.listTitle = lf ? T[LISTS[lf.campo]] : '';

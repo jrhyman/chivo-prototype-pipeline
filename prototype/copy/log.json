@@ -9,7 +9,7 @@
   "en": "Continue",
   "es": "Continuar",
   "xx": null,
-  "build": 858
+  "build": 859
  },
  "AccountType.intro": {
   "en": "Choose an Account Type",
@@ -93,7 +93,7 @@
   "en": "No",
   "es": "No",
   "xx": null,
-  "build": 858
+  "build": 859
  },
  "Contact.selectCountryTitle": {
   "en": "Select Country",
@@ -105,7 +105,7 @@
   "en": "Yes",
   "es": "Sí",
   "xx": null,
-  "build": 858
+  "build": 859
  },
  "Declaration.draftTitle": {
   "en": "Your Progress Is Saved",
@@ -123,7 +123,7 @@
   "en": "Camera Access Is Off",
   "es": "El acceso a la cámara está desactivado",
   "xx": null,
-  "build": 858
+  "build": 859
  },
  "Document.draftTitle": {
   "en": "Your Progress Is Saved",
@@ -135,13 +135,13 @@
   "en": "Every person may only have one Chivo account for their personal use. Please log in to that account. If you think this is a mistake, contact Chivo Support.",
   "es": "Cada persona solo puede tener una cuenta Chivo para su uso personal. Inicia sesión en esa cuenta. Si crees que esto es un error, contacta a Soporte Chivo.",
   "xx": null,
-  "build": 858
+  "build": 859
  },
  "Document.dupBodyLogin": {
   "en": "This ID belongs to a different Chivo account. Contact Chivo Support.",
   "es": "Este documento pertenece a otra cuenta Chivo. Contacta a Soporte Chivo.",
   "xx": null,
-  "build": 858
+  "build": 859
  },
  "Document.dupOtherTitle": {
   "en": "You Already Have a Chivo Account",
@@ -189,7 +189,7 @@
   "en": "A phone number can have accounts for one person only. Register with your own phone number, or contact Chivo Support.",
   "es": "Un número de teléfono solo puede tener cuentas de una misma persona. Regístrate con tu propio número de teléfono o contacta a Soporte Chivo.",
   "xx": null,
-  "build": 858
+  "build": 859
  },
  "Document.ownerTitle": {
   "en": "This Phone Number Belongs to Someone Else",
@@ -201,7 +201,7 @@
   "en": "Camera Access Is Off",
   "es": "El acceso a la cámara está desactivado",
   "xx": null,
-  "build": 858
+  "build": 859
  },
  "DocumentBusiness.draftTitle": {
   "en": "Your Progress Is Saved",
@@ -237,7 +237,7 @@
   "en": "We’ll verify the business legal representative. Their document and selfie will be submitted for review.",
   "es": "Verificaremos al representante legal de la empresa. Su documento y selfie se enviarán para revisión.",
   "xx": null,
-  "build": 858
+  "build": 859
  },
  "DocumentBusiness.mismatchTitle": {
   "en": "Your Information Does Not Match Our Records",
@@ -249,7 +249,7 @@
   "en": "This NIT already has a Chivo account. If it’s your company’s account, log in to it. If not, contact Chivo Support.",
   "es": "Este NIT ya tiene una cuenta Chivo. Si es la cuenta de tu empresa, inicia sesión en ella. Si no, contacta a Soporte Chivo.",
   "xx": null,
-  "build": 858
+  "build": 859
  },
  "DocumentBusiness.nitDupTitle": {
   "en": "This NIT Is Already in Use",
@@ -267,7 +267,7 @@
   "en": "A phone number can have accounts for one person only. The legal representative must register with their own phone number, or contact Chivo Support.",
   "es": "Un número de teléfono solo puede tener cuentas de una misma persona. El representante legal debe registrarse con su propio número de teléfono o contactar a Soporte Chivo.",
   "xx": null,
-  "build": 858
+  "build": 859
  },
  "DocumentBusiness.ownerTitle": {
   "en": "This Phone Number Belongs to Someone Else",
@@ -327,6 +327,12 @@
   "en": "We’ve Updated Our Privacy Policy",
   "es": "Actualizamos nuestra Política de Privacidad",
   "xx": null,
+  "build": 859
+ },
+ "Main.text:CHIVO, S.A. de C.V. · v4.00": {
+  "en": null,
+  "es": null,
+  "xx": "CHIVO, S.A. de C.V. · v4.00",
   "build": 858
  },
  "Netki.outH": {
@@ -351,7 +357,7 @@
   "en": "We’ll notify you the moment your review is done, so you don’t have to keep checking the app.",
   "es": "Te avisaremos en cuanto termine tu revisión, para que no tengas que estar revisando la app.",
   "xx": null,
-  "build": 858
+  "build": 859
  },
  "Outcome.okH2": {
   "en": "Your Account Is Ready",
@@ -363,7 +369,7 @@
   "en": "We’ll let you know in the app and by SMS when we are done.",
   "es": "Te avisaremos en la app y por SMS cuando terminemos.",
   "xx": null,
-  "build": 858
+  "build": 859
  },
  "Outcome.revH2": {
   "en": "Your Application Is Under Review",
@@ -573,13 +579,13 @@
   "en": "We have sent an SMS confirming this change.",
   "es": "Te enviamos un SMS confirmando este cambio.",
   "xx": null,
-  "build": 858
+  "build": 859
  },
  "PinDone.bodyRekyc": {
   "en": "We have sent an SMS confirming this change. Next, let’s finish verifying your account.",
   "es": "Te enviamos un SMS confirmando este cambio. Ahora terminemos de verificar tu cuenta.",
   "xx": null,
-  "build": 858
+  "build": 859
  },
  "PinDone.h2": {
   "en": "Your PIN Has Been Reset",
@@ -699,7 +705,7 @@
   "en": "We’ll let you know in the app and by SMS when we are done.",
   "es": "Te avisaremos en la app y por SMS cuando terminemos.",
   "xx": null,
-  "build": 858
+  "build": 859
  },
  "ReviewStatus.pendH2": {
   "en": "Your Application Is Under Review",
@@ -753,7 +759,7 @@
   "en": "Every person may only have one Chivo account for their personal use. Please log in to that account. If you think this is a mistake, contact Chivo Support.",
   "es": "Cada persona solo puede tener una cuenta Chivo para su uso personal. Inicia sesión en esa cuenta. Si crees que esto es un error, contacta a Soporte Chivo.",
   "xx": null,
-  "build": 858
+  "build": 859
  },
  "Verifying.lkTitle": {
   "en": "You Already Have a Chivo Account",
@@ -765,7 +771,7 @@
   "en": "We’ll notify you the moment the identity check is done, even if you leave the app.",
   "es": "Te avisaremos en cuanto termine la verificación de identidad, aunque salgas de la app.",
   "xx": null,
-  "build": 858
+  "build": 859
  },
  "Verifying.pendingReview": {
   "en": "Identity verification pending",

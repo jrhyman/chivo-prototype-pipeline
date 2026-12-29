@@ -43,10 +43,6 @@
   "en": "Create Account",
   "es": "Crear cuenta"
  },
- "AccountType.cont": {
-  "en": "Continue",
-  "es": "Continuar"
- },
  "AccountType.intro": {
   "en": "Choose an Account Type",
   "es": "Elige un tipo de cuenta"
@@ -397,10 +393,6 @@
   "en": "Keep Going",
   "es": "Seguir"
  },
- "Contact.no": {
-  "en": "No",
-  "es": "No"
- },
  "Contact.noResA": {
   "en": "No countries match ",
   "es": "Ningún país coincide con "
@@ -408,6 +400,14 @@
  "Contact.noResB": {
   "en": ". Check the spelling or try the country’s name in English.",
   "es": ". Revisa la ortografía o prueba con el nombre en inglés."
+ },
+ "Contact.optNo": {
+  "en": "No, I live outside El Salvador",
+  "es": "No, vivo fuera de El Salvador"
+ },
+ "Contact.optYes": {
+  "en": "Yes, I live in El Salvador",
+  "es": "Sí, vivo en El Salvador"
  },
  "Contact.residence": {
   "en": "Do you currently live in El Salvador?",
@@ -428,10 +428,6 @@
  "Contact.selectCountryTitle": {
   "en": "Select Country",
   "es": "Selecciona un país"
- },
- "Contact.yes": {
-  "en": "Yes",
-  "es": "Sí"
  },
  "Declaration.back": {
   "en": "Back",
@@ -574,8 +570,8 @@
   "es": "Toca Abrir Configuración. En la página de Chivo que se abre, activa Cámara. Luego vuelve a abrir Chivo; tu progreso está guardado."
  },
  "Document.deniedTitle": {
-  "en": "Camera Access Is Off",
-  "es": "El acceso a la cámara está desactivado"
+  "en": "Camera Access Is Needed",
+  "es": "Se necesita acceso a la cámara"
  },
  "Document.dob": {
   "en": "Date of birth",
@@ -606,12 +602,12 @@
   "es": "Tu progreso está guardado"
  },
  "Document.dupBody": {
-  "en": "Every person may only have one Chivo account for their personal use. Please log in to that account. If you think this is a mistake, contact Chivo Support.",
-  "es": "Cada persona solo puede tener una cuenta Chivo para su uso personal. Inicia sesión en esa cuenta. Si crees que esto es un error, contacta a Soporte Chivo."
+  "en": "Every person may only have one Chivo account for their personal use. Please log in to that account. If you think this is a mistake, call Chivo Support.",
+  "es": "Cada persona solo puede tener una cuenta Chivo para su uso personal. Inicia sesión en esa cuenta. Si crees que esto es un error, llama a Soporte Chivo."
  },
  "Document.dupBodyLogin": {
-  "en": "This ID belongs to a different Chivo account. Contact Chivo Support.",
-  "es": "Este documento pertenece a otra cuenta Chivo. Contacta a Soporte Chivo."
+  "en": "This ID belongs to a different Chivo account. Call Chivo Support.",
+  "es": "Este documento pertenece a otra cuenta Chivo. Llama a Soporte Chivo."
  },
  "Document.dupClose": {
   "en": "Close & Exit",
@@ -766,8 +762,8 @@
   "es": "Abrir Configuración"
  },
  "Document.ownerBody": {
-  "en": "A phone number can have accounts for one person only. Register with your own phone number, or contact Chivo Support.",
-  "es": "Un número de teléfono solo puede tener cuentas de una misma persona. Regístrate con tu propio número de teléfono o contacta a Soporte Chivo."
+  "en": "A phone number can have accounts for one person only. Register with your own phone number, or call Chivo Support.",
+  "es": "Un número de teléfono solo puede tener cuentas de una misma persona. Regístrate con tu propio número de teléfono o llama a Soporte Chivo."
  },
  "Document.ownerTitle": {
   "en": "This Phone Number Belongs to Someone Else",
@@ -881,8 +877,8 @@
   "es": "Toca Abrir Configuración. En la página de Chivo que se abre, activa Cámara. Luego vuelve a abrir Chivo; tu progreso está guardado."
  },
  "DocumentBusiness.deniedTitle": {
-  "en": "Camera Access Is Off",
-  "es": "El acceso a la cámara está desactivado"
+  "en": "Camera Access Is Needed",
+  "es": "Se necesita acceso a la cámara"
  },
  "DocumentBusiness.dob": {
   "en": "Date of birth",
@@ -945,7 +941,7 @@
   "es": "Ingresa tus datos exactamente como aparecen en tu documento de identidad. Después, usarás la cámara de tu teléfono para escanear tu documento y tomarte una selfie."
  },
  "DocumentBusiness.intro2": {
-  "en": "We’ll verify the business legal representative. Their document and selfie will be submitted for review.",
+  "en": "We will verify the business legal representative. Their document and selfie will be submitted for review.",
   "es": "Verificaremos al representante legal de la empresa. Su documento y selfie se enviarán para revisión."
  },
  "DocumentBusiness.intro2Details": {
@@ -1061,8 +1057,8 @@
   "es": "NIT de la empresa"
  },
  "DocumentBusiness.nitDupBody": {
-  "en": "This NIT already has a Chivo account. If it’s your company’s account, log in to it. If not, contact Chivo Support.",
-  "es": "Este NIT ya tiene una cuenta Chivo. Si es la cuenta de tu empresa, inicia sesión en ella. Si no, contacta a Soporte Chivo."
+  "en": "This NIT already has a Chivo account. If it’s your company’s account, log in to it. If not, call Chivo Support.",
+  "es": "Este NIT ya tiene una cuenta Chivo. Si es la cuenta de tu empresa, inicia sesión en ella. Si no, llama a Soporte Chivo."
  },
  "DocumentBusiness.nitDupTitle": {
   "en": "This NIT Is Already in Use",
@@ -1089,8 +1085,8 @@
   "es": "Abrir Configuración"
  },
  "DocumentBusiness.ownerBody": {
-  "en": "A phone number can have accounts for one person only. The legal representative must register with their own phone number, or contact Chivo Support.",
-  "es": "Un número de teléfono solo puede tener cuentas de una misma persona. El representante legal debe registrarse con su propio número de teléfono o contactar a Soporte Chivo."
+  "en": "A phone number can have accounts for one person only. The legal representative must register with their own phone number, or call Chivo Support.",
+  "es": "Un número de teléfono solo puede tener cuentas de una misma persona. El representante legal debe registrarse con su propio número de teléfono o llamar a Soporte Chivo."
  },
  "DocumentBusiness.ownerTitle": {
   "en": "This Phone Number Belongs to Someone Else",
@@ -1578,9 +1574,9 @@
   "en": "Continue",
   "es": "Continuar"
  },
- "Main.L:duH1:We’ve Updated Our Privacy Policy": {
-  "en": "We’ve Updated Our Privacy Policy",
-  "es": "Actualizamos nuestra Política de Privacidad"
+ "Main.L:duH1:We’ve Updated Our Terms": {
+  "en": "We’ve Updated Our Terms",
+  "es": "Actualizamos nuestros términos"
  },
  "Main.L:duLogout:Log Out": {
   "en": "Log Out",
@@ -1606,8 +1602,8 @@
   "en": "Terms & Conditions",
   "es": "Términos y Condiciones"
  },
- "Main.text:CHIVO, S.A. de C.V.": {
-  "xx": "CHIVO, S.A. de C.V."
+ "Main.text:CHIVO, S.A. de C.V. · v4.00": {
+  "xx": "CHIVO, S.A. de C.V. · v4.00"
  },
  "Main.text:Iniciar sesión": {
   "es": "Iniciar sesión"
@@ -2072,7 +2068,7 @@
   "es": "Ahora no"
  },
  "Outcome.notifBody": {
-  "en": "We’ll notify you the moment your review is done, so you don’t have to keep checking the app.",
+  "en": "We will notify you the moment your review is done, so you don’t have to keep checking the app.",
   "es": "Te avisaremos en cuanto termine tu revisión, para que no tengas que estar revisando la app."
  },
  "Outcome.notifNext": {
@@ -2092,7 +2088,7 @@
   "es": "Tu cuenta está lista"
  },
  "Outcome.revBody": {
-  "en": "We’ll let you know in the app and by SMS when we are done.",
+  "en": "We will let you know in the app and by SMS when we are done.",
   "es": "Te avisaremos en la app y por SMS cuando terminemos."
  },
  "Outcome.revH2": {
@@ -2519,12 +2515,12 @@
   "es": "Restablece tu PIN"
  },
  "PinDone.body": {
-  "en": "We have sent an SMS confirming this change.",
-  "es": "Te enviamos un SMS confirmando este cambio."
+  "en": "We have sent a text message confirming this change.",
+  "es": "Te enviamos un mensaje de texto confirmando este cambio."
  },
  "PinDone.bodyRekyc": {
-  "en": "We have sent an SMS confirming this change. Next, let’s finish verifying your account.",
-  "es": "Te enviamos un SMS confirmando este cambio. Ahora terminemos de verificar tu cuenta."
+  "en": "We have sent a text message confirming this change. Next, let’s finish verifying your account.",
+  "es": "Te enviamos un mensaje de texto confirmando este cambio. Ahora terminemos de verificar tu cuenta."
  },
  "PinDone.cta": {
   "en": "Continue",
@@ -2943,7 +2939,7 @@
   "es": "Hubo un problema al validar tu cuenta"
  },
  "ReviewStatus.pendBody": {
-  "en": "We’ll let you know in the app and by SMS when we are done.",
+  "en": "We will let you know in the app and by SMS when we are done.",
   "es": "Te avisaremos en la app y por SMS cuando terminemos."
  },
  "ReviewStatus.pendH2": {
@@ -3161,8 +3157,8 @@
   "es": "“Chivo” quiere enviarte notificaciones"
  },
  "Verifying.lkBody": {
-  "en": "Every person may only have one Chivo account for their personal use. Please log in to that account. If you think this is a mistake, contact Chivo Support.",
-  "es": "Cada persona solo puede tener una cuenta Chivo para su uso personal. Inicia sesión en esa cuenta. Si crees que esto es un error, contacta a Soporte Chivo."
+  "en": "Every person may only have one Chivo account for their personal use. Please log in to that account. If you think this is a mistake, call Chivo Support.",
+  "es": "Cada persona solo puede tener una cuenta Chivo para su uso personal. Inicia sesión en esa cuenta. Si crees que esto es un error, llama a Soporte Chivo."
  },
  "Verifying.lkClose": {
   "en": "Close & Exit",
@@ -3181,7 +3177,7 @@
   "es": "Ahora no"
  },
  "Verifying.notifBody": {
-  "en": "We’ll notify you the moment the identity check is done, even if you leave the app.",
+  "en": "We will notify you the moment the identity check is done, even if you leave the app.",
   "es": "Te avisaremos en cuanto termine la verificación de identidad, aunque salgas de la app."
  },
  "Verifying.notifNext": {

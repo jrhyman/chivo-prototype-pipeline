@@ -1,0 +1,64 @@
+import os,html,glob
+from PIL import Image,ImageOps
+I='/home/claude/chivo-prototype-pipeline/illustrations/';M=I+'masters/';P=I+'production-1024/';W='/home/claude/work/land/'
+T='/tmp/claude-tool-results/f199d416-8c36-52fc-9764-c5e312b3e08a/mcp-Figma-blob-'
+SC=I+'sun-series/candidates-2026-12-29/'
+used=[
+(M+'phone_illus_alpha_tight@3x.png','Everyone has a number','Your Phone Number (R2, L2, P1, C4)'),
+(M+'accounts_illus_alpha_tight@3x.png','Shop and home','Choose an Account Type (R3) and the account lists (L3, L9, L13)'),
+(M+'idcheck_illus_alpha_tight@3x.png','ID card and magnifying glass','Hello (R1), Welcome Back (L1), and the identity check intro (P2, C1)'),
+(M+'verified_pocket_illus_alpha_tight@3x.png','Businessman putting his ID away','Your Identity Is Verified (P4, C3, R14, R15)'),
+(M+'error_illus_cloud_behind_alpha@3x.png','Waiting out the rain','Identity Check Unavailable (R11, R12, R13) and expired ID (P4, C3, R14, R15)'),
+(M+'izote_mirror_illus_alpha_tight@3x.png','Izote, the national flower','Politically Exposed Person (R18) and We’ve Updated Our Terms (L15)'),
+(M+'submitting_mirror_illus_alpha_tight@3x.png','Torogoz across the sun','Submitting Your Registration (R20)'),
+(M+'ready_illus_alpha_tight@3x.png','The toast','Your Account Is Ready (R20)'),
+(M+'biometric_illus_alpha_tight@3x.png','One glance','Log In Faster Next Time (L5)'),
+(M+'pinreset_illus_alpha_tight@3x.png','Student and the gold key','Your PIN Has Been Reset (P6)'),
+(M+'newnumber_illus_alpha_tight@3x.png','Man on the phone','Your Phone Number Has Been Updated (C5)'),
+]
+ready=[
+(W+'s_a.png','Izalco volcano','Finished December 29'),(W+'p_a.png','National Palace, San Salvador','Finished December 29'),
+(I+'sun-series/SURFER_up_alpha.png','Surfer','Finished December 28'),
+(P+'F4_1024.png','Older man','Approved figure'),(P+'C1_1024.png','Businessman','Approved figure'),(P+'C2_1024.png','Shop owner','Approved figure'),
+(P+'C3_1024.png','Factory worker','Approved figure'),(P+'C4_1024.png','Mother and child','Approved figure'),(P+'C5_1024.png','Young woman','Approved figure'),(P+'P1_1024.png','Padlock and key','Approved object')]
+before=[
+(M+'fisherman_illus_alpha_tight@3x.png','Fisherman','PEP and updated terms, builds 848 to 854. Replaced by the izote'),
+(M+'coast_illus_alpha_tight@3x.png','Coast with boat and surfboard','PEP and updated terms, builds 823 to 847. Replaced by the fisherman'),
+(M+'verified_businessman_illus_alpha_tight@3x.png','Businessman holding up his ID','Identity verified, builds 838 to 845. Replaced by the ID going into his jacket'),
+(M+'verified_illus_alpha_tight@3x.png','ID card and stamp','Identity verified, builds 834 to 837. Replaced by the businessman'),
+(M+'error_illus_alpha_tight@3x.png','Waiting out the rain, smaller','Identity check unavailable, builds 829 to 844. Replaced by the larger version')]
+E=lambda d,*x:[(I+d+'/'+f,n,'') for f,n in x]
+groups=[
+('El Salvador in front of the sun',E('fisherman-explorations',('boat2.png','Fisherman, second version'),('izote2.png','Izote, second version'),('palm1.png','Palm, leaning right'),('palm2.png','Palm, leaning left'),('surf2.png','Surfer, second version'))+
+ [(W+'c_w.png','Cathedral and National Palace','')]+[(SC+f+'.webp',n,'') for f,n in (('c2','Cathedral and palace, second version'),('c3','Cathedral and palace, third version'),('p1','National Palace, leaning palms'),('p3','National Palace, smaller'),('v1','Izalco with ash streaks, first version'),('v2','Izalco with ash streaks, second version'),('v3','Izalco with ash streaks, third version'))]),
+('General scenes',E('general-explorations',('1A_snap.png','Volcano, wide'),('1B_snap.png','Volcano and hills'),('1C_snap.png','Volcano and palms'),('1D_snap.png','Volcano and palms, second version'),('1E_snap.png','Volcano and palms, third version'),('2A_snap.png','Coast with fishing boat'),('2B_snap.png','Coast with cliffs'),('2D_snap.png','Coast with surfboard, second version'),('2E_snap.png','Coast with surfboard, third version'),('3A_snap.png','Torogoz on a fence'),('3B_snap.png','Torogoz on a fence, second version'),('4A_snap.png','Ceiba tree and bench'),('4B_snap.png','Ceiba tree and bench, second version'),('5A_snap.png','Coffee harvest'),('5B_snap.png','Coffee harvest, second version'))),
+('Phone number',[(T+f+'.png',n,'') for f,n in (('1798569026327-izvju3-9934b8a5','Five people in a row'),('1798569026327-nwla1t-f2f8b68d','Five people, second version'),('1798569026328-1fhmvq-669b35c3','Helping with the number'),('1798569026328-vibuej-f2bcebc7','Here is my number'),('1798569026328-zci2ig-fc17f669','Boy looking up at his mother'),('1798569034847-rb1u2q-6e92c2df','Boy looking up, second version'),('1798569034847-o4dqcm-80e6bbf7','Larger group, first version'),('1798569034848-ry8ycm-aa325d8c','Larger group, third version'))]),
+('Accounts',E('accounts-explorations',('D1_snap.png','One woman, two accounts'),('D2_snap.png','Two doors'),('D3_snap.png','Two phones'),('D4_snap.png','Shop and home, navy door'),('D4c_snap.png','Shop and home, plainer window'),('D5_snap.png','Two hands, one phone'))),
+('Identity check',E('idcheck-explorations',('ID1_snap.png','Taking a selfie'),('ID2_snap.png','ID card at an angle'),('ID3_snap.png','Checking the ID together'),('ID4_snap.png','ID card, small'),('ID5_snap.png','ID card, coarse dots'),('ID7_snap.png','ID card, second version'))),
+('Identity verified',E('verified-explorations',('VER2_POCKET2_snap.png','Putting the ID away, second version'),('VER2_SHOW1_snap.png','Showing a real-size ID'),('VER2_SHOW2_snap.png','Showing a real-size ID, second version'),('VER2_WALK1_snap.png','Walking away with the ID'),('VER2_WALK2_snap.png','Walking away, second version'),('VER_BIZ1_snap.png','Businessman at a counter'),('VER_MAN_snap.png','Older man with his ID'),('VER_C_snap.png','Older man with his ID, wider'),('VER_DOOR_snap.png','Woman walking through the door'),('VER_A_snap.png','Gold ID card with a seal'),('VER_B_snap.png','Gold ID card and stamp'),('VER_B2_snap.png','White ID card and stamp, outlined'))),
+('Identity check unavailable',E('error-explorations',('A1_snap.png','Unplugged'),('A2_snap.png','Unplugged, second version'),('B1_snap.png','Waiting on a bench'),('B2_snap.png','Waiting on a bench, second version'),('C2_snap.png','Umbrella, second version'),('C3_snap.png','Umbrella, coarse dots'),('C4_snap.png','Umbrella, medium dots'),('C5_snap.png','Umbrella, fine dots'))),
+('Submitting',E('submitting-explorations',('SUB1_snap.png','Paper plane'),('SUB2_snap.png','Torogoz with an envelope'),('SUB3_snap.png','Cup of coffee'),('SUB4_snap.png','Torogoz with gold tail tips'),('SUB6_snap.png','Torogoz and a gold branch'))),
+('Account ready',E('ready-explorations',('R1_snap.png','Jump for joy'),('R2_snap.png','Family celebrating'),('R3_snap.png','Gold fireworks'),('R4_snap.png','The toast, first idea'),('R5_snap.png','Group hug'),('R6_snap.png','Dancing'),('R8_snap.png','The toast, boy raising a phone'),('R9_snap.png','The toast with a hug'))),
+('Log in faster',E('biometric-explorations',('BIO2_snap.png','Thumb on the phone'))),
+('PIN reset',E('pinreset-explorations',('PIN1_snap.png','Tossing the key'),('PIN2_snap.png','Open padlock'),('PIN3_snap.png','Woman at her door'),('PIN4_snap.png','Carrying a giant key'),('PIN5_snap.png','Leaning on a modern key'),('PIN6_snap.png','Student with his phone'),('PIN8_snap.png','Leaning on a clover key'),('PIN9_snap.png','Leaning on a round key'))),
+('Phone number updated',E('newnumber-explorations',('NUM1_snap.png','Phone and SIM card'),('NUM2_snap.png','Changing the SIM card'))),
+('Figures and objects',E('figure-candidates',('C1_ref_b_full.png','Businessman, second version'),('C4_ref_a_full.png','Mother and child, second version'),('C5_ref_b_full.png','Young woman, second version'))+E('originals-as-generated',('C1.png','Businessman, original'),('C4.png','Mother and child, original'),('C5.png','Young woman, original'),('P1.png','Padlock and key, original'))+E('lock-candidates',('L1_snap.png','Padlock with a dotted key'),('L3_snap.png','Padlock, coarse dots'))),
+]
+n=0
+def pic(p):
+    global n;n+=1
+    i=Image.open(p).convert('RGBA');b=Image.new('RGBA',i.size,'white');b.alpha_composite(i);b=b.convert('RGB')
+    g=ImageOps.invert(b.convert('L')).point(lambda v:255 if v>40 else 0);x0,y0,x1,y1=g.getbbox();m=8;b=b.crop((max(0,x0-m),max(0,y0-m),min(b.width,x1+m),min(b.height,y1+m)))
+    b.thumbnail((1000,1000),Image.LANCZOS);f=f'img/{n:03d}.webp';b.save(f,quality=84,method=6);return f,b.size
+cnt={'U':0,'N':0}
+def cards(L,k):
+    o=[]
+    for p,t,s in L:
+        cnt[k]+=1;c=f'{k}{cnt[k]}';f,(w,h)=pic(p)
+        o.append(f'<li><button type="button" id="{c}" data-src="{f}"><span class="pic"><img src="{f}" width="{w}" height="{h}" alt="" loading="{"eager" if k=="U" and cnt[k]<7 else "lazy"}"></span><b>{html.escape(t)}</b><span class="s"><i>{c}</i>{html.escape(s)}</span></button></li>')
+    return '<ul>'+''.join(o)+'</ul>'
+U=cards(used,'U');R=cards(ready,'N');B=cards(before,'N');G=''.join(f'<h3>{t}</h3>'+cards(L,'N').replace('<ul>','<ul class="sm">') for t,L in groups)
+nr,nb,ne=len(ready),len(before),sum(len(L) for _,L in groups);print(cnt,nr,nb,ne)
+t=open('t.html').read()
+for k,v in dict(USED=U,READY=R,BEFORE=B,REST=G,NU=cnt['U'],NN=cnt['N'],NR=nr,NB=nb,NE=ne).items(): t=t.replace('%'+k+'%',str(v))
+open('index.html','w').write(t)
