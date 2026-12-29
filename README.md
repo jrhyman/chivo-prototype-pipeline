@@ -86,13 +86,18 @@ within four minutes of each other while a third was in test. `buildsync.py` (in 
 3. **Whoever is ready goes first.** A long build never asks a short one to wait: it merges the short one.
 4. **The build number is final only at release.** If another build landed first: `python3 buildsync.py renumber` (moves your
    number up on your own lines only), commit, `git merge origin/main`, settle `prototype/build.py` by the recipe the
-   command prints, `python3 buildsync.py verify`, rebuild, run the whole rig, render every row against the landed build.
+   command prints, take main's `prototype/copy/log.json` and `registry_<n>.json`, `python3 buildsync.py verify`, rebuild,
+   `verify` again, run the whole rig, render every row against the landed build.
 
 After the release is on main: `python3 buildsync.py done`.
 
-Two things a merge of `prototype/build.py` gets wrong without any error, both caught by `verify`: the change log line and
+Three things a merge gets wrong without any error, all caught by `verify`. In `prototype/build.py` the change log line and
 the CHANGED_IN chain must stay ONE line each (keeping both sides silently drops a build's entry), and two passes added at
-the same place share their closing `return t`, which git keeps once, so the first pass loses it.
+the same place share their closing `return t`, which git keeps once, so the first pass loses it. In `prototype/copy`,
+`log.json` remembers the build each string last changed in: your side of it still files your new strings under the number
+you gave up, and a rebuild does not move them, so the NEW COPY tab shows them under the build that landed. Take main's file
+(`git checkout origin/main -- prototype/copy/log.json`, and the same for the `registry_<n>.json` of the landed build) and
+build again. Build 859 was first numbered 856 and showed its strings under 856 until that was done.
 
 The clones the chats work in are single-branch: `git fetch` alone does not see the `wip/` branches. `buildsync.py` fetches
 them by name.

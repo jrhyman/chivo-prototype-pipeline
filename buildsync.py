@@ -35,6 +35,8 @@ Commands (run from the root of the clone):
         naming every ROWS_ set, every numbered pass defined once, called in build order and ending in `return t`,
         BUILD equal to the newest entry, no conflict markers. Run it after every merge and before the last build. A merge settled
         the wrong way still parses and still builds; it just loses a build's entry. This catches that.
+        Once main is merged in it also checks prototype/copy: every string this branch added or changed is filed under
+        BUILD in log.json, and every registry_<n>.json of an earlier build is main's file.
 
   python3 buildsync.py done [--abandon]
         After your release is on main: removes your notice (deletes the wip branch on GitHub) and puts the clone
@@ -59,8 +61,12 @@ MERGE_RECIPE = """In prototype/build.py after `git merge %(main)s`, at each conf
   - BUILD: yours. STAMP: either; it is set again at release.
   - the line `entries = ... for en, es in [` and the CHANGED_IN chain line: ONE line each, never two. Take the landed
     side and put your link in front: `(LOG_<n>_EN, LOG_<n>_ES), ` and `<n> if k.group(1) in ROWS_<n> else `.
-  - prototype/out, outeng, copy, build.log: take either side; `python3 build.py all` writes them again.
-Then: python3 buildsync.py verify, rebuild, the whole rig, render."""
+  - prototype/out, outeng, build.log: take either side; `python3 build.py all` writes them again.
+  - prototype/copy: take the LANDED side of log.json and of every registry_<n>.json that main has
+    (`git checkout %(main)s -- prototype/copy/log.json prototype/copy/registry_<n>.json`). log.json remembers the build
+    each string last changed in. Your side still files your new strings under the number you gave up, and a rebuild
+    does not move them: the NEW COPY tab then shows them under the build that landed. `verify` tests for this.
+Then: python3 buildsync.py verify, rebuild, verify again, the whole rig, render."""
 
 
 def git(*args, ok=True):
@@ -307,6 +313,52 @@ def cmd_renumber(args):
         print(MERGE_RECIPE % {'main': MAIN})
 
 
+COPY_DIR = 'prototype/copy'
+
+
+def copy_findings(build):
+    """What a merge can leave wrong in prototype/copy without any error. None when main is not merged in yet (nothing to judge).
+
+    log.json remembers the build each string last changed in, and the NEW COPY tab is drawn from it. After `renumber` it
+    still holds the old number for this branch's own strings; a merge that keeps this branch's side keeps that number, and a
+    rebuild does not move it, because the strings themselves did not change. registry_<n>.json is written once, by build n:
+    a build that was first numbered n and then renumbered leaves its own file of that name behind.
+    It happened on Dec 29, 2026: a build begun as 856 was released as 859 with its strings still filed under 856, until
+    main's log.json was taken and the build run again."""
+    import json
+    merging = git('rev-parse', '-q', '--verify', 'MERGE_HEAD', ok=False)
+    if not is_ancestor(MAIN, 'HEAD') and not (merging.returncode == 0 and merging.stdout.strip() == git('rev-parse', MAIN)):
+        return None
+    out = []
+    try:
+        with io.open(os.path.join(ROOT, COPY_DIR, 'log.json'), encoding='utf-8') as f:
+            mine = json.load(f)
+        r = git('show', '%s:%s/log.json' % (MAIN, COPY_DIR), ok=False)
+        base = json.loads(r.stdout) if r.returncode == 0 else None
+    except (IOError, OSError, ValueError):
+        return None
+    if isinstance(mine, dict) and isinstance(base, dict):
+        stale = sorted((k, v.get('build')) for k, v in mine.items()
+                       if isinstance(v, dict) and base.get(k) != v and v.get('build') != build)
+        if stale:
+            out.append('%d string(s) in %s/log.json that this branch added or changed are filed under build %s, not %d (first: %s). '
+                       'The NEW COPY tab would show them under another build. Take main\'s file and build again: '
+                       'git checkout %s -- %s/log.json && (cd prototype && python3 build.py all)'
+                       % (len(stale), COPY_DIR, ', '.join(str(n) for n in sorted(set(n for _, n in stale), key=str)), build, stale[0][0], MAIN, COPY_DIR))
+    for path in sorted(glob.glob(os.path.join(ROOT, COPY_DIR, 'registry_*.json'))):
+        m = re.search(r'registry_(\d+)\.json$', path)
+        if not m or int(m.group(1)) == build:
+            continue
+        rel = '%s/%s' % (COPY_DIR, os.path.basename(path))
+        r = subprocess.run(['git', '-C', ROOT, 'show', '%s:%s' % (MAIN, rel)], capture_output=True)
+        if r.returncode:
+            continue
+        with io.open(path, 'rb') as f:
+            if f.read() != r.stdout:
+                out.append('%s is not the file build %s wrote (main has another one): git checkout %s -- %s' % (rel, m.group(1), MAIN, rel))
+    return out
+
+
 def cmd_verify(args):
     """Is prototype/build.py whole? Catches what a merge resolved the wrong way loses without any error."""
     with io.open(os.path.join(ROOT, BUILD_PY), encoding='utf-8') as f:
@@ -382,13 +434,16 @@ def cmd_verify(args):
                 bad.append('the pass %s (line %d) does not end with `return t`: it hands back nothing and the build stops in the next pass' % (fn.name, fn.lineno))
     except SyntaxError as e:
         bad.append('build.py does not parse: %s (line %s)' % (e.msg, e.lineno))
+    copy = copy_findings(build)
+    bad.extend(copy or [])
     if bad:
         print('prototype/build.py is NOT whole (%d finding(s)):' % len(bad))
         for b in bad:
             print('  - ' + b)
         return 1
-    print('prototype/build.py is whole: build %d, %d change log entries (%d to %d) on one line, %d row sets in one chain, %d numbered passes all called in order and all returning the board.'
-          % (build, len(en), min(en), max(en), len(rows), len(defs)))
+    print('prototype/build.py is whole: build %d, %d change log entries (%d to %d) on one line, %d row sets in one chain, %d numbered passes all called in order and all returning the board.%s'
+          % (build, len(en), min(en), max(en), len(rows), len(defs),
+             '' if copy is None else ' The copy log files this branch\'s strings under build %d and the earlier registry files are main\'s.' % build))
     return 0
 
 
