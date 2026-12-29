@@ -25,7 +25,7 @@ exports.until = function (W, done, prefs, max) {
   if (!done(W)) throw new Error('until: stuck on ' + W.where() + ' after ' + trace.join(' > ') + ' · have: ' + W.clickables().map(W.label).join(' | ').slice(0, 600));
   return trace;
 };
-// choose the nth real option on every empty select of the screen, and (since build 858) on every empty field that opens a list sheet
+// choose the nth real option on every empty select of the screen, and (since build 859) on every empty field that opens a list sheet
 exports.fillSelects = function (W, nth) {
   for (let guard = 0; guard < 30; guard++) {
     const sel = W.inputs().find(v => v.tag === 'select' && (v.attrs.value === '' || v.attrs.value == null) && v.attrs.disabled !== true && !v.__tried);
