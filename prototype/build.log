@@ -1271,6 +1271,8 @@ Pep                  855 izote                                                  
 Pep                  857 izote                                                    1
 Pep                  859 country field drawn like a dropdown                      1
 Pep                  859 country field chevron                                    1
+Pep                  862 drawing comment                                          1
+Pep                  862 the drawing stays while the answers are No               1
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2
@@ -1482,6 +1484,8 @@ PhoneChangeResult    853 Back note                                              
 PhoneChangeResult    854 one gold                                                 9
 PhoneChangeResult    854 disabled button, tint of the one gold                    1
 PhoneChangeResult    854 Spanish title breaks after celular                       1
+PhoneChangeResult    862 Rule note (EN)                                           1
+PhoneChangeResult    862 Rule note (ES)                                           1
 PinDone              Google Fonts link removed                                    1
 PinDone              font faces + theme css                                       1
 PinDone              font family                                                  2
@@ -2089,6 +2093,23 @@ Verifying            859 contacta a Soporte Chivo                               
 Verifying            859 We’ll                                                    1
 Verifying            860 Verification pending                                     1
 Verifying            860 Verificación pendiente                                   1
+Verifying            862 hand the failed result on                                1
+Verifying            862 the wait stays while handing on                          1
+Verifying            862 no problem state in the recovery flows                   1
+Verifying            862 no expired state in the recovery flows                   1
+Verifying            862 expired state, registration wording only                 1
+Verifying            862 expired gap                                              1
+Verifying            862 scan another document                                    1
+Verifying            862 problem icon and comments                                1
+Verifying            862 one icon on the problem state                            1
+Verifying            862 problem title                                            1
+Verifying            862 problem text                                             1
+Verifying            862 strings of the expired state in the recovery flows (EN)  1
+Verifying            862 strings of the expired state in the recovery flows (ES)  1
+Verifying            862 expired comment                                          1
+Verifying            862 Result note (EN)                                         1
+Verifying            862 Result note (ES)                                         1
+Verifying            862 Expired note                                             1
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1
