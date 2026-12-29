@@ -66,6 +66,14 @@ on the previous build's boards and on the new ones:
   pixels inside the phone screen, with the build line and the boxes that were meant to change set apart; everything
   else must be 0. How to run both is at the top of each file. First used for build 856.
 
+A build that changes what a PIN screen shows or does (PinEnter: L4 and L10; Unlock: L6 and L11) is looked at in the real
+viewer as well, because no JUMP row opens the wrong-PIN or the locked state and `render.js` reaches them only by setting
+the board's state. `prototype/splash26/look_pin.py` jumps to each row, enters 000000 five times, and takes a picture of
+the empty screen, after the 1st and the 4th wrong PIN, of the locked screen and of the screen the way out of the lock
+opens, in both languages; `look.json` holds what was on the screen each time. Run it on the previous build's boards and
+on the new ones and compare the two runs with `look_compare.py`: every picture of a state the build did not change must
+show 0 everywhere. How to run it is at the top of the file. First used for build 861, after its release.
+
 ## Rebuilding the prototype
 
 1. `cd prototype && python3 build.py all` writes `out/` and `outeng/`. Every `rep()` in build.py asserts the exact count of replacements, so a pass that no longer matches fails loudly.
