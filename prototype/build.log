@@ -930,6 +930,7 @@ Main                 854 language button EN, 44px to the finger                 
 Main                 855 izote                                                    1
 Main                 856 underline under Point of Sale on Welcome                 1
 Main                 856 underline under Punto de venta on Welcome                1
+Main                 857 izote                                                    1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
@@ -1114,6 +1115,7 @@ Outcome              853 line before the numbers, Spanish                       
 Outcome              853 line before the numbers                                  1
 Outcome              854 one gold                                                 14
 Outcome              854 disabled button, tint of the one gold                    1
+Outcome              857 submitting                                               1
 Pep                  Google Fonts link removed                                    1
 Pep                  font faces + theme css                                       1
 Pep                  font family                                                  2
@@ -1207,6 +1209,7 @@ Pep                  854 definition as a list                                   
 Pep                  854 definition strings split into intro, items and closing line 2
 Pep                  854 definition items bound                                   1
 Pep                  855 izote                                                    1
+Pep                  857 izote                                                    1
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2
