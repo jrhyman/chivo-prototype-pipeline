@@ -930,6 +930,8 @@ Main                 854 language button EN, 44px to the finger                 
 Main                 855 izote                                                    1
 Main                 856 underline under Point of Sale on Welcome                 1
 Main                 856 underline under Punto de venta on Welcome                1
+Main                 857 version number on the footer line of Welcome             1
+Main                 857 DEV row on Welcome: app version                          1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
