@@ -158,13 +158,13 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 <button type="button" onClick="{{takenLoginGo}}" data-btn="primary" style="margin-top: 20px; padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F9AE00; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.takenLogin}}</button>
 </sc-if>
 <sc-if value="{{takenCanAdd}}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{takenAdd}}" style="margin-top: 12px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.takenPin}}</button>
+<button type="button" onClick="{{takenAdd}}" style="margin-top: 12px; padding: 0; height: 60px; border-radius: 12px; border: 1.5px solid rgba(18,26,58,0.5); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.takenPin}}</button>
 </sc-if>
 <sc-if value="{{takenCanLogin}}" hint-placeholder-val="{{ true }}">
 <button type="button" onClick="{{takenExit}}" style="align-self: center; height: 44px; margin: 8px 0 -8px; padding: 0 14px; border: 0; background: transparent; font-size: 15px; font-weight: 600; color: #121A3A; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer">{{t.closeExit}}</button>
 </sc-if>
 <sc-if value="{{exitOnly}}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{takenExit}}" style="margin-top: 20px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.closeExit}}</button>
+<button type="button" onClick="{{takenExit}}" style="margin-top: 20px; padding: 0; height: 60px; border-radius: 12px; border: 1.5px solid rgba(18,26,58,0.5); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.closeExit}}</button>
 </sc-if>
 </div>
 </sc-if>
@@ -189,7 +189,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 <!-- The account may be on a number the person no longer has: the same link as on the phone number screen, above the buttons so it is read before Register. -->
 <button type="button" onClick="{{nfChange}}" style="align-self: flex-start; height: 44px; margin: 0 0 14px; border: 0; background: transparent; padding: 0; text-align: left; font-size: 15px; font-weight: 600; color: {{navy}}; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer">{{t.changed}}</button>
 <button type="button" onClick="{{nfRetry}}" data-btn="primary" style="margin-top: 0; padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F9AE00; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.nfRetry}}</button>
-<button type="button" onClick="{{nfRegister}}" style="margin-top: 12px; padding: 0; height: 60px; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.nfRegister}}</button>
+<button type="button" onClick="{{nfRegister}}" style="margin-top: 12px; padding: 0; height: 60px; border-radius: 12px; border: 1.5px solid rgba(18,26,58,0.5); background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16)">{{t.nfRegister}}</button>
 <button type="button" onClick="{{nfExit}}" style="align-self: center; height: 44px; margin: 8px 0 -8px; padding: 0 14px; border: 0; background: transparent; font-size: 15px; font-weight: 600; color: #121A3A; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer">{{t.closeExit}}</button>
 </div>
 </sc-if>

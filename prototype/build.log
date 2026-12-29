@@ -544,6 +544,7 @@ Document             859 contact Chivo Support                                  
 Document             859 Contact Chivo Support                                    1
 Document             859 contacta a Soporte Chivo                                 2
 Document             859 Contacta a Soporte Chivo                                 1
+Document             864 white button: the keys’ outline, 1.5px navy at 50%       2
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -689,6 +690,7 @@ DocumentBusiness     859 contact Chivo Support                                  
 DocumentBusiness     859 contacta a Soporte Chivo                                 1
 DocumentBusiness     859 contactar a Soporte Chivo                                1
 DocumentBusiness     859 We’ll                                                    1
+DocumentBusiness     864 white button: the keys’ outline, 1.5px navy at 50%       1
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -1086,6 +1088,7 @@ Otp                  863 keys as white buttons with the 1.5px outline           
 Otp                  863 backspace: the drawing of the PIN screens                1
 Otp                  863 value keyEdge                                            1
 Otp                  863 comment on the keypad                                    1
+Otp                  864 DEV row Keypad, above Should                             1
 Outcome              Google Fonts link removed                                    1
 Outcome              font faces + theme css                                       1
 Outcome              font family                                                  2
@@ -1373,6 +1376,7 @@ Phone                854 one gold                                               
 Phone                854 disabled button, tint of the one gold                    1
 Phone                854 typed text 18px                                          1
 Phone                854 Changed Your Number? in the bar link place               1
+Phone                864 white button: the keys’ outline, 1.5px navy at 50%       3
 PhoneChange          Google Fonts link removed                                    1
 PhoneChange          font faces + theme css                                       1
 PhoneChange          font family                                                  2
@@ -1575,6 +1579,8 @@ PinEnter             863 keys as white buttons with the 1.5px outline           
 PinEnter             863 backspace: 60px, no outline                              1
 PinEnter             863 value keyEdge                                            1
 PinEnter             863 comment on the keypad                                    1
+PinEnter             864 DEV row Keypad                                           1
+PinEnter             864 DEV row Keypad in the three variants, above Should       3
 PinNew               Google Fonts link removed                                    1
 PinNew               font faces + theme css                                       1
 PinNew               font family                                                  2
@@ -1629,6 +1635,7 @@ PinNew               863 keys as white buttons with the 1.5px outline           
 PinNew               863 backspace: 60px, no outline                              1
 PinNew               863 value keyEdge                                            1
 PinNew               863 comment on the keypad                                    1
+PinNew               864 DEV row Keypad, above Should                             1
 PrivacyLogin         Google Fonts link removed                                    1
 PrivacyLogin         font faces + theme css                                       1
 PrivacyLogin         font family                                                  1
@@ -1849,6 +1856,7 @@ Profile              854 typed text 18px                                        
 Profile              854 Edit, 44px to the finger                                 1
 Profile              854 inactive tab label                                       2
 Profile              854 inactive tab icon                                        2
+Profile              864 white button: the keys’ outline, 1.5px navy at 50%       1
 ReviewStatus         Google Fonts link removed                                    1
 ReviewStatus         font faces + theme css                                       1
 ReviewStatus         font family                                                  2
@@ -1960,6 +1968,7 @@ Unlock               863 backspace: 60px, no outline                            
 Unlock               863 value keyEdge                                            1
 Unlock               863 comment on the keypad                                    1
 Unlock               863 the name in a light blue box                             1
+Unlock               864 DEV row Keypad, above Should                             1
 Verifying            Google Fonts link removed                                    1
 Verifying            font faces + theme css                                       1
 Verifying            font family                                                  2
