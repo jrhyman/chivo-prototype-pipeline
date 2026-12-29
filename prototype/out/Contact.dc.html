@@ -72,7 +72,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <span id="residenceLabel" style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.residence}}</span>
-<!-- Build 856: Yes / No side by side, the control of the PEP questions (R18), in place of a dropdown with two options. Yes is selected when the screen opens. -->
+<!-- Build 858: Yes / No side by side, the control of the PEP questions (R18), in place of a dropdown with two options. Yes is selected when the screen opens. -->
 <div role="radiogroup" aria-labelledby="residenceLabel" style="display: flex; gap: 12px">
 <button type="button" role="radio" aria-checked="{{resYesIs}}" onClick="{{resYesPick}}" style="flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; height: 56px; padding: 0 18px; border-radius: 16px; background: #FFFFFF; border: {{resYesBorder}}; font-family: inherit; font-size: 16px; font-weight: 600; color: {{navy}}; cursor: pointer"><span>{{t.yes}}</span><span aria-hidden="true" style="width: 22px; height: 22px; flex: none; border-radius: 999px; border: 2px solid {{resYesDot}}; background: {{resYesFill}}"></span></button>
 <button type="button" role="radio" aria-checked="{{resNoIs}}" onClick="{{resNoPick}}" style="flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; height: 56px; padding: 0 18px; border-radius: 16px; background: #FFFFFF; border: {{resNoBorder}}; font-family: inherit; font-size: 16px; font-weight: 600; color: {{navy}}; cursor: pointer"><span>{{t.no}}</span><span aria-hidden="true" style="width: 22px; height: 22px; flex: none; border-radius: 999px; border: 2px solid {{resNoDot}}; background: {{resNoFill}}"></span></button>
@@ -279,7 +279,7 @@ onEmailBlur: function () { self.setState({ emailFocused: false, emailChecked: tr
 fillValid: function () { self.setState({ email: 'maria.h@example.com', residence: 'abroad', country: 'United States' }); },
 residence: s.residence,
 isNo: s.residence === 'abroad',
-// Build 856: residence is asked with Yes / No side by side (the control of the PEP questions). 'sv' = Yes, 'abroad' = No.
+// Build 858: residence is asked with Yes / No side by side (the control of the PEP questions). 'sv' = Yes, 'abroad' = No.
 resYesIs: s.residence === 'sv' ? 'true' : 'false', resNoIs: s.residence === 'abroad' ? 'true' : 'false',
 resYesPick: function () { self.setState({ residence: 'sv' }); }, resNoPick: function () { self.setState({ residence: 'abroad' }); },
 resYesBorder: s.residence === 'sv' ? '2px solid ' + navy : '1px solid #E2DDD1', resNoBorder: s.residence === 'abroad' ? '2px solid ' + navy : '1px solid #E2DDD1',
