@@ -16,9 +16,9 @@ yy=np.arange(H)[:,None]
 # straight flanks by a wide median, the crater rim kept as drawn
 flank=cv2.GaussianBlur(cv2.medianBlur(env[None].astype(np.float32),5),(0,0),6)[0]
 import scipy.ndimage as nd
-fl=nd.gaussian_filter1d(nd.median_filter(env,61),14)
-rim=nd.gaussian_filter1d(env,3);xs=np.where(env<1475)[0];xl,xr=xs[0],xs[-1];print('rim',xl,xr)
-t=np.clip(np.minimum(np.arange(W)-xl,xr-np.arange(W))/60,0,1);out_e=fl*(1-t)+rim*t
+fl=nd.gaussian_filter1d(nd.median_filter(env,121),70)
+rim=nd.gaussian_filter1d(env,9);xs=np.where(env<1475)[0];xl,xr=xs[0],xs[-1];print('rim',xl,xr)
+t=np.clip(np.minimum(np.arange(W)-xl,xr-np.arange(W))/60,0,1);u=np.clip(np.minimum(np.arange(W)-xl+260,xr+260-np.arange(W))/260,0,1);u=u*u*(3-2*u);out_e=nd.gaussian_filter1d(fl*(1-u)+rim*u,5)
 cone=(yy>=out_e[None])&(yy<y0)&~tree
 # tone inside the cone, evened out
 M=cone.astype(np.float32);num=cv2.GaussianBlur(navy.astype(np.float32)*M,(0,0),40);den=cv2.GaussianBlur(M,(0,0),40);v=num/np.maximum(den,1e-3)
@@ -33,22 +33,27 @@ while y<cy+R0:
     for i in range(-20,21):
         x=cx+(i+(j%2)*.5)*P;R=min(float(np.polyval(k,y)),P*.45)
         if math.hypot(x-cx,y-cy)>R0+R*.8 or not 0<=int(y)<y0: continue
-        if dc[int(y),int(x)]>R*.35: circ(x,y,R,GD)
+        if y<out_e[int(x)]+R*1.6: circ(x,y,R,GD)   # the white collar below cuts it, so the gap along the slope is even
     y+=Q;j+=1
 _a=np.asarray(img).copy();_y,_x=np.mgrid[0:y0*U,0:W*U];_g=(_a[:y0*U,:,0].astype(int)>_a[:y0*U,:,2].astype(int)+20)&(np.hypot(_x-cx*U,_y-cy*U)>R0*U);_a[:y0*U][_g]=255;img=Image.fromarray(_a)
 # white collar, then the cone
 poly=[(x*U,out_e[x]*U) for x in range(W) if has[x]]+[(W*U,y0*U),(0,y0*U)]
-sun=np.asarray(img);collar=cv2.resize((dc<13).astype(np.uint8),(W*U,H*U))>0;collar[y0*U:]=False
-tr=cv2.resize(tree.astype(np.uint8),(W*U,H*U))>0;sun=sun.copy();sun[collar&~tr]=255;img=Image.fromarray(sun);d=ImageDraw.Draw(img)
-di=cv2.distanceTransform(cone.astype(np.uint8),cv2.DIST_L2,5)
+sun=np.asarray(img);collar=cv2.resize(np.clip((11.5-dc)*127+127,0,255).astype(np.uint8),(W*U,H*U),interpolation=cv2.INTER_LINEAR)>127;collar[y0*U:]=False
+tr=cv2.resize(tree.astype(np.uint8),(W*U,H*U))>0;sun=sun.copy();sun[collar&~tr]=255;base=sun.copy();img=Image.fromarray(sun);d=ImageDraw.Draw(img)
+dt=cv2.distanceTransform((~tree).astype(np.uint8),cv2.DIST_L2,5)
 p=25.;q=p*.866;j=0;y=1300.
 while y<y0:
     for i in range(int(W/p)+1):
         x=(i+(j%2)*.5)*p;xi,yi=int(x),int(y)
-        if xi>=W or not cone[yi,xi]: continue
-        R=min(11.6,max(3.2,(float(v[yi,xi])*p*q/math.pi)**.5))
-        if di[yi,xi]>=R*.8: circ(x,y,R,NV)
+        if xi>=W: continue
+        # a dot that the slope's edge cuts through is printed up to the edge, so the edge reads as one straight line; at the trees only whole dots
+        ex=float(out_e[xi]);tone=v[min(max(yi,int(ex)+24),y0-1),xi]
+        R=min(11.6,max(3.2,(float(tone)*p*q/math.pi)**.5))
+        if tree[yi,xi] or dt[yi,xi]<R*.8 or yi>=y0 or yi<ex-R or not has[xi]: continue
+        circ(x,y,R,NV)
     y+=q;j+=1
+# cut the dots along the edge
+_a=np.asarray(img).copy();ed=np.interp((np.arange(W*U)+.5)/U-.5,np.arange(W),out_e)*U;_y=np.arange(H*U)[:,None];_n=(_y<ed[None])&~tr;_a[_n]=base[_n];img=Image.fromarray(_a);d=ImageDraw.Draw(img)
 # the crater rim
 for x in range(1,W):
     if t[x]>0:
