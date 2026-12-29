@@ -54,6 +54,13 @@ shots land on the could-not-verify screen, because the ID check shows no failure
 row, tray and form state do not reach them, so a build that touches the Verifying board renders this list as well, on the
 previous build's boards and on the new ones.
 
+`prototype/shots_pin_sms.json` (since build 865) holds 30 shots, 15 in each language, of states that those lists do not reach
+either: the known-device log in (L6) empty, after a wrong PIN, locked and with the biometric button, and L11 empty and after a
+wrong PIN; the SMS code screen of the four flows (R2, L2, P1, C4) on the iPhone, and on R2 also on Android and with digits typed;
+the account type statement of Change Number (C1 after Continue); and the tray behind Cancel on the ID check of Change Number and
+Reset Your PIN (C2, P3). Every shot measures `h2`, `p`, `[data-keypad]`, `[data-who]`, `button` and `label`. A build that
+touches the Unlock or Otp board renders it on the previous build's boards and on the new ones.
+
 A build that changes Welcome gets the longer check set (Welcome is the designer's approved screen): the rig, the
 renders of every row in both languages against the previous build, and two checks of the opening animation, each run
 on the previous build's boards and on the new ones:
