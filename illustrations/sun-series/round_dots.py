@@ -28,11 +28,11 @@ circ=lambda x,y,R,c:d.ellipse(((x-R)*U,(y-R)*U,(x+R)*U,(y+R)*U),fill=c)
 n,lab,st,ce=cv2.connectedComponentsWithStats(gold[:y0].astype(np.uint8))
 G=[(ce[i][1],(st[i,4]/math.pi)**.5) for i in range(1,n) if st[i,4]>600];G=[g for g in G];ys=np.array([g[0] for g in G]);rs=np.array([g[1] for g in G]);k=np.polyfit(ys[rs>np.median(rs)*.8],rs[rs>np.median(rs)*.8],2)
 cx,cy,R0=2040,1695,1200;P=69.;Q=P*.866;j=0;dc=cv2.distanceTransform((~(cone|tree)).astype(np.uint8),cv2.DIST_L2,5)
-y=cy-R0+22
+y=cy-R0-6
 while y<cy+R0:
     for i in range(-20,21):
         x=cx+(i+(j%2)*.5)*P;R=min(float(np.polyval(k,y)),P*.45)
-        if math.hypot(x-cx,y-cy)>R0-R*.1 or not 0<=int(y)<y0: continue
+        if math.hypot(x-cx,y-cy)>R0+R*.8 or not 0<=int(y)<y0: continue
         if dc[int(y),int(x)]>R*.35: circ(x,y,R,GD)
     y+=Q;j+=1
 _a=np.asarray(img).copy();_y,_x=np.mgrid[0:y0*U,0:W*U];_g=(_a[:y0*U,:,0].astype(int)>_a[:y0*U,:,2].astype(int)+20)&(np.hypot(_x-cx*U,_y-cy*U)>R0*U);_a[:y0*U][_g]=255;img=Image.fromarray(_a)
