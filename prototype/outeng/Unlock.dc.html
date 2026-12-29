@@ -104,7 +104,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 <button type="button" onClick="{{kDel}}" aria-label="{{t.del}}" style="height: 56px; border: 0; border-radius: 14px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: {{keyCursor}}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{keyColor}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><path d="M18 9l-6 6"></path><path d="M12 9l6 6"></path></svg></button>
 </div>
 </sc-if>
-<!-- PIN locked (build 860): the PIN reset is the only way forward, so it is the main button, where every main button sits. The keypad and the link are not drawn in this state. -->
+<!-- PIN locked (build 861): the PIN reset is the only way forward, so it is the main button, where every main button sits. The keypad and the link are not drawn in this state. -->
 <sc-if value="{{pinLocked}}" hint-placeholder-val="{{ false }}">
 <button type="button" onClick="{{forgot}}" data-btn="primary" style="position: absolute; left: 20px; right: 20px; bottom: 20px; height: 60px; padding: 0; border-radius: 12px; border: 0; background: #F9AE00; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.resetPin}}</button>
 </sc-if>

@@ -2606,10 +2606,6 @@
   "en": "PIN confirmed.",
   "es": "PIN confirmado."
  },
- "PinEnter.resetPin": {
-  "en": "Reset Your PIN",
-  "es": "Restablece tu PIN"
- },
  "PinNew.back": {
   "en": "Back",
   "es": "Atrás"
@@ -3046,10 +3042,6 @@
   "en": "Phone ending in {n}",
   "es": "Celular terminado en {n}"
  },
- "Unlock.resetPin": {
-  "en": "Reset Your PIN",
-  "es": "Restablece tu PIN"
- },
  "Unlock.text:Chivo": {
   "xx": "Chivo"
  },
@@ -3201,8 +3193,8 @@
   "es": "Activa las notificaciones"
  },
  "Verifying.pendingReview": {
-  "en": "Identity verification pending",
-  "es": "Verificación de identidad pendiente"
+  "en": "Verification pending",
+  "es": "Verificación pendiente"
  },
  "Verifying.problemBody": {
   "en": "Please finish the account creation process. Chivo Support will contact you after you’re done.",

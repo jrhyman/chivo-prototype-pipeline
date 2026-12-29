@@ -603,7 +603,7 @@
   "en": "Reset Your PIN",
   "es": "Restablece tu PIN",
   "xx": null,
-  "build": 860
+  "build": 861
  },
  "PinNew.h2Confirm": {
   "en": "Confirm Your New PIN",
@@ -735,7 +735,7 @@
   "en": "Reset Your PIN",
   "es": "Restablece tu PIN",
   "xx": null,
-  "build": 860
+  "build": 861
  },
  "Verifying.barPhone": {
   "en": "Change Number",
@@ -786,10 +786,10 @@
   "build": 859
  },
  "Verifying.pendingReview": {
-  "en": "Identity verification pending",
-  "es": "Verificación de identidad pendiente",
+  "en": "Verification pending",
+  "es": "Verificación pendiente",
   "xx": null,
-  "build": 853
+  "build": 860
  },
  "Verifying.problemH2": {
   "en": "There Was a Problem Verifying Your Documents",
