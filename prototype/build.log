@@ -100,6 +100,9 @@ AccountType          859 Continue (EN)                                          
 AccountType          859 Continue (ES)                                            1
 AccountType          859 Rule note                                                1
 AccountType          859 First 4.0 log in note                                    1
+AccountType          865 a title into the STR table, for the NEW COPY list        1
+AccountType          865 a title into the STR table, for the NEW COPY list        1
+AccountType          865 a title into the STR table, for the NEW COPY list        1
 Accounts             Google Fonts link removed                                    1
 Accounts             font faces + theme css                                       1
 Accounts             font family                                                  2
@@ -545,6 +548,9 @@ Document             859 Contact Chivo Support                                  
 Document             859 contacta a Soporte Chivo                                 2
 Document             859 Contacta a Soporte Chivo                                 1
 Document             864 white button: the keys’ outline, 1.5px navy at 50%       2
+Document             865 a title into the STR table, for the NEW COPY list        1
+Document             865 a title into the STR table, for the NEW COPY list        1
+Document             865 a title into the STR table, for the NEW COPY list        1
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -691,6 +697,9 @@ DocumentBusiness     859 contacta a Soporte Chivo                               
 DocumentBusiness     859 contactar a Soporte Chivo                                1
 DocumentBusiness     859 We’ll                                                    1
 DocumentBusiness     864 white button: the keys’ outline, 1.5px navy at 50%       1
+DocumentBusiness     865 a title into the STR table, for the NEW COPY list        1
+DocumentBusiness     865 a title into the STR table, for the NEW COPY list        1
+DocumentBusiness     865 a title into the STR table, for the NEW COPY list        1
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -1089,6 +1098,7 @@ Otp                  863 backspace: the drawing of the PIN screens              
 Otp                  863 value keyEdge                                            1
 Otp                  863 comment on the keypad                                    1
 Otp                  864 DEV row Keypad, above Should                             1
+Otp                  865 the line above the number as body text                   1
 Outcome              Google Fonts link removed                                    1
 Outcome              font faces + theme css                                       1
 Outcome              font family                                                  2
@@ -1969,6 +1979,8 @@ Unlock               863 value keyEdge                                          
 Unlock               863 comment on the keypad                                    1
 Unlock               863 the name in a light blue box                             1
 Unlock               864 DEV row Keypad, above Should                             1
+Unlock               865 PIN boxes 32px under the intro                           1
+Unlock               865 message line 14px under the boxes                        1
 Verifying            Google Fonts link removed                                    1
 Verifying            font faces + theme css                                       1
 Verifying            font family                                                  2

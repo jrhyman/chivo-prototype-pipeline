@@ -103,12 +103,12 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 // One field, tipo_cuenta: persona / negocio. persona is preselected; the shipped app does the same (decided Dec 2, 2026). The "preselect" tweak turns it off.
 // Copy, both languages.
 var STR = {
-  en: { bar: 'Your Information', back: 'Back', intro: 'Choose an Account Type', persona: 'Personal', personaHelp: 'For you as a person. Choose this even if you have your own business, unless the business is a legally registered company.', negocio: 'Business', negocioHelp: 'For companies, associations, foundations and other legal entities.', next: 'Next', cont: 'Continue',
+  en: { bar: 'Your Information', back: 'Back', intro: 'Choose an Account Type', yourType: 'Your Account Type', persona: 'Personal', personaHelp: 'For you as a person. Choose this even if you have your own business, unless the business is a legally registered company.', negocio: 'Business', negocioHelp: 'For companies, associations, foundations and other legal entities.', next: 'Next', cont: 'Continue',
     personaTaken: 'You already have a Personal account.',
     lockH2Persona: 'You’re Verifying Your Personal Account', lockH2Negocio: 'You’re Verifying Your Business Account',
     lockOtherNegocio: 'To open a Business account too, finish verifying this account first. Then register it with this same phone number.',
     lockOtherPersona: 'To open a Personal account too, finish verifying this account first. Then register it with this same phone number.', barAccount: 'Create Account' },
-  es: { bar: 'Tu información', back: 'Atrás', intro: 'Elige un tipo de cuenta', persona: 'Personal', personaHelp: 'Para ti como persona. Elige esta opción aunque tengas tu propio negocio, a menos que esté constituido como empresa (sociedad).', negocio: 'Negocio', negocioHelp: 'Para empresas, asociaciones, fundaciones y otras personas jurídicas.', next: 'Siguiente', cont: 'Continuar',
+  es: { bar: 'Tu información', back: 'Atrás', intro: 'Elige un tipo de cuenta', yourType: 'Tu tipo de cuenta', persona: 'Personal', personaHelp: 'Para ti como persona. Elige esta opción aunque tengas tu propio negocio, a menos que esté constituido como empresa (sociedad).', negocio: 'Negocio', negocioHelp: 'Para empresas, asociaciones, fundaciones y otras personas jurídicas.', next: 'Siguiente', cont: 'Continuar',
     personaTaken: 'Ya tienes una cuenta Personal.',
     lockH2Persona: 'Estás verificando tu cuenta Personal', lockH2Negocio: 'Estás verificando tu cuenta de Negocio',
     lockOtherNegocio: 'Para abrir también una cuenta de Negocio, primero termina de verificar esta cuenta. Luego regístrala con este mismo número de teléfono.',
@@ -170,7 +170,7 @@ class Component extends DCLogic {
       barTitle: this.props.barLabel || (pur === 'phoneChange' ? (lang === 'es' ? 'Cambia tu número' : 'Change Number') : (this.props.section === 'info' ? T.bar : T.barAccount)),
       seg2: this.props.section === 'info' ? '#F9AE00' : 'rgba(255,255,255,0.18)',
       // Outside registration the heading only asks which type of account the person has.
-      introText: pur !== 'register' ? (lang === 'es' ? 'Tu tipo de cuenta' : 'Your Account Type') : (lock ? (lock === 'negocio' ? T.lockH2Negocio : T.lockH2Persona) : T.intro),
+      introText: pur !== 'register' ? T.yourType : (lock ? (lock === 'negocio' ? T.lockH2Negocio : T.lockH2Persona) : T.intro),
       showStrip: pur === 'register',
       // Build 859. First 4.0 log in (lock): a statement with Continue, no cards. Outside registration (Change Number): the cards carry no helper text.
       choose: !lock, isStatement: !!lock, statementText: lock === 'negocio' ? T.lockOtherPersona : T.lockOtherNegocio, nextLabel: lock ? T.cont : T.next,

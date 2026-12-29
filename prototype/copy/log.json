@@ -29,6 +29,12 @@
   "xx": null,
   "build": 822
  },
+ "AccountType.yourType": {
+  "en": "Your Account Type",
+  "es": "Tu tipo de cuenta",
+  "xx": null,
+  "build": 865
+ },
  "Accounts.h2Login": {
   "en": "Choose an Account",
   "es": "Elige una cuenta",
@@ -167,6 +173,12 @@
   "xx": null,
   "build": 851
  },
+ "Document.exitTitle": {
+  "en": "Exit the Identity Check",
+  "es": "Salir de la verificación de identidad",
+  "xx": null,
+  "build": 865
+ },
  "Document.h2": {
   "en": "Document Verification",
   "es": "Verificación de documento",
@@ -220,6 +232,12 @@
   "es": "Ese NIT no es válido. Revísalo y corrígelo.",
   "xx": null,
   "build": 851
+ },
+ "DocumentBusiness.exitTitle": {
+  "en": "Exit the Identity Check",
+  "es": "Salir de la verificación de identidad",
+  "xx": null,
+  "build": 865
  },
  "DocumentBusiness.h2": {
   "en": "Document Verification",
