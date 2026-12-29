@@ -71,21 +71,19 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #5C6279">{{emailHelp}}</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<label for="residence" style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.residence}}</label>
-<div style="position: relative">
-<select id="residence" value="{{residence}}" onChange="{{onResidence}}" style="width: 100%; height: 56px; box-sizing: border-box; appearance: none; -webkit-appearance: none; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: linear-gradient(180deg, #F3F4F8 0%, #DCDFEA 100%); box-shadow: 0 1px 0.5px rgba(16,39,95,0.25); font-weight: 500; letter-spacing: 0.02em; padding: 0 44px 0 20px; font-size: 18px; font-family: inherit; color: {{navy}}; cursor: pointer">
-<option value="sv">{{t.optYes}}</option>
-<option value="abroad">{{t.optNo}}</option>
-</select>
-<svg aria-hidden="true" width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="#1B2757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 20px; top: 24px; pointer-events: none"><path d="M1 1l5.68 6.19L12.35 1"></path></svg>
+<span id="residenceLabel" style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.residence}}</span>
+<!-- Build 856: Yes / No side by side, the control of the PEP questions (R18), in place of a dropdown with two options. Yes is selected when the screen opens. -->
+<div role="radiogroup" aria-labelledby="residenceLabel" style="display: flex; gap: 12px">
+<button type="button" role="radio" aria-checked="{{resYesIs}}" onClick="{{resYesPick}}" style="flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; height: 56px; padding: 0 18px; border-radius: 16px; background: #FFFFFF; border: {{resYesBorder}}; font-family: inherit; font-size: 16px; font-weight: 600; color: {{navy}}; cursor: pointer"><span>{{t.yes}}</span><span aria-hidden="true" style="width: 22px; height: 22px; flex: none; border-radius: 999px; border: 2px solid {{resYesDot}}; background: {{resYesFill}}"></span></button>
+<button type="button" role="radio" aria-checked="{{resNoIs}}" onClick="{{resNoPick}}" style="flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; height: 56px; padding: 0 18px; border-radius: 16px; background: #FFFFFF; border: {{resNoBorder}}; font-family: inherit; font-size: 16px; font-weight: 600; color: {{navy}}; cursor: pointer"><span>{{t.no}}</span><span aria-hidden="true" style="width: 22px; height: 22px; flex: none; border-radius: 999px; border: 2px solid {{resNoDot}}; background: {{resNoFill}}"></span></button>
 </div>
 </div>
 <sc-if value="{{isNo}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <span id="countryLabel" style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.countryLabel}}</span>
-<button type="button" aria-haspopup="dialog" aria-labelledby="countryLabel countryValue" onClick="{{openPicker}}" style="width: 100%; height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; border-radius: 14px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; padding: 0 16px; font-size: 18px; font-family: inherit; color: {{countryColor}}; cursor: pointer; text-align: left">
+<button type="button" aria-haspopup="dialog" aria-labelledby="countryLabel countryValue" onClick="{{openPicker}}" data-list-field="country" style="position: relative; width: 100%; min-height: 56px; box-sizing: border-box; display: flex; align-items: center; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: linear-gradient(180deg, #F3F4F8 0%, #DCDFEA 100%); box-shadow: 0 1px 0.5px rgba(16,39,95,0.25); padding: 12px 44px 12px 20px; font-size: 18px; line-height: 22px; font-weight: 500; letter-spacing: 0.02em; font-family: inherit; color: {{countryColor}}; cursor: pointer; text-align: left">
 <span id="countryValue" style="flex: 1">{{countryDisplay}}</span>
-<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+<svg aria-hidden="true" width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="#1B2757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 19px; top: calc(50% - 4px); pointer-events: none"><path d="M1 1l5.68 6.19L12.35 1"></path></svg>
 </button>
 <!-- Build 851: the note is helper text, in the style of the email help above (13px, 1.45, muted), 8px under the country field. -->
 <sc-if value="{{hasCountry}}" hint-placeholder-val="{{ false }}">
@@ -200,12 +198,12 @@ return first.concat(second);
 // Copy, both languages (Spanish is a draft).
 var STR = {
   en: { bar: 'Your Information', back: 'Back', close: 'Close', h2: 'Contact and Address', email: 'Email address', emailPh: 'name@example.com', emailInvalid: 'Enter a valid email address.', emailHelp: 'Optional. Add an email for extra security and more convenience. We’ll send a confirmation link to that email. You can confirm it later.', emailHelpBiz: 'An email address is required for business accounts. We’ll email you a link to confirm it.',
-    residence: 'Do you currently live in El Salvador?', optYes: 'Yes, I live in El Salvador', optNo: 'No, I live outside El Salvador', countryLabel: 'Country where you live', selectCountry: 'Select country', selectCountryTitle: 'Select Country',
+    residence: 'Do you currently live in El Salvador?', yes: 'Yes', no: 'No', countryLabel: 'Country where you live', selectCountry: 'Select country', selectCountryTitle: 'Select Country',
     abroadNote: 'We need to review your residence. Please finish your identity verification. Chivo Support will contact you after you submit your application.',
     continue: 'Continue', saveDraft: 'Save Draft', draftTitle: 'Your Progress Is Saved', draftBody: 'Come back anytime and pick up where you left off.', keepGoing: 'Keep Going', exitForNow: 'Exit for Now',
     searchCountry: 'Search country', clearSearch: 'Clear search', countries: 'Countries', noResA: 'No countries match ', noResB: '. Check the spelling or try the country’s name in English.' },
   es: { bar: 'Tu información', back: 'Atrás', close: 'Cerrar', h2: 'Contacto y dirección', email: 'Correo electrónico', emailPh: 'nombre@ejemplo.com', emailInvalid: 'Ingresa un correo válido.', emailHelp: 'Opcional. Agrega un correo para mayor seguridad y más comodidad. Enviaremos un enlace de confirmación a ese correo. Puedes confirmarlo después.', emailHelpBiz: 'El correo electrónico es obligatorio para las cuentas de negocio. Te enviaremos un enlace para confirmarlo.',
-    residence: '¿Vives actualmente en El Salvador?', optYes: 'Sí, vivo en El Salvador', optNo: 'No, vivo fuera de El Salvador', countryLabel: 'País donde vives', selectCountry: 'Selecciona un país', selectCountryTitle: 'Selecciona un país',
+    residence: '¿Vives actualmente en El Salvador?', yes: 'Sí', no: 'No', countryLabel: 'País donde vives', selectCountry: 'Selecciona un país', selectCountryTitle: 'Selecciona un país',
     abroadNote: 'Necesitamos revisar tu residencia. Por favor completa la verificación de tu identidad. Soporte Chivo te contactará después de que envíes tu solicitud.',
     continue: 'Continuar', saveDraft: 'Guardar borrador', draftTitle: 'Tu progreso está guardado', draftBody: 'Vuelve cuando quieras y continúa donde lo dejaste.', keepGoing: 'Seguir', exitForNow: 'Salir por ahora',
     searchCountry: 'Buscar país', clearSearch: 'Borrar búsqueda', countries: 'Países', noResA: 'Ningún país coincide con ', noResB: '. Revisa la ortografía o prueba con el nombre en inglés.' }
@@ -233,7 +231,7 @@ var rows = [
 { k: L('Screen', 'Pantalla'), v: L('Contact and address', 'Contacto y dirección') + ' · Contact.dc.html' + (s.draftOpen ? L(' (draft saved screen open)', ' (pantalla de borrador guardado abierta)') : '') },
 { k: L('Rule', 'Regla'), v: L('Continue disabled until the email is valid (Personal: may be empty) and residence is answered (abroad: a country chosen)', 'Continuar deshabilitado hasta que el correo sea válido (Personal: puede quedar vacío) y la residencia esté respondida (exterior: un país elegido)') },
 { k: L('Email', 'Correo'), v: L('Personal: optional\nBusiness: required\nOn submit, a confirmation link is sent to the address. The flow continues without waiting for the user to confirm. The email tells a recipient who did not sign up to ignore it\nAn address that is not valid: the field turns red and “Enter a valid email address.” shows once the user has left the field. Both clear when the address is valid or the field is empty. Nothing shows while the first attempt is being typed', 'Personal: opcional\nNegocio: obligatorio\nAl enviar, se manda un enlace de confirmación a la dirección. El flujo continúa sin esperar a que la persona confirme. El correo le dice a quien no se registró que lo ignore\nUna dirección no válida: el campo se pone rojo y aparece “Ingresa un correo válido.” cuando la persona sale del campo. Ambos se quitan cuando la dirección es válida o el campo queda vacío. No aparece nada mientras se escribe el primer intento') },
-{ k: L('Residence', 'Residencia'), v: L('Defaults to Yes. A user who lives abroad picks a country (United States pinned first; search works in both languages) and skips the address step. Support reviews the residence after identity verification\nA user who lives outside El Salvador always goes to review instead of automatic approval (see Goes to review on Results)', 'Sí por defecto. Quien vive en el exterior elige un país (Estados Unidos fijo al inicio; la búsqueda funciona en ambos idiomas) y omite el paso de dirección. Soporte revisa la residencia después de la verificación de identidad\nQuien vive fuera de El Salvador siempre pasa a revisión en lugar de la aprobación automática (ver Pasa a revisión en Resultados)') },
+{ k: L('Residence', 'Residencia'), v: L('Asked with Yes / No side by side, the control of the PEP questions. Yes is selected when the screen opens. A user who lives abroad picks a country (United States pinned first; search works in both languages) and skips the address step. Support reviews the residence after identity verification\nA user who lives outside El Salvador always goes to review instead of automatic approval (see Goes to review on Results)', 'Se pregunta con Sí / No lado a lado, el control de las preguntas PEP. Sí viene seleccionado al abrir la pantalla. Quien vive en el exterior elige un país (Estados Unidos fijo al inicio; la búsqueda funciona en ambos idiomas) y omite el paso de dirección. Soporte revisa la residencia después de la verificación de identidad\nQuien vive fuera de El Salvador siempre pasa a revisión en lugar de la aprobación automática (ver Pasa a revisión en Resultados)') },
 { k: L('Save Draft', 'Guardar borrador'), v: L('Exit for Now saves the state and closes the app (prototype: → Welcome). Resuming lands here', 'Salir por ahora guarda el estado y cierra la app (prototipo: → Bienvenida). Al retomar se llega aquí') },
 { k: L('Should', 'Requisito'), v: L('Verify email deliverability server-side', 'Verificar en el servidor que el correo sea entregable') },
 { k: L('Back', 'Atrás'), v: L('Register: none, and no back arrow. The PIN is created and the registration in progress is saved from that step on; Save Draft leaves\nFirst 4.0 log in: ID details, or the PIN screen when the document step was already passed', 'Registro: ninguno, y sin flecha de regreso. El PIN ya se creó y el registro en curso queda guardado desde ese paso; Guardar borrador permite salir\nPrimer inicio de sesión en 4.0: Datos del documento, o la pantalla del PIN cuando el paso del documento ya se aprobó') },
@@ -281,7 +279,12 @@ onEmailBlur: function () { self.setState({ emailFocused: false, emailChecked: tr
 fillValid: function () { self.setState({ email: 'maria.h@example.com', residence: 'abroad', country: 'United States' }); },
 residence: s.residence,
 isNo: s.residence === 'abroad',
-onResidence: function (e) { self.setState({ residence: e.target.value }); },
+// Build 856: residence is asked with Yes / No side by side (the control of the PEP questions). 'sv' = Yes, 'abroad' = No.
+resYesIs: s.residence === 'sv' ? 'true' : 'false', resNoIs: s.residence === 'abroad' ? 'true' : 'false',
+resYesPick: function () { self.setState({ residence: 'sv' }); }, resNoPick: function () { self.setState({ residence: 'abroad' }); },
+resYesBorder: s.residence === 'sv' ? '2px solid ' + navy : '1px solid #E2DDD1', resNoBorder: s.residence === 'abroad' ? '2px solid ' + navy : '1px solid #E2DDD1',
+resYesDot: s.residence === 'sv' ? navy : '#C9C3B5', resNoDot: s.residence === 'abroad' ? navy : '#C9C3B5',
+resYesFill: s.residence === 'sv' ? navy : 'transparent', resNoFill: s.residence === 'abroad' ? navy : 'transparent',
 countryDisplay: s.country ? nameOf(s.country, lang) : T.selectCountry,
 hasCountry: !!s.country,
 countryColor: s.country ? navy : navy,

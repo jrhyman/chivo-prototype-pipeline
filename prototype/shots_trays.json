@@ -801,7 +801,7 @@
 "5",
 "6",
 1500,
-"Next",
+"Continue",
 800
 ],
 "state": {
@@ -911,12 +911,88 @@
 "5",
 "6",
 1500,
-"Siguiente",
+"Continuar",
 800
 ],
 "state": {
 "Document": {
 "dupOpen": "x"
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R16",
+"lang": "en",
+"name": "55list_work_en",
+"steps": [
+[
+"t",
+"actividad_economica",
+"empleado"
+],
+300
+],
+"state": {
+"FundsPersonal": {
+"listOpen": "sector_trabajo"
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R16",
+"lang": "es",
+"name": "55list_work_es",
+"steps": [
+[
+"t",
+"actividad_economica",
+"empleado"
+],
+300
+],
+"state": {
+"FundsPersonal": {
+"listOpen": "sector_trabajo"
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R17",
+"lang": "en",
+"name": "56list_business_en",
+"state": {
+"FundsBusiness": {
+"listOpen": "actividad_negocio"
+}
+},
+"measure": [
+"[role=dialog]",
+"[role=dialog] h2",
+"[role=dialog] button"
+]
+},
+{
+"id": "R17",
+"lang": "es",
+"name": "56list_business_es",
+"state": {
+"FundsBusiness": {
+"listOpen": "actividad_negocio"
 }
 },
 "measure": [

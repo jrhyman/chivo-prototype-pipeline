@@ -111,9 +111,9 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 <div style="display: flex; flex-direction: column; gap: 8px">
 <span id="countryLabel" style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.country}}</span>
 <!-- Country picker as on Contact and address: a field that opens a searchable sheet. El Salvador first, then alphabetical (build 853). -->
-<button type="button" aria-haspopup="dialog" aria-labelledby="countryLabel countryValue" onClick="{{openPicker}}" style="width: 100%; height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; border-radius: 14px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; padding: 0 16px; font-size: 18px; font-family: inherit; color: {{countryColor}}; cursor: pointer; text-align: left">
+<button type="button" aria-haspopup="dialog" aria-labelledby="countryLabel countryValue" onClick="{{openPicker}}" data-list-field="country" style="position: relative; width: 100%; min-height: 56px; box-sizing: border-box; display: flex; align-items: center; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: linear-gradient(180deg, #F3F4F8 0%, #DCDFEA 100%); box-shadow: 0 1px 0.5px rgba(16,39,95,0.25); padding: 12px 44px 12px 20px; font-size: 18px; line-height: 22px; font-weight: 500; letter-spacing: 0.02em; font-family: inherit; color: {{countryColor}}; cursor: pointer; text-align: left">
 <span id="countryValue" style="flex: 1">{{countryDisplay}}</span>
-<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+<svg aria-hidden="true" width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="#1B2757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 19px; top: calc(50% - 4px); pointer-events: none"><path d="M1 1l5.68 6.19L12.35 1"></path></svg>
 </button>
 </div>
 <sc-if value="{{askName}}" hint-placeholder-val="{{ true }}">

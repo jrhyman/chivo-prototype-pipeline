@@ -25,7 +25,7 @@ exports.until = function (W, done, prefs, max) {
   if (!done(W)) throw new Error('until: stuck on ' + W.where() + ' after ' + trace.join(' > ') + ' · have: ' + W.clickables().map(W.label).join(' | ').slice(0, 600));
   return trace;
 };
-// choose the nth real option on every empty select of the screen
+// choose the nth real option on every empty select of the screen, and (since build 858) on every empty field that opens a list sheet
 exports.fillSelects = function (W, nth) {
   for (let guard = 0; guard < 30; guard++) {
     const sel = W.inputs().find(v => v.tag === 'select' && (v.attrs.value === '' || v.attrs.value == null) && v.attrs.disabled !== true && !v.__tried);
@@ -34,6 +34,25 @@ exports.fillSelects = function (W, nth) {
     if (!opts.length) { sel.__tried = true; continue; }
     const idx = W.inputs().indexOf(sel);
     W.type(idx, String(opts[Math.min(nth || 0, opts.length - 1)].attrs.value));
+  }
+  exports.fillLists(W, nth);
+};
+// a field that opens a list sheet (data-list-field, with its answer in data-value): open it and tap the nth row
+exports.listFields = W => W.clickables().filter(v => v.attrs['data-list-field'] && v.attrs['data-list-field'] !== 'country');
+exports.pickList = function (W, id, nth) {
+  const f = exports.listFields(W).find(v => v.attrs['data-list-field'] === id);
+  if (!f) throw new Error('no list field "' + id + '" on ' + W.where() + ' · have: ' + exports.listFields(W).map(v => v.attrs['data-list-field']).join(' | '));
+  W.click(f);
+  const rows = W.all(o => o.attrs.role === 'option' && typeof o.attrs.onClick === 'function');
+  if (!rows.length) throw new Error('the list of "' + id + '" opened with no rows on ' + W.where());
+  W.click(rows[Math.min(nth || 0, rows.length - 1)]);
+  return W;
+};
+exports.fillLists = function (W, nth) {
+  for (let guard = 0; guard < 10; guard++) {
+    const f = exports.listFields(W).find(v => !v.attrs['data-value']);
+    if (!f) break;
+    exports.pickList(W, f.attrs['data-list-field'], nth);
   }
 };
 exports.fillTexts = function (W, val) {

@@ -2460,6 +2460,206 @@ def izote_855(t, b):
                 '/_blob/' + ILLUS_IZOTE + '" alt="" aria-hidden="true" data-illus="izote" style="display: block; width: 100%; max-width: 358px; height: 100%; max-height: 333px;', b, '855 izote', n=1)
     return t
 
+# ---- build 858: Jeff's decisions of Dec 29, 2026 on the open items of the UI audit -----------------------------------------
+# A field that opens a list sheet is drawn like a dropdown (grey gradient, the 14x9 chevron) and grows when its answer wraps.
+LISTFIELD_858 = ('position: relative; width: 100%; min-height: 56px; box-sizing: border-box; display: flex; align-items: center; border-radius: 12px; border: 1px solid BORDER; '
+                 'background: linear-gradient(180deg, #F3F4F8 0%, #DCDFEA 100%); box-shadow: 0 1px 0.5px rgba(16,39,95,0.25); padding: 12px 44px 12px 20px; font-size: 18px; line-height: 22px; '
+                 'font-weight: 500; letter-spacing: 0.02em; font-family: inherit; color: COLOR; cursor: pointer; text-align: left')
+# The dropdowns' chevron, inside the button: 19px and calc(50% - 4px) from the padding edge are the dropdown's 20px and 24px from the border edge of a 56px field.
+CHEVRON_858 = ('<svg aria-hidden="true" width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="#1B2757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
+               'style="position: absolute; right: 19px; top: calc(50% - 4px); pointer-events: none"><path d="M1 1l5.68 6.19L12.35 1"></path></svg>')
+# The Yes / No control of the PEP questions (R18), key by key.
+def radio_858(key, label):
+    return ('<button type="button" role="radio" aria-checked="{{KEYIs}}" onClick="{{KEYPick}}" style="flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; '
+            'height: 56px; padding: 0 18px; border-radius: 16px; background: #FFFFFF; border: {{KEYBorder}}; font-family: inherit; font-size: 16px; font-weight: 600; color: {{navy}}; cursor: pointer">'
+            '<span>{{t.LABEL}}</span><span aria-hidden="true" style="width: 22px; height: 22px; flex: none; border-radius: 999px; border: 2px solid {{KEYDot}}; background: {{KEYFill}}"></span></button>').replace('KEY', key).replace('LABEL', label)
+# The list sheet of the funds forms: the sheet of the country list (title, round close button, rows with a divider, the chosen row bold with a tick), without the search.
+LISTSHEET_858 = '''<!-- Build 858: the list sheet. A question whose answers are longer than the field opens it in place of a standard dropdown. It is the sheet of the country list without the search: rows wrap to two lines, the chosen row is bold with a tick, a tap stores the answer and closes. -->
+<sc-if value="{{listOpen}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(12, 11, 48, 0.5)"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="listTitle" data-list-sheet style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 720px; background: #FFFFFF; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; padding: 27px 20px 0; box-sizing: border-box">
+<div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 8px">
+<h2 id="listTitle" style="flex: 1; margin: 8px 0; font-size: 24px; line-height: 28px; font-weight: 600">{{listTitle}}</h2>
+<button type="button" aria-label="{{t.close}}" onClick="{{closeList}}" style="width: 44px; height: 44px; flex: none; border-radius: 999px; border: 0; background: #EAECF5; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+</button>
+</div>
+<div role="listbox" aria-labelledby="listTitle" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 0 -20px; padding: 0 20px 24px">
+<sc-for list="{{listRows}}" as="r" hint-placeholder-count="15">
+<button type="button" role="option" aria-selected="{{r.selected}}" onClick="{{r.pick}}" style="width: 100%; min-height: 52px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; border: 0; border-bottom: 1px solid #DFE2EC; background: transparent; padding: 10px 4px; font-size: 16px; line-height: 22px; font-family: inherit; font-weight: {{r.weight}}; color: {{navy}}; text-align: left; cursor: pointer">
+<span style="flex: 1">{{r.label}}</span>
+<sc-if value="{{r.selected}}" hint-placeholder-val="{{ false }}">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+</sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+'''
+# The questions of the funds forms whose answers do not fit the field on one line: id, bindings' stem, number of answers, the key of the question's label.
+LISTS_858 = {'FundsPersonal': [('sector_trabajo', 'sectorTrabajo', 14, 'q_sector'), ('actividad_negocio', 'actividadNegocio', 15, 'q_negocio')],
+             'FundsBusiness': [('actividad_negocio', 'actividadNegocio', 15, 'q_negocio')]}
+LONG_ROW_858 = {
+    'FundsPersonal': ('“What kind of work do you do?” and “What does your business do?” open a list sheet in place of a standard dropdown, because their answers are longer than the field',
+                      '“¿Qué tipo de trabajo haces?” y “¿A qué se dedica tu negocio?” abren una hoja con la lista en lugar de un menú desplegable estándar, porque sus respuestas son más largas que el campo'),
+    'FundsBusiness': ('“What does the company or organization do?” opens a list sheet in place of a standard dropdown, because its answers are longer than the field',
+                      '“¿A qué se dedica la empresa u organización?” abre una hoja con la lista en lugar de un menú desplegable estándar, porque sus respuestas son más largas que el campo')}
+
+def audit_decisions_858(t, b):
+    """Jeff, Dec 29, 2026, on the items of the UI audit that were still open: 37 "agree.", 38 "agree", 44 "implement as recommended.", 57 "yes implmement", 29 "ok", 30 "agreed",
+    L14 declined old account "Lets add them there." Navy: "Use the color that is currently everywhere in the ptotoype." (nothing to change)."""
+    # 37: R7 asks "Do you currently live in El Salvador?" with Yes / No side by side, the control of R18, in place of a dropdown with two options. Yes stays selected when the screen opens.
+    if b == 'Contact':
+        old = ('<label for="residence" style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.residence}}</label>\n<div style="position: relative">\n'
+               '<select id="residence" value="{{residence}}" onChange="{{onResidence}}" style="width: 100%; height: 56px; box-sizing: border-box; appearance: none; -webkit-appearance: none; border-radius: 12px; '
+               'border: 1px solid rgba(18,26,58,0.10); background: linear-gradient(180deg, #F3F4F8 0%, #DCDFEA 100%); box-shadow: 0 1px 0.5px rgba(16,39,95,0.25); font-weight: 500; letter-spacing: 0.02em; '
+               'padding: 0 44px 0 20px; font-size: 18px; font-family: inherit; color: {{navy}}; cursor: pointer">\n<option value="sv">{{t.optYes}}</option>\n<option value="abroad">{{t.optNo}}</option>\n</select>\n'
+               '<svg aria-hidden="true" width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="#1B2757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
+               'style="position: absolute; right: 20px; top: 24px; pointer-events: none"><path d="M1 1l5.68 6.19L12.35 1"></path></svg>\n</div>\n')
+        new = ('<span id="residenceLabel" style="font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.residence}}</span>\n'
+               '<!-- Build 858: Yes / No side by side, the control of the PEP questions (R18), in place of a dropdown with two options. Yes is selected when the screen opens. -->\n'
+               '<div role="radiogroup" aria-labelledby="residenceLabel" style="display: flex; gap: 12px">\n' + radio_858('resYes', 'yes') + '\n' + radio_858('resNo', 'no') + '\n</div>\n')
+        t = rep(t, old, new, b, '858 residence as Yes / No', n=1)
+        t = rep(t, "onResidence: function (e) { self.setState({ residence: e.target.value }); },",
+                "// Build 858: residence is asked with Yes / No side by side (the control of the PEP questions). 'sv' = Yes, 'abroad' = No.\n"
+                "resYesIs: s.residence === 'sv' ? 'true' : 'false', resNoIs: s.residence === 'abroad' ? 'true' : 'false',\n"
+                "resYesPick: function () { self.setState({ residence: 'sv' }); }, resNoPick: function () { self.setState({ residence: 'abroad' }); },\n"
+                "resYesBorder: s.residence === 'sv' ? '2px solid ' + navy : '1px solid #E2DDD1', resNoBorder: s.residence === 'abroad' ? '2px solid ' + navy : '1px solid #E2DDD1',\n"
+                "resYesDot: s.residence === 'sv' ? navy : '#C9C3B5', resNoDot: s.residence === 'abroad' ? navy : '#C9C3B5',\n"
+                "resYesFill: s.residence === 'sv' ? navy : 'transparent', resNoFill: s.residence === 'abroad' ? navy : 'transparent',", b, '858 residence logic', n=1)
+        t = rep(t, "optYes: 'Yes, I live in El Salvador', optNo: 'No, I live outside El Salvador', ", "yes: 'Yes', no: 'No', ", b, '858 Yes / No (EN)', n=1)
+        t = rep(t, "optYes: 'Sí, vivo en El Salvador', optNo: 'No, vivo fuera de El Salvador', ", "yes: 'Sí', no: 'No', ", b, '858 Yes / No (ES)', n=1)
+        t = rep(t, "v: L('Defaults to Yes. A user who lives abroad picks", "v: L('Asked with Yes / No side by side, the control of the PEP questions. Yes is selected when the screen opens. A user who lives abroad picks", b, '858 Residence note (EN)', n=1)
+        t = rep(t, "'Sí por defecto. Quien vive en el exterior elige", "'Se pregunta con Sí / No lado a lado, el control de las preguntas PEP. Sí viene seleccionado al abrir la pantalla. Quien vive en el exterior elige", b, '858 Residence note (ES)', n=1)
+
+    # 38: the country field (R7 living abroad, R18 after Yes) is drawn like the other dropdowns: grey gradient, soft edge, the dropdowns' chevron and weight. A long country name wraps and the field grows.
+    if b in ('Contact', 'Pep'):
+        t = rep(t, 'onClick="{{openPicker}}" style="width: 100%; height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; border-radius: 14px; border: 1px solid rgba(18,26,58,0.10); background: #FFFFFF; '
+                   'padding: 0 16px; font-size: 18px; font-family: inherit; color: {{countryColor}}; cursor: pointer; text-align: left">',
+                'onClick="{{openPicker}}" data-list-field="country" style="' + LISTFIELD_858.replace('BORDER', 'rgba(18,26,58,0.10)').replace('COLOR', '{{countryColor}}') + '">', b, '858 country field drawn like a dropdown', n=1)
+        t = rep(t, '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>\n</button>',
+                CHEVRON_858 + '\n</button>', b, '858 country field chevron', n=1)
+
+    # 57: on R16 and R17 the questions whose answers are longer than the field open a list sheet (the country list's sheet, without the search). Rows wrap; the chosen answer wraps in the field.
+    if b in LISTS_858:
+        for fid, c, n, q in LISTS_858[b]:
+            C = c[0].upper() + c[1:]
+            old = ('<select id="ID" aria-invalid="{{STEMErr}}" value="{{STEM}}" onChange="{{onCAP}}" onBlur="{{onCAPBlur}}" style="width: 100%; height: 56px; box-sizing: border-box; appearance: none; -webkit-appearance: none; '
+                   'border-radius: 12px; border: 1px solid {{STEMBorder}}; background: linear-gradient(180deg, #F3F4F8 0%, #DCDFEA 100%); padding: 0 44px 0 20px; font-size: 18px; font-weight: 500; letter-spacing: 0.02em; '
+                   'color: {{STEMColor}}; cursor: pointer; box-shadow: 0 1px 0.5px rgba(16,39,95,0.25)">\n<option value="">{{t.phOpt}}</option>\n'
+                   '<sc-for list="{{STEMOpts}}" as="o" hint-placeholder-count="COUNT"><option value="{{o.v}}">{{o.label}}</option></sc-for>\n</select>'
+                   '<svg aria-hidden="true" width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="#1B2757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
+                   'style="position: absolute; right: 20px; top: 24px; pointer-events: none"><path d="M1 1l5.68 6.19L12.35 1"></path></svg>')
+            new = ('<button type="button" id="ID" data-list-field="ID" data-value="{{STEM}}" aria-haspopup="dialog" aria-labelledby="ID_label ID_value" onClick="{{openCAP}}" onBlur="{{onCAPBlur}}" style="'
+                   + LISTFIELD_858.replace('BORDER', '{{STEMBorder}}').replace('COLOR', '{{STEMColor}}') + '"><span id="ID_value" style="flex: 1">{{STEMShown}}</span>' + CHEVRON_858 + '</button>')
+            sub = lambda s: s.replace('ID', fid).replace('STEM', c).replace('CAP', C).replace('COUNT', str(n))
+            t = rep(t, sub(old), sub(new), b, '858 list field ' + fid, n=1)
+            t = rep(t, '<label for="%s" style=' % fid, '<label id="%s_label" for="%s" style=' % (fid, fid), b, '858 list field label ' + fid, n=1)
+        t = rep(t, '<!-- Save draft tray. -->\n', LISTSHEET_858 + '<!-- Save draft tray. -->\n', b, '858 list sheet', n=1)
+        t = rep(t, "function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }\n",
+                "function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }\n"
+                "// Build 858: the questions whose answers are longer than the field. They open a list sheet in place of a standard dropdown. campo: the key of the question's label in STR.\n"
+                "var LISTS = { " + ', '.join("%s: '%s'" % (fid, q) for fid, c, n, q in LISTS_858[b]) + " };\n", b, '858 LISTS', n=1)
+        t = rep(t, "var st = { draftOpen: false, touched: {} };", "var st = { draftOpen: false, listOpen: '', touched: {} };", b, '858 list state', n=1)
+        t = rep(t, "if (k !== 'draftOpen' && k !== 'touched' && typeof kept[k] === 'string')", "if (k !== 'draftOpen' && k !== 'listOpen' && k !== 'touched' && typeof kept[k] === 'string')", b, '858 list state is never restored', n=1)
+        t = rep(t, "        v['on' + K] = function (e) { var o = {}; o[f.campo] = e.target.value; self.setState(o); };\n",
+                "        v['on' + K] = function (e) { var o = {}; o[f.campo] = e.target.value; self.setState(o); };\n"
+                "        if (LISTS[f.campo]) {   // build 858: the field shows the chosen answer and opens the list sheet. Leaving it does not count while the sheet is open.\n"
+                "          var cur = f.opts.filter(function (o) { return o[0] === s[f.campo]; })[0];\n"
+                "          v[k + 'Shown'] = cur ? (lang === 'es' ? cur[2] : cur[1]) : T.phOpt;\n"
+                "          v['open' + K] = function () { self.setState({ listOpen: f.campo }); };\n"
+                "          v['on' + K + 'Blur'] = function () { if (!self.state.listOpen) touch(f.campo)(); };\n"
+                "        }\n", b, '858 list field bindings', n=1)
+        t = rep(t, "    });\n    return v;\n  }\n}\n</script>",
+                "    });\n"
+                "    // Build 858: the list sheet. A tap on a row stores the answer and closes. Closing without an answer counts as leaving the field empty, so its error shows.\n"
+                "    var lf = FIELDS.filter(function (f) { return LISTS[f.campo] && f.campo === s.listOpen; })[0];\n"
+                "    v.listOpen = !!lf;\n"
+                "    v.listTitle = lf ? T[LISTS[lf.campo]] : '';\n"
+                "    v.listRows = lf ? lf.opts.map(function (o) { var on = s[lf.campo] === o[0]; return { label: lang === 'es' ? o[2] : o[1], selected: on, weight: on ? 700 : 400, pick: function () { var x = { listOpen: '' }; x[lf.campo] = o[0]; self.setState(x); } }; }) : [];\n"
+                "    v.closeList = function () { var tt = Object.assign({}, self.state.touched); if (lf) tt[lf.campo] = true; self.setState({ listOpen: '', touched: tt }); };\n"
+                "    return v;\n  }\n}\n</script>", b, '858 list sheet bindings', n=1)
+        t = rep(t, "(s.draftOpen ? L(' (progress saved screen open)', ' (pantalla de progreso guardado abierta)') : '') },",
+                "(s.draftOpen ? L(' (progress saved screen open)', ' (pantalla de progreso guardado abierta)') : '') + (s.listOpen ? L(' (answer list open)', ' (lista de respuestas abierta)') : '') },", b, '858 Screen note', n=1)
+        en, es = LONG_ROW_858[b]
+        t = rep(t, "{ k: L('Rule', 'Regla'), v: L('Continue disabled until every visible question is answered', 'Continuar deshabilitado hasta responder todas las preguntas visibles') },\n",
+                "{ k: L('Rule', 'Regla'), v: L('Continue disabled until every visible question is answered', 'Continuar deshabilitado hasta responder todas las preguntas visibles') },\n"
+                "      { k: L('Long answers', 'Respuestas largas'), v: L('" + en + ". It is the sheet of the country list without the search\\nA row wraps to two lines. The chosen answer wraps in the field, which grows with it\\n"
+                "A tap on a row stores the answer and closes the sheet. Closing it without an answer counts as leaving the field empty: its error shows\\n"
+                "Rule: a question uses the list sheet when its answers do not all fit the field on one line. The other pickers stay standard dropdowns', '"
+                + es + ". Es la hoja de la lista de países, sin la búsqueda\\nUna fila ocupa hasta dos líneas. La respuesta elegida se ajusta en varias líneas dentro del campo, que crece con ella\\n"
+                "Tocar una fila guarda la respuesta y cierra la hoja. Cerrarla sin respuesta cuenta como dejar el campo vacío: se muestra su error\\n"
+                "Regla: una pregunta usa la hoja con la lista cuando sus respuestas no caben todas en una línea del campo. Los demás selectores siguen siendo menús desplegables estándar') },\n", b, '858 Long answers note', n=1)
+
+    # 29 and 30: the account type screen outside registration and on the first 4.0 log in.
+    if b == 'AccountType':
+        # 29: in Change Number ("Your Account Type") the cards carry no helper text. Registration's text advises what to open, not which account the person has.
+        for k in ('persona', 'negocio'):
+            t = rep(t, '<span style="font-size: 14px; line-height: 18px; letter-spacing: 0.02em">{{%sHelpText}}</span>' % k,
+                    '<sc-if value="{{showHelp}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; line-height: 18px; letter-spacing: 0.02em">{{%sHelpText}}</span></sc-if>' % k, b, '858 helper text only in registration', n=1)
+            t = rep(t, 'box-sizing: border-box; padding: 12px 15px 20px 19px; border-radius: 12px; background: {{%sBg}}' % k, 'box-sizing: border-box; padding: {{cardPad}}; border-radius: 12px; background: {{%sBg}}' % k, b, '858 card padding', n=1)
+        # 30: on the first 4.0 log in the type comes from the account on file, so the screen is a statement with Continue: no cards, and the sentence about the other type at full strength.
+        t = rep(t, '<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px">',
+                '<sc-if value="{{choose}}" hint-placeholder-val="{{ true }}">\n<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px">', b, '858 cards only when there is a choice', n=1)
+        t = rep(t, '</fieldset>\n',
+                '</fieldset>\n</sc-if>\n'
+                '<!-- Build 858, first 4.0 log in: the type comes from the account on file, so nothing is chosen. The title states the type; this sentence, 14px under it, says how the other type is opened later. -->\n'
+                '<sc-if value="{{isStatement}}" hint-placeholder-val="{{ false }}">\n<p style="margin: -2px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{statementText}}</p>\n</sc-if>\n', b, '858 statement', n=1)
+        t = rep(t, 'opacity: {{nextOpacity}}">{{t.next}}</button>', 'opacity: {{nextOpacity}}">{{nextLabel}}</button>', b, '858 Continue on the statement', n=1)
+        t = rep(t, "      showStrip: pur === 'register',\n",
+                "      showStrip: pur === 'register',\n"
+                "      // Build 858. First 4.0 log in (lock): a statement with Continue, no cards. Outside registration (Change Number): the cards carry no helper text.\n"
+                "      choose: !lock, isStatement: !!lock, statementText: lock === 'negocio' ? T.lockOtherPersona : T.lockOtherNegocio, nextLabel: lock ? T.cont : T.next,\n"
+                "      showHelp: pur === 'register', cardPad: pur === 'register' ? '12px 15px 20px 19px' : '16px 15px 16px 19px',\n", b, '858 statement and helper bindings', n=1)
+        t = rep(t, "next: 'Next',", "next: 'Next', cont: 'Continue',", b, '858 Continue (EN)', n=1)
+        t = rep(t, "next: 'Siguiente',", "next: 'Siguiente', cont: 'Continuar',", b, '858 Continue (ES)', n=1)
+        t = rep(t, "{ k: L('Rule', 'Regla'), v: L('Next disabled until an option is chosen; Personal is preselected. Changing the type after verification starts means restarting in the other flow', "
+                   "'Siguiente deshabilitado hasta elegir una opción; Personal viene preseleccionado. Cambiar el tipo después de iniciar la verificación implica reiniciar en el otro flujo') },",
+                "{ k: L('Rule', 'Regla'), v: this.lock() ? L('A statement, not a choice: the title names the type of the account on file and Continue is always enabled. No option is shown', "
+                "'Una declaración, no una elección: el título nombra el tipo de la cuenta registrada y Continuar siempre está habilitado. No se muestra ninguna opción') : "
+                "L('Next disabled until an option is chosen; Personal is preselected. Changing the type after verification starts means restarting in the other flow', "
+                "'Siguiente deshabilitado hasta elegir una opción; Personal viene preseleccionado. Cambiar el tipo después de iniciar la verificación implica reiniciar en el otro flujo')"
+                " + (isChange ? L('\\nThe cards show the type only, with no helper text: the person is saying which account they have, not choosing one to open', "
+                "'\\nLas tarjetas muestran solo el tipo, sin texto de ayuda: la persona indica qué cuenta tiene, no elige una para abrir') : '') },", b, '858 Rule note', n=1)
+        t = rep(t, "v: L('The type comes from the account on file: selected and locked. The other type is registered later with the same phone number', "
+                   "'El tipo viene de la cuenta registrada: seleccionado y bloqueado. El otro tipo se registra después con el mismo número') }",
+                "v: L('The type comes from the account on file. The screen states it and says how the other type is opened later: finish verifying this account, then register the other type with the same phone number. "
+                "Continue → ID details with that tipo_cuenta. Until build 858 it showed both cards with the other one unavailable', "
+                "'El tipo viene de la cuenta registrada. La pantalla lo indica y dice cómo se abre después el otro tipo: terminar de verificar esta cuenta y luego registrar el otro tipo con el mismo número. "
+                "Continuar → Datos del documento con ese tipo_cuenta. Hasta la compilación 858 mostraba las dos tarjetas con la otra no disponible') }", b, '858 First 4.0 log in note', n=1)
+
+    # L14, declined old account: a line introduces the Support numbers, as under review. The declined text of a new registration already does.
+    if b == 'ReviewStatus':
+        t = rep(t, '<!-- Build 853, under review only: says why the numbers follow. The declined body already does. -->\n<sc-if value="{{isPend}}" hint-placeholder-val="{{ true }}">\n',
+                '<!-- Build 853: under review, a line says why the numbers follow. Build 858: the same line on a declined old account, whose text did not introduce them. The declined text of a new registration already does. -->\n'
+                '<sc-if value="{{showHelp}}" hint-placeholder-val="{{ true }}">\n', b, '858 the line before the Support numbers, declined old account', n=1)
+        t = rep(t, "isPend: !dec, isDec: dec, h2:", "isPend: !dec, isDec: dec, showHelp: !dec || old, h2:", b, '858 showHelp', n=1)
+
+    # 44: five pairs of wording, one way each.
+    if b in ('Document', 'DocumentBusiness'):   # the tray after the person refused the camera no longer shares its title with the tray that asks first
+        t = rep(t, "deniedTitle: 'Camera Access Is Needed'", "deniedTitle: 'Camera Access Is Off'", b, '858 camera refused title (EN)', n=1)
+        t = rep(t, "deniedTitle: 'Se necesita acceso a la cámara'", "deniedTitle: 'El acceso a la cámara está desactivado'", b, '858 camera refused title (ES)', n=1)
+    CALL = {'Document': (2, 1, 2, 1, 0), 'DocumentBusiness': (2, 0, 1, 0, 1), 'Verifying': (1, 0, 1, 0, 0)}   # "contact Chivo Support" everywhere
+    if b in CALL:
+        for (a, z), n in zip((('call Chivo Support', 'contact Chivo Support'), ('Call Chivo Support', 'Contact Chivo Support'), ('llama a Soporte Chivo', 'contacta a Soporte Chivo'),
+                              ('Llama a Soporte Chivo', 'Contacta a Soporte Chivo'), ('llamar a Soporte Chivo', 'contactar a Soporte Chivo')), CALL[b]):
+            t = rep(t, a, z, b, '858 ' + z, n=n)
+    if b == 'PinDone':   # "SMS", as everywhere else
+        t = rep(t, 'We have sent a text message confirming this change.', 'We have sent an SMS confirming this change.', b, '858 SMS (EN)', n=2)
+        t = rep(t, 'Te enviamos un mensaje de texto confirmando este cambio.', 'Te enviamos un SMS confirmando este cambio.', b, '858 SMS (ES)', n=2)
+    WILL = {'DocumentBusiness': 1, 'Outcome': 2, 'ReviewStatus': 1, 'Verifying': 1}   # "We’ll", as in the other six places (English only)
+    if b in WILL:
+        t = rep(t, "'We will ", "'We’ll ", b, '858 We’ll', n=WILL[b])
+    if b == 'Main':   # L15 names the document that changed when it is only the Privacy Policy
+        t = rep(t, "duH1: L('We’ve Updated Our Terms', 'Actualizamos nuestros términos'),",
+                "duH1: s.docsUpd === 'privacy' ? L('We’ve Updated Our Privacy Policy', 'Actualizamos nuestra Política de Privacidad') : L('We’ve Updated Our Terms', 'Actualizamos nuestros términos'),", b, '858 L15 title, Privacy Policy only', n=1)
+        t = rep(t, "      { k: L('Boxes', 'Casillas'), v: L('Only the document that changed",
+                "      { k: L('Title', 'Título'), v: L('“We’ve Updated Our Privacy Policy” when only the Privacy Policy changed. “We’ve Updated Our Terms” when the Terms & Conditions changed, alone or with the Privacy Policy', "
+                "'“Actualizamos nuestra Política de Privacidad” cuando solo cambió la Política de Privacidad. “Actualizamos nuestros términos” cuando cambiaron los Términos y Condiciones, solos o junto con la Política de Privacidad') },\n"
+                "      { k: L('Boxes', 'Casillas'), v: L('Only the document that changed", b, '858 L15 Title note', n=1)
+    return t
+
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -2523,6 +2723,7 @@ def main():
         t = audit_flow_853(t, b)
         t = audit_look_854(t, b)
         t = izote_855(t, b)
+        t = audit_decisions_858(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -2531,8 +2732,8 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 855
-STAMP = 'Dec 29, 2026 · 10:00 AM PT · 18:00 GMT'
+BUILD = 858
+STAMP = 'Dec 29, 2026 · 12:30 PM PT · 20:30 GMT'
 SYNC_EN = 'Dec 29, 2026'
 SYNC_ES = '29 dic 2026'
 SPLASH26 = True  # the 00D26 opening animation, prototype/splash26 (replaces SPLASH, the build 803 attempt)
@@ -2554,6 +2755,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
+LOG_858_EN = 'b858 · PROVISIONAL'
+LOG_858_ES = 'b858 · PROVISIONAL'
 LOG_855_EN = 'b855 · Politically Exposed Person (R18) and We’ve Updated Our Terms (L15): a new illustration, the izote, El Salvador’s national flower, in front of the sun, replaces the fisherman. Nothing else changed.'
 LOG_855_ES = 'b855 · Persona expuesta políticamente (R18) y Actualizamos nuestros términos (L15): una ilustración nueva, el izote, la flor nacional de El Salvador, frente al sol, reemplaza al pescador. Nada más cambió.'
 LOG_854_EN = 'b854 · Eighteen look and copy fixes from the review of build 849; no flow or rule changed. One gold: buttons, the progress bar, the focus ring and the selection ring use the gold of the illustrations and of the brand guide (#F9AE00; it was #F7AD29), on every screen. Ways out: a way out beside a main button is an underlined link on screens, as in trays: Not Now (L5), Log Out (L15), Cancel (P2, C1), Exit for Now (R14, R15 with an expired ID) and Exit when the ID scan cannot start (R11 to R13); the main button of those screens sits at 720, as on the forms. Next on L2 and P1 sits at 720 too, with Changed Your Number? in the link’s place. Forms: typed and chosen text is 18px in every field (it was 20, 18, 17 and 16); the space between field groups is 32px everywhere and no longer stretches or squeezes on the ID forms (R4, R5, R9, R10, L12, P3, C2), so the fields of R5 stay put when a message appears; the three date of birth fields are equal on the company forms too; the month shows its number and short name (05 May) and the day has two digits; on Source and Use of Funds (R16, R17) a field with an error turns red and its help stays under the message. PIN screens: on the known-device log in (L6, L11) Not you? Log Out sits beside the name, so the keypad sits where it sits on every PIN screen; Use Face ID is a link like Forgot Your PIN?. SMS code: the boxes, the status line and Resend SMS share the left edge of the text. Contrast and touch: success text and the success state of the code and PIN boxes use the green of Verified; the inactive tab labels of Profile and Home are darker; the language buttons of Welcome and Edit on Profile are 44px to the finger. Copy: the PEP definition (R18, the i beside the title) is a short list at 14px; Spanish: the title of C5 breaks after celular, and Este documento ya está en uso replaces Este ID ya está en uso.'
@@ -2689,6 +2892,7 @@ ROWS_825 = {'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycIntro
 ROWS_826 = {'register', 'phone', 'account', 'idDetails', 'idDetailsBusiness', 'pinCreate', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'rekycLogin', 'loginPhone', 'loginPin', 'unlock', 'rekycPin', 'rekycResume', 'rekycRescan', 'docsUpdate', 'pinPhone', 'pinKycIntro', 'pinKycDoc', 'pinNew', 'pcIntro', 'pcDoc', 'pcPhone'}  # build 826: the alignment pass (titles at one height, PIN screens, 14px body text, the fade in white)
 ROWS_827 = {'loginPin', 'rekycPin', 'pinCreate', 'pinNew'}  # build 827: Forgot Your PIN? left-aligned on L4 and L10; the status line left on the PIN screens
 ROWS_828 = {'register', 'rekycLogin', 'docsUpdate', 'fundsPersonal', 'fundsBusiness', 'contact', 'declaration', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'home', 'homeAbroad', 'outcome', 'pep', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'profile', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 828: the Funds title, 60px buttons in sheets, 14px text on Privacy and updated terms
+ROWS_858 = {'contact', 'pep', 'fundsPersonal', 'fundsBusiness', 'account', 'reviewStatus'}  # PROVISIONAL
 ROWS_855 = {'pep', 'docsUpdate'}  # build 855: the izote flower
 ROWS_854 = {'welcome', 'register', 'phone', 'account', 'idDetails', 'idDetailsBusiness', 'pinCreate', 'contact', 'address', 'document', 'documentBusiness', 'netkiDui', 'netkiPassport', 'netkiBusiness', 'verifying', 'verifyingBiz', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'outcome', 'rekycLogin', 'loginPhone', 'accounts', 'loginPin', 'bioOffer', 'unlock', 'home', 'homeAbroad', 'rekycPick', 'rekycPin', 'rekycResume', 'rekycRescan', 'acctMixed', 'reviewStatus', 'docsUpdate', 'profile', 'pinPhone', 'pinKycIntro', 'pinKycDoc', 'pinKycVerifying', 'pinNew', 'pinDone', 'pinLimit', 'pcIntro', 'pcDoc', 'pcVerifying', 'pcPhone', 'pcResult', 'pcLimit'}  # build 854: every row (one gold on every screen), with the look and copy fixes of the UI audit on most of them
 ROWS_853 = {'welcome', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'pinCreate', 'pinNew', 'contact', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying', 'pinLimit', 'pcLimit', 'pinKycDoc', 'pcDoc', 'pep', 'outcome', 'reviewStatus', 'idDetails', 'idDetailsBusiness', 'document', 'documentBusiness', 'rekycRescan'}  # build 853: fourteen flow fixes from the audit (headers of P4, C3 and the SMS code screens; Back on the PIN confirmation, R7 and P7, C6; email, phone and no-match errors; the review clock on R14, R15; R20 and L14 under review; El Salvador first on R18; the year list; the ES and EN names)
@@ -2867,11 +3071,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_855_EN, LOG_855_ES), (LOG_854_EN, LOG_854_ES), (LOG_853_EN, LOG_853_ES), (LOG_852_EN, LOG_852_ES), (LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_858_EN, LOG_858_ES), (LOG_855_EN, LOG_855_ES), (LOG_854_EN, LOG_854_ES), (LOG_853_EN, LOG_853_ES), (LOG_852_EN, LOG_852_ES), (LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 855 if k.group(1) in ROWS_855 else 854 if k.group(1) in ROWS_854 else 853 if k.group(1) in ROWS_853 else 852 if k.group(1) in ROWS_852 else 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 858 if k.group(1) in ROWS_858 else 855 if k.group(1) in ROWS_855 else 854 if k.group(1) in ROWS_854 else 853 if k.group(1) in ROWS_853 else 852 if k.group(1) in ROWS_852 else 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):

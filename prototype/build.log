@@ -88,6 +88,18 @@ AccountType          851 the form no longer scrolls by 4px                      
 AccountType          851 code note                                                1
 AccountType          854 one gold                                                 17
 AccountType          854 disabled button, tint of the one gold                    1
+AccountType          856 helper text only in registration                         1
+AccountType          856 card padding                                             1
+AccountType          856 helper text only in registration                         1
+AccountType          856 card padding                                             1
+AccountType          856 cards only when there is a choice                        1
+AccountType          856 statement                                                1
+AccountType          856 Continue on the statement                                1
+AccountType          856 statement and helper bindings                            1
+AccountType          856 Continue (EN)                                            1
+AccountType          856 Continue (ES)                                            1
+AccountType          856 Rule note                                                1
+AccountType          856 First 4.0 log in note                                    1
 Accounts             Google Fonts link removed                                    1
 Accounts             font faces + theme css                                       1
 Accounts             font family                                                  2
@@ -311,6 +323,14 @@ Contact              854 one gold                                               
 Contact              854 disabled button, tint of the one gold                    1
 Contact              854 typed text 18px                                          2
 Contact              854 country field 18px                                       1
+Contact              856 residence as Yes / No                                    1
+Contact              856 residence logic                                          1
+Contact              856 Yes / No (EN)                                            1
+Contact              856 Yes / No (ES)                                            1
+Contact              856 Residence note (EN)                                      1
+Contact              856 Residence note (ES)                                      1
+Contact              856 country field drawn like a dropdown                      1
+Contact              856 country field chevron                                    1
 Declaration          Google Fonts link removed                                    1
 Declaration          font faces + theme css                                       1
 Declaration          font family                                                  2
@@ -518,6 +538,12 @@ Document             854 months with their number                               
 Document             854 day option                                               1
 Document             854 days with two digits                                     1
 Document             854 Spanish: documento, not ID                               2
+Document             856 camera refused title (EN)                                1
+Document             856 camera refused title (ES)                                1
+Document             856 contact Chivo Support                                    2
+Document             856 Contact Chivo Support                                    1
+Document             856 contacta a Soporte Chivo                                 2
+Document             856 Contacta a Soporte Chivo                                 1
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -657,6 +683,12 @@ DocumentBusiness     854 year field, equal width                                
 DocumentBusiness     854 months with their number                                 1
 DocumentBusiness     854 day option                                               1
 DocumentBusiness     854 days with two digits                                     1
+DocumentBusiness     856 camera refused title (EN)                                1
+DocumentBusiness     856 camera refused title (ES)                                1
+DocumentBusiness     856 contact Chivo Support                                    2
+DocumentBusiness     856 contacta a Soporte Chivo                                 1
+DocumentBusiness     856 contactar a Soporte Chivo                                1
+DocumentBusiness     856 We’ll                                                    1
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -731,6 +763,16 @@ FundsBusiness        854 border follows the error                               
 FundsBusiness        854 border of Other follows the error                        1
 FundsBusiness        854 error border on each field                               4
 FundsBusiness        854 help stays under the message                             3
+FundsBusiness        856 list field actividad_negocio                             1
+FundsBusiness        856 list field label actividad_negocio                       1
+FundsBusiness        856 list sheet                                               1
+FundsBusiness        856 LISTS                                                    1
+FundsBusiness        856 list state                                               1
+FundsBusiness        856 list state is never restored                             1
+FundsBusiness        856 list field bindings                                      1
+FundsBusiness        856 list sheet bindings                                      1
+FundsBusiness        856 Screen note                                              1
+FundsBusiness        856 Long answers note                                        1
 FundsPersonal        Google Fonts link removed                                    1
 FundsPersonal        font faces + theme css                                       1
 FundsPersonal        font family                                                  2
@@ -800,6 +842,18 @@ FundsPersonal        854 border follows the error                               
 FundsPersonal        854 border of Other follows the error                        1
 FundsPersonal        854 error border on each field                               11
 FundsPersonal        854 help stays under the message                             5
+FundsPersonal        856 list field sector_trabajo                                1
+FundsPersonal        856 list field label sector_trabajo                          1
+FundsPersonal        856 list field actividad_negocio                             1
+FundsPersonal        856 list field label actividad_negocio                       1
+FundsPersonal        856 list sheet                                               1
+FundsPersonal        856 LISTS                                                    1
+FundsPersonal        856 list state                                               1
+FundsPersonal        856 list state is never restored                             1
+FundsPersonal        856 list field bindings                                      1
+FundsPersonal        856 list sheet bindings                                      1
+FundsPersonal        856 Screen note                                              1
+FundsPersonal        856 Long answers note                                        1
 Home                 Google Fonts link removed                                    1
 Home                 font faces + theme css                                       1
 Home                 font family                                                  2
@@ -928,6 +982,8 @@ Main                 854 Log Out on Updated Terms is a link                     
 Main                 854 language button ES, 44px to the finger                   1
 Main                 854 language button EN, 44px to the finger                   1
 Main                 855 izote                                                    1
+Main                 856 L15 title, Privacy Policy only                           1
+Main                 856 L15 Title note                                           1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
@@ -1112,6 +1168,7 @@ Outcome              853 line before the numbers, Spanish                       
 Outcome              853 line before the numbers                                  1
 Outcome              854 one gold                                                 14
 Outcome              854 disabled button, tint of the one gold                    1
+Outcome              856 We’ll                                                    2
 Pep                  Google Fonts link removed                                    1
 Pep                  font faces + theme css                                       1
 Pep                  font family                                                  2
@@ -1205,6 +1262,8 @@ Pep                  854 definition as a list                                   
 Pep                  854 definition strings split into intro, items and closing line 2
 Pep                  854 definition items bound                                   1
 Pep                  855 izote                                                    1
+Pep                  856 country field drawn like a dropdown                      1
+Pep                  856 country field chevron                                    1
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2
@@ -1449,6 +1508,8 @@ PinDone              835 illustration centred by its weight                     
 PinDone              844 first paragraph 14px under the title                     1
 PinDone              854 one gold                                                 7
 PinDone              854 disabled button, tint of the one gold                    1
+PinDone              856 SMS (EN)                                                 2
+PinDone              856 SMS (ES)                                                 2
 PinEnter             Google Fonts link removed                                    1
 PinEnter             font faces + theme css                                       1
 PinEnter             font family                                                  2
@@ -1805,6 +1866,9 @@ ReviewStatus         853 line before the numbers, Spanish                       
 ReviewStatus         853 line before the numbers                                  1
 ReviewStatus         854 one gold                                                 9
 ReviewStatus         854 disabled button, tint of the one gold                    1
+ReviewStatus         856 the line before the Support numbers, declined old account 1
+ReviewStatus         856 showHelp                                                 1
+ReviewStatus         856 We’ll                                                    1
 Unlock               Google Fonts link removed                                    1
 Unlock               font faces + theme css                                       1
 Unlock               font family                                                  2
@@ -1997,6 +2061,9 @@ Verifying            854 one gold                                               
 Verifying            854 disabled button, tint of the one gold                    1
 Verifying            854 Exit for Now is a link                                   1
 Verifying            854 gap under the main button                                1
+Verifying            856 contact Chivo Support                                    1
+Verifying            856 contacta a Soporte Chivo                                 1
+Verifying            856 We’ll                                                    1
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1
