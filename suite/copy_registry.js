@@ -48,7 +48,8 @@ function staticText(tpl, board, forced) {
 
 // Main: bilingual L() pairs that are screen copy. Everything in a DEV row ({ k: L(…), v: L(…) }), the guide, the
 // JUMP menu and the pills is skipped by the key the pair is bound to.
-const MAIN_L_KEEP = /^(du\w+)$/;
+// footerLine (build 872): Welcome's footer line, whose word for build follows the language.
+const MAIN_L_KEEP = /^(du\w+|footerLine)$/;
 function mainL(code) {
   const pat = /(\w+):\s*(?:[^,;{}]*\?\s*)?L\('((?:[^'\\]|\\.)*)',\s*'((?:[^'\\]|\\.)*)'\)/g;
   let m;

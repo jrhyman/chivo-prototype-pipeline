@@ -1054,6 +1054,12 @@ Main                 871 pillsTap: two clicks close together bring the pills bac
 Main                 871 the PILLS switch forgets the last click, so every time the pills are hidden the count starts afresh 1
 Main                 871 the toast                                                1
 Main                 871 the keyboard button reads SHOW PILLS                     1
+Main                 872 the footer line of Welcome is bound, so that it can follow the language 1
+Main                 872 the footer line in English and in Spanish                1
+Main                 872 DEV row App version, English, the first case             1
+Main                 872 DEV row App version, English, the case of the language   1
+Main                 872 DEV row App version, Spanish, the first case             1
+Main                 872 DEV row App version, Spanish, the case of the language   1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3

@@ -22,6 +22,10 @@
 # Output: out.json = {"build", "header", "rows", "keys", "left_out", "report"}, and the rows as <out>.csv beside it, which is
 #   the file the Sheet imports (Claude Docs update with payload {"kind":"importFile","asset":…,"sheetName":…}): no text is
 #   typed again on the way. sheet/new_since_signoff_868.* are the rows that went onto the sheet on Dec 29, 2026.
+#   sheet/new_since_signoff_872_added.* are the rows of --after 868 at build 872 (Dec 30, 2026): the footer line of Welcome, whose
+#   row on the tab (row 1, no mark on it) was brought up to date in place, and two rows of build 870, added as rows 102 and 103.
+#   A text that has a row on the tab and changes again: update that row if it carries no mark, suggestion or comment; if it
+#   carries one, leave it as it is and add the new wording as a new row.
 # Read the printed notes before the rows go anywhere: "found by likeness" is a guess at which reviewed text a new one replaced.
 import sys, os, re, json, csv, difflib, collections
 

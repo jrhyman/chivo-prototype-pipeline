@@ -371,6 +371,12 @@
   "xx": null,
   "build": 859
  },
+ "Main.L:footerLine:CHIVO, S.A. de C.V. · v4.00 Build ###": {
+  "en": "CHIVO, S.A. de C.V. · v4.00 Build ###",
+  "es": "CHIVO, S.A. de C.V. · v4.00 Compilación ###",
+  "xx": null,
+  "build": 872
+ },
  "Main.L:pcFailBody:Please contact Chivo Support to help reset your PIN.": {
   "en": "Please contact Chivo Support to help reset your PIN.",
   "es": "Por favor contacta a Soporte Chivo para ayudarte a restablecer tu PIN.",
@@ -400,12 +406,6 @@
   "es": "Tu documento está vencido. Renuévalo e inténtalo de nuevo, o contacta a Soporte Chivo para restablecer tu PIN.",
   "xx": null,
   "build": 866
- },
- "Main.text:CHIVO, S.A. de C.V. · v4.00 Build ###": {
-  "en": null,
-  "es": null,
-  "xx": "CHIVO, S.A. de C.V. · v4.00 Build ###",
-  "build": 867
  },
  "Netki.outH": {
   "en": "Identity Check Unavailable",

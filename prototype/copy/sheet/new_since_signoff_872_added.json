@@ -1,0 +1,154 @@
+{
+ "build": 872,
+ "header": [
+  "#",
+  "Screens",
+  "What changed",
+  "English",
+  "Spanish",
+  "OK?",
+  "Suggested Spanish",
+  "Suggested English",
+  "Comment",
+  "Before",
+  "State",
+  "Build"
+ ],
+ "rows": [
+  [
+   1,
+   "W",
+   "New text",
+   "CHIVO, S.A. de C.V. · v4.00 Build ###",
+   "CHIVO, S.A. de C.V. · v4.00 Compilación ###",
+   null,
+   null,
+   null,
+   null,
+   null,
+   "Opening state",
+   "872"
+  ],
+  [
+   2,
+   "R14, R15, R20, L7, L8",
+   "English and Spanish reworded",
+   "When your phone asks, tap Allow.",
+   "Cuando tu teléfono pregunte, toca Permitir.",
+   null,
+   null,
+   null,
+   null,
+   "EN: Allow notifications on the next screen.\nES: Permite las notificaciones en la siguiente pantalla.",
+   "Opening state",
+   "870"
+  ],
+  [
+   3,
+   "L7, L8",
+   "English and Spanish reworded",
+   "Know the moment money arrives, and get security alerts for your account.",
+   "Entérate en cuanto te llegue dinero y recibe alertas de seguridad de tu cuenta.",
+   null,
+   null,
+   null,
+   null,
+   "EN: Get notified the moment you receive money, and get alerts that help keep your account secure.\nES: Recibe un aviso en cuanto te llegue dinero, y alertas que ayudan a mantener tu cuenta segura.",
+   "Other state · notifBody",
+   "870"
+  ]
+ ],
+ "keys": [
+  [
+   "Main.L:footerLine:CHIVO, S.A. de C.V. · v4.00 Build ###"
+  ],
+  [
+   "Home.notifNext",
+   "Outcome.notifNext",
+   "Verifying.notifNext"
+  ],
+  [
+   "Home.notifBody"
+  ]
+ ],
+ "left_out": [
+  {
+   "k": "Main.L:pcFailBody:You have reached the limit of identity checks for this account. Try again in 24 hours, or contact Chivo Support to change your phone number.",
+   "en": "You have reached the limit of identity checks for this account. Try again in 24 hours, or contact Chivo Support to change your phone number.",
+   "es": "Alcanzaste el límite de verificaciones de identidad para esta cuenta. Inténtalo de nuevo en 24 horas, o contacta a Soporte Chivo para cambiar tu número de celular.",
+   "build": 866
+  },
+  {
+   "k": "Main.L:pcFailBody:You have reached the limit of identity checks for this account. Try again in 24 hours, or contact Chivo Support to reset your PIN.",
+   "en": "You have reached the limit of identity checks for this account. Try again in 24 hours, or contact Chivo Support to reset your PIN.",
+   "es": "Alcanzaste el límite de verificaciones de identidad para esta cuenta. Inténtalo de nuevo en 24 horas, o contacta a Soporte Chivo para restablecer tu PIN.",
+   "build": 866
+  },
+  {
+   "k": "Phone.introNewNumber",
+   "en": "Enter your new mobile number. We’ll text you a code to confirm it.",
+   "es": "Ingresa tu nuevo número de celular. Te enviaremos un código por SMS para confirmarlo.",
+   "build": 866
+  },
+  {
+   "k": "PinEnter.resetPin",
+   "en": "Reset Your PIN",
+   "es": "Restablece tu PIN",
+   "build": 861
+  },
+  {
+   "k": "Unlock.resetPin",
+   "en": "Reset Your PIN",
+   "es": "Restablece tu PIN",
+   "build": 861
+  },
+  {
+   "k": "AccountType.cont",
+   "en": "Continue",
+   "es": "Continuar",
+   "build": 859
+  },
+  {
+   "k": "Contact.no",
+   "en": "No",
+   "es": "No",
+   "build": 859
+  },
+  {
+   "k": "Contact.yes",
+   "en": "Yes",
+   "es": "Sí",
+   "build": 859
+  },
+  {
+   "k": "Contact.emailInvalid",
+   "en": "Enter a valid email address.",
+   "es": "Ingresa un correo válido.",
+   "build": 853
+  },
+  {
+   "k": "Outcome.barRev",
+   "en": "Your Application",
+   "es": "Tu solicitud",
+   "build": 853
+  },
+  {
+   "k": "Verifying.barPin",
+   "en": "Reset Your PIN",
+   "es": "Restablece tu PIN",
+   "build": 853
+  }
+ ],
+ "report": [
+  "12 parts shown as one row beside the reviewed text Pep.definition",
+  "reviewed wording found by likeness (0.84, list #228): Your ID has expired. Renew it and try again, or contact Chivo Su  <-  Renew your ID and try again, or contact Chivo Support to change ",
+  "reviewed wording found by likeness (0.82, list #227): Your ID has expired. Renew it and try again, or contact Chivo Su  <-  Renew your ID and try again, or contact Chivo Support to reset y",
+  "reviewed wording found by likeness (0.69, list #429): We’ve Updated Our Privacy Policy  <-  We’ve updated our terms",
+  "reviewed wording found by likeness (0.61, list #19): Another country? Tap +503 to change the country code.  <-  Salvadoran mobile numbers have 8 digits and start with 6 or 7. F",
+  "reviewed wording found by likeness (0.97, list #465): Your other account still uses your old number. To change it, go   <-  Your other account still uses your old number. To change it, go ",
+  "reviewed wording found by likeness (0.70, list #337): If your account isn’t verified yet, you’ll need your ID, good li  <-  To continue using Chivo, let’s confirm it’s you. If your account",
+  "reviewed wording found by likeness (0.97, list #37): First, let’s confirm it’s you. You’ll need your identity documen  <-  First, let’s confirm it’s you. You’ll need your identity documen",
+  "reviewed wording found by likeness (0.96, list #335): Welcome Back  <-  Welcome back!",
+  "reviewed wording found by likeness (0.91, list #35): Hello  <-  Hello!"
+ ]
+}
