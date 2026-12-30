@@ -3666,7 +3666,7 @@ if __name__ == '__main__' and 'all' not in sys.argv:
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
 BUILD = 874
-STAMP = 'Dec 30, 2026 · 9:41 AM PT · 17:41 GMT'
+STAMP = 'Dec 30, 2026 · 10:02 AM PT · 18:02 GMT'
 SYNC_EN = 'Dec 30, 2026'
 SYNC_ES = '30 dic 2026'
 SPLASH26 = True  # the 00D26 opening animation, prototype/splash26 (replaces SPLASH, the build 803 attempt)
