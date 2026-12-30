@@ -35,7 +35,8 @@ ORDER = ['New text', 'English and Spanish reworded', 'Spanish reworded', 'Englis
 # The phone's own dialogs, drawn on Profile after the PIN that turns biometrics on (lifted from the biometric offer, L5).
 PHONE = re.compile(r'^Profile\.(and[A-Z]\w*|ios[A-Z]\w*|text:Chivo|text:Face ID)$')
 # The standalone's JUMP rows, and the rows of a text that is not in view as its row opens: where it shows, and when, in plain words
-# (the reviewers cannot open the standalone, so the internal name of a string would tell them nothing).
+# (the reviewers cannot open the standalone, so the internal name of a string would tell them nothing). A third value places the
+# row among the texts of its screen; without one it follows them, in the order of this table.
 PK_ROWS = ['L7', 'L8', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10']
 ELSEWHERE = {
     'Home.openProfile': ('L7, L8', 'the name of the profile circle for a screen reader'),
@@ -62,7 +63,7 @@ ELSEWHERE = {
     'Profile.tu2': ('A5', 'the tray that Top Up at an ATM opens'),
     'Profile.tu3': ('A5', 'the tray that Top Up at an ATM opens'),
     'Profile.noContacts': ('A8', 'when the search finds no contact'),
-    'Profile.searchContacts': ('A8', 'the hint in the search field'),
+    'Profile.searchContacts': ('A8', None, 2.5),      # the hint in the search field, in view as the row opens, under Add a Contact
 }
 
 
@@ -129,12 +130,13 @@ def main():
         hits = [(c, i) for c, i in hits if i is not None]
         note = ELSEWHERE.get(e['k'])
         if hits and not (note and note[1]):
-            e['screens'] = ', '.join(c for c, _ in hits); e['state'] = 'Opening state'
+            codes = [c for c, _ in hits] + [c for c in (re.split(r',\s*', note[0]) if note else []) if c not in [h for h, _ in hits]]
+            e['screens'] = ', '.join(codes); e['state'] = 'Opening state'
             e['pos'] = (PK_ROWS.index(hits[0][0]), hits[0][1])
         elif note:
             e['screens'] = note[0]; e['state'] = ('Other state · ' + note[1]) if note[1] else 'Opening state'
             first = re.match(r'[A-Z]\d+', note[0]).group(0)
-            e['pos'] = (PK_ROWS.index(first), 900)
+            e['pos'] = (PK_ROWS.index(first), note[2] if len(note) > 2 else 900 + list(ELSEWHERE).index(e['k']))
         else:
             raise SystemExit('no screen for %s: add it to ELSEWHERE' % e['k'])
 
