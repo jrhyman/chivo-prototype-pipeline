@@ -1,0 +1,6 @@
+#,Screens,What changed,English,Spanish,OK?,Suggested Spanish,Suggested English,Comment,Before,State,Build
+1,W,New text,"CHIVO, S.A. de C.V. · v4.00 Build ###","CHIVO, S.A. de C.V. · v4.00 Compilación ###",,,,,,Opening state,'872
+2,"R14, R15, R20, L7, L8",English and Spanish reworded,"When your phone asks, tap Allow.","Cuando tu teléfono pregunte, toca Permitir.",,,,,"EN: Allow notifications on the next screen.
+ES: Permite las notificaciones en la siguiente pantalla.",Opening state,'870
+3,"L7, L8",English and Spanish reworded,"Know the moment money arrives, and get security alerts for your account.",Entérate en cuanto te llegue dinero y recibe alertas de seguridad de tu cuenta.,,,,,"EN: Get notified the moment you receive money, and get alerts that help keep your account secure.
+ES: Recibe un aviso en cuanto te llegue dinero, y alertas que ayudan a mantener tu cuenta segura.",Other state · notifBody,'870
