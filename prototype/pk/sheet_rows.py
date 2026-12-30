@@ -37,7 +37,8 @@ PHONE = re.compile(r'^Profile\.(and[A-Z]\w*|ios[A-Z]\w*|text:Chivo|text:Face ID)
 # The standalone's JUMP rows, and the rows of a text that is not in view as its row opens: where it shows, and when, in plain words
 # (the reviewers cannot open the standalone, so the internal name of a string would tell them nothing). A third value places the
 # row among the texts of its screen; without one it follows them, in the order of this table.
-PK_ROWS = ['L7', 'L8', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10']
+# M1 and M2 (Receive Bitcoin and Send Dollars, first drafts since post-KYC build 17) stand last, so that the rows already on the sheet keep their numbers.
+PK_ROWS = ['L7', 'L8', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10', 'M1', 'M2']
 ELSEWHERE = {
     'Home.openProfile': ('L7, L8', 'the name of the profile circle for a screen reader'),
     'Home.viewAll': ('L7', None),
@@ -51,7 +52,7 @@ ELSEWHERE = {
     'Profile.photoUse': ('A1', 'the photo tray, second step'),
     'Profile.photoOther': ('A1', 'the photo tray, second step'),
     'Profile.photoSaved': ('A1', 'after Use This Photo'),
-    'Profile.back': ('A2 to A10', 'the name of the back arrow for a screen reader'),
+    'Profile.back': ('A2 to A10, M1, M2', 'the name of the back arrow for a screen reader'),
     'Profile.close': ('A1, A5', 'the name of a close button for a screen reader'),
     'Profile.emailPh': ('A10', 'the example in the empty email field'),
     'Profile.done': ('A3, A5', None),
@@ -64,6 +65,12 @@ ELSEWHERE = {
     'Profile.tu3': ('A5', 'the tray that Top Up at an ATM opens'),
     'Profile.noContacts': ('A8', 'when the search finds no contact'),
     'Profile.searchContacts': ('A8', None, 2.5),      # the hint in the search field, in view as the row opens, under Add a Contact
+    'Profile.recvQr': ('M1', 'the name of the QR code for a screen reader'),
+    'Profile.recvCopied': ('M1', 'for three seconds after Copy, in its place'),
+    'Profile.recvCur': ('M1', 'the name of the choice Dollars or Bitcoin for a screen reader'),
+    'Profile.sendAmount': ('M2', 'the name of the amount for a screen reader'),
+    'Profile.keyPoint': ('M2', 'the name of the decimal point key for a screen reader'),
+    'Profile.keyDel': ('M2', 'the name of the backspace key for a screen reader'),
 }
 
 
