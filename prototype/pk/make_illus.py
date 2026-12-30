@@ -12,7 +12,10 @@ SET = [('centro_historico_illus_alpha_tight@3x.png', 'illustrations/sun-series/C
        # Post-KYC build 21 (Jeff, Dec 30, of Email Address, ATMs and Settings: "We can add illustrations here"). One drawing to a page and none twice
        # after log in: the Maquilishuat (N117) on Settings, the Izalco volcano (N1) on ATMs, the palm (N19) on Email Address
        # ("why not use the palm so we dont repeat the bird").
-       ('maquilishuat_illus_alpha_tight@3x.png', 'illustrations/sun-series/MAQUILISHUAT_up_alpha.png', (300, 262)),
+       # Since post-KYC build 22 the master is the tree with the pink blossom (the illustrations chat, Dec 30, `main` at e574f08; Jeff: "lets update it
+       # everywhere including the master prototype and the POST KYC porotype where it appears"). Build 21 had placed the white tree, the file this
+       # branch held until then.
+       ('maquilishuat_illus_alpha_tight@3x.png', 'illustrations/sun-series/MAQUILISHUAT_up_alpha.png', (300, 263)),
        ('izalco_illus_alpha_tight@3x.png', 'illustrations/sun-series/IZALCO_up_alpha.png', (300, 271)),
        ('palm_illus_alpha_tight@3x.png', 'illustrations/sun-series/PALM_LEFT_up_alpha.png', (292, 300))]
 for out, src, (w, h) in SET:
