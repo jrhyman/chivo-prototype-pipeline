@@ -150,7 +150,7 @@ var GREEN = '#1B6B45';   // build 854: the green of Verified, 6.5:1 on white (wa
 function wrong(p) { return /^0+$/.test(p); }
 function initials(name) { return (name || '').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join(''); }
 
-// Copy, both languages (Spanish is a draft). The PIN strings match the log-in PIN screen.
+// Copy, both languages. The PIN strings match the log-in PIN screen.
 var STR = {
   en: { bar: 'Log In', back: 'Back', del: 'Delete last digit', forgot: 'Forgot Your PIN?', resetPin: 'Reset Your PIN',
     h2: 'Enter Your PIN', intro: 'Enter the 6-digit PIN you use to open Chivo.',

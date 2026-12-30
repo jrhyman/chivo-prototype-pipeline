@@ -3402,12 +3402,26 @@ DEV_ROW_873 = (r"      { k: L('Text wrapping', 'Ajuste de texto'), v: L('"
     r"') }," + "\n")
 
 
+LANG_EN_A_873 = "applied to every screen. Spanish is a draft; Netki’s Spanish is a placeholder'"
+LANG_EN_B_873 = "applied to every screen. The Spanish is approved'"
+LANG_ES_A_873 = "aplicada a todas las pantallas. El español es un borrador; el de Netki es provisional'"
+LANG_ES_B_873 = "aplicada a todas las pantallas. El español está aprobado'"
+DRAFT_NOTE_A_873 = '// Copy, both languages (Spanish is a draft).'
+DRAFT_NOTE_B_873 = '// Copy, both languages.'
+# Pep keeps its note ("a draft for compliance to confirm": compliance's call, flagged to Jeff) and Netki its own (the SDK ships its Spanish).
+DRAFT_NOTE_BOARDS_873 = {'Accounts', 'BiometricOffer', 'Contact', 'Otp', 'Outcome', 'Phone', 'PhoneChange', 'PhoneChangeResult', 'PinDone', 'PinEnter', 'PinNew', 'Unlock'}
 def no_widows_873(t, b):
     if b == 'Main':
         t = rep(t, WIDOWS_AT_873, WIDOWS_AT_873 + WIDOWS_JS_873, b, '873 no widowed words where the browser does not know text-wrap: pretty', n=1)
         t = rep(t, DEV_AT_873, DEV_ROW_873 + DEV_AT_873, b, '873 DEV row on Welcome: Text wrapping', n=1)
         if t.count('/* widows:start */') != 1 or t.count('/* widows:end */') != 1:
             raise SystemExit('Main: the block of the no-widows helper must be there once, between its two markers')
+        # Jeff, Dec 30: "engineering doesnt need to know the back and forth other than all spanish is approved."
+        t = rep(t, LANG_EN_A_873, LANG_EN_B_873, b, '873 DEV row Language on Welcome: the Spanish is approved (English note)', n=1)
+        t = rep(t, LANG_ES_A_873, LANG_ES_B_873, b, '873 DEV row Language on Welcome: the Spanish is approved (Spanish note)', n=1)
+    if b in DRAFT_NOTE_BOARDS_873:
+        # the note above a board's copy table said the same thing to whoever reads the source
+        t = rep(t, DRAFT_NOTE_A_873, DRAFT_NOTE_B_873, b, '873 the note above the copy table no longer calls the Spanish a draft', n=1)
     return t
 
 def main():
@@ -3521,8 +3535,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
-LOG_873_EN = 'b873 · Every screen: no text ends on a line that holds one word, in every browser. Chrome, and Safari on iOS 26 or later, already kept to that rule and show no change. On an older iPhone the last two words of such a text now stay together; before, 57 of the 254 screens and states ended a text on a single word there (Jeff, Dec 30). Welcome: the DEV row Text wrapping states the rule for the app.'
-LOG_873_ES = 'b873 · Todas las pantallas: ningún texto termina en una línea con una sola palabra, en cualquier navegador. Chrome, y Safari en iOS 26 o posterior, ya cumplían esa regla y no cambian. En un iPhone más antiguo las dos últimas palabras de un texto así ahora quedan juntas; antes, 57 de las 254 pantallas y estados terminaban un texto en una sola palabra (Jeff, 30 dic). Bienvenida: la fila DEV Ajuste de texto establece la regla para la app.'
+LOG_873_EN = 'b873 · Every screen: no text ends on a line that holds one word, in every browser. Chrome, and Safari on iOS 26 or later, already kept to that rule and show no change. On an older iPhone the last two words of such a text now stay together; before, 57 of the 254 screens and states ended a text on a single word there (Jeff, Dec 30). Welcome: the DEV row Text wrapping states the rule for the app, and the DEV row Language says that the Spanish is approved.'
+LOG_873_ES = 'b873 · Todas las pantallas: ningún texto termina en una línea con una sola palabra, en cualquier navegador. Chrome, y Safari en iOS 26 o posterior, ya cumplían esa regla y no cambian. En un iPhone más antiguo las dos últimas palabras de un texto así ahora quedan juntas; antes, 57 de las 254 pantallas y estados terminaban un texto en una sola palabra (Jeff, 30 dic). Bienvenida: la fila DEV Ajuste de texto establece la regla para la app, y la fila DEV Idioma dice que el español está aprobado.'
 LOG_872_EN = 'b872 · Welcome: with Spanish selected the footer line reads “CHIVO, S.A. de C.V. · v4.00 Compilación ###”; in English it stays “CHIVO, S.A. de C.V. · v4.00 Build ###”. Only the word before the build number follows the language (Jeff, Dec 30). The DEV row App version says so. Nothing else changed.'
 LOG_872_ES = 'b872 · Bienvenida: con el español seleccionado la línea al pie dice “CHIVO, S.A. de C.V. · v4.00 Compilación ###”; en inglés sigue diciendo “CHIVO, S.A. de C.V. · v4.00 Build ###”. Solo la palabra antes del número de compilación sigue el idioma (Jeff, 30 dic). La fila DEV Versión de la app lo dice. Nada más cambió.'
 LOG_871_EN = 'b871 · Test pills: with PILLS: OFF, double-click anywhere on the screen to bring the pills back, or double-tap on a phone. A tap on a button, a link, a key or a field stays the app’s own, so entering a PIN with the same digit twice does not bring them back. The two invisible hotspots in the bottom-right corner are gone. With a keyboard, press Tab until SHOW PILLS appears, then Enter. The message that shows when the pills are hidden, the pill’s tooltip and card 8 of the testing guide say so. No screen of the app changed.'
