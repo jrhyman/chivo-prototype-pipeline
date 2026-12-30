@@ -17,8 +17,8 @@ sys.path.insert(0, HERE)
 import build as B   # the master's pipeline; importing it builds nothing
 
 PK, OUTPK, OUTPK_RIG = HERE + '/pk', HERE + '/outpk', HERE + '/outpk_rig'
-PK_BUILD = 2
-PK_STAMP = 'Dec 29, 2026 · 5:39 PM PT · 01:39 GMT'
+PK_BUILD = 3
+PK_STAMP = 'Dec 29, 2026 · 5:45 PM PT · 01:45 GMT'
 PK_DATE_EN, PK_DATE_ES = 'Dec 29, 2026', '29 dic 2026'
 PK_ARTIFACT = '50e41bd1-59eb-460f-98d7-05296156c9c5'   # the standalone: https://claude.ai/artifact/AzMEDNFMZrva7yXk97MBcp (a Design artifact, created Dec 29, 2026; its assets are copies of the master's, ids in pk/ids.json)
 PK_TITLE = 'Chivo 4.0 – Post-KYC prototype (standalone)'   # the artifact's title; canvas.json carries the same
@@ -62,18 +62,20 @@ ICON_REFRESH = ('<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 
                 '<path d="M20 11a8 8 0 0 0-14.4-4.2L4 8.5"></path><path d="M4 4v4.5h4.5"></path><path d="M4 13a8 8 0 0 0 14.4 4.2L20 15.5"></path><path d="M20 20v-4.5h-4.5"></path></svg>')
 
 def tabbar(cur, home_click, profile_click, dim=''):
-    """The floating tab bar of the frame: a pill 350 × 65 at 20, 764; the current tab has the gold pill (107 × 57)
-    behind it. The three tabs are evenly spaced (the frame has Profile 7px to the left of that)."""
+    """The floating tab bar of the frame: a pill 350 × 65 at 20, 764; the current tab has a pill (107 × 57) behind it.
+    That pill is navy with a white icon and label since post-KYC build 3 (the frame has it gold): gold is the button colour
+    and nothing that is selected turns gold (builds 800 and 801). The three tabs are evenly spaced (the frame has Profile
+    7px to the left of that)."""
     def tab(key, left, icon, click):
         on = key == cur
         # The other two tabs: label and icon in the muted text grey, Regular (the master's rule since build 854; the frame has them navy, Medium).
         st = ('position: absolute; left: %spx; top: 4px; width: 107px; height: 57px; box-sizing: border-box; border-radius: 100px; border: 0; padding: 8px 0 0; '
               'background: %s; color: %s; font-size: 12px; font-weight: %d; line-height: 15px; letter-spacing: 0.02em; %scursor: pointer; '
               'display: flex; flex-direction: column; align-items: center; gap: 4px'
-              % (left, GOLD if on else 'transparent', '#121A3A' if on else '#5C6279', 700 if on else 400, 'text-shadow: 0 1px 0 rgba(255,255,255,0.5); ' if on else ''))
+              % (left, '#121A3A' if on else 'transparent', '#FFFFFF' if on else '#5C6279', 700 if on else 400, ''))
         return '<button type="button"%s%s style="%s">%s<span>{{t.%s}}</span></button>' % (
-            ' aria-current="page"' if on else '', (' onClick="{{%s}}"' % click) if click else '', st, icon if on else icon.replace('#121A3A', '#5C6279'), key)
-    return ('<!-- Tab bar (post-KYC draft, after Jeff\'s Figma frame 05_Hola-Juan): a floating pill; the current tab has the gold pill behind it. Convert does nothing yet. -->\n'
+            ' aria-current="page"' if on else '', (' onClick="{{%s}}"' % click) if click else '', st, icon.replace('#121A3A', '#FFFFFF' if on else '#5C6279'), key)
+    return ('<!-- Tab bar (post-KYC draft, after Jeff\'s Figma frame 05_Hola-Juan): a floating pill; the current tab has a navy pill behind it, with its icon and label in white. Convert does nothing yet. -->\n'
             '<nav aria-label="{{t.navMain}}" style="position: absolute; left: 20px; top: 764px; width: 350px; height: 65px; border-radius: 100px; background: rgba(255,255,255,0.5); box-shadow: 0 1px 1px rgba(27,39,87,0.25)%s">\n' % (('; ' + dim) if dim else '')
             + tab('home', '4', svg('tab_home', 'th'), home_click) + '\n'
             + tab('convert', '121.5', svg('tab_convert', 'tc'), None) + '\n'
@@ -95,14 +97,16 @@ def move_pill(t, handler, pos, tip_at=None):
 
 # ---- Home ------------------------------------------------------------------------------------------------------
 # The DEV row Draft: what on Home comes from where, and what still waits for Jeff. One case per line (\n inside the note).
-DRAFT_EN = ('POST-KYC DRAFT, not approved. From Jeff’s Figma frame 05_Hola-Juan: the navy bar, scan, the total with USD, the two balance pills, Receive and Send in gold, the white Transactions card and its rows, the floating tab bar'
+DRAFT_EN = ('POST-KYC DRAFT, not approved. From Jeff’s Figma frame 05_Hola-Juan: the navy bar, scan, the total with USD, the two balance pills, Receive and Send side by side, the white Transactions card and its rows, the floating tab bar'
+            '\\nJeff, Dec 29, on post-KYC build 2: Receive and Send are not gold; they are the app’s white button with the outline, because Home has no single main action'
             '\\nJeff, Dec 29, on post-KYC build 1: the greeting is quieter, one line at the size of every bar title; the total and the pills are smaller; the Bitcoin pill shows the Bitcoin amount, with its dollar value under it, because a dollar figure beside the Bitcoin coin read as Bitcoin'
-            '\\nClaude’s pass, each point waiting for Jeff: the profile circle in place of the frame’s back arrow (it opens Profile); the account line under the greeting, where the master has it; cents in the total; Refresh as an icon beside View All; the empty state (ROWS pill); the email reminder as a light blue box in the card; the message for users outside El Salvador inside the card'
-            '\\nBy the master’s rules where the frame differs: one gold, #F9AE00; Receive and Send 60px tall; View All as a semibold underlined link; the two tabs that are not current in the muted grey, Regular. The current tab’s label is Bold (the frame asks for Extra Bold, which the prototype does not load), and the three tabs are evenly spaced')
-DRAFT_ES = ('BORRADOR POST-KYC, sin aprobar. Del marco de Figma de Jeff 05_Hola-Juan: la barra azul marino, escanear, el total con USD, las dos píldoras de saldo, Recibir y Enviar en dorado, la tarjeta blanca de Transacciones con sus filas, la barra de pestañas flotante'
+            '\\nClaude’s pass, each point waiting for Jeff: the current tab in navy, not the frame’s gold, because nothing that is selected turns gold (800, 801); the profile circle in place of the frame’s back arrow (it opens Profile); the account line under the greeting, where the master has it; cents in the total; Refresh as an icon beside View All; the empty state (ROWS pill); the email reminder as a light blue box in the card; the message for users outside El Salvador inside the card'
+            '\\nBy the master’s rules where the frame differs: Receive and Send 60px tall; View All as a semibold underlined link; the two tabs that are not current in the muted grey, Regular. The current tab’s label is Bold (the frame asks for Extra Bold, which the prototype does not load), and the three tabs are evenly spaced')
+DRAFT_ES = ('BORRADOR POST-KYC, sin aprobar. Del marco de Figma de Jeff 05_Hola-Juan: la barra azul marino, escanear, el total con USD, las dos píldoras de saldo, Recibir y Enviar lado a lado, la tarjeta blanca de Transacciones con sus filas, la barra de pestañas flotante'
+            '\\nJeff, 29 dic, sobre la compilación post-KYC 2: Recibir y Enviar no son dorados; son el botón blanco con contorno de la app, porque Inicio no tiene una única acción principal'
             '\\nJeff, 29 dic, sobre la compilación post-KYC 1: el saludo es más discreto, una línea al tamaño de todos los títulos de barra; el total y las píldoras son más pequeños; la píldora de Bitcoin muestra la cantidad de Bitcoin, con su valor en dólares debajo, porque una cifra en dólares junto a la moneda de Bitcoin se leía como Bitcoin'
-            '\\nAporte de Claude, cada punto a la espera de Jeff: el círculo de perfil en lugar de la flecha de regreso del marco (abre Perfil); la línea de cuenta bajo el saludo, donde la tiene el maestro; centavos en el total; Actualizar como ícono junto a Ver todas; el estado vacío (píldora FILAS); el aviso de correo como caja celeste dentro de la tarjeta; el mensaje para usuarios fuera de El Salvador dentro de la tarjeta'
-            '\\nSegún las reglas del maestro donde el marco difiere: un solo dorado, #F9AE00; Recibir y Enviar de 60px de alto; Ver todas como enlace seminegrita subrayado; las dos pestañas que no son la actual en gris atenuado, Regular. La etiqueta de la pestaña actual va en Bold (el marco pide Extra Bold, que el prototipo no carga), y las tres pestañas tienen el mismo espacio entre sí')
+            '\\nAporte de Claude, cada punto a la espera de Jeff: la pestaña actual en azul marino, no en el dorado del marco, porque nada seleccionado se vuelve dorado (800, 801); el círculo de perfil en lugar de la flecha de regreso del marco (abre Perfil); la línea de cuenta bajo el saludo, donde la tiene el maestro; centavos en el total; Actualizar como ícono junto a Ver todas; el estado vacío (píldora FILAS); el aviso de correo como caja celeste dentro de la tarjeta; el mensaje para usuarios fuera de El Salvador dentro de la tarjeta'
+            '\\nSegún las reglas del maestro donde el marco difiere: Recibir y Enviar de 60px de alto; Ver todas como enlace seminegrita subrayado; las dos pestañas que no son la actual en gris atenuado, Regular. La etiqueta de la pestaña actual va en Bold (el marco pide Extra Bold, que el prototipo no carga), y las tres pestañas tienen el mismo espacio entre sí')
 def home_pk(t):
     a0, a1 = t.index('<!-- Header: solid navy. -->'), t.index('<!-- Prototype only: where the app thinks the user is. -->')
     old = t[a0:a1]
@@ -123,7 +127,7 @@ def home_pk(t):
     notes.append('Home: header to tab bar replaced (%d → %d chars)' % (len(old), len(body)))
 
     # The list's scrollbar, as the frame draws it: 4px, light blue, round.
-    t = rep(t, '</style>\n</helmet>', '[data-pk-scroll]{scrollbar-width:thin;scrollbar-color:#D3D6E3 transparent}[data-pk-scroll]::-webkit-scrollbar{width:4px}[data-pk-scroll]::-webkit-scrollbar-track{background:transparent}[data-pk-scroll]::-webkit-scrollbar-thumb{background:#D3D6E3;border-radius:2px}\n</style>\n</helmet>', 'Home: scrollbar rule')
+    t = rep(t, '</style>\n</helmet>', '@supports not selector(::-webkit-scrollbar){[data-pk-scroll]{scrollbar-width:thin;scrollbar-color:#D3D6E3 transparent}}[data-pk-scroll]::-webkit-scrollbar{width:4px}[data-pk-scroll]::-webkit-scrollbar-button{display:none}[data-pk-scroll]::-webkit-scrollbar-track{background:transparent}[data-pk-scroll]::-webkit-scrollbar-thumb{background:#D3D6E3;border-radius:2px}\n</style>\n</helmet>', 'Home: scrollbar rule')
 
     # The board's own test pills move out of the top strip (the row of five sits there on this screen now) and off the scan button.
     t = move_pill(t, 'toggleRegion', 'left: 20px; top: 267px', 'left')
@@ -199,8 +203,10 @@ def profile_pk(t):
 # ---- Main: opens on Home, the row of five at the top on Home, the standalone's label and change log ---------------------
 # The standalone's own change-log entries, newest first; the master's log follows them.
 PK_LOG = [
-    ('POST-KYC 2 · ' + PK_STAMP + ' · Home, after Jeff’s first look at it. The greeting is one line at the size of every bar title, with the account under it (the name was too large). The total and the two pills are smaller and the Transactions card starts higher, so four rows show. The Bitcoin pill shows the Bitcoin amount, with its dollar value under it: a dollar figure beside the Bitcoin coin read as Bitcoin. Receive and Send are 60px tall and View All is an underlined link, by the master’s rules.',
-     'POST-KYC 2 · ' + PK_STAMP + ' · Inicio, tras la primera revisión de Jeff. El saludo va en una línea, al tamaño de todos los títulos de barra, con la cuenta debajo (el nombre era demasiado grande). El total y las dos píldoras son más pequeños y la tarjeta de Transacciones empieza más arriba, así que se ven cuatro filas. La píldora de Bitcoin muestra la cantidad de Bitcoin, con su valor en dólares debajo: una cifra en dólares junto a la moneda de Bitcoin se leía como Bitcoin. Recibir y Enviar miden 60px de alto y Ver todas es un enlace subrayado, según las reglas del maestro.'),
+    ('POST-KYC 3 · ' + PK_STAMP + ' · Home: Receive and Send are the app’s white button with the outline, not gold, because Home has no single main action (Jeff: “i dont think we should have the send and receive buttons be the gold color”). The current tab of the tab bar is navy, not gold, on Home and Profile: gold is the button colour and nothing that is selected turns gold. The list of transactions scrolls only when it is longer than the card.',
+     'POST-KYC 3 · ' + PK_STAMP + ' · Inicio: Recibir y Enviar son el botón blanco con contorno de la app, no dorado, porque Inicio no tiene una única acción principal (Jeff: “i dont think we should have the send and receive buttons be the gold color”). La pestaña actual de la barra de pestañas es azul marino, no dorada, en Inicio y Perfil: el dorado es el color de los botones y nada seleccionado se vuelve dorado. La lista de transacciones solo se desplaza cuando es más larga que la tarjeta.'),
+    ('POST-KYC 2 · Dec 29, 2026 · 5:39 PM PT · 01:39 GMT · Home, after Jeff’s first look at it. The greeting is one line at the size of every bar title, with the account under it (the name was too large). The total and the two pills are smaller and the Transactions card starts higher, so four rows show. The Bitcoin pill shows the Bitcoin amount, with its dollar value under it: a dollar figure beside the Bitcoin coin read as Bitcoin. Receive and Send are 60px tall and View All is an underlined link, by the master’s rules.',
+     'POST-KYC 2 · Dec 29, 2026 · 5:39 PM PT · 01:39 GMT · Inicio, tras la primera revisión de Jeff. El saludo va en una línea, al tamaño de todos los títulos de barra, con la cuenta debajo (el nombre era demasiado grande). El total y las dos píldoras son más pequeños y la tarjeta de Transacciones empieza más arriba, así que se ven cuatro filas. La píldora de Bitcoin muestra la cantidad de Bitcoin, con su valor en dólares debajo: una cifra en dólares junto a la moneda de Bitcoin se leía como Bitcoin. Recibir y Enviar miden 60px de alto y Ver todas es un enlace subrayado, según las reglas del maestro.'),
     ('POST-KYC 1 · Dec 29, 2026 · 5:26 PM PT · 01:26 GMT · STANDALONE POST-KYC PROTOTYPE, on master build 866. This is not the master: it is where the app after log in is redrawn in the 4.0 patterns before it is merged. It opens on Home. New in this build: Home after Jeff’s Figma frame (05_Hola-Juan) with Claude’s draft changes (see DEV on Home), and the floating tab bar on Home and Profile. Everything else is the master at build 866; the entries below the post-KYC ones are the master’s own change log.',
      'POST-KYC 1 · Dec 29, 2026 · 5:26 PM PT · 01:26 GMT · PROTOTIPO POST-KYC INDEPENDIENTE, sobre la compilación 866 del maestro. Este no es el maestro: aquí se redibuja la app después del inicio de sesión con los patrones de 4.0 antes de integrarla. Abre en Inicio. Nuevo en esta compilación: Inicio según el marco de Figma de Jeff (05_Hola-Juan) con los cambios en borrador de Claude (ver DEV en Inicio), y la barra de pestañas flotante en Inicio y Perfil. Todo lo demás es el maestro en la compilación 866; las entradas bajo las de post-KYC son la lista de cambios del maestro.'),
 ]
