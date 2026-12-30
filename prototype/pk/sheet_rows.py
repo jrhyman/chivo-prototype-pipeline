@@ -39,6 +39,7 @@ PHONE = re.compile(r'^Profile\.(and[A-Z]\w*|ios[A-Z]\w*|text:Chivo|text:Face ID)
 # row among the texts of its screen; without one it follows them, in the order of this table.
 # M1 and M2 (Receive Bitcoin and Send Dollars, first drafts since post-KYC build 17) stand last, so that the rows already on the sheet keep their numbers.
 PK_ROWS = ['L7', 'L8', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10', 'M1', 'M2']
+TRAY_NOTE = 'the second paragraph of the tray Turn On Notifications, which the first tap on Receive or Send opens. It replaces “When your phone asks, tap Allow.” (tab New since sign-off) wherever that tray shows: here and, before log in, on the ID check and on the application under review'
 ELSEWHERE = {
     'Home.openProfile': ('L7, L8', 'the name of the profile circle for a screen reader'),
     'Home.viewAll': ('L7', None),
@@ -71,7 +72,15 @@ ELSEWHERE = {
     'Profile.sendAmount': ('M2', 'the name of the amount for a screen reader'),
     'Profile.keyPoint': ('M2', 'the name of the decimal point key for a screen reader'),
     'Profile.keyDel': ('M2', 'the name of the backspace key for a screen reader'),
+    # Post-KYC build 18: the second sentence of the tray Turn On Notifications, the same pair in the tray's three boards, so one row. Two of the three
+    # are screens before log in (R14, R15, R20 of the onboarding prototype); the row is listed under L7, where the standalone's own screens show it.
+    'Home.notifNext': ('L7', TRAY_NOTE),
+    'Verifying.notifNext': ('L7', TRAY_NOTE),
+    'Outcome.notifNext': ('L7', TRAY_NOTE),
 }
+# Rows that joined the tab after it went onto the sheet stand last, in the order of the builds that added them, whatever screen they are on,
+# so that the rows already there keep their numbers (the reviewers may have noted a number). Key -> the post-KYC build that added it.
+ADDED = {'Home.notifNext': 18, 'Verifying.notifNext': 18, 'Outcome.notifNext': 18}
 
 
 def kind(en, es, en0, es0):
@@ -146,6 +155,7 @@ def main():
             e['pos'] = (PK_ROWS.index(first), note[2] if len(note) > 2 else 900 + list(ELSEWHERE).index(e['k']))
         else:
             raise SystemExit('no screen for %s: add it to ELSEWHERE' % e['k'])
+        if e['k'] in ADDED: e['pos'] = (len(PK_ROWS) + ADDED[e['k']], list(ADDED).index(e['k']))
 
     groups = collections.OrderedDict()
     for e in ent: groups.setdefault((norm(e['en']), norm(e['es'])), []).append(e)

@@ -1,0 +1,82 @@
+#,Screens,What changed,English,Spanish,OK?,Suggested Spanish,Suggested English,Comment,Before,State,Build
+1,"L7, L8",New text,Your total balance:,Tu saldo total:,,,,,,Opening state,post-KYC 18
+2,L7,Spanish reworded,View All,Ver todas,,,,,ES: Ver todo,Opening state,post-KYC 18
+3,"L7, L8",New text,Open your profile,Abrir tu perfil,,,,,,Other state · the name of the profile circle for a screen reader,post-KYC 18
+4,L8,English and Spanish reworded,"Your account and balance are not affected. For more information, contact Chivo Support:","Tu cuenta y tu saldo no se ven afectados. Para más información, contacta a Soporte Chivo:",,,,,"EN: Your account and balance are not affected. For more information and next steps, go to ChivoWallet.com/abroad.
+ES: Tu cuenta y tu saldo no se ven afectados. Para más información y los próximos pasos, visita ChivoWallet.com/abroad.",Opening state,post-KYC 18
+5,"A1, A10",Capitals or punctuation only: English,Email Address,Correo electrónico,,,,,EN: Email address,Opening state,post-KYC 18
+6,A1,New text,ATM,Cajero,,,,,,Opening state,post-KYC 18
+7,A1,New text,Top Up Your Chivo,Recarga tu Chivo,,,,,,Opening state,post-KYC 18
+8,"A1, A3",New text,Automatic Conversion,Conversión automática,,,,,,Opening state,post-KYC 18
+9,"A1, A2",New text,Settings,Configuración,,,,,,Opening state,post-KYC 18
+10,"A1, A4, A5",New text,More Information,Más información,,,,,,Opening state,post-KYC 18
+11,"A1, A9",New text,Support,Soporte,,,,,,Opening state,post-KYC 18
+12,A1,New text,v4.00 Build ###,v4.00 Compilación ###,,,,,,Opening state,post-KYC 18
+13,A1,New text,Change Photo,Cambiar foto,,,,,,Other state · the name of the photo button for a screen reader,post-KYC 18
+14,A1,New text,Profile Photo,Foto de perfil,,,,,,Other state · the tray that a tap on the photo opens,post-KYC 18
+15,A1,New text,Take Photo,Tomar foto,,,,,,Other state · the tray that a tap on the photo opens,post-KYC 18
+16,A1,New text,Choose From Photos,Elegir de tus fotos,,,,,,Other state · the tray that a tap on the photo opens,post-KYC 18
+17,A1,New text,Use This Photo,Usar esta foto,,,,,,"Other state · the photo tray, second step",post-KYC 18
+18,A1,New text,Choose Another Photo,Elegir otra foto,,,,,,"Other state · the photo tray, second step",post-KYC 18
+19,A1,New text,Profile photo updated.,Foto de perfil actualizada.,,,,,,Other state · after Use This Photo,post-KYC 18
+20,A2,New text,"Preferences, security and account","Preferencias, seguridad y cuenta",,,,,,Opening state,post-KYC 18
+21,A2,New text,Change PIN,Cambiar PIN,,,,,,Opening state,post-KYC 18
+22,A2,New text,Change Number,Cambiar número,,,,,,Opening state,post-KYC 18
+23,A2,New text,Contacts,Contactos,,,,,,Opening state,post-KYC 18
+24,A2,New text,Face ID / Fingerprint Unlock,Desbloqueo con Face ID o huella,,,,,,Opening state,post-KYC 18
+25,A2,New text,Language,Idioma,,,,,,Opening state,post-KYC 18
+26,A2,New text,Enter your PIN to turn on Face ID or fingerprint unlock.,Ingresa tu PIN para activar el desbloqueo con Face ID o huella.,,,,,,Other state · the PIN step after the Face ID / fingerprint switch is turned on,post-KYC 18
+27,A3,New text,Do not convert,No convertir,,,,,,Opening state,post-KYC 18
+28,A3,New text,Convert to dollars,Convertir a dólares,,,,,,Opening state,post-KYC 18
+29,A3,New text,Convert to Bitcoin,Convertir a Bitcoin,,,,,,Opening state,post-KYC 18
+30,A3,New text,Information,Información,,,,,,Opening state,post-KYC 18
+31,A3,New text,Incoming money will not be converted automatically.,El dinero que recibas no se convertirá automáticamente.,,,,,,Opening state,post-KYC 18
+32,"A3, A5",New text,Done,Listo,,,,,,Opening state,post-KYC 18
+33,A3,New text,Money you receive will automatically be converted to dollars.,El dinero que recibas se convertirá automáticamente a dólares.,,,,,,Other state · after choosing Convert to dollars,post-KYC 18
+34,A3,New text,Money you receive will automatically be converted to Bitcoin.,El dinero que recibas se convertirá automáticamente a Bitcoin.,,,,,,Other state · after choosing Convert to Bitcoin,post-KYC 18
+35,A3,New text,Preference saved.,Preferencia guardada.,,,,,,Other state · after Done,post-KYC 18
+36,A4,New text,Bank Withdrawal,Retiro bancario,,,,,,Opening state,post-KYC 18
+37,A4,New text,Frequently Asked Questions,Preguntas frecuentes,,,,,,Opening state,post-KYC 18
+38,A4,New text,Other Ways to Top Up Chivo,Otras formas de recargar Chivo,,,,,,Opening state,post-KYC 18
+39,A5,New text,ATMs,Cajeros,,,,,,Opening state,post-KYC 18
+40,A5,New text,Top Up at an ATM,Recargar en un cajero,,,,,,Opening state,post-KYC 18
+41,A5,New text,Withdraw at an ATM,Retirar en un cajero,,,,,,Opening state,post-KYC 18
+42,A5,New text,Top Up at an ATM,Recarga en un cajero,,,,,,Other state · the tray that Top Up at an ATM opens,post-KYC 18
+43,A5,New text,Go to a Chivo ATM.,Ve a un cajero Chivo.,,,,,,Other state · the tray that Top Up at an ATM opens,post-KYC 18
+44,A5,New text,Insert the cash into the ATM.,Inserta el efectivo en el cajero.,,,,,,Other state · the tray that Top Up at an ATM opens,post-KYC 18
+45,A5,New text,Present your QR code on the ATM screen.,Presenta tu código QR en la pantalla del cajero.,,,,,,Other state · the tray that Top Up at an ATM opens,post-KYC 18
+46,A6,New text,Withdraw Cash at an ATM,Retira efectivo en un cajero,,,,,,Opening state,post-KYC 18
+47,A6,New text,"On the ATM, select the amount you want to withdraw.","En el cajero, selecciona el monto que quieres retirar.",,,,,,Opening state,post-KYC 18
+48,A6,New text,Enter your phone number on the ATM.,Ingresa tu número de celular en el cajero.,,,,,,Opening state,post-KYC 18
+49,A6,New text,Enter the verification code received by SMS on the ATM.,Ingresa en el cajero el código de verificación que recibiste por SMS.,,,,,,Opening state,post-KYC 18
+50,A6,New text,"On your phone, tap “Scan ATM QR” and scan the code displayed on the ATM.","En tu teléfono, toca “Escanear QR del cajero” y escanea el código que muestra el cajero.",,,,,,Opening state,post-KYC 18
+51,A6,New text,Review the withdrawal details and confirm in the app. Follow the ATM’s instructions to collect your cash.,Revisa los detalles del retiro y confirma en la app. Sigue las instrucciones del cajero para recoger tu efectivo.,,,,,,Opening state,post-KYC 18
+52,A6,New text,Scan ATM QR,Escanear QR del cajero,,,,,,Opening state,post-KYC 18
+53,A7,New text,Scan ATM,Escanear cajero,,,,,,Opening state,post-KYC 18
+54,A7,New text,View Withdrawal Instructions,Ver instrucciones de retiro,,,,,,Opening state,post-KYC 18
+55,A7,New text,Place the entire QR code inside the frame. Avoid glare and adjust the distance.,Coloca todo el código QR dentro del marco. Evita reflejos y ajusta la distancia.,,,,,,Opening state,post-KYC 18
+56,A8,New text,Chivo Contacts,Contactos Chivo,,,,,,Opening state,post-KYC 18
+57,A8,New text,Add a Contact,Agregar un contacto,,,,,,Opening state,post-KYC 18
+58,A8,New text,Search saved contacts,Buscar contactos guardados,,,,,,Opening state,post-KYC 18
+59,A8,New text,Find and Manage Contacts,Buscar y administrar contactos,,,,,,Opening state,post-KYC 18
+60,A8,New text,Use phone numbers from the contacts you allow to find Chivo users and save matches to your Chivo account. Contact names and photos are not uploaded. You can also enter a recipient manually.,Usa los números de teléfono de los contactos que permitas para encontrar usuarios de Chivo y guardar las coincidencias en tu cuenta Chivo. Los nombres y las fotos de los contactos no se suben. También puedes ingresar un destinatario manualmente.,,,,,,Opening state,post-KYC 18
+61,A8,New text,Find Chivo Contacts,Buscar contactos Chivo,,,,,,Opening state,post-KYC 18
+62,A8,New text,Phone numbers checked: 240 · Remaining: 0,Números revisados: 240 · Restantes: 0,,,,,,Opening state,post-KYC 18
+63,A8,New text,Matching complete. Saved contacts are shown above.,Búsqueda completa. Los contactos guardados se muestran arriba.,,,,,,Opening state,post-KYC 18
+64,A8,New text,Refresh Saved Contacts,Actualizar contactos guardados,,,,,,Opening state,post-KYC 18
+65,A8,New text,No saved contact matches.,Ningún contacto guardado coincide.,,,,,,Other state · when the search finds no contact,post-KYC 18
+66,M1,New text,Receive Bitcoin,Recibir Bitcoin,,,,,,Opening state,post-KYC 18
+67,M1,New text,Copy,Copiar,,,,,,Opening state,post-KYC 18
+68,M1,New text,Receive With Lightning,Recibir con Lightning,,,,,,Opening state,post-KYC 18
+69,M1,New text,Request Amount,Solicitar monto,,,,,,Opening state,post-KYC 18
+70,M1,New text,QR code of your Bitcoin address,Código QR de tu dirección de Bitcoin,,,,,,Other state · the name of the QR code for a screen reader,post-KYC 18
+71,M1,New text,Address copied.,Dirección copiada.,,,,,,"Other state · for three seconds after Copy, in its place",post-KYC 18
+72,M1,New text,Currency to receive,Moneda a recibir,,,,,,Other state · the name of the choice Dollars or Bitcoin for a screen reader,post-KYC 18
+73,M2,New text,Send Dollars,Enviar dólares,,,,,,Opening state,post-KYC 18
+74,M2,New text,Available:,Disponible:,,,,,,Opening state,post-KYC 18
+75,M2,New text,Sending to:,Enviar a:,,,,,,Opening state,post-KYC 18
+76,M2,New text,Change Recipient,Cambiar destinatario,,,,,,Opening state,post-KYC 18
+77,M2,New text,Amount in dollars,Monto en dólares,,,,,,Other state · the name of the amount for a screen reader,post-KYC 18
+78,M2,New text,Decimal point,Punto decimal,,,,,,Other state · the name of the decimal point key for a screen reader,post-KYC 18
+79,L7,English and Spanish reworded,"After you tap “Continue”, when your phone asks for permission, tap “Allow”.","Después de tocar “Continuar”, cuando tu teléfono te pida permiso, toca “Permitir”.",,,,,"EN: When your phone asks, tap Allow.
+ES: Cuando tu teléfono pregunte, toca Permitir.","Other state · the second paragraph of the tray Turn On Notifications, which the first tap on Receive or Send opens. It replaces “When your phone asks, tap Allow.” (tab New since sign-off) wherever that tray shows: here and, before log in, on the ID check and on the application under review",post-KYC 18
