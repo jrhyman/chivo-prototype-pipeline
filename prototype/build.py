@@ -3408,7 +3408,9 @@ LANG_ES_A_873 = "aplicada a todas las pantallas. El español es un borrador; el 
 LANG_ES_B_873 = "aplicada a todas las pantallas. El español está aprobado'"
 DRAFT_NOTE_A_873 = '// Copy, both languages (Spanish is a draft).'
 DRAFT_NOTE_B_873 = '// Copy, both languages.'
-# Pep keeps its note ("a draft for compliance to confirm": compliance's call, flagged to Jeff) and Netki its own (the SDK ships its Spanish).
+# Netki keeps its own note (the SDK ships its Spanish). Pep's note said "a draft for compliance to confirm"; Jeff, Dec 30, 12:35 PM ET: "Pep text is approved."
+PEP_NOTE_A_873 = '// Copy, both languages. The Spanish is a draft for compliance to confirm.'
+PEP_NOTE_B_873 = '// Copy, both languages.'
 DRAFT_NOTE_BOARDS_873 = {'Accounts', 'BiometricOffer', 'Contact', 'Otp', 'Outcome', 'Phone', 'PhoneChange', 'PhoneChangeResult', 'PinDone', 'PinEnter', 'PinNew', 'Unlock'}
 def no_widows_873(t, b):
     if b == 'Main':
@@ -3422,6 +3424,8 @@ def no_widows_873(t, b):
     if b in DRAFT_NOTE_BOARDS_873:
         # the note above a board's copy table said the same thing to whoever reads the source
         t = rep(t, DRAFT_NOTE_A_873, DRAFT_NOTE_B_873, b, '873 the note above the copy table no longer calls the Spanish a draft', n=1)
+    if b == 'Pep':
+        t = rep(t, PEP_NOTE_A_873, PEP_NOTE_B_873, b, '873 Pep: the note above the copy table no longer calls the Spanish a draft for compliance to confirm', n=1)
     return t
 
 def main():
@@ -3513,7 +3517,7 @@ if __name__ == '__main__' and 'all' not in sys.argv:
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
 BUILD = 873
-STAMP = 'Dec 30, 2026 · 9:02 AM PT · 17:02 GMT'
+STAMP = 'Dec 30, 2026 · 9:41 AM PT · 17:41 GMT'
 SYNC_EN = 'Dec 30, 2026'
 SYNC_ES = '30 dic 2026'
 SPLASH26 = True  # the 00D26 opening animation, prototype/splash26 (replaces SPLASH, the build 803 attempt)
