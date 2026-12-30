@@ -104,6 +104,7 @@ AccountType          865 a title into the STR table, for the NEW COPY list      
 AccountType          865 a title into the STR table, for the NEW COPY list        1
 AccountType          865 a title into the STR table, for the NEW COPY list        1
 AccountType          873 the frame is a variable                                  1
+AccountType          875 an illustration shows unless the phone is under 800 high (--il) 1
 Accounts             Google Fonts link removed                                    1
 Accounts             font faces + theme css                                       1
 Accounts             font family                                                  2
@@ -155,6 +156,7 @@ Accounts             854 one gold                                               
 Accounts             854 disabled button, tint of the one gold                    1
 Accounts             873 the frame is a variable                                  1
 Accounts             874 the note above the copy table no longer calls the Spanish a draft 1
+Accounts             875 an illustration shows unless the phone is under 800 high (--il) 1
 Address              Google Fonts link removed                                    1
 Address              font faces + theme css                                       1
 Address              font family                                                  2
@@ -247,6 +249,7 @@ BiometricOffer       873 the frame is a variable                                
 BiometricOffer       873 the phone’s own alert centred in the frame               1
 BiometricOffer       873 the Face ID mark centred in the frame                    1
 BiometricOffer       874 the note above the copy table no longer calls the Spanish a draft 1
+BiometricOffer       875 an illustration shows unless the phone is under 800 high (--il) 1
 Contact              Google Fonts link removed                                    1
 Contact              font faces + theme css                                       1
 Contact              font family                                                  2
@@ -570,6 +573,12 @@ Document             866 an inline sentence into the STR table, for the NEW COPY
 Document             869 tray without its handle                                  5
 Document             873 the frame is a variable                                  8
 Document             873 the phone’s own alert centred in the frame               1
+Document             875 date of birth: the gap reads --dg                        1
+Document             875 date of birth: the three fields read --dl and --dr       3
+Document             875 date of birth: the three arrows read --dc                3
+Document             875 DEV row Date fields                                      1
+Document             875 DEV row Date fields after Validation                     2
+Document             875 DEV row Date fields after Prefill                        1
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -725,6 +734,12 @@ DocumentBusiness     866 an inline sentence into the STR table, for the NEW COPY
 DocumentBusiness     869 tray without its handle                                  6
 DocumentBusiness     873 the frame is a variable                                  9
 DocumentBusiness     873 the phone’s own alert centred in the frame               1
+DocumentBusiness     875 date of birth: the gap reads --dg                        1
+DocumentBusiness     875 date of birth: the three fields read --dl and --dr       3
+DocumentBusiness     875 date of birth: the three arrows read --dc                3
+DocumentBusiness     875 DEV row Date fields                                      1
+DocumentBusiness     875 DEV row Date fields after Validation                     2
+DocumentBusiness     875 DEV row Date fields after Prefill                        1
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -1106,6 +1121,11 @@ Main                 874 no widowed words where the browser does not know text-w
 Main                 874 DEV row on Welcome: Text wrapping                        1
 Main                 874 DEV row Language on Welcome: the Spanish is approved (English note) 1
 Main                 874 DEV row Language on Welcome: the Spanish is approved (Spanish note) 1
+Main                 875 the small-phone values by size (--kh, --il, the date of birth row), in the helmet 1
+Main                 875 DEV rows on Welcome: Sizes, eight rows                   1
+Main                 875 the SIZE pill’s tooltip names the two cut-offs           1
+Main                 875 the SIZE pill’s tooltip names the two cut-offs           1
+Main                 875 an illustration shows unless the phone is under 800 high (--il) 1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
@@ -1149,6 +1169,7 @@ Netki                867 lastOwn                                                
 Netki                867 the board tells the frame after it mounts and after every update 1
 Netki                867 tellFrame                                                1
 Netki                873 the frame is a variable                                  3
+Netki                875 an illustration shows unless the phone is under 800 high (--il) 1
 Otp                  Google Fonts link removed                                    1
 Otp                  font faces + theme css                                       1
 Otp                  font family                                                  2
@@ -1214,6 +1235,11 @@ Otp                  866 SMS banner above the row of pills                      
 Otp                  866 SMS banner above the row of pills                        1
 Otp                  873 the frame is a variable                                  1
 Otp                  874 the note above the copy table no longer calls the Spanish a draft 1
+Otp                  875 keypad: the ten digit keys read --kh                     10
+Otp                  875 keypad: the backspace reads --kh                         1
+Otp                  875 the scrolling area above the keypad opens                1
+Otp                  875 the scrolling area closes above the Android keypad, which no longer needs its auto margin 1
+Otp                  875 DEV row Keypad size, above Should                        1
 Outcome              Google Fonts link removed                                    1
 Outcome              font faces + theme css                                       1
 Outcome              font family                                                  2
@@ -1314,6 +1340,7 @@ Outcome              870 notification tray, last sentence es                    
 Outcome              873 the frame is a variable                                  4
 Outcome              873 the phone’s own alert centred in the frame               1
 Outcome              874 the note above the copy table no longer calls the Spanish a draft 1
+Outcome              875 an illustration shows unless the phone is under 800 high (--il) 2
 Pep                  Google Fonts link removed                                    1
 Pep                  font faces + theme css                                       1
 Pep                  font family                                                  2
@@ -1415,6 +1442,7 @@ Pep                  862 the drawing stays while the answers are No             
 Pep                  869 tray without its handle                                  1
 Pep                  873 the frame is a variable                                  2
 Pep                  874 Pep: the note above the copy table no longer calls the Spanish a draft for compliance to confirm 1
+Pep                  875 an illustration shows unless the phone is under 800 high (--il) 1
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2
@@ -1516,6 +1544,7 @@ Phone                866 an inline sentence into the STR table, for the NEW COPY
 Phone                866 an inline sentence into the STR table, for the NEW COPY list 1
 Phone                873 the frame is a variable                                  5
 Phone                874 the note above the copy table no longer calls the Spanish a draft 1
+Phone                875 an illustration shows unless the phone is under 800 high (--il) 1
 PhoneChange          Google Fonts link removed                                    1
 PhoneChange          font faces + theme css                                       1
 PhoneChange          font family                                                  2
@@ -1563,6 +1592,7 @@ PhoneChange          854 disabled button, tint of the one gold                  
 PhoneChange          854 Cancel is a link                                         1
 PhoneChange          873 the frame is a variable                                  1
 PhoneChange          874 the note above the copy table no longer calls the Spanish a draft 1
+PhoneChange          875 an illustration shows unless the phone is under 800 high (--il) 1
 PhoneChangeResult    Google Fonts link removed                                    1
 PhoneChangeResult    font faces + theme css                                       1
 PhoneChangeResult    font family                                                  2
@@ -1638,6 +1668,7 @@ PhoneChangeResult    862 Rule note (EN)                                         
 PhoneChangeResult    862 Rule note (ES)                                           1
 PhoneChangeResult    873 the frame is a variable                                  1
 PhoneChangeResult    874 the note above the copy table no longer calls the Spanish a draft 1
+PhoneChangeResult    875 an illustration shows unless the phone is under 800 high (--il) 1
 PinDone              Google Fonts link removed                                    1
 PinDone              font faces + theme css                                       1
 PinDone              font family                                                  2
@@ -1675,6 +1706,7 @@ PinDone              859 SMS (EN)                                               
 PinDone              859 SMS (ES)                                                 2
 PinDone              873 the frame is a variable                                  1
 PinDone              874 the note above the copy table no longer calls the Spanish a draft 1
+PinDone              875 an illustration shows unless the phone is under 800 high (--il) 1
 PinEnter             Google Fonts link removed                                    1
 PinEnter             font faces + theme css                                       1
 PinEnter             font family                                                  2
@@ -1728,6 +1760,12 @@ PinEnter             864 DEV row Keypad                                         
 PinEnter             864 DEV row Keypad in the three variants, above Should       3
 PinEnter             873 the frame is a variable                                  1
 PinEnter             874 the note above the copy table no longer calls the Spanish a draft 1
+PinEnter             875 keypad: the ten digit keys read --kh                     10
+PinEnter             875 keypad: the backspace reads --kh                         1
+PinEnter             875 the scrolling area above the keypad opens                1
+PinEnter             875 the scrolling area closes where the spacer was           1
+PinEnter             875 DEV row Keypad size                                      1
+PinEnter             875 DEV row Keypad size in the three variants                3
 PinNew               Google Fonts link removed                                    1
 PinNew               font faces + theme css                                       1
 PinNew               font family                                                  2
@@ -1785,6 +1823,11 @@ PinNew               863 comment on the keypad                                  
 PinNew               864 DEV row Keypad, above Should                             1
 PinNew               873 the frame is a variable                                  1
 PinNew               874 the note above the copy table no longer calls the Spanish a draft 1
+PinNew               875 keypad: the ten digit keys read --kh                     10
+PinNew               875 keypad: the backspace reads --kh                         1
+PinNew               875 the scrolling area above the keypad opens                1
+PinNew               875 the scrolling area closes where the spacer was           1
+PinNew               875 DEV row Keypad size, above Should                        1
 PrivacyLogin         Google Fonts link removed                                    1
 PrivacyLogin         font faces + theme css                                       1
 PrivacyLogin         font family                                                  1
@@ -1832,6 +1875,7 @@ PrivacyLogin         844 first paragraph 14px under the title                   
 PrivacyLogin         854 one gold                                                 3
 PrivacyLogin         854 disabled button, tint of the one gold                    1
 PrivacyLogin         873 the frame is a variable                                  1
+PrivacyLogin         875 an illustration shows unless the phone is under 800 high (--il) 1
 PrivacyLoginEs       Google Fonts link removed                                    1
 PrivacyLoginEs       font faces + theme css                                       1
 PrivacyLoginEs       font family                                                  1
@@ -1879,6 +1923,7 @@ PrivacyLoginEs       844 first paragraph 14px under the title                   
 PrivacyLoginEs       854 one gold                                                 3
 PrivacyLoginEs       854 disabled button, tint of the one gold                    1
 PrivacyLoginEs       873 the frame is a variable                                  1
+PrivacyLoginEs       875 an illustration shows unless the phone is under 800 high (--il) 1
 PrivacyRegister      Google Fonts link removed                                    1
 PrivacyRegister      font faces + theme css                                       1
 PrivacyRegister      font family                                                  1
@@ -1923,6 +1968,7 @@ PrivacyRegister      844 first paragraph 14px under the title                   
 PrivacyRegister      854 one gold                                                 4
 PrivacyRegister      854 disabled button, tint of the one gold                    1
 PrivacyRegister      873 the frame is a variable                                  1
+PrivacyRegister      875 an illustration shows unless the phone is under 800 high (--il) 1
 PrivacyRegisterEs    Google Fonts link removed                                    1
 PrivacyRegisterEs    font faces + theme css                                       1
 PrivacyRegisterEs    font family                                                  1
@@ -1967,6 +2013,7 @@ PrivacyRegisterEs    844 first paragraph 14px under the title                   
 PrivacyRegisterEs    854 one gold                                                 4
 PrivacyRegisterEs    854 disabled button, tint of the one gold                    1
 PrivacyRegisterEs    873 the frame is a variable                                  1
+PrivacyRegisterEs    875 an illustration shows unless the phone is under 800 high (--il) 1
 Profile              Google Fonts link removed                                    1
 Profile              font faces + theme css                                       1
 Profile              font family                                                  2
@@ -2128,6 +2175,11 @@ Unlock               865 PIN boxes 32px under the intro                         
 Unlock               865 message line 14px under the boxes                        1
 Unlock               873 the frame is a variable                                  3
 Unlock               874 the note above the copy table no longer calls the Spanish a draft 1
+Unlock               875 keypad: the ten digit keys read --kh                     10
+Unlock               875 keypad: the backspace reads --kh                         1
+Unlock               875 the scrolling area above the keypad opens                1
+Unlock               875 the scrolling area closes where the spacer was           1
+Unlock               875 DEV row Keypad size, above Should                        1
 Verifying            Google Fonts link removed                                    1
 Verifying            font faces + theme css                                       1
 Verifying            font family                                                  2
@@ -2308,6 +2360,7 @@ Verifying            870 notification tray, last sentence en                    
 Verifying            870 notification tray, last sentence es                      1
 Verifying            873 the frame is a variable                                  5
 Verifying            873 the phone’s own alert centred in the frame               1
+Verifying            875 an illustration shows unless the phone is under 800 high (--il) 2
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1

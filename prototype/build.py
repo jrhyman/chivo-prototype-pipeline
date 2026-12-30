@@ -3657,6 +3657,7 @@ def main():
         t = footer_word_872(t, b)
         t = size_switch_873(t, b)
         t = no_widows_874(t, b)
+        t = small_phones_875(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -3664,9 +3665,228 @@ def main():
 if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
+# Build 875 (Jeff, Dec 30, 2026, 4:50 PM ET: "Yes make the changes"): the small-phone layout, which the SIZE pill shows, and the rules
+# for engineering as DEV rows. From his data of active accounts by phone screen size (claude/chivo-screen-size-analysis-2026-12-30.md) and his
+# decisions of that afternoon (record 2026-12-30c): two cut-offs on the phone's screen height, not a rule that measures the room.
+#   under 820 high: the keypad's keys are 48px, not 60px (--kh).            SIZE: 360 x 800, 360 x 780, IPHONE SE, 320 x 569
+#   under 800 high: also no illustration (--il: every img[data-illus]).     SIZE: 360 x 780, IPHONE SE, 320 x 569
+# Both are custom properties set by rules for data-size in Main's helmet and read with their default in inline styles, like the frame of 873:
+# at 390 x 844 and on the Galaxy A16 nothing sets them, so nothing changes there.
+# On the keypad screens (PinNew, PinEnter, Unlock, Otp) everything above the keypad is one scrolling area, data-keypad-top: the keypad keeps
+# its size and its place, and what does not fit above it scrolls. The area takes the room the spacer took, so a screen that fits looks as it did.
+# Its box covers the panel's top and side padding (negative margins, the same padding inside), so nothing is clipped that was not clipped
+# before; its children stay flex items of a column of their own, which has no fixed height and therefore never squeezes them.
+# Under 384 wide the three date of birth fields (Document, DocumentBusiness) get 10px inner padding (not 14), their arrow 8px from the edge
+# (not 12) and an 8px gap (not 10). The widest chosen value, "05 may" in Spanish, is 63.2px wide (Articulat CF Medium 18px, 0.02em). The room a
+# field leaves its text is (W - 40 - 2 gaps) / 3 - 2 - padding: as drawn 68px at 390 and 66px at 384, but 63.0px at 375 and 58px at 360; with the
+# tighter values 72.3px at 375 and 67.3px at 360. So the cut-off is 384, not 375: look_small.py found the 375-wide phones (2.2% of the accounts)
+# 0.2px short. It fits from 348 wide up; under 348 wide (0.14% of the accounts, the 320-wide phones) it is still cut: open, for the next build.
+# The area above the keypad hides its scrollbar (scrollbar-width: none): a phone shows none, and a browser that draws one takes 15px from the area.
+DOB_TIGHT_875 = 384
+def small_css_875():
+    out = []
+    for key, name, w, h, st, nb in SIZES_873[1:]:
+        v = []
+        if h < 820: v.append('--kh:48px')
+        if h < 800: v.append('--il:none')
+        if w < DOB_TIGHT_875: v.append('--dg:8px;--dl:10px;--dr:22px;--dc:8px')
+        if v: out.append('[data-size="%s"]{%s}' % (key, ';'.join(v)))
+    return ''.join(out)
+CSS_AT_875 = '[data-size-hit="high"]::before{top:auto;bottom:-%dpx}' % (SIZE_LIFT_873 + 1)
+KEY_875 = ('height: 60px; padding: 0; box-sizing: border-box; border: 1.5px solid {{keyEdge}}',
+           'height: var(--kh, 60px); padding: 0; box-sizing: border-box; border: 1.5px solid {{keyEdge}}')
+BACK_875 = ('height: 60px; padding: 0; border: 0; border-radius: 12px; background: transparent;',
+            'height: var(--kh, 60px); padding: 0; border: 0; border-radius: 12px; background: transparent;')
+PANEL_875 = {
+    'PinNew': '<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; padding: 35px 20px 48px; box-sizing: border-box">',
+    'PinEnter': '<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; padding: 35px 20px 48px; box-sizing: border-box">',
+    'Unlock': '<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; box-sizing: border-box; padding: 35px 20px 48px; display: flex; flex-direction: column">',
+    'Otp': '<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 35px 20px 20px; display: flex; flex-direction: column">',
+}
+TOP_OPEN_875 = ('\n<!-- Small phones (build 875): everything above the keypad is one scrolling area. It takes the room that is left over the keypad; on a phone where the screen does not fit, this area scrolls and the keypad stays whole and in place. Its box covers the panel’s top and side padding, so it clips nothing that was not clipped before. -->\n'
+                '<div data-keypad-top style="flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; margin: -35px -20px 0; padding: 35px 20px 0"><div style="display: flex; flex-direction: column">')
+TOP_CLOSE_875 = '</div></div>'
+SPACER_875 = '<div style="flex: 1"></div>'
+UNLOCK_SPACER_875 = SPACER_875 + '\n\n<!-- In-app keypad, as on the other PIN screens'
+OTP_PAD_875 = ('<sc-if value="{{isAndroid}}" hint-placeholder-val="{{ false }}">\n<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: %s 0 14px" data-keypad>')
+ILLUS_PER_BOARD_875 = {'AccountType': 1, 'Accounts': 1, 'BiometricOffer': 1, 'Main': 1, 'Netki': 1, 'Outcome': 2, 'Pep': 1, 'Phone': 1, 'PhoneChange': 1, 'PhoneChangeResult': 1,
+                       'PinDone': 1, 'PrivacyLogin': 1, 'PrivacyLoginEs': 1, 'PrivacyRegister': 1, 'PrivacyRegisterEs': 1, 'Verifying': 2}
+DOB_GROUP_875 = ('<div role="group" aria-labelledby="dobLabel" style="display: flex; gap: 10px">', '<div role="group" aria-labelledby="dobLabel" style="display: flex; gap: var(--dg, 10px)">')
+DOB_PAD_875 = ('padding: 0 26px 0 14px', 'padding: 0 var(--dr, 26px) 0 var(--dl, 14px)')
+DOB_ARROW_875 = ('style="position: absolute; right: 12px; top: 24px; pointer-events: none"', 'style="position: absolute; right: var(--dc, 12px); top: 24px; pointer-events: none"')
+def dob_arrows_875(t, b):
+    # only the three arrows of the date of birth row: from the row's opening tag to the third arrow after it
+    a = t.find(DOB_GROUP_875[1])
+    if a < 0: raise SystemExit('%s: the date of birth row was not found' % b)
+    e = a
+    for _ in range(3):
+        e = t.find('</svg>', e) + len('</svg>')
+        if e < len('</svg>'): raise SystemExit('%s: the date of birth row has fewer than three arrows' % b)
+    seg = t[a:e]
+    if seg.count(DOB_ARROW_875[0]) != 3 or seg.count('<select') != 3:
+        raise SystemExit('%s: the date of birth row should hold three fields with an arrow each, found %d and %d' % (b, seg.count('<select'), seg.count(DOB_ARROW_875[0])))
+    note(b, '875 date of birth: the three arrows read --dc', 3)
+    return t[:a] + seg.replace(DOB_ARROW_875[0], DOB_ARROW_875[1]) + t[e:]
+
+# The rules for engineering, as DEV rows on Welcome, in front of App version: the text Jeff approved on Dec 30 for the ClickUp task, one rule a line.
+def dev_row_875(k_en, k_es, en, es):
+    return "      { k: L('" + k_en + "', '" + k_es + "'), v: L('" + r'\n'.join(en) + "', '" + r'\n'.join(es) + "') },\n"
+DEV_ROWS_875 = ''.join([
+    dev_row_875('Sizes: terms', 'Tamaños: términos', [
+        'Header: the navy area at the top of a screen, with the back arrow and the title',
+        'Button area: the main button at the bottom of a screen, with the link under it where there is one',
+        'Tray: a panel that slides up from the bottom over a screen, such as the country list',
+        'Status bar, navigation bar: the phone’s own bars at the top and at the bottom of the screen',
+        'Sizes are dp on Android and points on iOS. Screen height is the full height of the screen, bars included',
+    ], [
+        'Cabecera: la zona azul marino en la parte superior de una pantalla, con la flecha de volver y el título',
+        'Zona de botones: el botón principal en la parte inferior de una pantalla, con el enlace debajo cuando lo hay',
+        'Bandeja: un panel que sube desde abajo sobre una pantalla, como la lista de países',
+        'Barra de estado, barra de navegación: las barras propias del teléfono, arriba y abajo de la pantalla',
+        'Las medidas son dp en Android y puntos en iOS. La altura de pantalla es la altura completa de la pantalla, barras incluidas',
+    ]),
+    dev_row_875('Sizes: screen structure', 'Tamaños: estructura de pantalla', [
+        'Every screen has three parts: the header fixed at the top, the button area fixed at the bottom, and everything between them in one scrolling area',
+        'Keypad screens (R6, P5, L4, L10, L6, L11, and the SMS code screen on Android): the keypad takes the place of the button area. Everything between the header and the keypad is the scrolling area. The keypad never scrolls',
+        'Trays: a tray is as tall as its content, up to 9px below the status bar. Past that, its content scrolls inside it. Its title and Close stay fixed',
+        'In the prototype: forms and the keypad screens scroll this way. Screens that are not forms, and tall trays, do not yet',
+    ], [
+        'Cada pantalla tiene tres partes: la cabecera fija arriba, la zona de botones fija abajo y todo lo que hay entre ellas en una sola zona con desplazamiento',
+        'Pantallas con teclado de la app (R6, P5, L4, L10, L6, L11 y la pantalla del código SMS en Android): el teclado ocupa el lugar de la zona de botones. Todo lo que hay entre la cabecera y el teclado es la zona con desplazamiento. El teclado nunca se desplaza',
+        'Bandejas: una bandeja es tan alta como su contenido, hasta 9px por debajo de la barra de estado. A partir de ahí, su contenido se desplaza dentro de ella. Su título y Cerrar quedan fijos',
+        'En el prototipo: los formularios y las pantallas con teclado se desplazan así. Las pantallas que no son formularios y las bandejas altas, todavía no',
+    ]),
+    dev_row_875('Sizes: phone bars', 'Tamaños: barras del teléfono', [
+        'Read the top and bottom safe-area insets. Never use fixed numbers for the phone’s bars',
+        'Top: the header’s top padding equals the top inset. The prototype’s 51px stands for it, so the header is the top inset + 74px high, and everything below it moves with it',
+        'Bottom: everything pinned to the bottom keeps the prototype’s distance from the bottom edge and adds max(0, bottom inset − 12px)',
+        'In the prototype: the SIZE pill draws the bars and applies both rules',
+    ], [
+        'Lee los márgenes seguros (safe-area insets) superior e inferior. Nunca uses números fijos para las barras del teléfono',
+        'Arriba: el relleno superior de la cabecera es igual al margen seguro superior. Los 51px del prototipo lo representan, así que la cabecera mide el margen superior + 74px de alto y todo lo que hay debajo se mueve con ella',
+        'Abajo: todo lo que está fijado abajo mantiene la distancia del prototipo al borde inferior y suma max(0, margen seguro inferior − 12px)',
+        'En el prototipo: la píldora TAMAÑO dibuja las barras y aplica las dos reglas',
+    ]),
+    dev_row_875('Sizes: small phones', 'Tamaños: teléfonos pequeños', [
+        'Screen height under 820: keypad keys are 48px high instead of 60px. Nothing else about the keypad changes',
+        'Screen height under 800: also show no illustrations. An illustration is the large drawing between the text and the buttons. Remove it and its space. Icons, the logo and Welcome’s dots always show',
+        'Screen width under 384: the three date of birth fields (R4, R5, R9, R10, P3, C2) are tighter, so a chosen date fits: 8px between them, the text 10px from the left edge, the arrow 8px from the right edge',
+        'Text scale above 1.0 (row Sizes: text size): the same layout on every phone, 48px keys and no illustrations',
+        'In the prototype: SIZE: 360 × 800 shows the 48px keys and the tighter date fields; SIZE: 360 × 780, IPHONE SE and 320 × 569 also show no illustrations',
+    ], [
+        'Altura de pantalla menor de 820: las teclas del teclado miden 48px de alto en lugar de 60px. Nada más cambia en el teclado',
+        'Altura de pantalla menor de 800: además, no se muestran ilustraciones. Una ilustración es el dibujo grande entre el texto y los botones. Se quita con su espacio. Los iconos, el logotipo y los puntos de Bienvenida se muestran siempre',
+        'Ancho de pantalla menor de 384: los tres campos de la fecha de nacimiento (R4, R5, R9, R10, P3, C2) van más ajustados, para que quepa la fecha elegida: 8px entre ellos, el texto a 10px del borde izquierdo, la flecha a 8px del borde derecho',
+        'Escala de texto mayor de 1,0 (fila Tamaños: tamaño del texto): el mismo diseño en cualquier teléfono, teclas de 48px y sin ilustraciones',
+        'En el prototipo: TAMAÑO: 360 × 800 muestra las teclas de 48px y los campos de fecha ajustados; TAMAÑO: 360 × 780, IPHONE SE y 320 × 569 tampoco muestran ilustraciones',
+    ]),
+    dev_row_875('Sizes: keyboard', 'Tamaños: teclado del sistema', [
+        'While the on-screen keyboard is open, treat the top of the keyboard as the bottom of the screen. The header stays, the button area sits directly above the keyboard with the prototype’s spacing, and the middle scrolls',
+        'When a field gets focus, scroll so that the field, its label and its message line are fully visible',
+        'The keyboard’s action key reads Next and moves to the next field. On the last field it reads Done and closes the keyboard',
+        'A tap outside a field closes the keyboard',
+        'Not built in the prototype',
+    ], [
+        'Mientras el teclado del sistema está abierto, el borde superior del teclado cuenta como el borde inferior de la pantalla. La cabecera se queda, la zona de botones se sitúa justo encima del teclado con la separación del prototipo y la parte central se desplaza',
+        'Cuando un campo recibe el foco, la pantalla se desplaza hasta que el campo, su etiqueta y su línea de mensaje se ven completos',
+        'La tecla de acción del teclado dice Siguiente y pasa al campo siguiente. En el último campo dice Listo y cierra el teclado',
+        'Un toque fuera de un campo cierra el teclado',
+        'No construido en el prototipo',
+    ]),
+    dev_row_875('Sizes: text size', 'Tamaños: tamaño del texto', [
+        'Scale factor = the phone’s font scale, limited to the range 1.0 to 1.3. Text is never smaller than in the prototype and never more than 130% of it',
+        'Only this text scales: screen titles and tray titles, paragraphs, labels above fields, helper and error lines, checkbox and radio text, legal copy',
+        'No other text scales: not the title in the header, not buttons or links, not text inside fields, dropdowns or list rows, not tabs, not keypad keys, and nothing on Welcome',
+        'A box that holds scaling text has no fixed height. It grows with the text',
+        'Scale factor above 1.0: use the small-phone layout on every phone, 48px keys and no illustrations',
+        'Not built in the prototype',
+    ], [
+        'Factor de escala = la escala de fuente del teléfono, limitada al rango de 1,0 a 1,3. El texto nunca es más pequeño que en el prototipo ni supera el 130 %',
+        'Solo se escala este texto: títulos de pantalla y de bandeja, párrafos, etiquetas sobre los campos, líneas de ayuda y de error, texto de casillas y de opciones, texto legal',
+        'Ningún otro texto se escala: ni el título de la cabecera, ni botones ni enlaces, ni el texto dentro de campos, desplegables o filas de lista, ni pestañas, ni teclas del teclado, ni nada en Bienvenida',
+        'Una caja que contiene texto escalable no tiene altura fija. Crece con el texto',
+        'Factor de escala mayor de 1,0: el diseño de teléfono pequeño en cualquier teléfono, teclas de 48px y sin ilustraciones',
+        'No construido en el prototipo',
+    ]),
+    dev_row_875('Sizes: devices', 'Tamaños: dispositivos', [
+        'Screens wider than 440 (tablets, unfolded phones): lay the whole app out in a column 440 wide, centred. Fill the rest with navy #121A3A',
+        'Portrait only. No landscape and no split screen',
+        'Supported from 320 × 568 up. On every supported screen nothing is cut off, covered or overlapping, and every control can be reached. Scrolling is fine',
+        'Test on: Galaxy A16 (384 × 832), Redmi 13C or Honor X6 (360 × 800), Galaxy S23 (360 × 780), iPhone SE (375 × 667) and ZTE Blade A35 Core (320 × 569). Set Android to three-button navigation. Run every flow in English and Spanish, at normal text size and at the largest',
+        'Not built in the prototype: the column on wide screens. The prototype does not yet fit every screen at IPHONE SE and 320 × 569',
+    ], [
+        'Pantallas de más de 440 de ancho (tabletas, teléfonos plegables abiertos): toda la app se dispone en una columna de 440 de ancho, centrada. El resto se rellena con azul marino #121A3A',
+        'Solo vertical. Sin modo horizontal ni pantalla dividida',
+        'Compatible desde 320 × 568. En toda pantalla compatible nada queda cortado, tapado ni superpuesto, y se puede llegar a todos los controles. Desplazarse está bien',
+        'Probar en: Galaxy A16 (384 × 832), Redmi 13C u Honor X6 (360 × 800), Galaxy S23 (360 × 780), iPhone SE (375 × 667) y ZTE Blade A35 Core (320 × 569). En Android, con la navegación de tres botones. Recorrer cada flujo en inglés y en español, con el tamaño de texto normal y con el mayor',
+        'No construido en el prototipo: la columna en pantallas anchas. El prototipo todavía no ajusta todas las pantallas en IPHONE SE y 320 × 569',
+    ]),
+    dev_row_875('Sizes: logging', 'Tamaños: registro', [
+        'At app start, record the phone’s font scale, its screen width and height, and its top and bottom insets',
+    ], [
+        'Al iniciar la app, registra la escala de fuente del teléfono, el ancho y el alto de su pantalla y sus márgenes seguros superior e inferior',
+    ]),
+])
+KEYPAD_SIZE_EN_875 = ('Screen height under 820, or text scale above 1.0: keys 48px high. Otherwise 60px\\n'
+                      'Everything between the header and the keypad is a scrolling area. The keypad never scrolls\\n'
+                      'The keypad keeps the prototype’s distance from the bottom edge and adds max(0, bottom inset − 12px)\\n'
+                      'All rules for screen sizes: Welcome, DEV, the rows Sizes')
+KEYPAD_SIZE_ES_875 = ('Altura de pantalla menor de 820, o escala de texto mayor de 1,0: teclas de 48px de alto. Si no, 60px\\n'
+                      'Todo lo que hay entre la cabecera y el teclado es una zona con desplazamiento. El teclado nunca se desplaza\\n'
+                      'El teclado mantiene la distancia del prototipo al borde inferior y suma max(0, margen seguro inferior − 12px)\\n'
+                      'Todas las reglas de tamaños de pantalla: Bienvenida, DEV, las filas Tamaños')
+KEYPAD_SIZE_ROW_875 = "{ k: L('Keypad size', 'Tamaño del teclado'), v: L('" + KEYPAD_SIZE_EN_875 + "', '" + KEYPAD_SIZE_ES_875 + "') }"
+KEYPAD_SIZE_ROW_OTP_875 = "{ k: L('Keypad size', 'Tamaño del teclado'), v: L('Android: " + KEYPAD_SIZE_EN_875[0].lower() + KEYPAD_SIZE_EN_875[1:] + "', 'Android: " + KEYPAD_SIZE_ES_875[0].lower() + KEYPAD_SIZE_ES_875[1:] + "') }"
+DOB_ROW_EN_875 = ('Screen width under 384: the three date of birth fields have 8px between them, not 10px. In each field the text starts 10px from the left edge, not 14px, and the arrow is 8px from the right edge, not 12px, with 22px kept for it, not 26px\\n'
+                  'The widest chosen value is “05 may” in Spanish, 63.2px wide. It fits on every screen 348 wide or wider. Under 348 wide it is still cut: open\\n'
+                  'All rules for screen sizes: Welcome, DEV, the rows Sizes')
+DOB_ROW_ES_875 = ('Ancho de pantalla menor de 384: los tres campos de la fecha de nacimiento tienen 8px entre ellos, no 10px. En cada campo el texto empieza a 10px del borde izquierdo, no a 14px, y la flecha está a 8px del borde derecho, no a 12px, con 22px reservados para ella, no 26px\\n'
+                  'El valor elegido más ancho es “05 may” en español, de 63,2px de ancho. Cabe en toda pantalla de 348 de ancho o más. Con menos de 348 de ancho todavía se corta: pendiente\\n'
+                  'Todas las reglas de tamaños de pantalla: Bienvenida, DEV, las filas Tamaños')
+DOB_ROW_875 = "      dobSize: { k: L('Date fields', 'Campos de fecha'), v: L('" + DOB_ROW_EN_875 + "', '" + DOB_ROW_ES_875 + "') },\n"
+DOB_ROW_AT_875 = "      real: { k: L('Validation', 'Validación'), v: L('Real app: "
+SIZE_TIP_ADD_875 = (('Tap for the next one.', 'Tap for the next one. Under 820 high the keypad’s keys are 48px; under 800 high no illustration shows.'),
+                    ('Toca para pasar al siguiente.', 'Toca para pasar al siguiente. Con menos de 820 de alto las teclas del teclado miden 48px; con menos de 800 no se muestran ilustraciones.'))
+
+def small_phones_875(t, b):
+    if b == 'Main':
+        t = rep(t, CSS_AT_875, CSS_AT_875 + small_css_875(), b, '875 the small-phone values by size (--kh, --il, the date of birth row), in the helmet', n=1)
+        t = rep(t, DEV_AT_874, DEV_ROWS_875 + DEV_AT_874, b, '875 DEV rows on Welcome: Sizes, eight rows', n=1)
+        for a, z in SIZE_TIP_ADD_875: t = rep(t, a, z, b, '875 the SIZE pill’s tooltip names the two cut-offs', n=1)
+    if b in PANEL_875:
+        t = rep(t, KEY_875[0], KEY_875[1], b, '875 keypad: the ten digit keys read --kh', n=10)
+        t = rep(t, BACK_875[0], BACK_875[1], b, '875 keypad: the backspace reads --kh', n=1)
+        t = rep(t, PANEL_875[b], PANEL_875[b] + TOP_OPEN_875, b, '875 the scrolling area above the keypad opens', n=1)
+        if b == 'Otp':
+            t = rep(t, OTP_PAD_875 % 'auto', TOP_CLOSE_875 + '\n' + OTP_PAD_875 % '0', b, '875 the scrolling area closes above the Android keypad, which no longer needs its auto margin', n=1)
+        elif b == 'Unlock':
+            t = rep(t, UNLOCK_SPACER_875, TOP_CLOSE_875 + UNLOCK_SPACER_875[len(SPACER_875):], b, '875 the scrolling area closes where the spacer was', n=1)
+        else:
+            t = rep(t, SPACER_875, TOP_CLOSE_875, b, '875 the scrolling area closes where the spacer was', n=1)
+        if t.count('data-keypad-top') != 1: raise SystemExit('%s: one scrolling area above the keypad expected' % b)
+        # the DEV row Keypad size, right under Keypad
+        row = KEYPAD_SIZE_ROW_OTP_875 if b == 'Otp' else KEYPAD_SIZE_ROW_875
+        if b in SHOULD_AT_864:
+            t = rep(t, SHOULD_AT_864[b], '      ' + row + ',\n' + SHOULD_AT_864[b], b, '875 DEV row Keypad size, above Should', n=1)
+        else:
+            t = rep(t, SHOULD_VAR_864, '    var keypadSize = ' + row + ';\n' + SHOULD_VAR_864, b, '875 DEV row Keypad size', n=1)
+            t = rep(t, '      keypad, should, demo,\n', '      keypad, keypadSize, should, demo,\n', b, '875 DEV row Keypad size in the three variants', n=3)
+    if b in ILLUS_PER_BOARD_875:
+        t = rx(t, r'(<img\b[^>]*\bdata-illus\b[^>]*?style=")display: block;', r'\1display: var(--il, block);', b, '875 an illustration shows unless the phone is under 800 high (--il)', n=ILLUS_PER_BOARD_875[b])
+    if re.search(r'<img\b[^>]*\bdata-illus\b[^>]*style="display: block;', t): raise SystemExit('%s: an illustration does not read --il' % b)
+    if b in ('Document', 'DocumentBusiness'):
+        t = rep(t, DOB_GROUP_875[0], DOB_GROUP_875[1], b, '875 date of birth: the gap reads --dg', n=1)
+        t = rep(t, DOB_PAD_875[0], DOB_PAD_875[1], b, '875 date of birth: the three fields read --dl and --dr', n=3)
+        t = dob_arrows_875(t, b)
+        # the DEV row Date fields: on every stage of the board that shows the three fields (ID details, the scan with the details filled in, the document check of the phone change and the PIN reset)
+        t = rep(t, DOB_ROW_AT_875, DOB_ROW_875 + DOB_ROW_AT_875, b, '875 DEV row Date fields', n=1)
+        t = rep(t, 'R.real, ', 'R.real, R.dobSize, ', b, '875 DEV row Date fields after Validation', n=2)
+        t = rep(t, 'R.prefill, ', 'R.prefill, R.dobSize, ', b, '875 DEV row Date fields after Prefill', n=1)
+    return t
+
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 874
-STAMP = 'Dec 30, 2026 · 10:02 AM PT · 18:02 GMT'
+BUILD = 875
+STAMP = 'Dec 30, 2026 · 2:53 PM PT · 22:53 GMT'
 SYNC_EN = 'Dec 30, 2026'
 SYNC_ES = '30 dic 2026'
 SPLASH26 = True  # the 00D26 opening animation, prototype/splash26 (replaces SPLASH, the build 803 attempt)
@@ -3688,6 +3908,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
+LOG_875_EN = 'b875 · Small phones, shown by the SIZE pill: a phone under 820 high has keypad keys 48px high, not 60px, and a phone under 800 high shows no illustrations. On the keypad screens everything above the keypad scrolls when it does not fit, and the keypad stays whole. On phones under 384 wide the three date of birth fields are tighter, so a chosen date fits. Nothing changes at 390 × 844 or on the Galaxy A16. Welcome: eight DEV rows named Sizes hold the rules for engineering, the keypad screens have the DEV row Keypad size and the screens with a date of birth the DEV row Date fields (Jeff, Dec 30).'
+LOG_875_ES = 'b875 · Teléfonos pequeños, con la píldora TAMAÑO: un teléfono de menos de 820 de alto tiene teclas de 48px de alto, no de 60px, y uno de menos de 800 de alto no muestra ilustraciones. En las pantallas con teclado, todo lo que hay sobre el teclado se desplaza cuando no cabe y el teclado queda entero. En teléfonos de menos de 384 de ancho los tres campos de la fecha de nacimiento van más ajustados, para que quepa la fecha elegida. Nada cambia en 390 × 844 ni en el Galaxy A16. Bienvenida: ocho filas DEV llamadas Tamaños contienen las reglas para ingeniería, las pantallas con teclado tienen la fila DEV Tamaño del teclado y las pantallas con fecha de nacimiento la fila DEV Campos de fecha (Jeff, 30 dic).'
 LOG_874_EN = 'b874 · Every screen: no text ends on a line that holds one word, in every browser. Chrome, and Safari on iOS 26 or later, already kept to that rule and show no change. On an older iPhone the last two words of such a text now stay together; before, 57 of the 254 screens and states ended a text on a single word there (Jeff, Dec 30). Welcome: the DEV row Text wrapping states the rule for the app, and the DEV row Language says that the Spanish is approved.'
 LOG_874_ES = 'b874 · Todas las pantallas: ningún texto termina en una línea con una sola palabra, en cualquier navegador. Chrome, y Safari en iOS 26 o posterior, ya cumplían esa regla y no cambian. En un iPhone más antiguo las dos últimas palabras de un texto así ahora quedan juntas; antes, 57 de las 254 pantallas y estados terminaban un texto en una sola palabra (Jeff, 30 dic). Bienvenida: la fila DEV Ajuste de texto establece la regla para la app, y la fila DEV Idioma dice que el español está aprobado.'
 LOG_873_EN = 'b873 · A SIZE pill, at the left under the title bar, shows every screen on the phones Chivo’s accounts have: Galaxy A16 (384 × 832, the most common phone), 360 × 800, 360 × 780, iPhone SE and 320 × 569, each in its own outline with the phone’s button bar. One tap goes to the next size; 390 × 844 is the design size, and nothing changes there. On the other sizes the row of test pills stands on the phone’s clock, so the clock shows with PILLS: OFF. Welcome is held to the bottom edge at every size, as in the app. A screen that does not fit a small phone yet shows it there; the fixes come as builds of their own. Prototype only.'
@@ -3863,6 +4085,7 @@ ROWS_827 = {'loginPin', 'rekycPin', 'pinCreate', 'pinNew'}  # build 827: Forgot 
 ROWS_828 = {'register', 'rekycLogin', 'docsUpdate', 'fundsPersonal', 'fundsBusiness', 'contact', 'declaration', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'home', 'homeAbroad', 'outcome', 'pep', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'profile', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 828: the Funds title, 60px buttons in sheets, 14px text on Privacy and updated terms
 ROWS_860 = {'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 860: the checklist row reads Verification pending
 ROWS_859 = {'contact', 'pep', 'fundsPersonal', 'fundsBusiness', 'rekycPin', 'pcIntro', 'reviewStatus', 'idDetails', 'idDetailsBusiness', 'document', 'documentBusiness', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'verifying', 'verifyingBiz', 'pinDone', 'outcome', 'docsUpdate'}  # build 859: Jeff's decisions of Dec 29 on the audit (Yes / No on R7, the country field, the list sheets, the account type statement after L10 and the plain cards after C1, the L14 line, five copy pairs)
+ROWS_875 = {'welcome', 'pinCreate', 'pinNew', 'loginPin', 'rekycPin', 'unlock', 'rekycResume', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'idDetails', 'idDetailsBusiness', 'document', 'documentBusiness', 'pinKycDoc', 'pcDoc', 'rekycRescan'}  # build 875: the DEV rows Sizes on Welcome; the keypad screens, whose keys are 48px on a phone under 820 high and which have the DEV row Keypad size (the SMS code step of the four phone rows has the Android keypad); the seven rows that show the date of birth fields, tighter under 384 wide, with the DEV row Date fields
 ROWS_874 = {'welcome'}  # build 874: the DEV row Text wrapping on Welcome; the no-widows helper changes no screen in a browser that knows text-wrap: pretty
 ROWS_873 = {'welcome'}  # build 873: the SIZE pill; Welcome held to the bottom edge
 ROWS_872 = {'welcome'}  # build 872: the Spanish footer line of Welcome says Compilación
@@ -4031,11 +4254,11 @@ def copy_entries():
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_874_EN, LOG_874_ES), (LOG_873_EN, LOG_873_ES), (LOG_872_EN, LOG_872_ES), (LOG_871_EN, LOG_871_ES), (LOG_870_EN, LOG_870_ES), (LOG_869_EN, LOG_869_ES), (LOG_868_EN, LOG_868_ES), (LOG_867_EN, LOG_867_ES), (LOG_866_EN, LOG_866_ES), (LOG_865_EN, LOG_865_ES), (LOG_864_EN, LOG_864_ES), (LOG_863_EN, LOG_863_ES), (LOG_862_EN, LOG_862_ES), (LOG_861_EN, LOG_861_ES), (LOG_860_EN, LOG_860_ES), (LOG_859_EN, LOG_859_ES), (LOG_858_EN, LOG_858_ES), (LOG_857_EN, LOG_857_ES), (LOG_856_EN, LOG_856_ES), (LOG_855_EN, LOG_855_ES), (LOG_854_EN, LOG_854_ES), (LOG_853_EN, LOG_853_ES), (LOG_852_EN, LOG_852_ES), (LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_875_EN, LOG_875_ES), (LOG_874_EN, LOG_874_ES), (LOG_873_EN, LOG_873_ES), (LOG_872_EN, LOG_872_ES), (LOG_871_EN, LOG_871_ES), (LOG_870_EN, LOG_870_ES), (LOG_869_EN, LOG_869_ES), (LOG_868_EN, LOG_868_ES), (LOG_867_EN, LOG_867_ES), (LOG_866_EN, LOG_866_ES), (LOG_865_EN, LOG_865_ES), (LOG_864_EN, LOG_864_ES), (LOG_863_EN, LOG_863_ES), (LOG_862_EN, LOG_862_ES), (LOG_861_EN, LOG_861_ES), (LOG_860_EN, LOG_860_ES), (LOG_859_EN, LOG_859_ES), (LOG_858_EN, LOG_858_ES), (LOG_857_EN, LOG_857_ES), (LOG_856_EN, LOG_856_ES), (LOG_855_EN, LOG_855_ES), (LOG_854_EN, LOG_854_ES), (LOG_853_EN, LOG_853_ES), (LOG_852_EN, LOG_852_ES), (LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 874 if k.group(1) in ROWS_874 else 873 if k.group(1) in ROWS_873 else 872 if k.group(1) in ROWS_872 else 871 if k.group(1) in ROWS_871 else 870 if k.group(1) in ROWS_870 else 869 if k.group(1) in ROWS_869 else 868 if k.group(1) in ROWS_868 else 867 if k.group(1) in ROWS_867 else 866 if k.group(1) in ROWS_866 else 865 if k.group(1) in ROWS_865 else 864 if k.group(1) in ROWS_864 else 863 if k.group(1) in ROWS_863 else 862 if k.group(1) in ROWS_862 else 861 if k.group(1) in ROWS_861 else 860 if k.group(1) in ROWS_860 else 859 if k.group(1) in ROWS_859 else 858 if k.group(1) in ROWS_858 else 857 if k.group(1) in ROWS_857 else 856 if k.group(1) in ROWS_856 else 855 if k.group(1) in ROWS_855 else 854 if k.group(1) in ROWS_854 else 853 if k.group(1) in ROWS_853 else 852 if k.group(1) in ROWS_852 else 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 875 if k.group(1) in ROWS_875 else 874 if k.group(1) in ROWS_874 else 873 if k.group(1) in ROWS_873 else 872 if k.group(1) in ROWS_872 else 871 if k.group(1) in ROWS_871 else 870 if k.group(1) in ROWS_870 else 869 if k.group(1) in ROWS_869 else 868 if k.group(1) in ROWS_868 else 867 if k.group(1) in ROWS_867 else 866 if k.group(1) in ROWS_866 else 865 if k.group(1) in ROWS_865 else 864 if k.group(1) in ROWS_864 else 863 if k.group(1) in ROWS_863 else 862 if k.group(1) in ROWS_862 else 861 if k.group(1) in ROWS_861 else 860 if k.group(1) in ROWS_860 else 859 if k.group(1) in ROWS_859 else 858 if k.group(1) in ROWS_858 else 857 if k.group(1) in ROWS_857 else 856 if k.group(1) in ROWS_856 else 855 if k.group(1) in ROWS_855 else 854 if k.group(1) in ROWS_854 else 853 if k.group(1) in ROWS_853 else 852 if k.group(1) in ROWS_852 else 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):
