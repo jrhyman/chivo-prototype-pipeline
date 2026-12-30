@@ -9,7 +9,7 @@ AbroadWeb            weight 700 -> 600                                          
 AbroadWeb            weight 900 -> 700                                            1
 AbroadWeb            radio off look                                               1
 AbroadWeb            radio dot                                                    1
-AbroadWeb            gold ring: ticked box and chosen circle               master + eng written; log lines 2204
+AbroadWeb            gold ring: ticked box and chosen circle               master + eng written; log lines 2217
 ng: none on an unticked box                           1
 AbroadWeb            headline: To Use This Website You Must Be on a Mobile        1
 AbroadWeb            headline: Para usar este sitio web debes estar en un d       1
@@ -1030,6 +1030,19 @@ Main                 867 netkiAppScreen: what the scan board reports            
 Main                 867 the scan board gets onAppScreen                          1
 Main                 867 Build ### on the footer line of Welcome                  1
 Main                 867 DEV row App version: the build number                    1
+Main                 869 the frame hears every click first (onClickCapture)       1
+Main                 869 comment of the PILLS switch                              1
+Main                 869 pills off: no double-tap zoom, and the keyboard button shows and takes a click while it has the focus 1
+Main                 869 PILLS tooltip, English                                   1
+Main                 869 PILLS tooltip, Spanish                                   1
+Main                 869 the corner hotspots go; one button for the keyboard      1
+Main                 869 testing guide card 8, English                            1
+Main                 869 testing guide card 8, Spanish                            1
+Main                 869 comment of togglePills                                   1
+Main                 869 pillsTap: two clicks close together bring the pills back 1
+Main                 869 the PILLS switch forgets the last click, so every time the pills are hidden the count starts afresh 1
+Main                 869 the toast                                                1
+Main                 869 the keyboard button reads SHOW PILLS                     1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
