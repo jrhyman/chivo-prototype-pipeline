@@ -9,8 +9,8 @@ AbroadWeb            weight 700 -> 600                                          
 AbroadWeb            weight 900 -> 700                                            1
 AbroadWeb            radio off look                                               1
 AbroadWeb            radio dot                                                    1
-AbroadWeb            gold ring: ticked box and chosen circle               master + eng written; log lines 2217
-ng: none on an unticked box                           1
+AbroadWeb            gold ring: ticked box and chosen circle                      2
+AbroadWeb            gold ring: none on an unticked box                           1
 AbroadWeb            headline: To Use This Website You Must Be on a Mobile        1
 AbroadWeb            headline: Para usar este sitio web debes estar en un d       1
 AbroadWeb            825 title: Open Chivo on Your Phone                          1
@@ -334,6 +334,7 @@ Contact              859 Residence note (EN)                                    
 Contact              859 Residence note (ES)                                      1
 Contact              859 country field drawn like a dropdown                      1
 Contact              859 country field chevron                                    1
+Contact              869 tray without its handle                                  1
 Declaration          Google Fonts link removed                                    1
 Declaration          font faces + theme css                                       1
 Declaration          font family                                                  2
@@ -400,6 +401,7 @@ Declaration          850 bar note                                               
 Declaration          850 the second action of the bar is a link                   1
 Declaration          854 one gold                                                 15
 Declaration          854 disabled button, tint of the one gold                    1
+Declaration          869 tray without its handle                                  1
 Document             Google Fonts link removed                                    1
 Document             font faces + theme css                                       1
 Document             font family                                                  2
@@ -554,6 +556,7 @@ Document             865 a title into the STR table, for the NEW COPY list      
 Document             866 an inline sentence into the STR table, for the NEW COPY list 1
 Document             866 an inline sentence into the STR table, for the NEW COPY list 1
 Document             866 an inline sentence into the STR table, for the NEW COPY list 1
+Document             869 tray without its handle                                  5
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -706,6 +709,7 @@ DocumentBusiness     865 a title into the STR table, for the NEW COPY list      
 DocumentBusiness     866 an inline sentence into the STR table, for the NEW COPY list 1
 DocumentBusiness     866 an inline sentence into the STR table, for the NEW COPY list 1
 DocumentBusiness     866 an inline sentence into the STR table, for the NEW COPY list 1
+DocumentBusiness     869 tray without its handle                                  6
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -790,6 +794,7 @@ FundsBusiness        859 list field bindings                                    
 FundsBusiness        859 list sheet bindings                                      1
 FundsBusiness        859 Screen note                                              1
 FundsBusiness        859 Long answers note                                        1
+FundsBusiness        869 tray without its handle                                  1
 FundsPersonal        Google Fonts link removed                                    1
 FundsPersonal        font faces + theme css                                       1
 FundsPersonal        font family                                                  2
@@ -871,6 +876,7 @@ FundsPersonal        859 list field bindings                                    
 FundsPersonal        859 list sheet bindings                                      1
 FundsPersonal        859 Screen note                                              1
 FundsPersonal        859 Long answers note                                        1
+FundsPersonal        869 tray without its handle                                  1
 Home                 Google Fonts link removed                                    1
 Home                 font faces + theme css                                       1
 Home                 font family                                                  2
@@ -904,6 +910,11 @@ Home                 854 one gold                                               
 Home                 854 disabled button, tint of the one gold                    1
 Home                 854 inactive tab label                                       2
 Home                 854 inactive tab icon                                        2
+Home                 869 tray without its handle                                  1
+Home                 870 notification tray, last sentence en                      1
+Home                 870 notification tray, last sentence es                      1
+Home                 870 Home tray, first sentence en                             1
+Home                 870 Home tray, first sentence es                             1
 Main                 Google Fonts link removed                                    1
 Main                 font faces + theme css                                       1
 Main                 font family                                                  4
@@ -1030,19 +1041,19 @@ Main                 867 netkiAppScreen: what the scan board reports            
 Main                 867 the scan board gets onAppScreen                          1
 Main                 867 Build ### on the footer line of Welcome                  1
 Main                 867 DEV row App version: the build number                    1
-Main                 869 the frame hears every click first (onClickCapture)       1
-Main                 869 comment of the PILLS switch                              1
-Main                 869 pills off: no double-tap zoom, and the keyboard button shows and takes a click while it has the focus 1
-Main                 869 PILLS tooltip, English                                   1
-Main                 869 PILLS tooltip, Spanish                                   1
-Main                 869 the corner hotspots go; one button for the keyboard      1
-Main                 869 testing guide card 8, English                            1
-Main                 869 testing guide card 8, Spanish                            1
-Main                 869 comment of togglePills                                   1
-Main                 869 pillsTap: two clicks close together bring the pills back 1
-Main                 869 the PILLS switch forgets the last click, so every time the pills are hidden the count starts afresh 1
-Main                 869 the toast                                                1
-Main                 869 the keyboard button reads SHOW PILLS                     1
+Main                 871 the frame hears every click first (onClickCapture)       1
+Main                 871 comment of the PILLS switch                              1
+Main                 871 pills off: no double-tap zoom, and the keyboard button shows and takes a click while it has the focus 1
+Main                 871 PILLS tooltip, English                                   1
+Main                 871 PILLS tooltip, Spanish                                   1
+Main                 871 the corner hotspots go; one button for the keyboard      1
+Main                 871 testing guide card 8, English                            1
+Main                 871 testing guide card 8, Spanish                            1
+Main                 871 comment of togglePills                                   1
+Main                 871 pillsTap: two clicks close together bring the pills back 1
+Main                 871 the PILLS switch forgets the last click, so every time the pills are hidden the count starts afresh 1
+Main                 871 the toast                                                1
+Main                 871 the keyboard button reads SHOW PILLS                     1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
@@ -1242,6 +1253,9 @@ Outcome              854 one gold                                               
 Outcome              854 disabled button, tint of the one gold                    1
 Outcome              857 submitting                                               1
 Outcome              859 We’ll                                                    2
+Outcome              869 tray without its handle                                  1
+Outcome              870 notification tray, last sentence en                      1
+Outcome              870 notification tray, last sentence es                      1
 Pep                  Google Fonts link removed                                    1
 Pep                  font faces + theme css                                       1
 Pep                  font family                                                  2
@@ -1340,6 +1354,7 @@ Pep                  859 country field drawn like a dropdown                    
 Pep                  859 country field chevron                                    1
 Pep                  862 drawing comment                                          1
 Pep                  862 the drawing stays while the answers are No               1
+Pep                  869 tray without its handle                                  1
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2
@@ -2208,6 +2223,9 @@ Verifying            866 an inline sentence into the STR table, for the NEW COPY
 Verifying            866 an inline sentence into the STR table, for the NEW COPY list 1
 Verifying            866 an inline sentence into the STR table, for the NEW COPY list 1
 Verifying            866 an inline sentence into the STR table, for the NEW COPY list 1
+Verifying            869 tray without its handle                                  1
+Verifying            870 notification tray, last sentence en                      1
+Verifying            870 notification tray, last sentence es                      1
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1
