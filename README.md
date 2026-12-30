@@ -216,18 +216,26 @@ because an address that fits on a line of its own then broke at a dot; the comme
 its rare long case. Profile's version line reads "v4.00 Compilación ###" in Spanish, as Welcome's footer does since
 master build 872. Since build 13 (Jeff, Dec 30: "agreed") the ES / EN switch in Settings shows the chosen language in
 #243374 with white letters, the fill of a ticked box and of the biometric switch above it; Welcome's switch keeps gold,
-because it sits on navy. Record: `claude/chivo-postkyc-changes-2026-12-30.md` in the Project. Ten pages: JUMP rows A2 to A10 and the
+because it sits on navy. Since build 14 the terms and the privacy policy are named as the reviewed registration
+screens name them, "Terms & Conditions" / "Términos y Condiciones" and "Política de Privacidad". Record:
+`claude/chivo-postkyc-changes-2026-12-30.md` in the Project.
+
+The standalone's new copy is on the copy review sheet as a tab of its own, "Post-KYC (new)", since Dec 30, 2026 (Jeff:
+"add all new spanish to the review sheet"). `prototype/pk/sheet_rows.py` makes its rows: every English/Spanish pair
+that the standalone's boards hold and the master's do not, with the columns of the tab "New since sign-off"; how to
+run it is at the top of the file, and the rows that went onto the sheet are in `prototype/pk/sheet/`. The master's tab
+is still made by `prototype/copy/sheet_tab.py` and is not touched by this. Ten pages: JUMP rows A2 to A10 and the
 PIN step for biometrics. The standalone has build numbers of its own (`PK_BUILD` in `postkyc.py`), so it
 never takes a number from the master's sequence.
 
 - Build: `cd prototype && python3 postkyc.py`.
-- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 13 on
-  master build 872: journeys 112 / 2,132 checks / 3 with failures, all three by design (the journeys of builds 866 and
+- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 14 on
+  master build 872: journeys 113 / 2,145 checks / 3 with failures, all three by design (the journeys of builds 866 and
   867 expect the row of five test pills at the bottom on L7 and L8, and here it is at the top, since Home has a title
   bar; the first change-log entry is the standalone's own); JUMP 59 rows in 2 languages, 2,433 checks / 0, English on
   Spanish 0; 748 suite 54 / 0; static 472 distinct, every one a button with no handler (the master's, Home's, and since
   build 10 the rows and buttons of the Profile section whose destination the app's captures do not show) or one of the
-  master's two duplicate DEV row names on Document; fuzz 300 runs / 0. (Build 12 on 872: journeys 111 / 2,114 / 3.
+  master's two duplicate DEV row names on Document; fuzz 300 runs / 0. (Build 13 on 872: journeys 112 / 2,132 / 3. Build 12 on 872: journeys 111 / 2,114 / 3.
   Build 11 on 871: journeys 109 / 2,072 / 3.
   Build 10 on 870: journeys 108 / 1,988 / 3, JUMP 58 rows, 2,383. Build 9 on 870: 107 / 1,864 / 3, JUMP 1,977, static 376. Build 8 on 869: 106 / 1,854 / 3. Builds 1 to
   7 on 866: 103 / 1,747 / 2.)
@@ -245,8 +253,8 @@ never takes a number from the master's sequence.
   (`(?:stroke|fill)="#5C6279"`), which the master passes unchanged; and since post-KYC build 10 three counts are the
   standalone's (58 JUMP rows after Welcome in the build 852 journey since build 11, 57 at build 10; 41 fields in rule 35
   of the build 854 journey; and Profile's three trays in the table of the build 869 journey), with a journey of its
-  own, "Post-KYC 10 and 11: the Profile section", and since builds 12 and 13 two more, "Post-KYC 12" and "Post-KYC 13". Those three
-  counts and the three journeys fail on the master's `out/` until the section is merged, by design. Since build 12 the journey of
+  own, "Post-KYC 10 and 11: the Profile section", and since builds 12 to 14 three more, "Post-KYC 12", "Post-KYC 13" and
+  "Post-KYC 14". Those three counts and the four journeys fail on the master's `out/` until the section is merged, by design. Since build 12 the journey of
   master build 872 lets one more board hold the words "Build ###" and "Compilación ###": the standalone's Profile,
   known by `data-pk-main`, for its version line; on the master's boards that check is as strict as before. In `render.js`: the picture of the Centro Histórico drawing and the option
   `scrollPk`. A note for any pass that adds a control: since master build 871 a click that is not on a `button`, `a`,
