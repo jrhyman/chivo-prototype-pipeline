@@ -3667,7 +3667,7 @@ if __name__ == '__main__' and 'all' not in sys.argv:
 
 # Build 875 (Jeff, Dec 30, 2026, 4:50 PM ET: "Yes make the changes"): the small-phone layout, which the SIZE pill shows, and the rules
 # for engineering as DEV rows. From his data of active accounts by phone screen size (claude/chivo-screen-size-analysis-2026-12-30.md) and his
-# decisions of that afternoon (record 2026-12-30c): two cut-offs on the phone's screen height, not a rule that measures the room.
+# decisions of that afternoon (record 2026-12-30d): two cut-offs on the phone's screen height, not a rule that measures the room.
 #   under 820 high: the keypad's keys are 48px, not 60px (--kh).            SIZE: 360 x 800, 360 x 780, IPHONE SE, 320 x 569
 #   under 800 high: also no illustration (--il: every img[data-illus]).     SIZE: 360 x 780, IPHONE SE, 320 x 569
 # Both are custom properties set by rules for data-size in Main's helmet and read with their default in inline styles, like the frame of 873:

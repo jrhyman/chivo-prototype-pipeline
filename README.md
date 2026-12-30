@@ -276,7 +276,7 @@ How it is built, and what a later pass has to respect:
 ### The small-phone layout, since build 875
 
 Jeff's decisions of Dec 30, 2026, from his data of active accounts by screen size (records
-`claude/chivo-screen-size-analysis-2026-12-30.md` and `claude/chivo-prototype-changes-2026-12-30c.md` in the Project):
+`claude/chivo-screen-size-analysis-2026-12-30.md` and `claude/chivo-prototype-changes-2026-12-30d.md` in the Project):
 the layout changes by the phone's screen size at two heights and one width, not by the room a screen happens to have.
 
 | Rule | Phones | Share of accounts | SIZE that shows it |
@@ -331,9 +331,44 @@ Checks for a build that touches any of this, beside the rig and the fit gate:
   through Main shows one. A shot that names a `board` is drawn without the phone, so SIZE does not apply to it.
 
 Known at 875, for the next build of the two smallest phones: on the iPhone SE the known-device log in (L6, L11) scrolls
-by 59px, so "Forgot Your PIN?" and the message line start below the fold; at 320 × 569 every keypad screen scrolls and
-the PIN boxes start below the fold; in the locked state at 320 × 569 the Reset PIN button, which is pinned to the
-panel, lies over the last 32px of the area. Proposed and not decided: the area opens scrolled to its end.
+by 59 to 69px (by state and language), so "Forgot Your PIN?" and the message line start below the fold; at 320 × 569
+every keypad screen scrolls (by 53 to 241px) and the PIN boxes start below the fold; in the locked state at 320 × 569
+the Reset PIN button, which is pinned to the panel, lies over the last 32px of the area. Proposed and not decided: the
+area opens scrolled to its end.
+
+### The Welcome package for engineering (React Native), in the repository since build 875
+
+`prototype/splash26/rn_package/` is the package that the ClickUp task "Implement Chivo Welcome Screen Animation — iOS &
+Android" (17tn9eaezhv) hands to engineering as a zip, as it stands at prototype build 875: `README.md`, `src/`
+(`ChivoWelcome.tsx`, `timeline.ts`, `types.ts`, `index.ts` and the two player adapters), `assets/` (`chivo.mp4`, the
+clip, and `chivo.png`, its last frame) and `reference/` (the opening as it must look, ES and EN). To hand it over, copy
+the folder as `Chivo-React-Native-build-<n>` and zip that. The build 824 package (Dec 27, 2026) is the zip on that task;
+it was never in this repository.
+
+What 875 changed against 824 is in the package's own README: no text follows the phone's text size
+(`allowFontScaling={false}` on every `Text`; Jeff, Dec 30, 2026), the gold is #F9AE00, Point of Sale is underlined, and
+the footer line ends with the app's version and build number (props `appVersion`, `buildNumber`; "Build" in English,
+"Compilación" in Spanish). `assets/`, `timeline.ts`, `types.ts`, `index.ts` and the two player adapters are byte for
+byte those of 824. A change to Welcome in the prototype (its texts, colours, the tray, the timings) is a change to this
+package too: bring it up to date in the same build or say that it is behind.
+
+`prototype/splash26/rn_tools/` is what made and checked it:
+
+- `film.js <outdir> art|en|es <scale>` draws every frame of the opening at 60 fps from the built boards, without the
+  prototype's pills, label and build line: 210 frames for a reference video, 150 for the clip (`art`). The paths at its
+  top are the workspace's (`/home/claude/...`). A reference video is the 210 frames at scale 2 through ffmpeg: libx264,
+  High, yuv420p, crf 12, 60 fps, tagged bt709 with tv range (780 × 1688, 3.5 s). Without the colour tags a player may
+  show the navy differently.
+- `package.json`, `tsconfig.json`, `src_sample.tsx`: the strict type-check. `npm install`, link the package's `src` and
+  `assets` beside them, `npx tsc`. At 875: React Native 0.89.1, Expo 58.1.5, expo-video 58.0.14, react-native-video
+  6.20.0, no error.
+- `web.tsx`, `play.js`: the package played in a browser through react-native-web. Bundle `web.tsx` with esbuild into
+  `www/` with `--preserve-symlinks` (without it React is bundled twice) and `--define:global=globalThis`; `play.js`
+  serves `www/` and runs normal play, a missing video, no start, a stall, reduced motion, a screen reader, both
+  languages and the widths 320, 390 and 430, and reads when the finished screen shows. `?v=none` leaves out the two
+  footer props, `?b=` sets the build number.
+
+Not checked without a phone: `allowFontScaling` and `adjustsFontSizeToFit`, which react-native-web does not apply.
 
 ## Rebuilding the prototype
 

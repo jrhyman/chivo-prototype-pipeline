@@ -1,0 +1,1 @@
+{"private":true,"dependencies":{"@types/react":"^19.3.4","esbuild":"^0.28.2","expo":"^58.1.5","expo-blur":"^58.0.7","expo-video":"^58.0.14","react":"^19.3.1","react-dom":"^19.3.1","react-native":"^0.89.1","react-native-video":"^6.20.0","react-native-web":"^0.22.0","typescript":"^5.9.3"}}
