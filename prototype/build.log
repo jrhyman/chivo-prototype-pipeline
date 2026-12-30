@@ -103,6 +103,7 @@ AccountType          859 First 4.0 log in note                                  
 AccountType          865 a title into the STR table, for the NEW COPY list        1
 AccountType          865 a title into the STR table, for the NEW COPY list        1
 AccountType          865 a title into the STR table, for the NEW COPY list        1
+AccountType          873 the frame is a variable                                  1
 Accounts             Google Fonts link removed                                    1
 Accounts             font faces + theme css                                       1
 Accounts             font family                                                  2
@@ -152,6 +153,7 @@ Accounts             840 L9: the other account can be verified after this       
 Accounts             844 first paragraph 14px under the title                     1
 Accounts             854 one gold                                                 8
 Accounts             854 disabled button, tint of the one gold                    1
+Accounts             873 the frame is a variable                                  1
 Address              Google Fonts link removed                                    1
 Address              font faces + theme css                                       1
 Address              font family                                                  2
@@ -202,6 +204,7 @@ Address              851 placeholder that fits its field                        
 Address              854 one gold                                                 12
 Address              854 disabled button, tint of the one gold                    1
 Address              854 typed text 18px                                          3
+Address              873 the frame is a variable                                  1
 BiometricOffer       Google Fonts link removed                                    1
 BiometricOffer       font faces + theme css                                       1
 BiometricOffer       font family                                                  2
@@ -239,6 +242,9 @@ BiometricOffer       844 first paragraph 14px under the title                   
 BiometricOffer       854 one gold                                                 11
 BiometricOffer       854 disabled button, tint of the one gold                    1
 BiometricOffer       854 Not Now is a link                                        1
+BiometricOffer       873 the frame is a variable                                  4
+BiometricOffer       873 the phone’s own alert centred in the frame               1
+BiometricOffer       873 the Face ID mark centred in the frame                    1
 Contact              Google Fonts link removed                                    1
 Contact              font faces + theme css                                       1
 Contact              font family                                                  2
@@ -335,6 +341,7 @@ Contact              859 Residence note (ES)                                    
 Contact              859 country field drawn like a dropdown                      1
 Contact              859 country field chevron                                    1
 Contact              869 tray without its handle                                  1
+Contact              873 the frame is a variable                                  2
 Declaration          Google Fonts link removed                                    1
 Declaration          font faces + theme css                                       1
 Declaration          font family                                                  2
@@ -402,6 +409,7 @@ Declaration          850 the second action of the bar is a link                 
 Declaration          854 one gold                                                 15
 Declaration          854 disabled button, tint of the one gold                    1
 Declaration          869 tray without its handle                                  1
+Declaration          873 the frame is a variable                                  2
 Document             Google Fonts link removed                                    1
 Document             font faces + theme css                                       1
 Document             font family                                                  2
@@ -557,6 +565,8 @@ Document             866 an inline sentence into the STR table, for the NEW COPY
 Document             866 an inline sentence into the STR table, for the NEW COPY list 1
 Document             866 an inline sentence into the STR table, for the NEW COPY list 1
 Document             869 tray without its handle                                  5
+Document             873 the frame is a variable                                  8
+Document             873 the phone’s own alert centred in the frame               1
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -710,6 +720,8 @@ DocumentBusiness     866 an inline sentence into the STR table, for the NEW COPY
 DocumentBusiness     866 an inline sentence into the STR table, for the NEW COPY list 1
 DocumentBusiness     866 an inline sentence into the STR table, for the NEW COPY list 1
 DocumentBusiness     869 tray without its handle                                  6
+DocumentBusiness     873 the frame is a variable                                  9
+DocumentBusiness     873 the phone’s own alert centred in the frame               1
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -795,6 +807,7 @@ FundsBusiness        859 list sheet bindings                                    
 FundsBusiness        859 Screen note                                              1
 FundsBusiness        859 Long answers note                                        1
 FundsBusiness        869 tray without its handle                                  1
+FundsBusiness        873 the frame is a variable                                  2
 FundsPersonal        Google Fonts link removed                                    1
 FundsPersonal        font faces + theme css                                       1
 FundsPersonal        font family                                                  2
@@ -877,6 +890,7 @@ FundsPersonal        859 list sheet bindings                                    
 FundsPersonal        859 Screen note                                              1
 FundsPersonal        859 Long answers note                                        1
 FundsPersonal        869 tray without its handle                                  1
+FundsPersonal        873 the frame is a variable                                  2
 Home                 Google Fonts link removed                                    1
 Home                 font faces + theme css                                       1
 Home                 font family                                                  2
@@ -915,6 +929,8 @@ Home                 870 notification tray, last sentence en                    
 Home                 870 notification tray, last sentence es                      1
 Home                 870 Home tray, first sentence en                             1
 Home                 870 Home tray, first sentence es                             1
+Home                 873 the frame is a variable                                  4
+Home                 873 the phone’s own alert centred in the frame               1
 Main                 Google Fonts link removed                                    1
 Main                 font faces + theme css                                       1
 Main                 font family                                                  4
@@ -1060,6 +1076,29 @@ Main                 872 DEV row App version, English, the first case           
 Main                 872 DEV row App version, English, the case of the language   1
 Main                 872 DEV row App version, Spanish, the first case             1
 Main                 872 DEV row App version, Spanish, the case of the language   1
+Main                 873 the frame of every mounted screen                        39
+Main                 873 the board behind the phone                               1
+Main                 873 the frame of the updated terms screen                    1
+Main                 873 Welcome: the dots cover the screen from its centre       1
+Main                 873 Welcome: the opening animation likewise                  1
+Main                 873 Welcome: the tray is held to the bottom edge             1
+Main                 873 Welcome: the tray’s lit edge follows the tray            1
+Main                 873 Welcome: the wordmark                                    1
+Main                 873 Welcome: the Master Prototype label                      1
+Main                 873 Welcome: the build line                                  1
+Main                 873 Welcome: the language switch under the status bar        1
+Main                 873 Welcome: Point of Sale under the status bar              2
+Main                 873 Welcome: Register held to the bottom edge                2
+Main                 873 Welcome: Log In held to the bottom edge                  2
+Main                 873 the phone opens before the first screen                  1
+Main                 873 the phone’s bars, the end of the phone, the SIZE pill    1
+Main                 873 the table of sizes                                       1
+Main                 873 state: the size, 0 = 390 × 844                           1
+Main                 873 the bindings of the phone and of the SIZE pill           1
+Main                 873 Welcome: the footer line held to the bottom edge         1
+Main                 873 the opening animation still finds the test pills, which are outside the phone 1
+Main                 873 Welcome: its test pills follow the status bar            5
+Main                 873 the sizes in the helmet                                  1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
@@ -1102,6 +1141,7 @@ Netki                867 the prop onAppScreen is declared                       
 Netki                867 lastOwn                                                  1
 Netki                867 the board tells the frame after it mounts and after every update 1
 Netki                867 tellFrame                                                1
+Netki                873 the frame is a variable                                  3
 Otp                  Google Fonts link removed                                    1
 Otp                  font faces + theme css                                       1
 Otp                  font family                                                  2
@@ -1165,6 +1205,7 @@ Otp                  864 DEV row Keypad, above Should                           
 Otp                  865 the line above the number as body text                   1
 Otp                  866 SMS banner above the row of pills                        1
 Otp                  866 SMS banner above the row of pills                        1
+Otp                  873 the frame is a variable                                  1
 Outcome              Google Fonts link removed                                    1
 Outcome              font faces + theme css                                       1
 Outcome              font family                                                  2
@@ -1262,6 +1303,8 @@ Outcome              859 We’ll                                                
 Outcome              869 tray without its handle                                  1
 Outcome              870 notification tray, last sentence en                      1
 Outcome              870 notification tray, last sentence es                      1
+Outcome              873 the frame is a variable                                  4
+Outcome              873 the phone’s own alert centred in the frame               1
 Pep                  Google Fonts link removed                                    1
 Pep                  font faces + theme css                                       1
 Pep                  font family                                                  2
@@ -1361,6 +1404,7 @@ Pep                  859 country field chevron                                  
 Pep                  862 drawing comment                                          1
 Pep                  862 the drawing stays while the answers are No               1
 Pep                  869 tray without its handle                                  1
+Pep                  873 the frame is a variable                                  2
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2
@@ -1460,6 +1504,7 @@ Phone                864 white button: the keys’ outline, 1.5px navy at 50%   
 Phone                866 an inline sentence into the STR table, for the NEW COPY list 1
 Phone                866 an inline sentence into the STR table, for the NEW COPY list 1
 Phone                866 an inline sentence into the STR table, for the NEW COPY list 1
+Phone                873 the frame is a variable                                  5
 PhoneChange          Google Fonts link removed                                    1
 PhoneChange          font faces + theme css                                       1
 PhoneChange          font family                                                  2
@@ -1505,6 +1550,7 @@ PhoneChange          844 first paragraph 14px under the title                   
 PhoneChange          854 one gold                                                 7
 PhoneChange          854 disabled button, tint of the one gold                    1
 PhoneChange          854 Cancel is a link                                         1
+PhoneChange          873 the frame is a variable                                  1
 PhoneChangeResult    Google Fonts link removed                                    1
 PhoneChangeResult    font faces + theme css                                       1
 PhoneChangeResult    font family                                                  2
@@ -1578,6 +1624,7 @@ PhoneChangeResult    854 disabled button, tint of the one gold                  
 PhoneChangeResult    854 Spanish title breaks after celular                       1
 PhoneChangeResult    862 Rule note (EN)                                           1
 PhoneChangeResult    862 Rule note (ES)                                           1
+PhoneChangeResult    873 the frame is a variable                                  1
 PinDone              Google Fonts link removed                                    1
 PinDone              font faces + theme css                                       1
 PinDone              font family                                                  2
@@ -1613,6 +1660,7 @@ PinDone              854 one gold                                               
 PinDone              854 disabled button, tint of the one gold                    1
 PinDone              859 SMS (EN)                                                 2
 PinDone              859 SMS (ES)                                                 2
+PinDone              873 the frame is a variable                                  1
 PinEnter             Google Fonts link removed                                    1
 PinEnter             font faces + theme css                                       1
 PinEnter             font family                                                  2
@@ -1664,6 +1712,7 @@ PinEnter             863 value keyEdge                                          
 PinEnter             863 comment on the keypad                                    1
 PinEnter             864 DEV row Keypad                                           1
 PinEnter             864 DEV row Keypad in the three variants, above Should       3
+PinEnter             873 the frame is a variable                                  1
 PinNew               Google Fonts link removed                                    1
 PinNew               font faces + theme css                                       1
 PinNew               font family                                                  2
@@ -1719,6 +1768,7 @@ PinNew               863 backspace: 60px, no outline                            
 PinNew               863 value keyEdge                                            1
 PinNew               863 comment on the keypad                                    1
 PinNew               864 DEV row Keypad, above Should                             1
+PinNew               873 the frame is a variable                                  1
 PrivacyLogin         Google Fonts link removed                                    1
 PrivacyLogin         font faces + theme css                                       1
 PrivacyLogin         font family                                                  1
@@ -1765,6 +1815,7 @@ PrivacyLogin         840 about 5 minutes                                        
 PrivacyLogin         844 first paragraph 14px under the title                     1
 PrivacyLogin         854 one gold                                                 3
 PrivacyLogin         854 disabled button, tint of the one gold                    1
+PrivacyLogin         873 the frame is a variable                                  1
 PrivacyLoginEs       Google Fonts link removed                                    1
 PrivacyLoginEs       font faces + theme css                                       1
 PrivacyLoginEs       font family                                                  1
@@ -1811,6 +1862,7 @@ PrivacyLoginEs       840 about 5 minutes                                        
 PrivacyLoginEs       844 first paragraph 14px under the title                     1
 PrivacyLoginEs       854 one gold                                                 3
 PrivacyLoginEs       854 disabled button, tint of the one gold                    1
+PrivacyLoginEs       873 the frame is a variable                                  1
 PrivacyRegister      Google Fonts link removed                                    1
 PrivacyRegister      font faces + theme css                                       1
 PrivacyRegister      font family                                                  1
@@ -1854,6 +1906,7 @@ PrivacyRegister      840 about 5 minutes                                        
 PrivacyRegister      844 first paragraph 14px under the title                     1
 PrivacyRegister      854 one gold                                                 4
 PrivacyRegister      854 disabled button, tint of the one gold                    1
+PrivacyRegister      873 the frame is a variable                                  1
 PrivacyRegisterEs    Google Fonts link removed                                    1
 PrivacyRegisterEs    font faces + theme css                                       1
 PrivacyRegisterEs    font family                                                  1
@@ -1897,6 +1950,7 @@ PrivacyRegisterEs    840 about 5 minutes                                        
 PrivacyRegisterEs    844 first paragraph 14px under the title                     1
 PrivacyRegisterEs    854 one gold                                                 4
 PrivacyRegisterEs    854 disabled button, tint of the one gold                    1
+PrivacyRegisterEs    873 the frame is a variable                                  1
 Profile              Google Fonts link removed                                    1
 Profile              font faces + theme css                                       1
 Profile              font family                                                  2
@@ -1940,6 +1994,7 @@ Profile              854 Edit, 44px to the finger                               
 Profile              854 inactive tab label                                       2
 Profile              854 inactive tab icon                                        2
 Profile              864 white button: the keys’ outline, 1.5px navy at 50%       1
+Profile              873 the frame is a variable                                  1
 ReviewStatus         Google Fonts link removed                                    1
 ReviewStatus         font faces + theme css                                       1
 ReviewStatus         font family                                                  2
@@ -1993,6 +2048,7 @@ ReviewStatus         854 disabled button, tint of the one gold                  
 ReviewStatus         859 the line before the Support numbers, declined old account 1
 ReviewStatus         859 showHelp                                                 1
 ReviewStatus         859 We’ll                                                    1
+ReviewStatus         873 the frame is a variable                                  1
 Unlock               Google Fonts link removed                                    1
 Unlock               font faces + theme css                                       1
 Unlock               font family                                                  2
@@ -2054,6 +2110,7 @@ Unlock               863 the name in a light blue box                           
 Unlock               864 DEV row Keypad, above Should                             1
 Unlock               865 PIN boxes 32px under the intro                           1
 Unlock               865 message line 14px under the boxes                        1
+Unlock               873 the frame is a variable                                  3
 Verifying            Google Fonts link removed                                    1
 Verifying            font faces + theme css                                       1
 Verifying            font family                                                  2
@@ -2232,6 +2289,8 @@ Verifying            866 an inline sentence into the STR table, for the NEW COPY
 Verifying            869 tray without its handle                                  1
 Verifying            870 notification tray, last sentence en                      1
 Verifying            870 notification tray, last sentence es                      1
+Verifying            873 the frame is a variable                                  5
+Verifying            873 the phone’s own alert centred in the frame               1
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1

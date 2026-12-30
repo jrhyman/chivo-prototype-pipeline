@@ -36,7 +36,7 @@ button:focus-visible{outline:2px solid #3B6CF6;outline-offset:2px}
 </style>
 </helmet>
 <!-- Netki capture stand-in. DUI: front of ID → back of ID → selfie → processing, then Verifying.dc.html. Passport: no back-of-ID step. These screens belong to Netki's SDK: the app hands over after consent and camera permission and gets a result back. Capture is simulated: capture screens advance on a timer, five quality checks tick one by one, and the NEXT SCAN pill decides whether the next document capture passes. Card and face images are drawn placeholders. -->
-<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: -apple-system, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #FFFFFF; color: #0F1B3D">
+<div data-lang="{{lang}}" style="width: var(--fw, 390px); height: var(--fh, 844px); position: relative; overflow: hidden; font-family: -apple-system, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #FFFFFF; color: #0F1B3D">
 
 <!-- Prototype only: whether the next document capture passes its quality checks. -->
 <sc-if value="{{showQualityPill}}" hint-placeholder-val="{{ true }}">
@@ -278,7 +278,7 @@ button:focus-visible{outline:2px solid #3B6CF6;outline-offset:2px}
 
 <!-- ===== Back in the app: Netki has returned. Verifying.dc.html shows over everything on this board. ===== -->
 <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; z-index: 10">
+<div style="position: absolute; left: 0; top: 0; width: var(--fw, 390px); height: var(--fh, 844px); z-index: 10">
 <dc-import name="Verifying" lang="{{lang}}" langPill="{{noPill}}" copy="{{verifCopy}}" account="{{verifAccount}}" path="{{verifPath}}" next="{{finish}}" back="{{replay}}" login="{{verifLogin}}" exit="{{verifExit}}" notifications="{{verifNotif}}" onNotifications="{{verifTell}}" report="{{passReport}}" hint-size="390px,844px"></dc-import>
 </div>
 </sc-if>
@@ -293,7 +293,7 @@ button:focus-visible{outline:2px solid #3B6CF6;outline-offset:2px}
 
 <!-- ===== The app's own screens for an outage at Netki: the SDK cannot start, or sending fails after the capture. Shown over the capture. Same pattern as the app's other result screens (PhoneChangeResult.dc.html, fail state): centered red alert icon, heading, body text, buttons at the bottom, on the white panel. ===== -->
 <sc-if value="{{isOut}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; z-index: 4; background: #EAECF5; font-family: 'Articulat CF', system-ui, sans-serif; color: {{navy}}">
+<div style="position: absolute; left: 0; top: 0; width: var(--fw, 390px); height: var(--fh, 844px); z-index: 4; background: #EAECF5; font-family: 'Articulat CF', system-ui, sans-serif; color: {{navy}}">
 <div style="position: absolute; top: 0; left: 0; right: 0; height: 125px; background: {{navy}}">
 <div style="position: relative; display: flex; align-items: center; justify-content: center; padding: 51px 20px 0; height: 45px">
 <h1 style="margin: 0; text-align: center; color: #FFFFFF; font-size: 20px; line-height: 44px; font-weight: 400; letter-spacing: 0.01em; white-space: nowrap">{{outBar}}</h1>

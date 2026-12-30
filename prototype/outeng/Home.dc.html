@@ -34,7 +34,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 </style>
 </helmet>
 <!-- Home: greeting and avatar, scan button, balances (USD and Bitcoin), the Transactions card with Refresh / Receive / Send, and the tab bar. Reached after log in and after an approved registration. Name, balances and transactions are placeholders. Only the Profile tab, the email nudge, the abroad button and the test pills do anything; Send and Receive only open the notification step while the phone has not answered about notifications. -->
-<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Articulat CF', system-ui, sans-serif; background: #EAECF5; color: {{navy}}">
+<div data-lang="{{lang}}" style="width: var(--fw, 390px); height: var(--fh, 844px); position: relative; overflow: hidden; font-family: 'Articulat CF', system-ui, sans-serif; background: #EAECF5; color: {{navy}}">
 
 <!-- Header: solid navy. -->
 <div style="position: absolute; top: 0; left: 0; right: 0; height: 400px; overflow: hidden; background: {{navy}}">
@@ -138,7 +138,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 
 <!-- Notification step: the first tap on Send or Receive opens the “Turn On Notifications” screen while this phone has not answered. It says why to allow and that the phone asks next. Continue goes to the phone's own prompt; Not now closes it. -->
 <sc-if value="{{notifOpen}}" hint-placeholder-val="{{ false }}">
-<button type="button" aria-label="{{t.close}}" onClick="{{notifClose}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
+<button type="button" aria-label="{{t.close}}" onClick="{{notifClose}}" style="position: absolute; left: 0; top: 0; width: var(--fw, 390px); height: var(--fh, 844px); border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
 <div role="dialog" aria-modal="true" aria-labelledby="notifTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 35px 20px 20px; display: flex; flex-direction: column">
 <h2 id="notifTitle" style="margin: 0 0 14px; font-size: 24px; line-height: 28px; font-weight: 600">{{t.notifTitle}}</h2>
 <p style="margin: 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em">{{notifBody}}</p>
@@ -148,8 +148,8 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 </sc-if>
 <!-- Simulated OS notification prompt (iOS alert, or the Android 13 dialog). All of its text is the system's, not the app's. -->
 <sc-if value="{{showIos}}" hint-placeholder-val="{{ false }}">
-<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: rgba(0, 0, 0, 0.4)"></div>
-<div role="alertdialog" aria-modal="true" aria-labelledby="iosTitle" style="position: absolute; left: 60px; top: 330px; width: 270px; box-sizing: border-box; border-radius: 14px; background: rgba(252, 252, 252, 0.98); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25); font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000000; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: var(--fw, 390px); height: var(--fh, 844px); background: rgba(0, 0, 0, 0.4)"></div>
+<div role="alertdialog" aria-modal="true" aria-labelledby="iosTitle" style="position: absolute; left: calc((var(--fw, 390px) - 270px) / 2); top: 330px; width: 270px; box-sizing: border-box; border-radius: 14px; background: rgba(252, 252, 252, 0.98); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25); font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000000; overflow: hidden">
 <div style="padding: 19px 16px 18px; text-align: center">
 <p id="iosTitle" style="margin: 0 0 4px; font-size: 17px; line-height: 22px; font-weight: 600">{{t.iosTitle}}</p>
 <p style="margin: 0; font-size: 13px; line-height: 16px">{{t.iosBody}}</p>
@@ -161,7 +161,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 </div>
 </sc-if>
 <sc-if value="{{showAndroid}}" hint-placeholder-val="{{ false }}">
-<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: rgba(0, 0, 0, 0.4)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: var(--fw, 390px); height: var(--fh, 844px); background: rgba(0, 0, 0, 0.4)"></div>
 <div role="alertdialog" aria-modal="true" aria-labelledby="andTitle" style="position: absolute; left: 12px; bottom: 28px; width: 366px; box-sizing: border-box; border-radius: 28px; background: #F7F2FA; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); padding: 24px 16px 16px; font-family: Roboto, 'Segoe UI', system-ui, sans-serif; color: #1D1B20; display: flex; flex-direction: column; align-items: stretch">
 <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="#1D1B20" style="align-self: center; margin-bottom: 14px"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"></path></svg>
 <p id="andTitle" style="margin: 0 0 20px; padding: 0 8px; text-align: center; font-size: 18px; line-height: 24px; font-weight: 400">{{t.andTitle}}</p>
