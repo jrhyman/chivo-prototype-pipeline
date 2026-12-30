@@ -6,7 +6,9 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 # name of the placed file, the master, the slot in px (width, height at 1x)
-SET = [('centro_historico_illus_alpha_tight@3x.png', 'illustrations/sun-series/CENTRO_HISTORICO_up_alpha.png', (300, 273))]
+SET = [('centro_historico_illus_alpha_tight@3x.png', 'illustrations/sun-series/CENTRO_HISTORICO_up_alpha.png', (300, 273)),
+       # The surfer (N3 on the illustration sheet, finished Dec 28), on Support since post-KYC build 20 (Jeff, Dec 30: "Lets' go ahed and add the surfing illustration here.").
+       ('surfer_illus_alpha_tight@3x.png', 'illustrations/sun-series/SURFER_up_alpha.png', (300, 267))]
 for out, src, (w, h) in SET:
     im = Image.open(os.path.join(REPO, src)).convert('RGBA')
     im = im.crop(im.getbbox())
