@@ -162,7 +162,7 @@ files exported from Jeff's Figma frame "05_Hola-Juan", file Chivo Visual Design,
 never takes a number from the master's sequence.
 
 - Build: `cd prototype && python3 postkyc.py`.
-- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 1 on
+- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC builds 1 and 2 on
   master build 866: journeys 103 / 1,747 checks / 2 with failures, both by design (the row of five test pills is at the
   top on L7 and L8, since Home has a title bar here; the first change-log entry is the standalone's own); JUMP 1,977
   checks / 0, English on Spanish 0; 748 suite 54 / 0; static 376 distinct, every one a button with no handler, as on the
@@ -171,7 +171,10 @@ never takes a number from the master's sequence.
   so the list's scrollbar on Home shows only in the real viewer.
 - Save to the artifact: `list_files` on the slug, check that the live files equal the last commit's `outpk/` by sha256,
   then `publish_files` with `mode: "patch"` and `base_version`.
-- Before each build: `git merge origin/main` into `postkyc`, then build and run the rig on both `out/` and `outpk_rig/`.
+- Before the first build of a working session, and before any build that adds a screen or readies a slice for the
+  master: `git merge origin/main` into `postkyc`, then build and run the rig on both `out/` and `outpk_rig/`. A look change
+  made while Jeff is reviewing a screen may stay on the base it was reviewed on (post-KYC build 2 stayed on 866 while the
+  master was at 868); the record says which master build a post-KYC build stands on.
   `postkyc.py` changes nothing that `build.py` reads. The one shared file this branch changes is `suite/s_journeys.js`:
   rule 50 of the build 854 journey counts an icon drawn as a filled shape too (`(?:stroke|fill)="#5C6279"`), which the
   master passes unchanged.

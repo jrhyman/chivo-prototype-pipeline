@@ -17,8 +17,8 @@ sys.path.insert(0, HERE)
 import build as B   # the master's pipeline; importing it builds nothing
 
 PK, OUTPK, OUTPK_RIG = HERE + '/pk', HERE + '/outpk', HERE + '/outpk_rig'
-PK_BUILD = 1
-PK_STAMP = 'Dec 29, 2026 · 5:26 PM PT · 01:26 GMT'
+PK_BUILD = 2
+PK_STAMP = 'Dec 29, 2026 · 5:39 PM PT · 01:39 GMT'
 PK_DATE_EN, PK_DATE_ES = 'Dec 29, 2026', '29 dic 2026'
 PK_ARTIFACT = '50e41bd1-59eb-460f-98d7-05296156c9c5'   # the standalone: https://claude.ai/artifact/AzMEDNFMZrva7yXk97MBcp (a Design artifact, created Dec 29, 2026; its assets are copies of the master's, ids in pk/ids.json)
 PK_TITLE = 'Chivo 4.0 – Post-KYC prototype (standalone)'   # the artifact's title; canvas.json carries the same
@@ -94,6 +94,15 @@ def move_pill(t, handler, pos, tip_at=None):
     return t.replace(tags[0], new)
 
 # ---- Home ------------------------------------------------------------------------------------------------------
+# The DEV row Draft: what on Home comes from where, and what still waits for Jeff. One case per line (\n inside the note).
+DRAFT_EN = ('POST-KYC DRAFT, not approved. From Jeff’s Figma frame 05_Hola-Juan: the navy bar, scan, the total with USD, the two balance pills, Receive and Send in gold, the white Transactions card and its rows, the floating tab bar'
+            '\\nJeff, Dec 29, on post-KYC build 1: the greeting is quieter, one line at the size of every bar title; the total and the pills are smaller; the Bitcoin pill shows the Bitcoin amount, with its dollar value under it, because a dollar figure beside the Bitcoin coin read as Bitcoin'
+            '\\nClaude’s pass, each point waiting for Jeff: the profile circle in place of the frame’s back arrow (it opens Profile); the account line under the greeting, where the master has it; cents in the total; Refresh as an icon beside View All; the empty state (ROWS pill); the email reminder as a light blue box in the card; the message for users outside El Salvador inside the card'
+            '\\nBy the master’s rules where the frame differs: one gold, #F9AE00; Receive and Send 60px tall; View All as a semibold underlined link; the two tabs that are not current in the muted grey, Regular. The current tab’s label is Bold (the frame asks for Extra Bold, which the prototype does not load), and the three tabs are evenly spaced')
+DRAFT_ES = ('BORRADOR POST-KYC, sin aprobar. Del marco de Figma de Jeff 05_Hola-Juan: la barra azul marino, escanear, el total con USD, las dos píldoras de saldo, Recibir y Enviar en dorado, la tarjeta blanca de Transacciones con sus filas, la barra de pestañas flotante'
+            '\\nJeff, 29 dic, sobre la compilación post-KYC 1: el saludo es más discreto, una línea al tamaño de todos los títulos de barra; el total y las píldoras son más pequeños; la píldora de Bitcoin muestra la cantidad de Bitcoin, con su valor en dólares debajo, porque una cifra en dólares junto a la moneda de Bitcoin se leía como Bitcoin'
+            '\\nAporte de Claude, cada punto a la espera de Jeff: el círculo de perfil en lugar de la flecha de regreso del marco (abre Perfil); la línea de cuenta bajo el saludo, donde la tiene el maestro; centavos en el total; Actualizar como ícono junto a Ver todas; el estado vacío (píldora FILAS); el aviso de correo como caja celeste dentro de la tarjeta; el mensaje para usuarios fuera de El Salvador dentro de la tarjeta'
+            '\\nSegún las reglas del maestro donde el marco difiere: un solo dorado, #F9AE00; Recibir y Enviar de 60px de alto; Ver todas como enlace seminegrita subrayado; las dos pestañas que no son la actual en gris atenuado, Regular. La etiqueta de la pestaña actual va en Bold (el marco pide Extra Bold, que el prototipo no carga), y las tres pestañas tienen el mismo espacio entre sí')
 def home_pk(t):
     a0, a1 = t.index('<!-- Header: solid navy. -->'), t.index('<!-- Prototype only: where the app thinks the user is. -->')
     old = t[a0:a1]
@@ -103,7 +112,7 @@ def home_pk(t):
                        '<div role="region" aria-label="{{t.nudgeTitle}}" style="flex: none; margin: 16px 20px 0; padding: 8px 2px 4px 14px; border-radius: 12px; background: #EAECF5; display: flex; align-items: flex-start; gap: 4px"', nudge)
     assert c == 1
     body = open(PK + '/home_body.html', encoding='utf-8').read()
-    parts = {'ICON_SCAN': icon_scan(), 'COIN_USD': svg('coin_usd', 'cu'), 'COIN_BTC': svg('coin_btc', 'cb'),
+    parts = {'ICON_SCAN': icon_scan(), 'COIN_USD': svg('coin_usd', 'cu', '; width: 32px; height: 32.8px'), 'COIN_BTC': svg('coin_btc', 'cb', '; width: 32px; height: 32.8px'),
              'ICON_RECEIVE': svg('btn_receive', 'br'), 'ICON_SEND': svg('btn_send', 'bs'), 'ICON_REFRESH': ICON_REFRESH,
              'ICON_TX': svg('tx_arrow', 'tx'), 'NUDGE': nudge, 'TABBAR': tabbar('home', None, 'openProfile', '{{dim}}')}
     for k, v in parts.items():
@@ -117,7 +126,7 @@ def home_pk(t):
     t = rep(t, '</style>\n</helmet>', '[data-pk-scroll]{scrollbar-width:thin;scrollbar-color:#D3D6E3 transparent}[data-pk-scroll]::-webkit-scrollbar{width:4px}[data-pk-scroll]::-webkit-scrollbar-track{background:transparent}[data-pk-scroll]::-webkit-scrollbar-thumb{background:#D3D6E3;border-radius:2px}\n</style>\n</helmet>', 'Home: scrollbar rule')
 
     # The board's own test pills move out of the top strip (the row of five sits there on this screen now) and off the scan button.
-    t = move_pill(t, 'toggleRegion', 'left: 20px; top: 336px', 'left')
+    t = move_pill(t, 'toggleRegion', 'left: 20px; top: 267px', 'left')
     t = move_pill(t, 'toggleEmail', 'left: 12px; top: 716px', 'above left')
     t = move_pill(t, 'toggleNotif', 'right: 12px; top: 131px')
     t = move_pill(t, 'togglePlatform', 'right: 12px; top: 97px')
@@ -140,15 +149,14 @@ def home_pk(t):
             "    var pkNum = function (v) { return parseFloat(String(v).replace(/[^0-9.]/g, '')) || 0; };\n"
             "    var pkTotal = '$' + (pkNum(pkUsd) + pkNum(pkBtcUsd)).toFixed(2).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\n"
             "    var pkNoTx = !!st.noTx, pkNudge = this.emailState() === 'unconfirmed' && !st.nudgeDismissed && here;\n"
-            "    // A long amount gets a smaller size so that it stays inside its pill (98px for the number).\n"
-            "    var pkFit = function (v) { return v.length > 10 ? '17px' : (v.length > 8 ? '20px' : (v.length > 6 ? '24px' : '27px')); };\n", 'Home: locals')
+            "    // A long amount gets a smaller size so that it stays inside its pill (109px for the number; a Bitcoin amount has eight decimals).\n"
+            "    var pkFit = function (v) { return v.length > 12 ? '15px' : (v.length > 10 ? '17px' : '20px'); };\n", 'Home: locals')
     t = rep(t, "      firstName: firstName, lastName: lastName, greetName: greet, initials: initials(greet),\n",
             "      firstName: firstName, lastName: lastName, greetName: greet, initials: initials(greet),\n"
-            "      // Post-KYC Home (draft). Greeting: the first name (Personal) or the business name, smaller and on up to two lines (Business).\n"
+            "      // Post-KYC Home (draft). Greeting: the first name (Personal) or the business name on up to two lines (Business).\n"
             "      headName: biz ? greet : greet.split(/\\s+/)[0],\n"
-            "      headNameStyle: biz ? 'font-size: 18px; line-height: 22px; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden' : 'font-size: 32px; line-height: 35px; font-weight: 400; letter-spacing: -0.6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis',\n"
-            "      total: pkTotal, totalSize: pkTotal.length > 11 ? '40px' : (pkTotal.length > 9 ? '46px' : '54px'),\n"
-            "      usdNum: pkUsd.replace('$', ''), btcUsdNum: pkBtcUsd.replace('$', ''), usdSize: pkFit(pkUsd.replace('$', '')), btcUsdSize: pkFit(pkBtcUsd.replace('$', '')),\n"
+            "      total: pkTotal, totalSize: pkTotal.length > 11 ? '30px' : (pkTotal.length > 9 ? '34px' : '40px'),\n"
+            "      usdNum: pkUsd.replace('$', ''), btcUsdNum: pkBtcUsd.replace('$', ''), usdSize: pkFit(pkUsd.replace('$', '')), btcSize: pkFit(btc),\n"
             "      here: here, headTop: pkNudge ? '14px' : '24px',\n"
             "      // ROWS pill: the sample transactions, or an account with none yet.\n"
             "      hasTx: !pkNoTx, noTx: pkNoTx,\n"
@@ -160,13 +168,12 @@ def home_pk(t):
 
     # DEV notes.
     t = rep(t, "      { k: L('Rule', 'Regla'), v: L('Placeholder of the app’s home screen.",
-            "      { k: L('Draft', 'Borrador'), v: L('POST-KYC DRAFT, not approved (post-KYC build %d). From Jeff’s Figma frame 05_Hola-Juan: the navy bar, the greeting over the first name, scan, the total with USD, the two balance pills, Receive and Send in gold, the white Transactions card and its rows, the floating tab bar\\nClaude’s pass, each point waiting for Jeff: the profile circle in place of the frame’s back arrow (it opens Profile); the account chip above the total; cents in the total; Refresh as an icon beside View All; the empty state (ROWS pill); the email reminder as a light blue box in the card; the message for users outside El Salvador inside the card\\nDifferences from the frame: the gold is the master’s #F9AE00 (the file’s gold is a shade lighter); the current tab’s label is Bold (the frame asks for Extra Bold, which the prototype does not load); the other two tabs are in the muted grey, Regular (the master’s rule; the frame has them navy, Medium); the three tabs are evenly spaced', "
-            "'BORRADOR POST-KYC, sin aprobar (compilación post-KYC %d). Del marco de Figma de Jeff 05_Hola-Juan: la barra azul marino, el saludo sobre el nombre, escanear, el total con USD, las dos píldoras de saldo, Recibir y Enviar en dorado, la tarjeta blanca de Transacciones con sus filas, la barra de pestañas flotante\\nAporte de Claude, cada punto a la espera de Jeff: el círculo de perfil en lugar de la flecha de regreso del marco (abre Perfil); la etiqueta de cuenta sobre el total; centavos en el total; Actualizar como ícono junto a Ver todas; el estado vacío (píldora FILAS); el aviso de correo como caja celeste dentro de la tarjeta; el mensaje para usuarios fuera de El Salvador dentro de la tarjeta\\nDiferencias con el marco: el dorado es el #F9AE00 del maestro (el del archivo es un tono más claro); la etiqueta de la pestaña actual va en Bold (el marco pide Extra Bold, que el prototipo no carga); las otras dos pestañas van en el gris atenuado, Regular (la regla del maestro; el marco las tiene en azul marino, Medium); las tres pestañas tienen el mismo espacio entre sí') },\n"
-            "      { k: L('Rule', 'Regla'), v: L('Placeholder of the app’s home screen." % (PK_BUILD, PK_BUILD), 'Home: DEV draft row')
+            "      { k: L('Draft', 'Borrador'), v: L('" + DRAFT_EN + "', '" + DRAFT_ES + "') },\n"
+            "      { k: L('Rule', 'Regla'), v: L('Placeholder of the app’s home screen.", 'Home: DEV draft row')
     t = rep(t, "The label under the greeting names the open account; no switching inside the app. Greeting: the person’s name (Personal) or the company name (Business)",
-            "The chip above the total names the open account; no switching inside the app. Greeting: the first name (Personal) or the company name (Business)", 'Home: DEV account en')
+            "The line under the greeting names the open account; no switching inside the app. Greeting: one line, the first name (Personal) or the company name on up to two lines (Business)", 'Home: DEV account en')
     t = rep(t, "La etiqueta bajo el saludo nombra la cuenta abierta; no se cambia de cuenta dentro de la app. Saludo: nombre de la persona (Personal) o del negocio (Negocio)",
-            "La etiqueta sobre el total nombra la cuenta abierta; no se cambia de cuenta dentro de la app. Saludo: el nombre de pila (Personal) o el nombre del negocio (Negocio)", 'Home: DEV account es')
+            "La línea bajo el saludo nombra la cuenta abierta; no se cambia de cuenta dentro de la app. Saludo: una línea, el nombre de pila (Personal) o el nombre del negocio en hasta dos líneas (Negocio)", 'Home: DEV account es')
     t = rep(t, "Outside El Salvador the greeting, name and USD balance stay readable and nothing else responds. A message links to ChivoWallet.com/abroad",
             "Outside El Salvador the greeting, the name, the total and the dollar balance stay readable and nothing else responds. The message takes the place of the transactions and links to ChivoWallet.com/abroad", 'Home: DEV region en')
     t = rep(t, "Fuera de El Salvador el saludo, el nombre y el saldo en USD siguen legibles y nada más responde. Un mensaje enlaza a ChivoWallet.com/abroad",
@@ -190,12 +197,13 @@ def profile_pk(t):
     return t
 
 # ---- Main: opens on Home, the row of five at the top on Home, the standalone's label and change log ---------------------
-LOG_EN = ('POST-KYC %d · ' + PK_STAMP + ' · STANDALONE POST-KYC PROTOTYPE, on master build %d. This is not the master: it is where the app after log in is redrawn in the 4.0 patterns before it is merged. '
-          'It opens on Home. New in this build: Home after Jeff’s Figma frame (05_Hola-Juan) with Claude’s draft changes (see DEV on Home), and the floating tab bar on Home and Profile. '
-          'Everything else is the master at build %d; the entries below are the master’s own change log.')
-LOG_ES = ('POST-KYC %d · ' + PK_STAMP + ' · PROTOTIPO POST-KYC INDEPENDIENTE, sobre la compilación %d del maestro. Este no es el maestro: aquí se redibuja la app después del inicio de sesión con los patrones de 4.0 antes de integrarla. '
-          'Abre en Inicio. Nuevo en esta compilación: Inicio según el marco de Figma de Jeff (05_Hola-Juan) con los cambios en borrador de Claude (ver DEV en Inicio), y la barra de pestañas flotante en Inicio y Perfil. '
-          'Todo lo demás es el maestro en la compilación %d; las entradas de abajo son la lista de cambios del maestro.')
+# The standalone's own change-log entries, newest first; the master's log follows them.
+PK_LOG = [
+    ('POST-KYC 2 · ' + PK_STAMP + ' · Home, after Jeff’s first look at it. The greeting is one line at the size of every bar title, with the account under it (the name was too large). The total and the two pills are smaller and the Transactions card starts higher, so four rows show. The Bitcoin pill shows the Bitcoin amount, with its dollar value under it: a dollar figure beside the Bitcoin coin read as Bitcoin. Receive and Send are 60px tall and View All is an underlined link, by the master’s rules.',
+     'POST-KYC 2 · ' + PK_STAMP + ' · Inicio, tras la primera revisión de Jeff. El saludo va en una línea, al tamaño de todos los títulos de barra, con la cuenta debajo (el nombre era demasiado grande). El total y las dos píldoras son más pequeños y la tarjeta de Transacciones empieza más arriba, así que se ven cuatro filas. La píldora de Bitcoin muestra la cantidad de Bitcoin, con su valor en dólares debajo: una cifra en dólares junto a la moneda de Bitcoin se leía como Bitcoin. Recibir y Enviar miden 60px de alto y Ver todas es un enlace subrayado, según las reglas del maestro.'),
+    ('POST-KYC 1 · Dec 29, 2026 · 5:26 PM PT · 01:26 GMT · STANDALONE POST-KYC PROTOTYPE, on master build 866. This is not the master: it is where the app after log in is redrawn in the 4.0 patterns before it is merged. It opens on Home. New in this build: Home after Jeff’s Figma frame (05_Hola-Juan) with Claude’s draft changes (see DEV on Home), and the floating tab bar on Home and Profile. Everything else is the master at build 866; the entries below the post-KYC ones are the master’s own change log.',
+     'POST-KYC 1 · Dec 29, 2026 · 5:26 PM PT · 01:26 GMT · PROTOTIPO POST-KYC INDEPENDIENTE, sobre la compilación 866 del maestro. Este no es el maestro: aquí se redibuja la app después del inicio de sesión con los patrones de 4.0 antes de integrarla. Abre en Inicio. Nuevo en esta compilación: Inicio según el marco de Figma de Jeff (05_Hola-Juan) con los cambios en borrador de Claude (ver DEV en Inicio), y la barra de pestañas flotante en Inicio y Perfil. Todo lo demás es el maestro en la compilación 866; las entradas bajo las de post-KYC son la lista de cambios del maestro.'),
+]
 
 def main_pk(t, opens_on_home=True):
     q = lambda s: s.replace("'", "\\'")
@@ -211,7 +219,7 @@ def main_pk(t, opens_on_home=True):
             if line.count(a) != 1: raise SystemExit('postkyc: Main start state: %s' % what)
             line = line.replace(a, b_); notes.append('Main: ' + what)
         t = t[:m.start()] + line + t[m.end():]
-    t = rep(t, 'var CHANGELOG = [\n', "var CHANGELOG = [\n  { en: '%s',\n    es: '%s' },\n" % (q(LOG_EN % (PK_BUILD, B.BUILD, B.BUILD)), q(LOG_ES % (PK_BUILD, B.BUILD, B.BUILD))), 'Main: change log entry')
+    t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + ''.join("  { en: '%s',\n    es: '%s' },\n" % (q(en), q(es)) for en, es in PK_LOG), 'Main: change log entries')
     hook = 'data-splash="fade" ' if B.SPLASH or B.SPLASH26 else ''
     t = rep(t, '<p aria-hidden="true" ' + hook + 'style="position: absolute; left: 0; right: 0; top: 468px; margin: 0; text-align: center; color: #A7AEC7; font-size: {{buildFont}}; line-height: 16px; white-space: nowrap">{{buildLine}}</p>',
             '<!-- Post-KYC standalone only: the yellow line says which standalone build this is; the line under it names the master build it stands on. -->\n'

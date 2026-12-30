@@ -1,46 +1,41 @@
-<!-- POST-KYC DRAFT. Home after Jeff's Figma frame "05_Hola-Juan" (file Chivo Visual Design, page V05 — MR 17Dec26, node 487:7758), taken further by Claude on Dec 29, 2026 at Jeff's request ("it was just a start. we need to make it better"). From the frame: the 125px navy bar, the greeting over the first name, the scan button, the total with USD, the two balance pills, Receive and Send in gold, the white Transactions card with its rows, and the floating tab bar. Claude's draft, not yet approved: the profile circle in place of the frame's back arrow, the account chip, cents in the total, Refresh as an icon, the empty state, the email reminder as a light blue box, and the message for users outside El Salvador inside the card. -->
+<!-- POST-KYC DRAFT. Home after Jeff's Figma frame "05_Hola-Juan" (file Chivo Visual Design, page V05 — MR 17Dec26, node 487:7758), taken further by Claude on Dec 29, 2026 at Jeff's request ("it was just a start. we need to make it better"). From the frame: the 125px navy bar, the greeting over the first name, the scan button, the total with USD, the two balance pills, Receive and Send in gold, the white Transactions card with its rows, and the floating tab bar. Claude's draft: the profile circle in place of the frame's back arrow, cents in the total, Refresh as an icon, the empty state, the email reminder as a light blue box, and the message for users outside El Salvador inside the card. Since post-KYC build 2 (Jeff, Dec 29, on build 1): the greeting on one line at the bar title's size with the account line under it, a smaller total and smaller pills, and the Bitcoin pill shows the Bitcoin amount with its dollar value under it. -->
 
 <!-- Header: the navy bar, 125px. Left: the profile circle (initials; a photo once Change Photo is built), which opens Profile. Right: scan (does nothing yet). Outside El Salvador the greeting and the name stay readable and the two buttons grey out. -->
 <div style="position: absolute; top: 0; left: 0; right: 0; height: 125px; background: {{navy}}">
 <button type="button" onClick="{{openProfile}}" aria-label="{{t.openProfile}}" style="position: absolute; left: 20px; top: 51px; width: 45px; height: 45px; border-radius: 999px; border: 0; padding: 0; background: #EAECF5; color: #121A3A; font-size: 16px; line-height: 45px; font-weight: 700; letter-spacing: 0.02em; text-align: center; box-shadow: 0 1px 1px rgba(27,39,87,0.25); cursor: pointer; {{dim}}">{{initials}}</button>
-<!-- Greeting: "Hello," over the first name (Personal) or over the business name, smaller and on up to two lines (Business). -->
-<div style="position: absolute; left: 85px; right: 75px; top: 51px; color: #FFFFFF">
-<p style="margin: 0; font-size: 16px; line-height: 18px; font-weight: 400">{{t.hello}}</p>
-<p style="margin: 0; {{headNameStyle}}">{{headName}}</p>
+<!-- Greeting: one line, "Hello, First name" (Personal) or "Hello, Business name" on up to two lines (Business), at the size of every bar title, 20px Regular. Under it the account line: which account is open (Personal account / Business account). Not a button: there is no switching inside the app. The account line greys out outside El Salvador. -->
+<div style="position: absolute; left: 85px; right: 75px; top: 51px; min-height: 45px; display: flex; flex-direction: column; justify-content: center; color: #FFFFFF">
+<p style="margin: 0; font-size: 20px; line-height: 24px; font-weight: 400; letter-spacing: 0.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{t.hello}} {{headName}}</p>
+<p style="margin: 2px 0 0; font-size: 13px; line-height: 16px; font-weight: 400; color: rgba(255,255,255,0.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; {{dim}}">{{accountChip}}</p>
 </div>
 <button type="button" aria-label="{{t.scan}}" style="position: absolute; left: 325px; top: 51px; width: 45px; height: 45px; border-radius: 12px; border: 0; padding: 0; background: rgba(255,255,255,0.12); box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; {{dim}}">@@ICON_SCAN@@</button>
 </div>
 
-<!-- Account chip: which account is open (Personal account / Business account). Not a button: there is no switching inside the app; the person logs out and logs in again to use another account. Greyed outside El Salvador. -->
-<div style="position: absolute; left: 0; right: 0; top: 137px; height: 24px; display: flex; justify-content: center; {{dim}}">
-<span style="height: 24px; padding: 0 12px; border-radius: 999px; background: rgba(255,255,255,0.5); box-shadow: 0 -1px 0 rgba(27,39,87,0.25); font-size: 13px; line-height: 24px; font-weight: 600; white-space: nowrap">{{accountChip}}</span>
-</div>
-
 <!-- Total: the dollars plus the dollar value of the Bitcoin, with cents. The hidden USD on the left keeps the number itself centred. -->
-<p style="position: absolute; left: 20px; right: 20px; top: 168px; margin: 0; text-align: center; font-size: 16px; line-height: 20px; font-weight: 400">{{t.total}}</p>
-<div style="position: absolute; left: 0; right: 0; top: 181px; height: 95px; display: flex; justify-content: center; align-items: baseline; line-height: 94.5px; white-space: nowrap">
-<span aria-hidden="true" style="visibility: hidden; margin-right: 2px; font-size: 16px; font-weight: 500">USD</span>
+<p style="position: absolute; left: 20px; right: 20px; top: 145px; margin: 0; text-align: center; font-size: 14px; line-height: 18px; font-weight: 400">{{t.total}}</p>
+<div style="position: absolute; left: 0; right: 0; top: 163px; height: 50px; display: flex; justify-content: center; align-items: baseline; line-height: 50px; white-space: nowrap">
+<span aria-hidden="true" style="visibility: hidden; margin-right: 2px; font-size: 14px; font-weight: 500">USD</span>
 <span style="font-size: {{totalSize}}; font-weight: 400; letter-spacing: -0.01em">{{total}}</span>
-<span style="margin-left: 2px; font-size: 16px; font-weight: 500">USD</span>
+<span style="margin-left: 2px; font-size: 14px; font-weight: 500">USD</span>
 </div>
 
-<!-- The two balances: dollars, and Bitcoin in dollars with the Bitcoin amount under it. Not buttons. The Bitcoin pill and its line grey out outside El Salvador. -->
-<div style="position: absolute; left: 20px; top: 278px; width: 167px; height: 53px; border-radius: 100px; background: rgba(255,255,255,0.5); box-shadow: 0 -1px 0 rgba(27,39,87,0.25)">
-<span aria-hidden="true" style="position: absolute; left: 6.7px; top: 5.7px; display: block; width: 40.8px; height: 41.8px">@@COIN_USD@@</span>
-<span style="position: absolute; left: 57px; top: 0; font-size: {{usdSize}}; line-height: 53px; font-weight: 400; white-space: nowrap"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{t.dollars}}: </span>{{usdNum}}</span>
+<!-- The two balances, each in its own currency: dollars, and Bitcoin as the Bitcoin amount with its dollar value under the pill. Not buttons. The Bitcoin pill and its line grey out outside El Salvador. -->
+<div style="position: absolute; left: 20px; top: 221px; width: 167px; height: 44px; border-radius: 100px; background: rgba(255,255,255,0.5); box-shadow: 0 -1px 0 rgba(27,39,87,0.25)">
+<span aria-hidden="true" style="position: absolute; left: 6px; top: 6px; display: block; width: 32px; height: 33px">@@COIN_USD@@</span>
+<span style="position: absolute; left: 46px; top: 0; font-size: {{usdSize}}; line-height: 44px; font-weight: 400; white-space: nowrap"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{t.dollars}}: </span>{{usdNum}}</span>
 </div>
-<div style="position: absolute; left: 203px; top: 278px; width: 167px; height: 53px; border-radius: 100px; background: rgba(255,255,255,0.5); box-shadow: 0 -1px 0 rgba(27,39,87,0.25); {{dim}}">
-<span aria-hidden="true" style="position: absolute; left: 6.7px; top: 5.7px; display: block; width: 40.8px; height: 41.8px">@@COIN_BTC@@</span>
-<span style="position: absolute; left: 56px; top: 0; font-size: {{btcUsdSize}}; line-height: 53px; font-weight: 400; white-space: nowrap"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{t.bitcoin}}: </span>{{btcUsdNum}}</span>
+<div style="position: absolute; left: 203px; top: 221px; width: 167px; height: 44px; border-radius: 100px; background: rgba(255,255,255,0.5); box-shadow: 0 -1px 0 rgba(27,39,87,0.25); {{dim}}">
+<span aria-hidden="true" style="position: absolute; left: 6px; top: 6px; display: block; width: 32px; height: 33px">@@COIN_BTC@@</span>
+<span style="position: absolute; left: 46px; top: 0; font-size: {{btcSize}}; line-height: 44px; font-weight: 400; white-space: nowrap"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{t.bitcoin}}: </span>{{btc}}</span>
 </div>
-<p style="position: absolute; left: 203px; width: 167px; top: 337px; margin: 0; text-align: center; font-size: 12px; line-height: 20px; font-weight: 500; white-space: nowrap; {{dim}}">{{btc}} BTC</p>
+<p style="position: absolute; left: 203px; width: 167px; top: 269px; margin: 0; text-align: center; font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; {{dim}}">{{btcUsd}} USD</p>
 
 <!-- Receive and Send: placeholders of the wallet's own flows. The first tap opens the notification step while this phone has not answered. Inert outside El Salvador. -->
-<button type="button" onClick="{{tapMoney}}" style="position: absolute; left: 20px; top: 371px; width: 167px; height: 57px; border-radius: 12px; border: 0; padding: 0; background: #F9AE00; color: #121A3A; font-size: 18px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5); display: flex; align-items: center; justify-content: center; gap: 9px; {{dim}}">@@ICON_RECEIVE@@{{t.receive}}</button>
-<button type="button" onClick="{{tapMoney}}" style="position: absolute; left: 203px; top: 371px; width: 167px; height: 57px; border-radius: 12px; border: 0; padding: 0; background: #F9AE00; color: #121A3A; font-size: 18px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5); display: flex; align-items: center; justify-content: center; gap: 9px; {{dim}}">@@ICON_SEND@@{{t.send}}</button>
+<button type="button" onClick="{{tapMoney}}" style="position: absolute; left: 20px; top: 297px; width: 167px; height: 60px; border-radius: 12px; border: 0; padding: 0; background: #F9AE00; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5); display: flex; align-items: center; justify-content: center; gap: 9px; {{dim}}">@@ICON_RECEIVE@@{{t.receive}}</button>
+<button type="button" onClick="{{tapMoney}}" style="position: absolute; left: 203px; top: 297px; width: 167px; height: 60px; border-radius: 12px; border: 0; padding: 0; background: #F9AE00; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5); display: flex; align-items: center; justify-content: center; gap: 9px; {{dim}}">@@ICON_SEND@@{{t.send}}</button>
 
 <!-- Transactions card. In El Salvador: the email reminder (when due), the heading with Refresh and View All, then the rows or the empty state. Outside El Salvador: the restriction message instead. -->
-<div style="position: absolute; left: 0; right: 0; top: 448px; bottom: 95px; background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 1px rgba(27,39,87,0.25); overflow: hidden; display: flex; flex-direction: column">
+<div style="position: absolute; left: 0; right: 0; top: 373px; bottom: 95px; background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 1px rgba(27,39,87,0.25); overflow: hidden; display: flex; flex-direction: column">
 <sc-if value="{{here}}" hint-placeholder-val="{{ true }}">
 <!-- Confirm your email reminder: an unconfirmed address gets this dismissible box with a resend link (no account is stopped for its email). Hidden when there is no email, when it is confirmed, and outside El Salvador. -->
 <sc-if value="{{showNudge}}" hint-placeholder-val="{{ false }}">
@@ -49,7 +44,7 @@
 <div style="flex: none; margin: {{headTop}} 20px 0; height: 32px; display: flex; align-items: center; gap: 4px">
 <h2 style="flex: 1; min-width: 0; margin: 0; font-size: 27px; line-height: 32px; font-weight: 400; white-space: nowrap">{{t.transactions}}</h2>
 <button type="button" aria-label="{{t.refresh}}" style="flex: none; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer">@@ICON_REFRESH@@</button>
-<button type="button" style="flex: none; height: 44px; padding: 0; border: 0; background: transparent; color: {{navy}}; font-size: 16px; line-height: 22px; font-weight: 700; white-space: nowrap; cursor: pointer">{{t.viewAll}}</button>
+<button type="button" style="flex: none; height: 44px; padding: 0; border: 0; background: transparent; color: {{navy}}; font-size: 16px; line-height: 22px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; cursor: pointer">{{t.viewAll}}</button>
 </div>
 <sc-if value="{{hasTx}}" hint-placeholder-val="{{ true }}">
 <p style="flex: none; margin: 1px 20px 0; font-size: 14px; line-height: 18px; font-weight: 400">{{t.txDate}}</p>
