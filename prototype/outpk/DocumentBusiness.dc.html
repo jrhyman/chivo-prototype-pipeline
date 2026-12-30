@@ -153,8 +153,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 <!-- Verify later tray: Keep going closes it; Exit for now leaves the flow. -->
 <sc-if value="{{draftOpen}}" hint-placeholder-val="{{ false }}">
 <button type="button" aria-label="{{t.close}}" onClick="{{keepGoing}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
-<div role="dialog" aria-modal="true" aria-labelledby="draftTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 12px 20px 20px; display: flex; flex-direction: column">
-<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #D3D6E2; margin-bottom: 18px"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="draftTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 35px 20px 20px; display: flex; flex-direction: column">
 <h2 id="draftTitle" style="margin: 0 0 14px; font-size: 24px; line-height: 28px; font-weight: 600">{{draftTitleText}}</h2>
 <p style="margin: 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em">{{draftBodyText}}</p>
 <button type="button" onClick="{{keepGoing}}" data-btn="primary" style="margin-top: 24px; padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F9AE00; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.keepGoing}}</button>
@@ -164,8 +163,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 <!-- NIT already in use (Register): the company NIT already belongs to a Chivo account; the attempt stops, like the Personal duplicate sheet. Close & Exit leaves the registration. -->
 <sc-if value="{{showNitDup}}" hint-placeholder-val="{{ false }}">
 <button type="button" aria-label="{{t.close}}" onClick="{{recClose}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
-<div role="dialog" aria-modal="true" aria-labelledby="nitDupTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 12px 20px 20px; display: flex; flex-direction: column">
-<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #D3D6E2; margin-bottom: 18px"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="nitDupTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 35px 20px 20px; display: flex; flex-direction: column">
 <h2 id="nitDupTitle" style="margin: 0 0 14px; font-size: 24px; line-height: 28px; font-weight: 600">{{t.nitDupTitle}}</h2>
 <p style="margin: 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em">{{t.nitDupBody}}</p>
 <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 16px">
@@ -194,8 +192,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 <!-- Second account only: the legal representative is not the person who owns this phone number. The attempt stops; Support numbers and Close & Exit. -->
 <sc-if value="{{showOwner}}" hint-placeholder-val="{{ false }}">
 <button type="button" aria-label="{{t.close}}" onClick="{{recClose}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
-<div role="dialog" aria-modal="true" aria-labelledby="ownerTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 12px 20px 20px; display: flex; flex-direction: column">
-<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #D3D6E2; margin-bottom: 18px"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="ownerTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 35px 20px 20px; display: flex; flex-direction: column">
 <h2 id="ownerTitle" style="margin: 0 0 14px; font-size: 24px; line-height: 28px; font-weight: 600">{{t.ownerTitle}}</h2>
 <p style="margin: 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em">{{t.ownerBody}}</p>
 <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 16px">
@@ -222,8 +219,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 <!-- DUI does not match the record (first 4.0 log in): the NIT is on record but the representative's DUI is not the one on file. The user is told to finish identity verification; Chivo Support contacts them after. Continue goes on to consent and the capture. -->
 <sc-if value="{{showMismatch}}" hint-placeholder-val="{{ false }}">
 <button type="button" aria-label="{{t.close}}" onClick="{{recClose}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
-<div role="dialog" aria-modal="true" aria-labelledby="mismatchTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 12px 20px 20px; display: flex; flex-direction: column">
-<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #D3D6E2; margin-bottom: 18px"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="mismatchTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 35px 20px 20px; display: flex; flex-direction: column">
 <h2 id="mismatchTitle" style="margin: 0 0 14px; font-size: 24px; line-height: 28px; font-weight: 600">{{t.mismatchTitle}}</h2>
 <p style="margin: 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em">{{t.mismatchBody}}</p>
 <button type="button" onClick="{{mismatchCont}}" data-btn="primary" style="margin-top: 20px; padding: 0; height: 60px; border-radius: 12px; border: 0; background: #F9AE00; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.mismatchCont}}</button>
@@ -233,8 +229,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 <!-- Consent tray, opened by Scan document. I agree records the consent and goes to the camera step; Not now closes it. -->
 <sc-if value="{{consentOpen}}" hint-placeholder-val="{{ false }}">
 <button type="button" aria-label="{{t.close}}" onClick="{{consentClose}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
-<div role="dialog" aria-modal="true" aria-labelledby="consentTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 12px 20px 20px; display: flex; flex-direction: column">
-<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #D3D6E2; margin-bottom: 18px"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="consentTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 35px 20px 20px; display: flex; flex-direction: column">
 <h2 id="consentTitle" style="margin: 0 0 14px; font-size: 24px; line-height: 28px; font-weight: 600">{{t.consentTitle}}</h2>
 <p style="margin: 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em">{{consentBody}}</p>
 <p data-legal style="margin: 12px 0 0; font-size: 9px; line-height: 13px; color: #5C6279">{{t.consentLegal}}</p>
@@ -245,8 +240,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 <!-- Camera denied sheet: shown when the OS has refused the camera (its prompt cannot be restyled or repeated). The steps differ for iOS and Android. -->
 <sc-if value="{{deniedOpen}}" hint-placeholder-val="{{ false }}">
 <button type="button" aria-label="{{t.close}}" onClick="{{deniedClose}}" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
-<div role="dialog" aria-modal="true" aria-labelledby="deniedTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 12px 20px 20px; display: flex; flex-direction: column">
-<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #D3D6E2; margin-bottom: 18px"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="deniedTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 35px 20px 20px; display: flex; flex-direction: column">
 <h2 id="deniedTitle" style="margin: 0 0 14px; font-size: 24px; line-height: 28px; font-weight: 600">{{t.deniedTitle}}</h2>
 <p style="margin: 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em">{{t.deniedNeed}}</p>
 <p style="margin: 10px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em">{{deniedSteps}}</p>

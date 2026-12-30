@@ -317,7 +317,7 @@ button:focus-visible{outline:2px solid #3B6CF6;outline-offset:2px}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"document":{"editor":"enum","options":["dui","passport"],"default":"dui","section":"Flow"},"quality":{"editor":"enum","options":["pass","fail"],"default":"pass","section":"Flow"},"verifCopy":{"editor":null},"account":{"editor":null},"path":{"editor":null},"notifications":{"editor":null},"onNotifications":{"editor":null},"next":{"editor":null},"back":{"editor":null},"login":{"editor":null},"exit":{"editor":null},"quit":{"editor":null},"barLabel":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"document":{"editor":"enum","options":["dui","passport"],"default":"dui","section":"Flow"},"quality":{"editor":"enum","options":["pass","fail"],"default":"pass","section":"Flow"},"verifCopy":{"editor":null},"account":{"editor":null},"path":{"editor":null},"notifications":{"editor":null},"onNotifications":{"editor":null},"next":{"editor":null},"back":{"editor":null},"login":{"editor":null},"exit":{"editor":null},"quit":{"editor":null},"barLabel":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"report":{"editor":null},"onAppScreen":{"editor":null},"$preview":{"width":390,"height":844}}'>
 // Steps, in order. Capture and check steps advance on timers; the rest on taps.
 var CAPTURE_MS = 1800, CHECK_MS = 550, SELFIE_MS = 1500, PROCESS_MS = 1200;
 var FRONT_CHECKS = ['Document centered', 'Face detected on identification', 'No glare present', 'Sharp image', 'Correct lighting'];
@@ -362,11 +362,12 @@ class Component extends DCLogic {
     // sdk: ok | start | send (the SDK pill). outStart and outSend are the app's own outage screens.
     this.state = { sdk: 'ok', step: 'frontIntro', checkIndex: 0, processIndex: 0, ackRisk: false, quality: (props.quality ?? 'pass'), doc: (props.document ?? 'dui'), results: { front: null, back: null, selfie: null } };
     this.lastReport = '';
+    this.lastOwn = null;
     this.timer = null;
   }
   componentWillUnmount() { if (this.timer) clearTimeout(this.timer); }
-  componentDidMount() { this.schedule(); this.report(); }
-  componentDidUpdate() { this.schedule(); this.report(); }
+  componentDidMount() { this.schedule(); this.report(); this.tellFrame(); }
+  componentDidUpdate() { this.schedule(); this.report(); this.tellFrame(); }
   // One pending timer at a time, keyed on the step it was set for, so a re-render never doubles it.
   schedule() {
     var self = this, s = this.state;
@@ -391,6 +392,16 @@ class Component extends DCLogic {
         self.setState({ step: self.state.sdk === 'send' ? 'outSend' : 'done', processIndex: 3 });
       }, PROCESS_MS);
     }
+  }
+  // Build 867, prototype only: tells the frame around the board (Main) whether the board shows a screen of the app, one of
+  // the two outage screens or the verifying screen, and not Netki's capture. The frame keeps its row of test pills at the
+  // bottom during the capture, whose top strip holds the NEXT SCAN pill, and at the top on the app's screens.
+  tellFrame() {
+    if (typeof this.props.onAppScreen !== 'function') return;
+    var st = this.state.step, own = st === 'outStart' || st === 'outSend' || st === 'done';
+    if (own === this.lastOwn) return;
+    this.lastOwn = own;
+    this.props.onAppScreen(own);
   }
   payload() {
     var r = this.state.results;

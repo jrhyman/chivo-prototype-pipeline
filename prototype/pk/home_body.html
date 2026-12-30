@@ -17,33 +17,28 @@
 <sc-if value="{{showNudge}}" hint-placeholder-val="{{ false }}">
 @@NUDGE@@
 </sc-if>
-<!-- The balances and the two buttons: one block, 232px tall. Outside El Salvador Receive and Send are not drawn and the block is 164px: the room goes to the Support numbers in the card. -->
-<div style="position: relative; flex: none; height: {{balH}}">
+<!-- The balances and the two buttons. The total, then one white card with a row per currency: the coin, the name and the amount with its unit, right-aligned; the Bitcoin row carries its dollar value under the amount (Jeff, Dec 29, of four layouts shown on the screen: "agree lets go with 2 rows"). They were two pills side by side, which sat over Receive and Send as if each belonged to one. Not buttons. The Bitcoin row greys out outside El Salvador. -->
+<div style="flex: none; padding: {{balPad}} 20px 0">
 <!-- Total: the dollars plus the dollar value of the Bitcoin, with cents. The hidden USD on the left keeps the number itself centred. -->
-<p style="position: absolute; left: 20px; right: 20px; top: 20px; margin: 0; text-align: center; font-size: 14px; line-height: 18px; font-weight: 400">{{t.total}}</p>
-<div style="position: absolute; left: 0; right: 0; top: 38px; height: 50px; display: flex; justify-content: center; align-items: baseline; line-height: 50px; white-space: nowrap">
+<p style="margin: 0; text-align: center; font-size: 14px; line-height: 18px; font-weight: 400">{{t.total}}</p>
+<div style="height: 50px; display: flex; justify-content: center; align-items: baseline; line-height: 50px; white-space: nowrap">
 <span aria-hidden="true" style="visibility: hidden; margin-right: 2px; font-size: 14px; font-weight: 500">USD</span>
 <span style="font-size: {{totalSize}}; font-weight: 400; letter-spacing: -0.01em">{{total}}</span>
 <span style="margin-left: 2px; font-size: 14px; font-weight: 500">USD</span>
 </div>
-
-<!-- The two balances, each in its own currency: dollars, and Bitcoin as the Bitcoin amount with its dollar value under the pill. Not buttons. The Bitcoin pill and its line grey out outside El Salvador. -->
-<div style="position: absolute; left: 20px; top: 96px; width: 167px; height: 44px; border-radius: 100px; background: rgba(255,255,255,0.5); box-shadow: 0 -1px 0 rgba(27,39,87,0.25)">
-<span aria-hidden="true" style="position: absolute; left: 6px; top: 6px; display: block; width: 32px; height: 33px">@@COIN_USD@@</span>
-<span style="position: absolute; left: 46px; top: 0; font-size: {{usdSize}}; line-height: 44px; font-weight: 400; white-space: nowrap"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{t.dollars}}: </span>{{usdNum}}</span>
+<div style="margin-top: 10px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 1px rgba(27,39,87,0.25); padding: 0 14px">
+<div style="height: 48px; display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; display: block; width: 28px; height: 28.7px">@@COIN_USD@@</span><span style="flex: 1; min-width: 0; font-size: 16px; line-height: 20px; font-weight: 500">{{t.dollars}}</span><span style="font-size: 18px; line-height: 22px; font-weight: 500; white-space: nowrap">{{usd}}</span></div>
+<div aria-hidden="true" style="height: 1px; background: #EAECF5"></div>
+<div style="height: 48px; display: flex; align-items: center; gap: 10px; {{dim}}"><span aria-hidden="true" style="flex: none; display: block; width: 28px; height: 28.7px">@@COIN_BTC@@</span><span style="flex: 1; min-width: 0; font-size: 16px; line-height: 20px; font-weight: 500">{{t.bitcoin}}</span><span style="display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap"><span style="font-size: 18px; line-height: 22px; font-weight: 500">{{btc}}<span style="margin-left: 4px; font-size: 13px">BTC</span></span><span style="font-size: 12px; line-height: 15px; color: #5C6279">{{btcUsd}}</span></span></div>
 </div>
-<div style="position: absolute; left: 203px; top: 96px; width: 167px; height: 44px; border-radius: 100px; background: rgba(255,255,255,0.5); box-shadow: 0 -1px 0 rgba(27,39,87,0.25); {{dim}}">
-<span aria-hidden="true" style="position: absolute; left: 6px; top: 6px; display: block; width: 32px; height: 33px">@@COIN_BTC@@</span>
-<span style="position: absolute; left: 46px; top: 0; font-size: {{btcSize}}; line-height: 44px; font-weight: 400; white-space: nowrap"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{t.bitcoin}}: </span>{{btc}}</span>
-</div>
-<p style="position: absolute; left: 203px; width: 167px; top: 144px; margin: 0; text-align: center; font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; {{dim}}">{{btcUsd}} USD</p>
 
 <!-- Receive and Send: the app's white button with the outline, not gold, because Home has no single main action (Jeff, Dec 29: "i dont think we should have the send and receive buttons be the gold color"). Placeholders of the wallet's own flows. The first tap opens the notification step while this phone has not answered. Not drawn outside El Salvador: they cannot be used there. -->
 <sc-if value="{{here}}" hint-placeholder-val="{{ true }}">
-<button type="button" onClick="{{tapMoney}}" style="position: absolute; left: 20px; top: 172px; width: 167px; height: 60px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid rgba(18,26,58,0.5); padding: 0; background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16); display: flex; align-items: center; justify-content: center; gap: 9px">@@ICON_RECEIVE@@{{t.receive}}</button>
-<button type="button" onClick="{{tapMoney}}" style="position: absolute; left: 203px; top: 172px; width: 167px; height: 60px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid rgba(18,26,58,0.5); padding: 0; background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16); display: flex; align-items: center; justify-content: center; gap: 9px">@@ICON_SEND@@{{t.send}}</button>
+<div style="margin-top: 16px; display: flex; gap: 16px">
+<button type="button" onClick="{{tapMoney}}" style="flex: 1; min-width: 0; height: 60px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid rgba(18,26,58,0.5); padding: 0; background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16); display: flex; align-items: center; justify-content: center; gap: 9px">@@ICON_RECEIVE@@{{t.receive}}</button>
+<button type="button" onClick="{{tapMoney}}" style="flex: 1; min-width: 0; height: 60px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid rgba(18,26,58,0.5); padding: 0; background: #FFFFFF; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16); display: flex; align-items: center; justify-content: center; gap: 9px">@@ICON_SEND@@{{t.send}}</button>
+</div>
 </sc-if>
-
 </div>
 
 <!-- Transactions card: it takes the room that is left. In El Salvador: the heading with Refresh and View All, then the rows or the empty state. Outside El Salvador: the restriction message instead. -->
@@ -79,7 +74,7 @@
 </sc-if>
 <!-- Outside El Salvador: the restriction message takes the place of the transactions and ends with the Chivo Support numbers, the rows of every screen (Jeff, Dec 29: "For more information contact Chivo Support and then insert the standard chivo support button desing pattern"). It was a gold button to chivowallet.com/abroad. The total and the dollar balance stay readable. -->
 <sc-if value="{{abroad}}" hint-placeholder-val="{{ false }}">
-<div role="region" aria-labelledby="abroadTitle" style="flex: 1; min-height: 0; box-sizing: border-box; padding: 24px 20px 20px; display: flex; flex-direction: column">
+<div role="region" aria-labelledby="abroadTitle" style="flex: 1; min-height: 0; box-sizing: border-box; padding: 18px 20px 20px; display: flex; flex-direction: column">
 <h2 id="abroadTitle" style="margin: 0 0 8px; font-size: 20px; line-height: 24px; font-weight: 600; color: {{navy}}">{{t.abroadTitle}}</h2>
 <p style="margin: 0; font-size: 14px; line-height: 18px; color: {{navy}}">{{t.abroadBody}}</p>
 <p style="margin: 10px 0 0; font-size: 14px; line-height: 18px; color: {{navy}}">{{t.abroadBody2}}</p>
