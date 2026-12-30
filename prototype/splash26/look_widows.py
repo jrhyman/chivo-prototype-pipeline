@@ -210,6 +210,19 @@ try:
                         c = f2.evaluate(MEASURE)
                         st["language"] = {"en_then_es_then_en_same_words": bool(a and c and a["words"] == c["words"]), "es_differs": bool(a and b and a["words"] != b["words"]),
                                           "lone": [len(x["lone"]) if x else None for x in (a, b, c)]}
+                        # the SIZE pill (build 873) with the helper live: a tap gives the phone another width, and every join is decided again there
+                        sz = {}
+                        for row in ("L5", "R1", "C5", "R16", "R19"):
+                            jump(page, f2, row)
+                            seq = []
+                            for n in range(6):
+                                click_text(page, f2, r"^(SIZE|TAMAÑO): ")
+                                page.wait_for_timeout(400)
+                                m = f2.evaluate(MEASURE) or {}
+                                seq.append({"size": f2.evaluate("() => { const e = document.querySelector('[data-size]'); return e ? (e.getAttribute('data-size') || '390') : null; }"),
+                                            "lone": m.get("lone"), "nbsp": m.get("nbsp"), "helper": m.get("helper")})
+                            sz[row] = seq
+                        st["sizes"] = sz
                         out["with_react"] = st
                 except SystemExit:
                     raise
@@ -236,7 +249,7 @@ try:
                             "joined": max([c.get("joined", 0) for c in counts] or [0]), "left": max([c.get("left", 0) for c in counts] or [0]),
                             "rows_whose_words_differ_from_normal": differ, "failed": out.get("failed"), "examples": [v[0] for v in list(lone.values())[:4]]}
             if out.get("with_react"):
-                summary[key]["with_react"] = {k: (v if k in ("language", "next", "sms_failed") else {"lone": len(v["lone"]), "helper": v["helper"]}) for k, v in out["with_react"].items()}
+                summary[key]["with_react"] = {k: (v if k in ("language", "next", "sms_failed", "sizes") else {"lone": len(v["lone"]), "helper": v["helper"]}) for k, v in out["with_react"].items()}
         res["summary"] = summary
         with open(OUT + "/look.json", "w") as fh:
             json.dump(res, fh, indent=1, ensure_ascii=False)

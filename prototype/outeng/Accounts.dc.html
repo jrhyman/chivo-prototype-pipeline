@@ -34,7 +34,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 </style>
 </helmet>
 <!-- Accounts: one person can hold several accounts on a phone number (one Personal, one Business per NIT), each with its own PIN, so the account is chosen before the PIN. Modes: login (after the SMS code on a new device), verify (first 4.0 log in, two or more old accounts, none verified), mixed (some verified in 4.0, so each row carries its status). Rows show the account type and, for Business, the company name. No switching inside the app; a new account is opened from Register. -->
-<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Articulat CF', system-ui, sans-serif; background: #EAECF5; color: {{navy}}">
+<div data-lang="{{lang}}" style="width: var(--fw, 390px); height: var(--fh, 844px); position: relative; overflow: hidden; font-family: 'Articulat CF', system-ui, sans-serif; background: #EAECF5; color: {{navy}}">
 
 <div style="position: absolute; top: 0; left: 0; right: 0; height: 125px; background: {{navy}}">
 <div style="position: relative; display: flex; align-items: center; gap: 12px; padding: 51px 20px 0; height: 45px">

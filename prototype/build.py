@@ -3315,6 +3315,148 @@ def footer_word_872(t, b):
             raise SystemExit('Main: a footer line is still written as static text')
     return t
 
+# ---- build 873 (Jeff, Dec 30, 2026, 11:23 AM ET, in the animation chat, of "Add a size switch to the test pills (Galaxy A16,
+# 360 × 800, 360 × 780, iPhone SE, 320 × 569, each with its bars), so you and the reviewers judge on the phones people have.
+# Nothing changes at 390 × 844.": "Agree lets do this"). It follows his data on the phones of the active accounts
+# (claude/chivo-screen-size-analysis-2026-12-30.md): 64% are narrower than the prototype and 52% shorter.
+# 1 The frame is a variable. Every board says width: var(--fw, 390px); height: var(--fh, 844px) where it said
+#   width: 390px; height: 844px (exact counts per board, FRAMES_873), so a board on its own is 390 × 844 as before.
+# 2 Main draws the app inside a box of its own, the phone (data-phone), and the test controls stay outside it, on the
+#   390 × 844 board, where they were. The phone carries data-size, and six rules in Main's helmet set the variables for it:
+#   --fw and --fh the frame the phone leaves the app, --ft how far the frame is lifted so that the header's 51px for the
+#   status bar become the phone's own status bar, --sh the screen height, --st the status bar, --tb what Welcome's tray
+#   grows by, --dk the scale at which Welcome's dots cover the screen. The frame is H + 51 − status bar − (max(20, bottom
+#   inset + 8) − 20): rule 9 of the small-screen page. The Android sizes take a 24dp status bar and the 48dp three-button
+#   bar, which is what Galaxy phones ship with; the iPhone SE a 20pt status bar and no bar below.
+# 3 The custom properties are set by a style sheet and only read in style attributes, because a viewer that turns a
+#   style attribute into an object may not keep a property whose name starts with two dashes.
+# 4 Welcome is drawn from the top in the prototype. Here its tray, its two buttons and its footer line are held to the
+#   bottom edge and grow by the bottom inset, its top row sits under the status bar, and its dots and wordmark cover the
+#   screen from the centre: what the engineering package of build 824 does (ChivoWelcome.tsx). At 390 × 844 every value
+#   computes to what it was.
+# 5 The SIZE pill is a test control like the others (the pills' shared style, so PILLS: OFF hides it and the opening
+#   animation fades it in), at left 12, top 133 of the board: over the band between the title bar and the title on every
+#   screen and at every size, and never moving, so it can be tapped again and again. The phone is centred, 44px from the
+#   top when it is 800 high or less, so that the row of test pills sits above it, and at the bottom otherwise.
+# No screen of the app is fitted to the small sizes by this build: what breaks there shows, and is fixed in later builds.
+FRAME_873 = 'width: 390px; height: 844px'
+FRAME_VAR_873 = 'width: var(--fw, 390px); height: var(--fh, 844px)'
+FRAMES_873 = {'AccountType': 1, 'Accounts': 1, 'Address': 1, 'BiometricOffer': 4, 'Contact': 2, 'Declaration': 2, 'Document': 8,
+              'DocumentBusiness': 9, 'FundsBusiness': 2, 'FundsPersonal': 2, 'Home': 4, 'Netki': 3, 'Otp': 1, 'Outcome': 4, 'Pep': 2,
+              'Phone': 5, 'PhoneChange': 1, 'PhoneChangeResult': 1, 'PinDone': 1, 'PinEnter': 1, 'PinNew': 1, 'PrivacyLogin': 1,
+              'PrivacyLoginEs': 1, 'PrivacyRegister': 1, 'PrivacyRegisterEs': 1, 'Profile': 1, 'ReviewStatus': 1, 'Unlock': 3, 'Verifying': 5}
+# The stand-ins for the phone's own alerts were centred by a fixed left edge: they are centred in the frame now.
+ALERT_873 = ('position: absolute; left: 60px; top: 330px; width: 270px', 'position: absolute; left: calc((var(--fw, 390px) - 270px) / 2); top: 330px; width: 270px')
+ALERTS_873 = {'BiometricOffer': 1, 'Document': 1, 'DocumentBusiness': 1, 'Home': 1, 'Outcome': 1, 'Verifying': 1}
+HUD_873 = ('position: absolute; left: 125px; top: 340px; width: 140px', 'position: absolute; left: calc((var(--fw, 390px) - 140px) / 2); top: 340px; width: 140px')
+SIZES_873 = [  # key, the pill's text, screen width, screen height, status bar, bottom inset (48 = the three-button bar)
+    ('', '390 × 844', 390, 844, None, None),
+    ('a16', 'GALAXY A16', 384, 832, 24, 48),
+    ('c800', '360 × 800', 360, 800, 24, 48),
+    ('c780', '360 × 780', 360, 780, 24, 48),
+    ('se', 'IPHONE SE', 375, 667, 20, 0),
+    ('z569', '320 × 569', 320, 569, 24, 48),
+]
+SIZE_LIFT_873 = 15   # on every other size the frame of the app starts 15px above the top of the board (the phone at 36px - its status bar, the frame --ft above it), so a screen stands at the same height on all of them
+def size_frame_873(h, st, nb): return h + 51 - st - (max(20, nb + 8) - 20)
+def size_css_873():
+    out = []
+    for key, name, w, h, st, nb in SIZES_873[1:]:
+        out.append('[data-size="%s"]{--fw:%dpx;--fh:%dpx;--ft:%dpx;--sh:%dpx;--st:%dpx;--tb:%dpx;--dk:%.5f}'
+                   % (key, w, size_frame_873(h, st, nb), st - 51, h, st, max(nb, 30) - 30, max(w / 390, h / 844)))
+    out.append('[data-size]:not([data-size=""]) [data-wclip]{transform:scale(var(--dk,1))}')
+    # the SIZE pill takes taps SIZE_LIFT_873 px beyond itself: above it at 390 x 844 (low), below it on the other sizes (high), where it stands that much higher
+    out.append('[data-size-hit]::before{content:"";position:absolute;left:-1px;right:-1px;top:-%dpx;height:%dpx}[data-size-hit="high"]::before{top:auto;bottom:-%dpx}' % (SIZE_LIFT_873 + 1, SIZE_LIFT_873, SIZE_LIFT_873 + 1))
+    return ''.join(out)
+SIZES_JS_873 = 'var CHIVO_SIZES = [' + ', '.join("{ key: '%s', name: '%s', w: %d, h: %d, st: %d, nav: %s }" % (k, n, w, h, st or 0, 'true' if nb else 'false') for k, n, w, h, st, nb in SIZES_873) + '];\n'
+SIZE_TIP_EN_873 = ('Prototype only. SIZE shows every screen on the phones Chivo’s accounts have, each with the phone’s own button bar and, with PILLS: OFF, its clock. Tap for the next one.'
+                   '&#10;390 × 844: the design size, an iPhone 13 (4% of phones).&#10;GALAXY A16: 384 × 832, the most common phone (23%).'
+                   '&#10;360 × 800: Honor and Redmi (15%; one phone in five is 360 wide).&#10;360 × 780: the low end of the usual phones (2%).'
+                   '&#10;IPHONE SE: 375 × 667, the small iPhone (507 accounts).&#10;320 × 569: the smallest size in real use (344 accounts).')
+SIZE_TIP_ES_873 = ('Solo en el prototipo. TAMAÑO muestra cada pantalla en los teléfonos que tienen las cuentas de Chivo, cada uno con la barra de botones del propio teléfono y, con PÍLDORAS: NO, su reloj. Toca para pasar al siguiente.'
+                   '&#10;390 × 844: el tamaño de diseño, un iPhone 13 (4 % de los teléfonos).&#10;GALAXY A16: 384 × 832, el teléfono más común (23 %).'
+                   '&#10;360 × 800: Honor y Redmi (15 %; uno de cada cinco teléfonos mide 360 de ancho).&#10;360 × 780: el extremo bajo de los teléfonos habituales (2 %).'
+                   '&#10;IPHONE SE: 375 × 667, el iPhone pequeño (507 cuentas).&#10;320 × 569: el tamaño más pequeño en uso real (344 cuentas).')
+PHONE_OPEN_873 = ('<!-- SIZE (build 873): the phone. Every screen of the app is drawn inside this box; the test controls of this board (the row of pills, SIZE, the JUMP, DEV and CHANGE LOG panels, the guide) stay outside it. At 390 × 844 it is the board itself: it clips nothing and has no background of its own (a second navy under the viewer’s rounded corners made their edge harder in the real viewer; look_viewer.py found it). With SIZE on another phone it takes that phone’s screen size, data-size names the phone, and the rules for data-size in the helmet set the frame the phone leaves the app (--fw, --fh, lifted by --ft so that the header’s 51px for the status bar are the phone’s own), which every board reads. -->\n'
+                  '<div data-phone="1" data-size="{{sizeKey}}" style="position: absolute; left: {{phLeft}}; top: {{phTop}}; width: {{phW}}; height: {{phH}}; overflow: {{phClip}}; background: {{phBg}}; {{phEdge}}">\n')
+BARS_873 = ('<!-- SIZE: the phone’s own bars, drawn only on the other sizes. The status bar (the clock and the battery) is the top --st px; where the row of test pills stands on it, at the top of most screens, it is drawn only with PILLS: OFF, so that the clock does not show between the pills; the three-button bar of an Android phone is the bottom 48px, and the frame ends 12px under its top edge, so that a main button sits 8px above it. Neither takes a tap. -->\n'
+            '<sc-if value="{{sizeBars}}" hint-placeholder-val="{{ false }}">\n'
+            '<div aria-hidden="true" data-os-bar="status" style="position: absolute; left: 0; right: 0; top: 0; height: var(--st, 0px); z-index: 33; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; color: #FFFFFF; font-family: system-ui, sans-serif; font-size: 12px; line-height: 1; font-weight: 600; letter-spacing: 0.02em; mix-blend-mode: difference; pointer-events: none"><span>9:41</span><svg width="24" height="12" viewBox="0 0 24 12" fill="none" style="display: block"><rect x="0.5" y="0.5" width="20" height="11" rx="3" stroke="#FFFFFF" stroke-opacity="0.6"></rect><rect x="2" y="2" width="15" height="8" rx="1.5" fill="#FFFFFF"></rect><rect x="22" y="4" width="2" height="4" rx="1" fill="#FFFFFF" fill-opacity="0.6"></rect></svg></div>\n'
+            '</sc-if>\n'
+            '<sc-if value="{{sizeNav}}" hint-placeholder-val="{{ false }}">\n'
+            '<div aria-hidden="true" data-os-bar="nav" style="position: absolute; left: 0; right: 0; bottom: 0; height: 48px; z-index: 33; box-sizing: border-box; padding: 0 48px; display: flex; align-items: center; justify-content: space-between; background: #000000; pointer-events: none">'
+            '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#D9D9D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="M4 3.5v11M9 3.5v11M14 3.5v11"></path></svg>'
+            '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#D9D9D9" stroke-width="1.6" style="display: block"><rect x="3" y="3" width="12" height="12" rx="3.5"></rect></svg>'
+            '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#D9D9D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="M11.5 3.5L6 9l5.5 5.5"></path></svg>'
+            '</div>\n'
+            '</sc-if>\n'
+            '</div>\n')
+SIZE_PILL_873 = ('<!-- SIZE (build 873). Prototype only: shows the app on the phones Chivo’s accounts have (Jeff’s data of Dec 30, 2026). One tap goes to the next size. The pill keeps its place on the screen: at the left under the title bar (133px under the top of the frame; on the home screen 163, clear of the account chip; on the ID check’s own screens 201, under that board’s two pills at the left). On the other sizes the frame starts 15px higher, and the pill with it. So that a second tap in the same place still lands, the button takes taps 15px beyond the pill, above it at 390 × 844 and below it on the other sizes (data-size-hit and its rule in the helmet): the area that takes the tap never moves. Not drawn while a panel is open or with PILLS: OFF. -->\n'
+                 '<sc-if value="{{jumpClosed}}" hint-placeholder-val="{{ true }}">\n'
+                 '<button type="button" onClick="{{cycleSize}}" aria-label="Demo: the size of the phone" data-size-hit="{{sizeHit}}" data-tip="' + SIZE_TIP_EN_873 + '" data-tip-es="' + SIZE_TIP_ES_873 + '" data-tip-at="left" '
+                 'style="position: absolute; left: 12px; {{sizeAt}}; z-index: 40; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; white-space: nowrap; cursor: pointer">{{sizeLabel}}</button>\n'
+                 '</sc-if>\n')
+W_UP_873 = ' + (var(--sh, 844px) - 844px) / 2)'   # Welcome's dots and wordmark keep their place about the centre of the screen
+MAIN_873 = [  # (old, new, how many, what)
+    ("onClickCapture=\"{{pillsTap}}\" style=\"width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Articulat CF', system-ui, sans-serif; background: {{navy}}; color: #FFFFFF\">",
+     "onClickCapture=\"{{pillsTap}}\" style=\"width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Articulat CF', system-ui, sans-serif; background: {{stageBg}}; color: #FFFFFF\">", 1, '873 the board behind the phone'),
+    ('<div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; box-sizing: border-box; background',
+     '<div style="position: absolute; left: 0; top: var(--ft, 0px); ' + FRAME_VAR_873 + '; box-sizing: border-box; background', 1, '873 the frame of the updated terms screen'),
+    ('data-splash="art" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; pointer-events: none">',
+     'data-splash="art" data-wclip="1" style="position: absolute; left: calc((var(--fw, 390px) - 390px) / 2); top: calc((var(--sh, 844px) - 844px) / 2); width: 390px; height: 844px; display: block; pointer-events: none">', 1, '873 Welcome: the dots cover the screen from its centre'),
+    ('<canvas ref="{{splashRef}}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block; pointer-events: none">',
+     '<canvas ref="{{splashRef}}" aria-hidden="true" data-wclip="1" style="position: absolute; left: calc((var(--fw, 390px) - 390px) / 2); top: calc((var(--sh, 844px) - 844px) / 2); width: 390px; height: 844px; display: block; pointer-events: none">', 1, '873 Welcome: the opening animation likewise'),
+    ('data-splash="tray" style="position: absolute; left: 0; right: 0; top: 620px; height: 224px;',
+     'data-splash="tray" style="position: absolute; left: 0; right: 0; top: calc(var(--sh, 844px) - 224px - var(--tb, 0px)); height: calc(224px + var(--tb, 0px));', 1, '873 Welcome: the tray is held to the bottom edge'),
+    ('<svg aria-hidden="true" viewBox="0 0 390 224" width="390" height="224" fill="none" stroke-width="0.62" style="position: absolute; left: 0; top: 0; display: block; pointer-events: none">',
+     '<svg aria-hidden="true" viewBox="0 0 390 224" width="390" height="224" preserveAspectRatio="none" fill="none" stroke-width="0.62" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none">', 1, '873 Welcome: the tray’s lit edge follows the tray'),
+    ('data-splash="art" style="position: absolute; left: 70px; top: 337px; width: 250px; height: 87px; display: block">',
+     'data-splash="art" data-wclip="1" style="position: absolute; left: calc((var(--fw, 390px) - 250px) / 2); top: calc(337px' + W_UP_873 + '; width: 250px; height: 87px; display: block; transform-origin: 125px 85px">', 1, '873 Welcome: the wordmark'),
+    ('data-splash="fade" style="position: absolute; left: 0; right: 0; top: 446px; margin: 0;',
+     'data-splash="fade" data-wclip="1" style="position: absolute; left: 0; right: 0; top: calc(446px' + W_UP_873 + '; transform-origin: 50% -24px; margin: 0;', 1, '873 Welcome: the Master Prototype label'),
+    ('data-splash="fade" style="position: absolute; left: 0; right: 0; top: 468px; margin: 0;',
+     'data-splash="fade" data-wclip="1" style="position: absolute; left: 0; right: 0; top: calc(468px' + W_UP_873 + '; transform-origin: 50% -46px; margin: 0;', 1, '873 Welcome: the build line'),
+    ('data-splash="fade" style="position: absolute; left: 20px; top: 16px;', 'data-splash="fade" style="position: absolute; left: 20px; top: calc(16px + var(--st, 0px));', 1, '873 Welcome: the language switch under the status bar'),
+    ('data-splash="fade" style="position: absolute; right: 8px; top: 16px;', 'data-splash="fade" style="position: absolute; right: 8px; top: calc(16px + var(--st, 0px));', 2, '873 Welcome: Point of Sale under the status bar'),
+    ('data-splash="btn" style="position: absolute; left: 20px; right: 20px; top: 645px;', 'data-splash="btn" style="position: absolute; left: 20px; right: 20px; top: calc(var(--sh, 844px) - 199px - var(--tb, 0px));', 2, '873 Welcome: Register held to the bottom edge'),
+    ('data-splash="btn" style="position: absolute; left: 20px; right: 20px; top: 718px;', 'data-splash="btn" style="position: absolute; left: 20px; right: 20px; top: calc(var(--sh, 844px) - 126px - var(--tb, 0px));', 2, '873 Welcome: Log In held to the bottom edge'),
+    ('<!-- Screen W: Welcome. Register mounts', PHONE_OPEN_873 + '<!-- Screen W: Welcome. Register mounts', 1, '873 the phone opens before the first screen'),
+    ('<!-- Jump menu: a JUMP pill', BARS_873 + SIZE_PILL_873 + '<!-- Jump menu: a JUMP pill', 1, '873 the phone’s bars, the end of the phone, the SIZE pill'),
+    ('class Component extends DCLogic {', SIZES_JS_873 + 'class Component extends DCLogic {', 1, '873 the table of sizes'),
+    ("pillsOff: false, pillsToast: false, idData: null", "pillsOff: false, pillsToast: false, size: 0, idData: null", 1, '873 state: the size, 0 = 390 × 844'),
+    ("    return {\n      navy: this.props.navy ?? '#121A3A',\n",
+     "    // SIZE (build 873): the phone the app is drawn on. 0 is the design size, 390 × 844.\n    var SZ = CHIVO_SIZES[s.size || 0], szOn = !!s.size;\n    return {\n      navy: this.props.navy ?? '#121A3A',\n      stageBg: szOn ? '#04031A' : (this.props.navy ?? '#121A3A'), sizeKey: SZ.key, phLeft: Math.floor((390 - SZ.w) / 2) + 'px', phTop: (szOn ? 36 - SZ.st : 0) + 'px', phW: SZ.w + 'px', phH: SZ.h + 'px', phClip: szOn ? 'hidden' : 'visible', phBg: szOn ? (this.props.navy ?? '#121A3A') : 'transparent', phEdge: szOn ? 'outline: 1px solid rgba(255,255,255,0.28)' : '', sizeLabel: L('SIZE: ', 'TAMAÑO: ') + SZ.name, sizeAt: 'top: ' + ((s.screen === 'home' ? 163 : (s.screen === 'verifying' || (s.screen === 'netki' && s.netkiApp)) ? 201 : 133) - (szOn ? 15 : 0)) + 'px', sizeHit: szOn ? 'high' : 'low', sizeBars: szOn && (rowLow || !!s.pillsOff), sizeNav: szOn && SZ.nav, cycleSize: function () { self.setState({ size: ((s.size || 0) + 1) % CHIVO_SIZES.length }); },\n",
+     1, '873 the bindings of the phone and of the SIZE pill'),
+    ("footerTop: s.pillsOff ? '800px' : '786px',", "footerTop: 'calc(var(--sh, 844px) - ' + (s.pillsOff ? '44px' : '58px') + ' - var(--tb, 0px))',", 1, '873 Welcome: the footer line held to the bottom edge'),
+    ("var END = 2700, root = cv.parentNode,", "var END = 2700, root = (cv.closest && cv.closest('[data-lang]')) || cv.parentNode,", 1, '873 the opening animation still finds the test pills, which are outside the phone'),
+]
+
+
+def size_switch_873(t, b):
+    if b in FRAMES_873:
+        t = rep(t, FRAME_873, FRAME_VAR_873, b, '873 the frame is a variable', n=FRAMES_873[b])
+        if b in ALERTS_873: t = rep(t, ALERT_873[0], ALERT_873[1], b, '873 the phone’s own alert centred in the frame', n=ALERTS_873[b])
+        if b == 'BiometricOffer': t = rep(t, HUD_873[0], HUD_873[1], b, '873 the Face ID mark centred in the frame', n=1)
+    elif b == 'Main':
+        t = rx(t, r'<div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">(\s*<dc-import )',
+               lambda m: '<div style="position: absolute; left: 0; top: var(--ft, 0px); ' + FRAME_VAR_873 + '">' + m.group(1), b, '873 the frame of every mounted screen', n=39)
+        for a, c, n, what in MAIN_873:
+            t = rep(t, a, c, b, what, n=n)
+        # Welcome's own test pills stand under Point of Sale, which moves down with the status bar: they move with it
+        t = rx(t, r'(<button type="button" onClick="\{\{toggle(?:Kyc|Device|IdPassed|AcctCount|Splash)\}\}"[^>]*? style="position: absolute; right: 12px; top: )(60|94|128|162)px;',
+               lambda m: m.group(1) + 'calc(' + m.group(2) + 'px + var(--st, 0px));', b, '873 Welcome: its test pills follow the status bar', n=5)
+        t = rx(t, r'(\s*</style>\s*</helmet>)', lambda m: size_css_873() + m.group(1), b, '873 the sizes in the helmet', n=1)
+        for key, name, w, h, st, nb in SIZES_873[1:]:   # the phone stands 36px - its status bar under the top of the board: it must fit the board, and its frame must start SIZE_LIFT_873 above the board on every size
+            if (36 - st) + (st - 51) != -SIZE_LIFT_873 or 36 - st < 0 or 36 - st + h > 844: raise SystemExit('SIZE %s: the phone does not fit the board (top %d, bottom %d)' % (name, 36 - st, 36 - st + h))
+        i, j = t.index('<div data-phone="1"'), t.index('<!-- SIZE (build 873). Prototype only')
+        inside = t[i:j]
+        if inside.count('<div') != inside.count('</div>'): raise SystemExit('Main: the phone does not close where it should (%d div, %d /div)' % (inside.count('<div'), inside.count('</div>')))
+        tpl = t[:t.index('<script type="text/x-dc"')]
+        if tpl.count(FRAME_873) != 5: raise SystemExit('Main: expected five fixed frames in the template (the board, the scrims of JUMP and of the guide, Welcome’s dots and its opening animation, which keep their own size), found %d' % tpl.count(FRAME_873))
+    elif FRAME_873 in t:
+        raise SystemExit(b + ': a fixed frame on a board that FRAMES_873 does not list')
+    return t
+
 # ---- build 874 (Jeff, Dec 30, 2026, 10:44 AM ET, in the UI chat, of the finding that a Safari before 26 does not know
 # text-wrap: pretty and leaves a lone last word on 57 of 254 screens and states): "lets add the no widowed word rule and add
 # the engineering requirement."
@@ -3368,20 +3510,26 @@ WIDOWS_JS_874 = r'''    // No widowed words (build 802) where the browser cannot
         var J = rects(tn, b2, e2 + 1 + m[3].length), box = b.el.getBoundingClientRect(), ok = J.length > 0;
         var left = box.left + (parseFloat(b.cs.borderLeftWidth) || 0) + (parseFloat(b.cs.paddingLeft) || 0), right = box.right - (parseFloat(b.cs.borderRightWidth) || 0) - (parseFloat(b.cs.paddingRight) || 0);
         for (var i = 0; ok && i < J.length; i++) if (Math.abs(J[i].top - J[0].top) > 1 || J[i].right > right + 1 || J[i].left < left - 1) ok = false;
-        if (!ok) { tn.data = s; tn.__chivoNoJoin = s; }
+        if (!ok) { tn.data = s; tn.__chivoNoJoin = s; } else tn.__chivoJoin = { was: s, is: tn.data };
         window.__chivoWidowsCount = window.__chivoWidowsCount || { joined: 0, left: 0 }; window.__chivoWidowsCount[ok ? 'joined' : 'left']++;
       };
-      var run = function () {
+      var each = function (fn) {
+        var roots = document.querySelectorAll('[data-lang]');
+        for (var i = 0; i < roots.length; i++) { var w = document.createTreeWalker(roots[i], 4, null, false), n, list = []; while ((n = w.nextNode())) list.push(n); for (var j = 0; j < list.length; j++) fn(list[j]); }
+      };
+      // resized: the phone took another size (the SIZE pill of build 873 sets data-size on it). Texts wrap anew there, so every join is taken back first and decided again at the new width.
+      var run = function (resized) {
         if (busy) return; busy = true;
         try {
-          var roots = document.querySelectorAll('[data-lang]');
-          for (var i = 0; i < roots.length; i++) { var w = document.createTreeWalker(roots[i], 4, null, false), n, list = []; while ((n = w.nextNode())) list.push(n); for (var j = 0; j < list.length; j++) one(list[j]); }
+          if (resized === true) each(function (tn) { var k = tn.__chivoJoin; if (k && tn.data === k.is) tn.data = k.was; tn.__chivoJoin = null; tn.__chivoNoJoin = null; });
+          each(one);
         } catch (x) {}
         if (obs) obs.takeRecords(); busy = false;
       };
-      obs = new MutationObserver(run); obs.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
-      if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(run);
-      if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', run);
+      obs = new MutationObserver(function (list) { var resized = false; for (var i = 0; list && i < list.length; i++) if (list[i].type === 'attributes') resized = true; run(resized); });
+      obs.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['data-size'] });
+      if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function () { run(); });
+      if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { run(); });
       run();
     })();
     /* widows:end */
@@ -3507,6 +3655,7 @@ def main():
         t = notif_copy_870(t, b)
         t = pills_back_871(t, b)
         t = footer_word_872(t, b)
+        t = size_switch_873(t, b)
         t = no_widows_874(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
@@ -3541,6 +3690,8 @@ LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: tít
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
 LOG_874_EN = 'b874 · Every screen: no text ends on a line that holds one word, in every browser. Chrome, and Safari on iOS 26 or later, already kept to that rule and show no change. On an older iPhone the last two words of such a text now stay together; before, 57 of the 254 screens and states ended a text on a single word there (Jeff, Dec 30). Welcome: the DEV row Text wrapping states the rule for the app, and the DEV row Language says that the Spanish is approved.'
 LOG_874_ES = 'b874 · Todas las pantallas: ningún texto termina en una línea con una sola palabra, en cualquier navegador. Chrome, y Safari en iOS 26 o posterior, ya cumplían esa regla y no cambian. En un iPhone más antiguo las dos últimas palabras de un texto así ahora quedan juntas; antes, 57 de las 254 pantallas y estados terminaban un texto en una sola palabra (Jeff, 30 dic). Bienvenida: la fila DEV Ajuste de texto establece la regla para la app, y la fila DEV Idioma dice que el español está aprobado.'
+LOG_873_EN = 'b873 · A SIZE pill, at the left under the title bar, shows every screen on the phones Chivo’s accounts have: Galaxy A16 (384 × 832, the most common phone), 360 × 800, 360 × 780, iPhone SE and 320 × 569, each in its own outline with the phone’s button bar. One tap goes to the next size; 390 × 844 is the design size, and nothing changes there. On the other sizes the row of test pills stands on the phone’s clock, so the clock shows with PILLS: OFF. Welcome is held to the bottom edge at every size, as in the app. A screen that does not fit a small phone yet shows it there; the fixes come as builds of their own. Prototype only.'
+LOG_873_ES = 'b873 · Una píldora TAMAÑO, a la izquierda bajo la barra de título, muestra cada pantalla en los teléfonos que tienen las cuentas de Chivo: Galaxy A16 (384 × 832, el teléfono más común), 360 × 800, 360 × 780, iPhone SE y 320 × 569, cada uno en su propio contorno con la barra de botones del teléfono. Un toque pasa al siguiente tamaño; 390 × 844 es el tamaño de diseño, y ahí nada cambia. En los otros tamaños la fila de píldoras de prueba queda sobre el reloj del teléfono, así que el reloj se ve con PÍLDORAS: NO. Bienvenida queda sujeta al borde inferior en todos los tamaños, como en la app. Una pantalla que todavía no cabe en un teléfono pequeño lo muestra ahí; los arreglos llegan en compilaciones aparte. Solo en el prototipo.'
 LOG_872_EN = 'b872 · Welcome: with Spanish selected the footer line reads “CHIVO, S.A. de C.V. · v4.00 Compilación ###”; in English it stays “CHIVO, S.A. de C.V. · v4.00 Build ###”. Only the word before the build number follows the language (Jeff, Dec 30). The DEV row App version says so. Nothing else changed.'
 LOG_872_ES = 'b872 · Bienvenida: con el español seleccionado la línea al pie dice “CHIVO, S.A. de C.V. · v4.00 Compilación ###”; en inglés sigue diciendo “CHIVO, S.A. de C.V. · v4.00 Build ###”. Solo la palabra antes del número de compilación sigue el idioma (Jeff, 30 dic). La fila DEV Versión de la app lo dice. Nada más cambió.'
 LOG_871_EN = 'b871 · Test pills: with PILLS: OFF, double-click anywhere on the screen to bring the pills back, or double-tap on a phone. A tap on a button, a link, a key or a field stays the app’s own, so entering a PIN with the same digit twice does not bring them back. The two invisible hotspots in the bottom-right corner are gone. With a keyboard, press Tab until SHOW PILLS appears, then Enter. The message that shows when the pills are hidden, the pill’s tooltip and card 8 of the testing guide say so. No screen of the app changed.'
@@ -3713,6 +3864,7 @@ ROWS_828 = {'register', 'rekycLogin', 'docsUpdate', 'fundsPersonal', 'fundsBusin
 ROWS_860 = {'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 860: the checklist row reads Verification pending
 ROWS_859 = {'contact', 'pep', 'fundsPersonal', 'fundsBusiness', 'rekycPin', 'pcIntro', 'reviewStatus', 'idDetails', 'idDetailsBusiness', 'document', 'documentBusiness', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'verifying', 'verifyingBiz', 'pinDone', 'outcome', 'docsUpdate'}  # build 859: Jeff's decisions of Dec 29 on the audit (Yes / No on R7, the country field, the list sheets, the account type statement after L10 and the plain cards after C1, the L14 line, five copy pairs)
 ROWS_874 = {'welcome'}  # build 874: the DEV row Text wrapping on Welcome; the no-widows helper changes no screen in a browser that knows text-wrap: pretty
+ROWS_873 = {'welcome'}  # build 873: the SIZE pill; Welcome held to the bottom edge
 ROWS_872 = {'welcome'}  # build 872: the Spanish footer line of Welcome says Compilación
 ROWS_871 = set()  # build 871: the way back from PILLS: OFF is a double click; a test control, so no row is marked
 ROWS_870 = {'home', 'outcome', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 870: the text of the tray Turn On Notifications
@@ -3879,11 +4031,11 @@ def copy_entries():
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_874_EN, LOG_874_ES), (LOG_872_EN, LOG_872_ES), (LOG_871_EN, LOG_871_ES), (LOG_870_EN, LOG_870_ES), (LOG_869_EN, LOG_869_ES), (LOG_868_EN, LOG_868_ES), (LOG_867_EN, LOG_867_ES), (LOG_866_EN, LOG_866_ES), (LOG_865_EN, LOG_865_ES), (LOG_864_EN, LOG_864_ES), (LOG_863_EN, LOG_863_ES), (LOG_862_EN, LOG_862_ES), (LOG_861_EN, LOG_861_ES), (LOG_860_EN, LOG_860_ES), (LOG_859_EN, LOG_859_ES), (LOG_858_EN, LOG_858_ES), (LOG_857_EN, LOG_857_ES), (LOG_856_EN, LOG_856_ES), (LOG_855_EN, LOG_855_ES), (LOG_854_EN, LOG_854_ES), (LOG_853_EN, LOG_853_ES), (LOG_852_EN, LOG_852_ES), (LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_874_EN, LOG_874_ES), (LOG_873_EN, LOG_873_ES), (LOG_872_EN, LOG_872_ES), (LOG_871_EN, LOG_871_ES), (LOG_870_EN, LOG_870_ES), (LOG_869_EN, LOG_869_ES), (LOG_868_EN, LOG_868_ES), (LOG_867_EN, LOG_867_ES), (LOG_866_EN, LOG_866_ES), (LOG_865_EN, LOG_865_ES), (LOG_864_EN, LOG_864_ES), (LOG_863_EN, LOG_863_ES), (LOG_862_EN, LOG_862_ES), (LOG_861_EN, LOG_861_ES), (LOG_860_EN, LOG_860_ES), (LOG_859_EN, LOG_859_ES), (LOG_858_EN, LOG_858_ES), (LOG_857_EN, LOG_857_ES), (LOG_856_EN, LOG_856_ES), (LOG_855_EN, LOG_855_ES), (LOG_854_EN, LOG_854_ES), (LOG_853_EN, LOG_853_ES), (LOG_852_EN, LOG_852_ES), (LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 874 if k.group(1) in ROWS_874 else 872 if k.group(1) in ROWS_872 else 871 if k.group(1) in ROWS_871 else 870 if k.group(1) in ROWS_870 else 869 if k.group(1) in ROWS_869 else 868 if k.group(1) in ROWS_868 else 867 if k.group(1) in ROWS_867 else 866 if k.group(1) in ROWS_866 else 865 if k.group(1) in ROWS_865 else 864 if k.group(1) in ROWS_864 else 863 if k.group(1) in ROWS_863 else 862 if k.group(1) in ROWS_862 else 861 if k.group(1) in ROWS_861 else 860 if k.group(1) in ROWS_860 else 859 if k.group(1) in ROWS_859 else 858 if k.group(1) in ROWS_858 else 857 if k.group(1) in ROWS_857 else 856 if k.group(1) in ROWS_856 else 855 if k.group(1) in ROWS_855 else 854 if k.group(1) in ROWS_854 else 853 if k.group(1) in ROWS_853 else 852 if k.group(1) in ROWS_852 else 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 874 if k.group(1) in ROWS_874 else 873 if k.group(1) in ROWS_873 else 872 if k.group(1) in ROWS_872 else 871 if k.group(1) in ROWS_871 else 870 if k.group(1) in ROWS_870 else 869 if k.group(1) in ROWS_869 else 868 if k.group(1) in ROWS_868 else 867 if k.group(1) in ROWS_867 else 866 if k.group(1) in ROWS_866 else 865 if k.group(1) in ROWS_865 else 864 if k.group(1) in ROWS_864 else 863 if k.group(1) in ROWS_863 else 862 if k.group(1) in ROWS_862 else 861 if k.group(1) in ROWS_861 else 860 if k.group(1) in ROWS_860 else 859 if k.group(1) in ROWS_859 else 858 if k.group(1) in ROWS_858 else 857 if k.group(1) in ROWS_857 else 856 if k.group(1) in ROWS_856 else 855 if k.group(1) in ROWS_855 else 854 if k.group(1) in ROWS_854 else 853 if k.group(1) in ROWS_853 else 852 if k.group(1) in ROWS_852 else 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):
@@ -3893,10 +4045,12 @@ def eng_main(t):
             "  { en: 'ENG COPY · This is the engineering team’s admin-access copy of the onboarding prototype. Last synced with the master at build %d (%s): everything below is the master’s own change log. It is not updated automatically. The live master prototype is Product’s; questions and comments go there.',\n"
             "    es: 'COPIA ING · Esta es la copia del prototipo de onboarding con acceso de administrador del equipo de ingeniería. Última sincronización con el maestro: compilación %d (%s); todo lo que sigue es la lista de cambios del maestro. No se actualiza automáticamente. El prototipo maestro vigente es de Producto; las preguntas y los comentarios van ahí.' },\n" % (BUILD, SYNC_EN, BUILD, SYNC_ES), b, 'eng change log entry', n=1)
     hook = 'data-splash="fade" ' if SPLASH or SPLASH26 else ''
-    t = rep(t, '<p aria-hidden="true" ' + hook + 'style="position: absolute; left: 0; right: 0; top: 468px; margin: 0; text-align: center; color: #A7AEC7; font-size: {{buildFont}}; line-height: 16px; white-space: nowrap">{{buildLine}}</p>',
+    # build 873: these lines keep their place about the centre of the screen and scale with Welcome's dots (data-wclip); the transform origin is the centre of the 390 × 844 design, 422px from its top
+    at = lambda y: 'data-wclip="1" style="position: absolute; left: 0; right: 0; top: calc(%dpx' % y + W_UP_873 + '; transform-origin: 50%% %dpx; margin: 0;' % (422 - y)
+    t = rep(t, '<p aria-hidden="true" ' + hook + at(468) + ' text-align: center; color: #A7AEC7; font-size: {{buildFont}}; line-height: 16px; white-space: nowrap">{{buildLine}}</p>',
             '<!-- Engineering copy only: the yellow line says which build this copy is; the line under it says when it was last synced with the master. -->\n'
-            '<p aria-hidden="true" ' + hook + 'style="position: absolute; left: 0; right: 0; top: 468px; margin: 0; text-align: center; color: #F9AE00; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap">{{engLabel}}</p>\n'
-            '<p aria-hidden="true" ' + hook + 'style="position: absolute; left: 0; right: 0; top: 490px; margin: 0; text-align: center; color: #A7AEC7; font-size: {{buildFont}}; line-height: 16px; white-space: nowrap">{{buildLine}}</p>', b, 'eng build lines', n=1)
+            '<p aria-hidden="true" ' + hook + at(468) + ' text-align: center; color: #F9AE00; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap">{{engLabel}}</p>\n'
+            '<p aria-hidden="true" ' + hook + at(490) + ' text-align: center; color: #A7AEC7; font-size: {{buildFont}}; line-height: 16px; white-space: nowrap">{{buildLine}}</p>', b, 'eng build lines', n=1)
     t = rep(t, "buildLine: en ? BUILD_LINE : buildLineEs(BUILD_LINE), buildFont: L('12px', '11px'),",
             "buildLine: en ? 'Last Synced: ' + BUILD_LINE.split(' · ').slice(1).join(' · ') : 'Última sincronización: ' + buildLineEs(BUILD_LINE.split(' · ').slice(1).join(' · ')), engLabel: L('ENG COPY: BUILD %d', 'COPIA ING: COMPILACIÓN %d'), buildFont: L('12px', '11px')," % (BUILD, BUILD), b, 'eng build vals', n=1)
     return t

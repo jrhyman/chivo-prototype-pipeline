@@ -34,7 +34,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 </style>
 </helmet>
 <!-- Known device: the app opens here with the PIN of the account used last, or the OS biometric check when biometric login is enabled. No phone number, no SMS code (those are asked only on a new device or after Log out). -->
-<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Articulat CF', system-ui, sans-serif; background: #EAECF5; color: {{navy}}">
+<div data-lang="{{lang}}" style="width: var(--fw, 390px); height: var(--fh, 844px); position: relative; overflow: hidden; font-family: 'Articulat CF', system-ui, sans-serif; background: #EAECF5; color: {{navy}}">
 
 <div style="position: absolute; top: 0; left: 0; right: 0; height: 125px; background: {{navy}}">
 <div style="position: relative; display: flex; align-items: center; gap: 12px; padding: 51px 20px 0; height: 45px">
@@ -113,7 +113,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 
 <!-- Simulated iOS Face ID scan, resolved on a timer: a match continues to Home; NO MATCH closes it and the PIN is asked for. -->
 <sc-if value="{{showIosScan}}" hint-placeholder-val="{{ false }}">
-<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; z-index: 20; background: rgba(0, 0, 0, 0.45)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: var(--fw, 390px); height: var(--fh, 844px); z-index: 20; background: rgba(0, 0, 0, 0.45)"></div>
 <div role="status" style="position: absolute; left: 125px; top: 340px; z-index: 21; width: 140px; height: 140px; border-radius: 28px; background: rgba(250, 250, 250, 0.96); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000000">
 <svg aria-hidden="true" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8"></path><path d="M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8"></path><path d="M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16"></path><path d="M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"></path><path d="M8.5 9.5v1.5"></path><path d="M15.5 9.5v1.5"></path><path d="M12 9.5v3.2a0.8 0.8 0 0 1-0.9 0.8"></path><path d="M8.6 16a4.8 4.8 0 0 0 6.8 0"></path></svg>
 <span style="font-size: 14px; font-weight: 500">Face ID</span>
@@ -121,7 +121,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 </sc-if>
 <!-- Simulated Android BiometricPrompt: system-drawn; the app sets the title, the subtitle and the negative button (Use PIN). Tap the fingerprint to simulate the scan. -->
 <sc-if value="{{showAndroidSheet}}" hint-placeholder-val="{{ false }}">
-<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; z-index: 20; background: rgba(0, 0, 0, 0.4)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: var(--fw, 390px); height: var(--fh, 844px); z-index: 20; background: rgba(0, 0, 0, 0.4)"></div>
 <div role="dialog" aria-modal="true" aria-labelledby="unlockAndTitle" style="position: absolute; left: 12px; bottom: 28px; z-index: 21; width: 366px; box-sizing: border-box; border-radius: 28px; background: #F7F2FA; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); padding: 24px 24px 16px; font-family: Roboto, 'Segoe UI', system-ui, sans-serif; color: #1D1B20; display: flex; flex-direction: column; align-items: center">
 <p id="unlockAndTitle" style="margin: 0 0 4px; font-size: 20px; line-height: 26px; font-weight: 500">Chivo</p>
 <p style="margin: 0 0 20px; font-size: 14px; line-height: 20px; color: #49454F; text-align: center">{{t.andSubtitle}}</p>
