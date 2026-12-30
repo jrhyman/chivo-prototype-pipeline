@@ -17,8 +17,8 @@ sys.path.insert(0, HERE)
 import build as B   # the master's pipeline; importing it builds nothing
 
 PK, OUTPK, OUTPK_RIG = HERE + '/pk', HERE + '/outpk', HERE + '/outpk_rig'
-PK_BUILD = 5
-PK_STAMP = 'Dec 29, 2026 · 6:04 PM PT · 02:04 GMT'
+PK_BUILD = 6
+PK_STAMP = 'Dec 29, 2026 · 6:15 PM PT · 02:15 GMT'
 PK_DATE_EN, PK_DATE_ES = 'Dec 29, 2026', '29 dic 2026'
 PK_ARTIFACT = '50e41bd1-59eb-460f-98d7-05296156c9c5'   # the standalone: https://claude.ai/artifact/AzMEDNFMZrva7yXk97MBcp (a Design artifact, created Dec 29, 2026; its assets are copies of the master's, ids in pk/ids.json)
 PK_TITLE = 'Chivo 4.0 – Post-KYC prototype (standalone)'   # the artifact's title; canvas.json carries the same
@@ -194,6 +194,16 @@ def home_pk(t):
             "Fuera de El Salvador el saludo, el nombre, el total y el saldo en dólares siguen legibles y nada más responde. El mensaje ocupa el lugar de las transacciones y enlaza a ChivoWallet.com/abroad", 'Home: DEV region es')
     t = rep(t, "Profile tab → Profile · Profile.dc.html\\nSend or Receive", "Profile tab or the profile circle → Profile · Profile.dc.html\\nSend or Receive", 'Home: DEV next en')
     t = rep(t, "Pestaña Perfil → Perfil · Profile.dc.html\\nEnviar o Recibir", "Pestaña Perfil o el círculo de perfil → Perfil · Profile.dc.html\\nEnviar o Recibir", 'Home: DEV next es')
+    # The tray "Turn On Notifications": no handle (Jeff, Dec 29: "the line or grip was wrong because it means that the user can drag
+    # which you cant"). The title keeps its 35px from the tray's top edge: 12 + 5 + 18 with the handle, 35px of padding without it,
+    # which is how the master builds the trays that never had one (the phone number board). The master still draws this handle on 19
+    # trays (Contact 1, Declaration 1, Document 5, DocumentBusiness 6, FundsBusiness 1, FundsPersonal 1, Home 1, Outcome 1, Pep 1,
+    # Verifying 1); when a master build takes it off, this replacement finds nothing, fails, and is deleted.
+    t = rep(t, 'aria-labelledby="notifTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 12px 20px 20px; display: flex; flex-direction: column">\n'
+               '<div aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #D3D6E2; margin-bottom: 18px"></div>\n',
+            'aria-labelledby="notifTitle" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 35px 20px 20px; display: flex; flex-direction: column">\n', 'Home: tray without the handle')
+    t = rep(t, "Continue goes to the phone's own prompt; Not now closes it. -->",
+            "Continue goes to the phone's own prompt; Not now or a tap outside closes it. No handle: a tray is not dragged. -->", 'Home: tray comment')
     return t
 
 # ---- Profile: the floating tab bar, and the panel ends above it ----------------------------------------------------
@@ -213,8 +223,10 @@ def profile_pk(t):
 # ---- Main: opens on Home, the row of five at the top on Home, the standalone's label and change log ---------------------
 # The standalone's own change-log entries, newest first; the master's log follows them.
 PK_LOG = [
-    ('POST-KYC 5 · ' + PK_STAMP + ' · Home. The Confirm Your Email reminder sits at the top, under the bar and above the balances, and pushes the rest down while it shows (Jeff: “at the top below the header and before the balances”); it was inside the Transactions card. The test pills of this screen are one group: the pill STATES, under the scan button, opens REGION, EMAIL, PUSH, OS, ROWS and BACK as one column, and they are closed when the screen opens (Jeff: “all of the pills all over the place are very confusing lets group them all toghere”).',
-     'POST-KYC 5 · ' + PK_STAMP + ' · Inicio. El aviso Confirma tu correo va arriba, bajo la barra y sobre los saldos, y empuja el resto hacia abajo mientras se muestra (Jeff: “at the top below the header and before the balances”); estaba dentro de la tarjeta de Transacciones. Las píldoras de prueba de esta pantalla son un solo grupo: la píldora ESTADOS, bajo el botón de escanear, abre REGIÓN, CORREO, PUSH, SO, FILAS y ATRÁS como una columna, y están cerradas cuando abre la pantalla (Jeff: “all of the pills all over the place are very confusing lets group them all toghere”).'),
+    ('POST-KYC 6 · ' + PK_STAMP + ' · Home, the tray “Turn On Notifications” (the panel that slides up at the first tap on Receive or Send): the handle at its top edge is gone, because a handle says the tray can be dragged and no tray can (Jeff: “the line or grip was wrong because it means that the user can drag which you cant”). The title stays 35px under the tray’s top edge, and Not Now or a tap outside still closes it. Only this tray changed here; the master draws the same handle on 19 trays, and those wait for a master build.',
+     'POST-KYC 6 · ' + PK_STAMP + ' · Inicio, la bandeja “Activa las notificaciones” (el panel que sube al primer toque en Recibir o Enviar): el tirador de su borde superior desaparece, porque un tirador dice que la bandeja se puede arrastrar y ninguna se puede (Jeff: “the line or grip was wrong because it means that the user can drag which you cant”). El título sigue a 35 px del borde superior de la bandeja, y Ahora no o un toque fuera la cierran como antes. Aquí solo cambió esta bandeja; el máster dibuja el mismo tirador en 19 bandejas, que esperan una compilación del máster.'),
+    ('POST-KYC 5 · Dec 29, 2026 · 6:04 PM PT · 02:04 GMT · Home. The Confirm Your Email reminder sits at the top, under the bar and above the balances, and pushes the rest down while it shows (Jeff: “at the top below the header and before the balances”); it was inside the Transactions card. The test pills of this screen are one group: the pill STATES, under the scan button, opens REGION, EMAIL, PUSH, OS, ROWS and BACK as one column, and they are closed when the screen opens (Jeff: “all of the pills all over the place are very confusing lets group them all toghere”).',
+     'POST-KYC 5 · Dec 29, 2026 · 6:04 PM PT · 02:04 GMT · Inicio. El aviso Confirma tu correo va arriba, bajo la barra y sobre los saldos, y empuja el resto hacia abajo mientras se muestra (Jeff: “at the top below the header and before the balances”); estaba dentro de la tarjeta de Transacciones. Las píldoras de prueba de esta pantalla son un solo grupo: la píldora ESTADOS, bajo el botón de escanear, abre REGIÓN, CORREO, PUSH, SO, FILAS y ATRÁS como una columna, y están cerradas cuando abre la pantalla (Jeff: “all of the pills all over the place are very confusing lets group them all toghere”).'),
     ('POST-KYC 4 · Dec 29, 2026 · 5:59 PM PT · 01:59 GMT · Tab bar, on Home and Profile: the current tab is a white pill with its icon and label in navy (Jeff, of the three versions shown: “i think 3 is the right direction”). It was navy in build 3 and gold in the Figma frame.',
      'POST-KYC 4 · Dec 29, 2026 · 5:59 PM PT · 01:59 GMT · Barra de pestañas, en Inicio y Perfil: la pestaña actual es una píldora blanca con su ícono y su etiqueta en azul marino (Jeff, de las tres versiones mostradas: “i think 3 is the right direction”). Era azul marino en la compilación 3 y dorada en el marco de Figma.'),
     ('POST-KYC 3 · Dec 29, 2026 · 5:45 PM PT · 01:45 GMT · Home: Receive and Send are the app’s white button with the outline, not gold, because Home has no single main action (Jeff: “i dont think we should have the send and receive buttons be the gold color”). The current tab of the tab bar is navy, not gold, on Home and Profile: gold is the button colour and nothing that is selected turns gold. The list of transactions scrolls only when it is longer than the card.',
