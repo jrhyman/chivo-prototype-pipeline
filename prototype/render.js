@@ -1,7 +1,15 @@
 // Render prototype screens from the build 793 boards with the real Articulat CF fonts and the uploaded SVG assets.
 // Usage: CHIVO_SRC=/home/claude/b793/out node render.js shots.json outdir
+//   CHIVO_ENGINE=webkit draws the same pages in Safari's engine (WebKit, installed once per workspace with
+//   `python3 -m playwright install webkit`; the two download hosts must be allowed for the workspace). Default: Chromium.
+//   CHIVO_RECTS=1 also records in index.json, for every shot, the box of every element that holds text of its own or is an
+//   image, a drawing or a control, with the number of lines its text takes, where each line starts and how many words the
+//   last line holds: what `engines.py` compares between two engines.
+//   CHIVO_CSS='<rules>' adds style rules after the page's own, to try a screen under another rule (for example without
+//   text-wrap: pretty, as a browser that does not know it draws the page).
 //   shots.json: [{id:'W', lang:'en', pills:['RESULT: SUCCESS'], wait:7000, name:'W_en', keepChrome:false, steps:[...]}]
-const fs = require('fs'); const path = require('path'); const { chromium } = require('playwright');
+const fs = require('fs'); const path = require('path'); const { chromium, webkit } = require('playwright');
+const ENGINE = process.env.CHIVO_ENGINE === 'webkit' ? webkit : chromium; // build 872: Safari's engine on request
 const ex = require('/home/claude/suite/ex.js'); const { makeWorld } = require('/home/claude/suite/rt.js');
 const SRC = process.env.CHIVO_SRC || '/home/claude/b793/out';
 const VOID = new Set(['img', 'br', 'input', 'hr', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse', 'stop', 'use']);
@@ -62,7 +70,7 @@ const page_html = (h, boards) => '<!doctype html><html><head><meta charset="utf-
 const open = (id, es) => { const w = ex.start(); if (es) w.click('ES'); if (id === 'W') return w; w.click(es ? 'IR A' : 'JUMP'); const row = w.clickables().map(w.label).find(x => x.split(' ')[0] === id); if (!row) throw new Error('no JUMP row ' + id); w.click(row); return w; };
 (async () => {
   const shots = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')); const outdir = process.argv[3]; fs.mkdirSync(outdir, { recursive: true });
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+  const b = await ENGINE.launch(); const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
   const index = [];
   for (const s of shots) {
     // build 850: a shot may name a board instead of a JUMP row, {board: 'FundsPersonal', props: {...}}: the board is mounted on its own with those props, as the static suite does, so every state a prop can set is one shot away
@@ -80,11 +88,14 @@ const open = (id, es) => { const w = ex.start(); if (es) w.click('ES'); if (id =
     // build 803: the emulator drops <style> nodes, so the Welcome splash styles (inside sc-if blocks in the real viewer) are re-added here from the board source according to the emulated state.
     { const inst = [...w.instances][0]; const st = inst && inst.state; if (st && board === 'Main' && st.screen === 'welcome' && st.splashOn && (st.splash === 'armed' || st.splash === 'playing')) { const src = fs.readFileSync(SRC + '/Main.dc.html', 'utf8'); const m = src.match(new RegExp('<sc-if value="\\{\\{' + (st.splash === 'armed' ? 'splashArmed' : 'splashPlaying') + '\\}\\}"[^>]*>\\s*<style>([\\s\\S]*?)</style>')); if (m) html = '<style>' + m[1] + '</style>' + html; } }
     const boards = board === 'Main' ? ['Main'] : ['Main', board];
-    await p.setContent(page_html(html, boards), { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+    await p.setContent(page_html(html, boards) + (process.env.CHIVO_CSS ? '<style>' + process.env.CHIVO_CSS + '</style>' : ''), { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+    // build 872: Safari's engine decodes a large picture after the load event, and a screenshot taken at once leaves the illustrations out: wait until every picture is decoded and a frame has been drawn
+    await p.evaluate(() => Promise.all([...document.images].map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}))).then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))));
     const fonts = await p.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family + ' ' + f.weight));
     if (s.anim != null) await p.evaluate(t => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; }); }, s.anim); // build 803: freeze the CSS animations at t ms
     // build 840: optional s.scroll = px; scrolls the screen's own scrolling area (the form above the buttons) before the picture, to see what is below the fold
-    if (s.scroll != null) await p.evaluate(y => { const el = [...document.querySelectorAll('div')].find(d => /scroll-timeline-name: --body/.test(d.getAttribute('style') || '')); if (el) el.scrollTop = y; }, s.scroll);
+    if (s.scroll != null) await p.evaluate(y => { const el = [...document.querySelectorAll('div')].find(d => /scroll-timeline-name: --body/.test(d.getAttribute('style') || '')); if (el) el.scrollTop = y;
+      return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }, s.scroll); // build 872: two frames, so that what follows the scroll (the edge of the button bar) is drawn before the picture
     // post-KYC 10: optional s.scrollPk = px; scrolls the panels of the Profile section (they scroll on their own, [data-pk-profile]) before the picture
     if (s.scrollPk != null) await p.evaluate(y => { for (const el of document.querySelectorAll('[data-pk-profile]')) el.scrollTop = y; }, s.scrollPk);
     // build 864: optional s.devRow = 'Keypad'; with keepChrome and a step that opens the DEV panel, scrolls the panel so that the row with that name is at its top (the panel scrolls, and a new row is often below what a picture shows)
@@ -95,7 +106,23 @@ const open = (id, es) => { const w = ex.start(); if (es) w.click('ES'); if (id =
     const meas = s.measure ? await p.evaluate(sels => Object.fromEntries(sels.map(q => [q, [...document.querySelectorAll(q)].map(e => { const r = e.getBoundingClientRect(); const f = n => Math.round(n * 10) / 10; return { x: f(r.left), y: f(r.top), w: f(r.width), h: f(r.height), o: Math.round(parseFloat(getComputedStyle(e).opacity) * 100) / 100, t: (e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40) }; })])), s.measure) : undefined;
     // build 850: every scrolling area on the screen and how far it can scroll (sh = scrollHeight, ch = clientHeight, top = scrollTop; body = the form above the pinned buttons), so a page that is longer than the phone shows in index.json
     const scrollers = await p.evaluate(() => [...document.querySelectorAll('div')].filter(d => /overflow-y: auto/.test(d.getAttribute('style') || '')).map(d => { const r = d.getBoundingClientRect(); return { body: /scroll-timeline-name: --body/.test(d.getAttribute('style')), y: Math.round(r.top), h: Math.round(r.height), sh: d.scrollHeight, ch: d.clientHeight, top: Math.round(d.scrollTop) }; }));
-    index.push({ name: s.name, board, where: w.where(), fonts: fonts.length, errors: w.errors.slice(0, 3), illus, meas, scrollers });
+    // build 872: with CHIVO_RECTS=1, the box of every element that holds text of its own, and of every image, drawing and control, in document order
+    // (k: t = text, b = box; g: tag; n: the lines its own text takes; s: its first words; z: 1 = takes no room). The page is the same HTML in every
+    // engine, so two engines give two lists of the same length, and where a box or a line count differs the engines lay the screen out differently.
+    const rects = process.env.CHIVO_RECTS ? await p.evaluate(() => { const f = n => Math.round(n * 10) / 10, out = [];
+      for (const e of document.body.querySelectorAll('*')) { const g = e.tagName.toLowerCase(); if (e.closest('svg') && g !== 'svg') continue;
+        const own = [...e.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()); const k = own.length ? 't' : (['img', 'svg', 'button', 'input', 'select', 'textarea', 'canvas'].includes(g) ? 'b' : null); if (!k) continue;
+        const r = e.getBoundingClientRect(); const s = own.map(n => n.textContent.trim()).join(' ').slice(0, 28); if (!r.width && !r.height) { out.push({ k, g, z: 1, s }); continue; }
+        let n = 0, br, l; if (own.length) { const fs = parseFloat(getComputedStyle(e).fontSize) || 14, tops = []; for (const tn of own) { const rg = document.createRange(); rg.selectNodeContents(tn); for (const c of rg.getClientRects()) if (c.width > 0.5) tops.push(c.top); }
+          tops.sort((a, b) => a - b); let last = -1e9; for (const y of tops) if (y > last + fs * 0.5) { n++; last = y; }
+          // more than one line and one text node of its own: the word that starts each line (b), and how many words the last line holds (l)
+          if (n > 1 && own.length === 1 && e.children.length === 0) { const tn = own[0], re = /\S+/g; let m, y0 = -1e9, cnt = 0; br = [];
+            while ((m = re.exec(tn.textContent))) { const rg = document.createRange(); rg.setStart(tn, m.index); rg.setEnd(tn, m.index + m[0].length); const c = rg.getClientRects()[0]; if (!c) continue;
+              if (c.top > y0 + fs * 0.5) { br.push(m[0].slice(0, 14)); cnt = 0; y0 = c.top; } cnt++; }
+            l = cnt; } }
+        out.push({ k, g, x: f(r.left), y: f(r.top), w: f(r.width), h: f(r.height), n, s, br, l }); }
+      return out; }) : undefined;
+    index.push({ name: s.name, board, where: w.where(), fonts: fonts.length, errors: w.errors.slice(0, 3), illus, meas, scrollers, rects });
     if (w.errors.length) console.log('errors on', s.name, w.errors.slice(0, 3));
   }
   fs.writeFileSync(path.join(outdir, 'index.json'), JSON.stringify(index, null, 1));

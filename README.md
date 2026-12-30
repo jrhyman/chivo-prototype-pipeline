@@ -137,6 +137,54 @@ often below what a picture shows). A build that adds or changes a DEV row render
 reaches the SMS code screen or the tray with Open Another Account: `{"board":"Otp","pills":["OS: ANDROID"]}` and
 `{"board":"Phone","props":{"path":"register"},"state":{"Phone":{"takenOpen":true,"screen":"otp","code":"503","number":"76676222"}}}`.
 
+### Safari's engine (WebKit), since Dec 30, 2026
+
+Every render and every look in the real viewer is Chromium. Since Dec 30, 2026 `render.js` and `splash26/frames.js` also draw in
+Safari's engine: `CHIVO_ENGINE=webkit`. It is Playwright's WebKit for Linux (26.6 when it was installed), the engine of Safari and
+of every browser on an iPhone, without anything that is the phone's own. Install it once per workspace with
+`python3 -m playwright install webkit`; the workspace must be allowed to reach `cdn.playwright.dev` and
+`playwright.download.prss.microsoft.com` (Jeff allowed both for his account on Dec 30; an open chat got the change at once).
+
+- `sh prototype/engines.sh webkit prototype/out /abs/run_webkit` renders the five pills-hidden shot lists, 254 screens, trays and
+  states in both languages, in about a minute, and `engines.sh chromium …` does the same in Chromium. With `CHIVO_RECTS=1`, which
+  the script sets, `index.json` holds every element's box, its lines and where each line breaks.
+- `python3 prototype/engines.py /abs/run_chromium /abs/run_webkit` compares the two runs element by element.
+- At build 872: 237 of the 254 are laid out the same within 1px. In 17 the checkbox rows (R1, L1, L15, R19 and one tray) sit
+  1.5px lower in Safari's engine and what follows them up to 2px lower, and L12's form is 1px longer. No text takes another number
+  of lines anywhere. 268 texts on 182 screens and states break their lines at other words: both engines honour `text-wrap: pretty`
+  (the no-widows rule of build 802) and each chooses its own breaks, Safari's over the whole paragraph. With it neither engine
+  leaves a lone last word on any screen but Home. All 840 style declarations of the boards are understood by both engines
+  (`CSS.supports`), and the edge of the button bar follows the scroll in both.
+- A Safari that does not know `text-wrap: pretty` or scroll-driven animations (both came with Safari 26, so iOS 18 and earlier)
+  wraps plainly and never shows the edge of the button bar. `CHIVO_CSS='*:not(h1):not(h2):not(h3):not([style*="text-wrap"]){text-wrap:wrap !important}'`
+  renders that: 65 lone last words on 57 of the 254 screens and states outside Home, with every box where it was.
+- What this engine cannot show: the blur behind Welcome's glass tray and language switch (it accepts `backdrop-filter` and does not
+  draw it; an iPhone does, and Main carries the prefixed and the plain form), and everything a phone does on its own: touch
+  gestures, the on-screen keyboard, text size settings, the safe areas. The real viewer cannot be opened in it either: the
+  emulator serves its page to its own Chromium only.
+- Safari's engine decodes a large picture after the page's load event. `render.js` waits until every picture is decoded and a
+  frame is drawn, and draws two frames after a scroll; without that the illustrations were missing from its pictures. The
+  Chromium pictures did not change (241 of 254 identical, the rest at the spinners and the random SMS code).
+- The opening animation: `CHIVO_ENGINE=webkit node splash26/frames.js out <dir> en` gives the same 95 frames; they go through
+  the same stages as Chromium's.
+
+### Other screen sizes (the fit check), since Dec 30, 2026
+
+The prototype is drawn at 390 × 844. Of the phones of Chivo's active accounts (Jeff's data of Dec 30, 2026; record
+`claude/chivo-screen-size-analysis-2026-12-30.md` in the Project) 64% are narrower and 52% shorter: the most common is
+384 × 832 (23%) and 22% are 360 wide. `prototype/fit.js` lays every state of the shot lists out at other frame sizes and
+measures what is cut off, covered, overlapping or clipped sideways, how far each form scrolls, how tall each drawing is
+and how many lines each text takes. `prototype/fit_report.py` reports what is new against 390 × 844.
+`prototype/fit_sizes.json` is the ladder of 50 sizes used on build 872, and `prototype/shots_fit_extra.json` holds the two
+rows that open under a tray (R14, R15) with the tray closed. How to run them, and how a screen height becomes a frame
+height once the status bar and the three-button bar are taken off, is at the top of `fit.js`. Nothing in the rig runs it
+by itself yet.
+
+On build 872 (448 states, both languages): nothing is cut or covered down to a frame of 820 at any width from 360 up.
+L8 (Home outside El Salvador) breaks from 810, and Welcome as the prototype draws it, from the top, from 790; with
+`RULE8=1`, the way the app anchors it, Welcome holds at all 50 sizes. L6 and L11 need a frame of 770. Everything else
+fits down to 719. At 360 and at 320 wide nothing is clipped sideways but the name in the box of L6 and L11, at 320.
+
 ## Rebuilding the prototype
 
 1. `cd prototype && python3 build.py all` writes `out/` and `outeng/`. Every `rep()` in build.py asserts the exact count of replacements, so a pass that no longer matches fails loudly.
@@ -217,7 +265,9 @@ its rare long case. Profile's version line reads "v4.00 Compilación ###" in Spa
 master build 872. Since build 13 (Jeff, Dec 30: "agreed") the ES / EN switch in Settings shows the chosen language in
 #243374 with white letters, the fill of a ticked box and of the biometric switch above it; Welcome's switch keeps gold,
 because it sits on navy. Since build 14 the terms and the privacy policy are named as the reviewed registration
-screens name them, "Terms & Conditions" / "Términos y Condiciones" and "Política de Privacidad". Record:
+screens name them, "Terms & Conditions" / "Términos y Condiciones" and "Política de Privacidad". Since build 15 (Jeff,
+Dec 30: "yes") the row of Settings that opens the Change Number flow reads "Change Number" in English; it read "Change
+Phone", and its Spanish, "Cambiar número", did not change. Record:
 `claude/chivo-postkyc-changes-2026-12-30.md` in the Project.
 
 The standalone's new copy is on the copy review sheet as a tab of its own, "Post-KYC (new)", since Dec 30, 2026 (Jeff:
@@ -229,13 +279,13 @@ PIN step for biometrics. The standalone has build numbers of its own (`PK_BUILD`
 never takes a number from the master's sequence.
 
 - Build: `cd prototype && python3 postkyc.py`.
-- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 14 on
-  master build 872: journeys 113 / 2,145 checks / 3 with failures, all three by design (the journeys of builds 866 and
+- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 15 on
+  master build 872: journeys 114 / 2,156 checks / 3 with failures, all three by design (the journeys of builds 866 and
   867 expect the row of five test pills at the bottom on L7 and L8, and here it is at the top, since Home has a title
   bar; the first change-log entry is the standalone's own); JUMP 59 rows in 2 languages, 2,433 checks / 0, English on
   Spanish 0; 748 suite 54 / 0; static 472 distinct, every one a button with no handler (the master's, Home's, and since
   build 10 the rows and buttons of the Profile section whose destination the app's captures do not show) or one of the
-  master's two duplicate DEV row names on Document; fuzz 300 runs / 0. (Build 13 on 872: journeys 112 / 2,132 / 3. Build 12 on 872: journeys 111 / 2,114 / 3.
+  master's two duplicate DEV row names on Document; fuzz 300 runs / 0. (Build 14 on 872: journeys 113 / 2,145 / 3. Build 13 on 872: journeys 112 / 2,132 / 3. Build 12 on 872: journeys 111 / 2,114 / 3.
   Build 11 on 871: journeys 109 / 2,072 / 3.
   Build 10 on 870: journeys 108 / 1,988 / 3, JUMP 58 rows, 2,383. Build 9 on 870: 107 / 1,864 / 3, JUMP 1,977, static 376. Build 8 on 869: 106 / 1,854 / 3. Builds 1 to
   7 on 866: 103 / 1,747 / 2.)
@@ -253,8 +303,8 @@ never takes a number from the master's sequence.
   (`(?:stroke|fill)="#5C6279"`), which the master passes unchanged; and since post-KYC build 10 three counts are the
   standalone's (58 JUMP rows after Welcome in the build 852 journey since build 11, 57 at build 10; 41 fields in rule 35
   of the build 854 journey; and Profile's three trays in the table of the build 869 journey), with a journey of its
-  own, "Post-KYC 10 and 11: the Profile section", and since builds 12 to 14 three more, "Post-KYC 12", "Post-KYC 13" and
-  "Post-KYC 14". Those three counts and the four journeys fail on the master's `out/` until the section is merged, by design. Since build 12 the journey of
+  own, "Post-KYC 10 and 11: the Profile section", and since builds 12 to 15 four more, "Post-KYC 12", "Post-KYC 13",
+  "Post-KYC 14" and "Post-KYC 15". Those three counts and the five journeys fail on the master's `out/` until the section is merged, by design. Since build 12 the journey of
   master build 872 lets one more board hold the words "Build ###" and "Compilación ###": the standalone's Profile,
   known by `data-pk-main`, for its version line; on the master's boards that check is as strict as before. In `render.js`: the picture of the Centro Histórico drawing and the option
   `scrollPk`. A note for any pass that adds a control: since master build 871 a click that is not on a `button`, `a`,
