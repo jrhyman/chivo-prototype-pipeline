@@ -1,0 +1,168 @@
+#,Screens,What changed,English,Spanish,OK?,Suggested Spanish,Suggested English,Comment,Before,State,Build
+1,W,New text,"CHIVO, S.A. de C.V. · v4.00 Build ###","CHIVO, S.A. de C.V. · v4.00 Build ###",,,,,,Opening state,'867
+2,R3,New text,Your Account Type,Tu tipo de cuenta,,,,,,Other state · yourType,'865
+3,"R4, R5, R9, R10, L12, P3, C2",New text,Exit the Identity Check,Salir de la verificación de identidad,,,,,,Other state · exitTitle,'865
+4,"R4, R5, R9, R10, L12, P3, C2",New text,Nothing has changed. You can start over anytime.,No ha cambiado nada. Puedes empezar de nuevo cuando quieras.,,,,,,Other state · exitBody,'866
+5,"R4, R5, R9, R10, L12, P3, C2",New text,That DUI number isn’t valid. Check it and enter it again.,Ese número de DUI no es válido. Revísalo y corrígelo.,,,,,,Other state · errDui,'851
+6,"R4, R9, L12, P3, C2",New text,That passport number isn’t valid. Check it and enter it again.,Ese número de pasaporte no es válido. Revísalo y corrígelo.,,,,,,Other state · errPassport,'851
+7,"R5, R10",New text,That NIT isn’t valid. Check it and enter it again.,Ese NIT no es válido. Revísalo y corrígelo.,,,,,,Other state · errNit,'851
+8,"R7, R18",New text,Select Country,Selecciona un país,,,,,,Other state · selectCountryTitle,'822
+9,"R14, R15, P4, C3",New text,Let’s go ahead and change your phone number.,Ahora cambiemos tu número de celular.,,,,,,Other state · successBodyPhone,'866
+10,"R14, R15, P4, C3",New text,Now create your new PIN.,Ahora crea tu PIN nuevo.,,,,,,Other state · successBodyPin,'866
+11,"R14, R15, P4, C3",New text,Please finish the verification process. Chivo Support will contact you after you’re done.,Por favor completa el proceso de verificación. Soporte Chivo se pondrá en contacto contigo cuando termines.,,,,,,Other state · problemBodyLogin,'866
+12,"R20, L14",New text,"If you have questions, contact Chivo Support:","Si tienes preguntas, contacta a Soporte Chivo:",,,,,,Opening state,'853
+13,"L7, L8, A1",New text,Main,Principal,,,,,,Other state · navMain,'852
+14,"P7, C5, C6",New text,Please contact Chivo Support to help reset your PIN.,Por favor contacta a Soporte Chivo para ayudarte a restablecer tu PIN.,,,,,,Other state · pcFailBody,'866
+15,"W, L15",English and Spanish reworded,We’ve Updated Our Privacy Policy,Actualizamos nuestra Política de Privacidad,,,,,"EN: We’ve updated our terms
+ES: Actualizamos nuestros términos",Other state · duH1,'859
+16,R1,English and Spanish reworded,"First, let’s confirm it’s you. You’ll need your identity document, good lighting and about 5 minutes.","Primero, confirmemos que eres tú. Necesitarás tu documento de identidad, buena iluminación y unos 5 minutos.",,,,,"EN: First, let’s confirm it’s you. You’ll need your identity document, good lighting and about three minutes.
+ES: Primero, confirmemos que eres tú. Necesitarás tu documento de identidad, buena iluminación y unos tres minutos.",Opening state,'840
+17,"R2, L2, P1, C4",English and Spanish reworded,Another country? Tap +503 to change the country code.,¿Otro país? Toca +503 para cambiar el código de país.,,,,,"EN: Salvadoran mobile numbers have 8 digits and start with 6 or 7. From another country? Tap +503 to change the country code.
+ES: Los números de celular de El Salvador tienen 8 dígitos y empiezan con 6 o 7. ¿Eres de otro país? Toca +503 para cambiar el código de país.",Other state · svHelp,'853
+18,"R2, L2, P1, C4",English and Spanish reworded,Salvadoran mobile numbers have 8 digits and start with 6 or 7.,Los números de celular de El Salvador tienen 8 dígitos y empiezan con 6 o 7.,,,,,"EN: Salvadoran mobile numbers have 8 digits and start with 6 or 7. From another country? Tap +503 to change the country code.
+ES: Los números de celular de El Salvador tienen 8 dígitos y empiezan con 6 o 7. ¿Eres de otro país? Toca +503 para cambiar el código de país.",Other state · svHint,'853
+19,R3,English and Spanish reworded,Choose an Account Type,Elige un tipo de cuenta,,,,,"EN: Choose the account you want to register.
+ES: Elige el tipo de cuenta que quieres registrar.",Opening state,'835
+20,"R4, R9, L12, P3, C2",English and Spanish reworded,"A phone number can have accounts for one person only. Register with your own phone number, or contact Chivo Support.",Un número de teléfono solo puede tener cuentas de una misma persona. Regístrate con tu propio número de teléfono o contacta a Soporte Chivo.,,,,,"EN: A phone number can have accounts for one person only. Register with your own phone number, or call Chivo Support.
+ES: Un número de teléfono solo puede tener cuentas de una misma persona. Regístrate con tu propio número de teléfono o llama a Soporte Chivo.",Other state · ownerBody,'859
+21,"R4, R5, R9, R10, L12, P3, C2",English and Spanish reworded,Camera Access Is Off,El acceso a la cámara está desactivado,,,,,"EN: Camera access is needed
+ES: Se necesita acceso a la cámara",Other state · deniedTitle,'859
+22,"R4, R9, R14, R15, L12, P3, P4, C2, C3",English and Spanish reworded,"Every person may only have one Chivo account for their personal use. Please log in to that account. If you think this is a mistake, contact Chivo Support.","Cada persona solo puede tener una cuenta Chivo para su uso personal. Inicia sesión en esa cuenta. Si crees que esto es un error, contacta a Soporte Chivo.",,,,,"EN: Every person may only have one Chivo account for their personal use. Please log in to that account. If you think this is a mistake, call Chivo Support.
+ES: Cada persona solo puede tener una cuenta Chivo para su uso personal. Inicia sesión en esa cuenta. Si crees que esto es un error, llama a Soporte Chivo.","Other state · dupBody, lkBody",'859
+23,"R4, R9, L12, P3, C2",English and Spanish reworded,This ID belongs to a different Chivo account. Contact Chivo Support.,Este documento pertenece a otra cuenta Chivo. Contacta a Soporte Chivo.,,,,,"EN: This ID belongs to a different Chivo account. Call Chivo Support.
+ES: Este documento pertenece a otra cuenta Chivo. Llama a Soporte Chivo.",Other state · dupBodyLogin,'859
+24,"R5, R10",English and Spanish reworded,"A phone number can have accounts for one person only. The legal representative must register with their own phone number, or contact Chivo Support.",Un número de teléfono solo puede tener cuentas de una misma persona. El representante legal debe registrarse con su propio número de teléfono o contactar a Soporte Chivo.,,,,,"EN: A phone number can have accounts for one person only. The legal representative must register with their own phone number, or call Chivo Support.
+ES: Un número de teléfono solo puede tener cuentas de una misma persona. El representante legal debe registrarse con su propio número de teléfono o llamar a Soporte Chivo.",Other state · ownerBody,'859
+25,"R5, R10",English and Spanish reworded,"This NIT already has a Chivo account. If it’s your company’s account, log in to it. If not, contact Chivo Support.","Este NIT ya tiene una cuenta Chivo. Si es la cuenta de tu empresa, inicia sesión en ella. Si no, contacta a Soporte Chivo.",,,,,"EN: This NIT already has a Chivo account. If it’s your company’s account, log in to it. If not, call Chivo Support.
+ES: Este NIT ya tiene una cuenta Chivo. Si es la cuenta de tu empresa, inicia sesión en ella. Si no, llama a Soporte Chivo.",Other state · nitDupBody,'859
+26,"R6, P5",English and Spanish reworded,"The PINs don’t match. Enter your new PIN again, or tap Back to start over.","Los PIN no coinciden. Ingresa tu PIN nuevo otra vez, o toca Atrás para empezar de nuevo.",,,,,"EN: The PINs don’t match. Enter your new PIN again.
+ES: Los PIN no coinciden. Ingresa tu PIN nuevo otra vez.",Other state · mismatch,'853
+27,"R6, P5",English and Spanish reworded,"The PINs don’t match. Enter your PIN again, or tap Back to start over.","Los PIN no coinciden. Ingresa tu PIN otra vez, o toca Atrás para empezar de nuevo.",,,,,"EN: The PINs don’t match. Enter your PIN again.
+ES: Los PIN no coinciden. Ingresa tu PIN otra vez.",Other state · mismatchCreate,'853
+28,"R9, R10, R11, R12, R13, R14, R15, L12",English and Spanish reworded,Identity Check,Verificación,,,,,"EN: Validating Your Identity
+ES: Validando tu identidad",Opening state,'805
+29,"R14, R15, P4, C3",English and Spanish reworded,Verification pending,Verificación pendiente,,,,,"EN: Identity verification pending
+ES: Verificación de identidad pendiente",Other state · pendingReview,'860
+30,"R16, R17",English and Spanish reworded,Source and Use of Funds,Origen y uso de fondos,,,,,"EN: Source & Use of Funds: Business
+ES: Origen y uso de fondos: Negocio
+EN: Source & Use of Funds: Personal
+ES: Origen y uso de fondos: Personal",Opening state,'828
+31,R16,English and Spanish reworded,"Your business, in a few words","Tu negocio, en pocas palabras",,,,,"EN: e.g. Describe your business in a few words
+ES: Ej. Describe tu negocio en pocas palabras",Other state · otro_ph_negocio,'851
+32,R16,English and Spanish reworded,"Your work, in a few words","Tu trabajo, en pocas palabras",,,,,"EN: e.g. Describe your work in a few words
+ES: Ej. Describe tu trabajo en pocas palabras",Other state · otro_ph_sector,'851
+33,R17,English and Spanish reworded,"The business, in a few words","El negocio, en pocas palabras",,,,,"EN: e.g. Describe the business in a few words
+ES: Describe el negocio en pocas palabras",Other state · otro_ph,'851
+34,L1,English and Spanish reworded,"If your account isn’t verified yet, you’ll need your ID, good lighting and about 5 minutes.","Si tu cuenta aún no está verificada, necesitarás tu documento de identidad, buena iluminación y unos 5 minutos.",,,,,"EN: To continue using Chivo, let’s confirm it’s you. If your account hasn’t been verified yet, you’ll need your identity document, good lighting and about three minutes.
+ES: Para seguir usando Chivo, confirmemos que eres tú. Si tu cuenta aún no ha sido verificada, necesitarás tu documento de identidad, buena iluminación y unos tres minutos.",Opening state,'840
+35,"L3, L9, L13",English and Spanish reworded,Please select the account you want to verify now. You can verify your other accounts after this.,Selecciona la cuenta que quieres verificar ahora. Puedes verificar tus otras cuentas después de esta.,,,,,"EN: Please select the account you want to verify now. If you want, you can verify your other accounts after this one.
+ES: Selecciona la cuenta que quieres verificar ahora. Si quieres, puedes verificar tus otras cuentas después de esta.",Other state · verifyPick2,'840
+36,L9,English and Spanish reworded,Choose an Account to Verify,Elige una cuenta para verificar,,,,,"EN: Which account do you want to verify?
+ES: ¿Qué cuenta quieres verificar?",Opening state,'825
+37,L9,English and Spanish reworded,Please select the account you want to verify now. You can verify your other account after this.,Selecciona la cuenta que quieres verificar ahora. Puedes verificar tu otra cuenta después de esta.,,,,,"EN: Please select the account you want to verify now. If you want, you can verify your other account after this one.
+ES: Selecciona la cuenta que quieres verificar ahora. Si quieres, puedes verificar tu otra cuenta después de esta.",Opening state,'840
+38,"P2, C1",English and Spanish reworded,"You’ll need the company NIT, the legal representative’s DUI, good lighting and about 5 minutes.","Necesitarás el NIT de la empresa, el DUI del representante legal, buena iluminación y unos 5 minutos.",,,,,"EN: You’ll need the company NIT and the legal representative’s DUI.
+ES: Necesitarás el NIT de la empresa y el DUI del representante legal.",Other state · onlyBusiness,'840
+39,P2,English and Spanish reworded,"You’ll need your DUI, good lighting and about 5 minutes.","Necesitarás tu DUI, buena iluminación y unos 5 minutos.",,,,,"EN: You’ll need your DUI.
+ES: Necesitarás tu DUI.",Opening state,'840
+40,"P2, C1",English and Spanish reworded,"You’ll need your passport, good lighting and about 5 minutes.","Necesitarás tu pasaporte, buena iluminación y unos 5 minutos.",,,,,"EN: You’ll need your passport.
+ES: Necesitarás tu pasaporte.",Other state · onlyPassport,'840
+41,P6,English and Spanish reworded,We have sent an SMS confirming this change.,Te enviamos un SMS confirmando este cambio.,,,,,"EN: We have sent a text message confirming this change.
+ES: Te enviamos un mensaje de texto confirmando este cambio.",Opening state,'859
+42,P6,English and Spanish reworded,"We have sent an SMS confirming this change. Next, let’s finish verifying your account.",Te enviamos un SMS confirmando este cambio. Ahora terminemos de verificar tu cuenta.,,,,,"EN: We have sent a text message confirming this change. Next, let’s finish verifying your account.
+ES: Te enviamos un mensaje de texto confirmando este cambio. Ahora terminemos de verificar tu cuenta.",Other state · bodyRekyc,'859
+43,"P7, C5, C6",English and Spanish reworded,"Your ID has expired. Renew it and try again, or contact Chivo Support to change your phone number.","Tu documento está vencido. Renuévalo e inténtalo de nuevo, o contacta a Soporte Chivo para cambiar tu número de celular.",,,,,"EN: Renew your ID and try again, or contact Chivo Support to change your phone number.
+ES: Renueva tu documento e inténtalo de nuevo, o contacta a Soporte Chivo para cambiar tu número de celular.",Other state · pcFailBody,'866
+44,"P7, C5, C6",English and Spanish reworded,"Your ID has expired. Renew it and try again, or contact Chivo Support to reset your PIN.","Tu documento está vencido. Renuévalo e inténtalo de nuevo, o contacta a Soporte Chivo para restablecer tu PIN.",,,,,"EN: Renew your ID and try again, or contact Chivo Support to reset your PIN.
+ES: Renueva tu documento e inténtalo de nuevo, o contacta a Soporte Chivo para restablecer tu PIN.",Other state · pcFailBody,'866
+45,"P7, C5, C6",English and Spanish reworded,"Your other account still uses your old number. To change it, go to Log In and tap “Changed Your Number?”","Tu otra cuenta todavía usa tu número anterior. Para cambiarlo, ve a Iniciar sesión y toca «¿Cambiaste de número?».",,,,,"EN: Your other account still uses your old number. To change it, go to Log in and tap “Changed your number?” again.
+ES: Tu otra cuenta todavía usa tu número anterior. Para cambiarlo, ve a Iniciar sesión y toca «¿Cambiaste de número?» otra vez.",Other state · okOther,'849
+46,C1,English and Spanish reworded,You’ll also need good lighting and about 5 minutes.,También necesitarás buena iluminación y unos 5 minutos.,,,,,"EN: The process takes about 3 minutes.
+ES: El proceso toma unos 3 minutos.",Opening state,'840
+47,C5,English and Spanish reworded,We sent a notification of this change to your old phone number.,Enviamos una notificación de este cambio a tu número anterior.,,,,,"EN: From now on, use this number to log in to Chivo. We have sent a notification of this change to your old phone number.
+ES: Desde ahora, usa este número para entrar a Chivo. Enviamos una notificación de este cambio a tu número anterior.",Opening state,'840
+48,"R1, L1, L15",English and Spanish reworded,Open Chivo on Your Phone,Abre Chivo en tu teléfono,,,,,"EN: To use this website you must be on a mobile device.
+ES: Para usar este sitio web debes estar en un dispositivo móvil.",Other state · h1,'825
+49,"R4, R9, L12, P3, C2",Spanish reworded,This ID Is Already in Use,Este documento ya está en uso,,,,,"EN: This ID is already in use
+ES: Este ID ya está en uso",Other state · dupTitle,'854
+50,"R4, R5, R9, R10, L12, P3, C2",Spanish reworded,We did not find any accounts that match the information provided. Please try again or return to login.,No encontramos ninguna cuenta que coincida con estos datos. Inténtalo de nuevo o vuelve a iniciar sesión.,,,,,ES: No encontramos ninguna cuenta que coincida con la información proporcionada. Por favor inténtalo de nuevo o vuelve a iniciar sesión.,Other state · noMatch,'853
+51,R8,Spanish reworded,Select or start typing your district,Selecciona o escribe tu distrito,,,,,ES: Selecciona o empieza a escribir tu distrito,Other state · distPh,'851
+52,R10,English reworded,We’ll verify the business legal representative. Their document and selfie will be submitted for review.,Verificaremos al representante legal de la empresa. Su documento y selfie se enviarán para revisión.,,,,,EN: We will verify the business legal representative. Their document and selfie will be submitted for review.,Opening state,'859
+53,"R14, R15",English reworded,"We’ll notify you the moment the identity check is done, even if you leave the app.","Te avisaremos en cuanto termine la verificación de identidad, aunque salgas de la app.",,,,,"EN: We will notify you the moment the identity check is done, even if you leave the app.",Opening state,'859
+54,"R20, L14",English reworded,We’ll let you know in the app and by SMS when we are done.,Te avisaremos en la app y por SMS cuando terminemos.,,,,,EN: We will let you know in the app and by SMS when we are done.,Opening state,'859
+55,R20,English reworded,"We’ll notify you the moment your review is done, so you don’t have to keep checking the app.","Te avisaremos en cuanto termine tu revisión, para que no tengas que estar revisando la app.",,,,,"EN: We will notify you the moment your review is done, so you don’t have to keep checking the app.",Other state · notifBody,'859
+56,"C1, C3, C5, C6",English reworded,Change Number,Cambia tu número,,,,,EN: Change Phone Number,Opening state,"'805, 853"
+57,R1,Capitals or punctuation only: English and Spanish,Hello,Hola,,,,,"EN: Hello!
+ES: ¡Hola!",Opening state,'822
+58,R3,Capitals or punctuation only: English and Spanish,You’re Verifying Your Business Account,Estás verificando tu cuenta de Negocio,,,,,"EN: You’re verifying your Business account.
+ES: Estás verificando tu cuenta de Negocio.",Other state · lockH2Negocio,'822
+59,R3,Capitals or punctuation only: English and Spanish,You’re Verifying Your Personal Account,Estás verificando tu cuenta Personal,,,,,"EN: You’re verifying your Personal account.
+ES: Estás verificando tu cuenta Personal.",Other state · lockH2Persona,'822
+60,R18,Capitals or punctuation only: English and Spanish,"A Politically Exposed Person (PEP) is someone who holds or has held a prominent public role in El Salvador or another country, for example:
+President
+Minister
+Member of the Legislative Assembly
+Mayor or council member
+Judge or magistrate
+Attorney General
+Ambassador
+Head of an autonomous institution or state-owned company
+Political party leader
+General of the Armed Forces or Director of the PNC
+A person remains a PEP for 5 years after leaving the role.","Una Persona Expuesta Políticamente (PEP) es quien ocupa o ha ocupado un cargo público destacado en El Salvador u otro país, por ejemplo:
+Presidente
+Ministro
+Diputado de la Asamblea Legislativa
+Alcalde o concejal
+Juez o magistrado
+Fiscal General
+Embajador
+Titular de una institución autónoma o empresa estatal
+Dirigente de partido político
+General de la Fuerza Armada o Director de la PNC
+Una persona sigue siendo PEP durante 5 años después de dejar el cargo.",,,,,"EN: A Politically Exposed Person (PEP) is someone who holds or has held a prominent public role in El Salvador or another country, for example: President, minister, member of the Legislative Assembly, mayor or council member, judge or magistrate, Attorney General, ambassador, head of an autonomous institution or state-owned company, political party leader, general of the Armed Forces or Director of the PNC. A person remains a PEP for 5 years after leaving the role.
+ES: Una Persona Expuesta Políticamente (PEP) es quien ocupa o ha ocupado un cargo público destacado en El Salvador u otro país, por ejemplo: Presidente, ministro, diputado de la Asamblea Legislativa, alcalde o concejal, juez o magistrado, Fiscal General, embajador, titular de una institución autónoma o empresa estatal, dirigente de partido político, general de la Fuerza Armada o Director de la PNC. Una persona sigue siendo PEP durante 5 años después de dejar el cargo.",Other state · definition,'854
+61,R19,Capitals or punctuation only: English and Spanish,One Last Step,Un último paso,,,,,"EN: One last step.
+ES: Un último paso.",Opening state,'822
+62,L1,Capitals or punctuation only: English and Spanish,Welcome Back,Hola de nuevo,,,,,"EN: Welcome back!
+ES: ¡Hola de nuevo!",Opening state,'822
+63,"P2, C1",Capitals or punctuation only: English and Spanish,First Let’s Verify Your Identity,Primero verifiquemos tu identidad,,,,,"EN: First, let’s verify your identity
+ES: Primero, verifiquemos tu identidad",Opening state,'822
+64,"R2, L2, P1, C4",Capitals or punctuation only: English,Phone Number Already in Use,Número de celular ya en uso,,,,,EN: Phone number already in use,Other state · takenTitle,'822
+65,"R2, L2, P1, C4",Capitals or punctuation only: English,This Number Already Has a Chivo Account,Este número ya tiene una cuenta Chivo,,,,,EN: This number already has a Chivo account,Other state · takenTitleAdd,'822
+66,"R2, L2, P1, C4",Capitals or punctuation only: English,We Couldn’t Find a Chivo Account With This Number,No encontramos una cuenta Chivo con este número,,,,,EN: We couldn’t find a Chivo account with this number,Other state · nfTitle,'822
+67,"R2, L2, P1, C4",Capitals or punctuation only: English,You Have a Registration in Progress,Tienes un registro en curso,,,,,EN: You have a registration in progress,Other state · draftTitle,'822
+68,"R2, L2, P1, C4",Capitals or punctuation only: English,Your Phone Number,Tu número de celular,,,,,EN: Your phone number,Opening state,'822
+69,"R4, R5, R9, R10, L12, P3, C2",Capitals or punctuation only: English,This Phone Number Belongs to Someone Else,Este número de teléfono pertenece a otra persona,,,,,EN: This phone number belongs to someone else,Other state · ownerTitle,'822
+70,"R4, R9, R14, R15, L12, P3, P4, C2, C3",Capitals or punctuation only: English,You Already Have a Chivo Account,Ya tienes una cuenta Chivo,,,,,EN: You already have a Chivo account,"Other state · dupOtherTitle, lkTitle",'822
+71,R4,Capitals or punctuation only: English,Your ID Document,Tu documento de identidad,,,,,EN: Your ID document,Opening state,'822
+72,"R4, R5, R7, R9, R10, R16, R17, R18, R19, L12, P3, C2",Capitals or punctuation only: English,Your Progress Is Saved,Tu progreso está guardado,,,,,EN: Your progress is saved,Other state · draftTitle,'822
+73,R5,Capitals or punctuation only: English,Company Details,Datos de la empresa,,,,,EN: Company details,Opening state,'822
+74,"R5, R10",Capitals or punctuation only: English,This NIT Is Already in Use,Este NIT ya está en uso,,,,,EN: This NIT is already in use,Other state · nitDupTitle,'822
+75,"R5, R10",Capitals or punctuation only: English,Your Information Does Not Match Our Records,Tu información no coincide con nuestros registros,,,,,EN: Your information does not match our records,Other state · mismatchTitle,'822
+76,"R6, P5",Capitals or punctuation only: English,Confirm Your New PIN,Confirma tu PIN nuevo,,,,,EN: Confirm your new PIN,Other state · h2Confirm,'822
+77,"R6, P5",Capitals or punctuation only: English,Confirm Your PIN,Confirma tu PIN,,,,,EN: Confirm your PIN,Other state · h2ConfirmCreate,'822
+78,R6,Capitals or punctuation only: English,Create Your PIN,Crea tu PIN,,,,,EN: Create your PIN,Opening state,'822
+79,R7,Capitals or punctuation only: English,Contact and Address,Contacto y dirección,,,,,EN: Contact and address,Opening state,'822
+80,R8,Capitals or punctuation only: English,Current Address,Dirección actual,,,,,EN: Current address,Opening state,'822
+81,"R9, R10, L12, P3, C2",Capitals or punctuation only: English,Document Verification,Verificación de documento,,,,,EN: Document verification,Opening state,'822
+82,"R11, R12, R13",Capitals or punctuation only: English,Identity Check Unavailable,Verificación de identidad no disponible,,,,,EN: Identity check unavailable,Other state · outH,'822
+83,"R14, R15, P4, C3",Capitals or punctuation only: English,The Representative’s DUI Has Expired,El DUI del representante está vencido,,,,,EN: The representative’s DUI has expired,Other state · expH2Biz,'822
+84,"R14, R15, P4, C3",Capitals or punctuation only: English,There Was a Problem Verifying Your Documents,Hubo un problema al verificar tus documentos,,,,,EN: There was a problem verifying your documents,Other state · problemH2,'822
+85,"R14, P4, C3",Capitals or punctuation only: English,We’re Verifying Your Identity,Estamos verificando tu identidad,,,,,EN: We’re verifying your identity,Opening state,'822
+86,"R14, R15, P4, C3",Capitals or punctuation only: English,Your ID Has Expired,Tu documento está vencido,,,,,EN: Your ID has expired,Other state · expH2,'822
+87,"R14, R15, P4, C3",Capitals or punctuation only: English,Your Identity Is Verified,Tu identidad está verificada,,,,,EN: Your identity is verified,Other state · successH2,'822
+88,R18,Capitals or punctuation only: English,Politically Exposed Person,Persona expuesta políticamente,,,,,EN: Politically exposed person,Opening state,'822
+89,R20,Capitals or punctuation only: English,Submitting Your Registration,Enviando tu registro,,,,,EN: Submitting your registration,Opening state,'822
+90,R20,Capitals or punctuation only: English,Your Account Is Ready,Tu cuenta está lista,,,,,EN: Your account is ready,Other state · okH2,'822
+91,"R20, L14",Capitals or punctuation only: English,Your Application Is Under Review,Tu solicitud está en revisión,,,,,EN: Your application is under review,Opening state,'822
+92,"L3, L13",Capitals or punctuation only: English,Choose an Account,Elige una cuenta,,,,,EN: Choose an account,Opening state,'822
+93,"L4, L6, L10, L11",Capitals or punctuation only: English,Enter Your PIN,Ingresa tu PIN,,,,,EN: Enter your PIN,Opening state,'822
+94,L5,Capitals or punctuation only: English,Log In Faster Next Time,Inicia sesión más rápido la próxima vez,,,,,EN: Log in faster next time,Opening state,'822
+95,L14,Capitals or punctuation only: English,There Was a Problem Validating Your Account,Hubo un problema al validar tu cuenta,,,,,EN: There was a problem validating your account,Other state · oldH2,'822
+96,L14,Capitals or punctuation only: English,We Cannot Open Your Account at This Time,No podemos abrir tu cuenta en este momento,,,,,EN: We cannot open your account at this time,Other state · decH2,'822
+97,P5,Capitals or punctuation only: English,Create a New PIN,Crea un PIN nuevo,,,,,EN: Create a new PIN,Opening state,'822
+98,P6,Capitals or punctuation only: English,Your PIN Has Been Reset,Tu PIN se restableció,,,,,EN: Your PIN has been reset,Opening state,'822
+99,"P7, C6",Capitals or punctuation only: English,We Could Not Verify Your Identity,No pudimos verificar tu identidad,,,,,EN: We could not verify your identity,Opening state,'822
+100,C5,Capitals or punctuation only: English,Your Phone Number Has Been Updated,Tu número de celular se actualizó,,,,,EN: Your phone number has been updated,Opening state,'854
+101,"R2, L2, P1, C4 (SMS code)",Capitals or punctuation only: English,Verification Code,Código de verificación,,,,,EN: Verification code,Other state · title,'822
