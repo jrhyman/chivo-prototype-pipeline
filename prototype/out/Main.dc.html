@@ -597,7 +597,7 @@ function buildLineEs(b) {
     .replace(/ AM PT/, ' a. m. PT').replace(/ PM PT/, ' p. m. PT')
     .replace(/\(([A-Z][a-z]{2}) (\d{1,2})\)/, function (m, mo, d) { return '(' + d + ' ' + (MES[mo] || mo) + ')'; });
 }
-var BUILD_LINE = 'build 873 · Dec 30, 2026 · 9:30 AM PT · 17:30 GMT';
+var BUILD_LINE = 'build 873 · Dec 30, 2026 · 9:02 AM PT · 17:02 GMT';
 
 // Change log for the CHANGE LOG pill: one line per build, newest first; prepend a line on every publish. Builds 512 to 697 are in the project doc claude/chivo-prototype-changelog-512-697.md.
 var CHANGELOG = [
