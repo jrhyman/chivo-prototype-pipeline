@@ -168,6 +168,23 @@ of every browser on an iPhone, without anything that is the phone's own. Install
 - The opening animation: `CHIVO_ENGINE=webkit node splash26/frames.js out <dir> en` gives the same 95 frames; they go through
   the same stages as Chromium's.
 
+### Other screen sizes (the fit check), since Dec 30, 2026
+
+The prototype is drawn at 390 × 844. Of the phones of Chivo's active accounts (Jeff's data of Dec 30, 2026; record
+`claude/chivo-screen-size-analysis-2026-12-30.md` in the Project) 64% are narrower and 52% shorter: the most common is
+384 × 832 (23%) and 22% are 360 wide. `prototype/fit.js` lays every state of the shot lists out at other frame sizes and
+measures what is cut off, covered, overlapping or clipped sideways, how far each form scrolls, how tall each drawing is
+and how many lines each text takes. `prototype/fit_report.py` reports what is new against 390 × 844.
+`prototype/fit_sizes.json` is the ladder of 50 sizes used on build 872, and `prototype/shots_fit_extra.json` holds the two
+rows that open under a tray (R14, R15) with the tray closed. How to run them, and how a screen height becomes a frame
+height once the status bar and the three-button bar are taken off, is at the top of `fit.js`. Nothing in the rig runs it
+by itself yet.
+
+On build 872 (448 states, both languages): nothing is cut or covered down to a frame of 820 at any width from 360 up.
+L8 (Home outside El Salvador) breaks from 810, and Welcome as the prototype draws it, from the top, from 790; with
+`RULE8=1`, the way the app anchors it, Welcome holds at all 50 sizes. L6 and L11 need a frame of 770. Everything else
+fits down to 719. At 360 and at 320 wide nothing is clipped sideways but the name in the box of L6 and L11, at 320.
+
 ## Rebuilding the prototype
 
 1. `cd prototype && python3 build.py all` writes `out/` and `outeng/`. Every `rep()` in build.py asserts the exact count of replacements, so a pass that no longer matches fails loudly.
