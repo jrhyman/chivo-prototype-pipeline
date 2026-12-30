@@ -441,7 +441,7 @@ j('Build 872: on Welcome’s footer line the word for build follows the language
     ok(!!reg[k] && reg[k].en === EN && reg[k].es === ES && !Object.keys(reg).some(x => x.indexOf('Main.text:CHIVO') === 0), 'copy registry: the footer line is one pair with both languages, and no static footer key is left');
     const e = L.entries.filter(x => x.k === k); ok(e.length === 1 && e[0].build >= 872 && e[0].en === EN && e[0].es === ES && !L.entries.some(x => x.k.indexOf('Main.text:CHIVO') === 0), 'copy/new_copy.json lists the footer line once, with its Spanish, for the copy review sheet'); }
 });
-j('Build 873: no widowed words where the browser does not know text-wrap: pretty: Main joins the last two words of a text whose last line holds one word, measures first, takes the join back when the two do not fit, and runs nothing in a browser that knows the rule; Welcome states the rule for the app in the DEV row Text wrapping', W => {
+j('Build 874: no widowed words where the browser does not know text-wrap: pretty: Main joins the last two words of a text whose last line holds one word, measures first, takes the join back when the two do not fit, and runs nothing in a browser that knows the rule; Welcome states the rule for the app in the DEV row Text wrapping', W => {
   const fs = require('fs'), SRC = require('./rt.js').SRC, M = fs.readFileSync(SRC + '/Main.dc.html', 'utf8'), cnt = s => M.split(s).length - 1, NB = '\u00a0';
   ok(cnt('/* widows:start */') === 1 && cnt('/* widows:end */') === 1, 'Main holds the helper once, between its two markers');
   const code = (/\/\* widows:start \*\/([\s\S]*?)\/\* widows:end \*\//.exec(M) || ['', ''])[1];
@@ -497,8 +497,8 @@ j('Build 873: no widowed words where the browser does not know text-wrap: pretty
   // the rig has no page: none of this runs here, and no text of a screen changes
   ok(typeof W.root.state === 'object' && !/\u00a0/.test(W.pageText()), 'in the rig, which has no page to measure, Welcome holds no no-break space: the copy is what the boards hold');
   const regA = SRC + '/../copy/registry_872.json', regB = SRC + '/../copy/registry_' + BUILD_N + '.json';
-  if (BUILD_N === 873 && fs.existsSync(regA) && fs.existsSync(regB)) ok(fs.readFileSync(regA, 'utf8') === fs.readFileSync(regB, 'utf8'), 'copy registry: build 873 changed no text of any board (the registry equals the one of build 872)');
-  ok(/welcome: 87[3-9][,} ]|welcome: 8[89]\d[,} ]|welcome: 9\d\d[,} ]/.test((/var CHANGED_IN = \{[^\n]*\}/.exec(M) || [''])[0]), 'the JUMP row of Welcome is marked as changed in build 873 or later');
+  if (BUILD_N === 873 && fs.existsSync(regA) && fs.existsSync(regB)) ok(fs.readFileSync(regA, 'utf8') === fs.readFileSync(regB, 'utf8'), 'copy registry: build 874 changed no text of any board (the registry equals the one of build 872)');
+  ok(/welcome: 87[3-9][,} ]|welcome: 8[89]\d[,} ]|welcome: 9\d\d[,} ]/.test((/var CHANGED_IN = \{[^\n]*\}/.exec(M) || [''])[0]), 'the JUMP row of Welcome is marked as changed in build 874 or later');
   at(W, 'welcome'); go(W, ['DEV']); const rows = W.root.__vals.devRows || [], i = rows.findIndex(r => r.k === 'Text wrapping'), row = rows[i];
   ok(!!row && rows[i + 1] && rows[i + 1].k === 'App version', 'Welcome, DEV: the row Text wrapping stands with the rules for every screen, in front of App version');
   ok(!!row && row.v.split('\n').length === 5 && /^No text ends on a line that holds a single word/.test(row.v) && /two lines or more/.test(row.v) && /no-break space/.test(row.v) && /no line break is written into a string/.test(row.v) && /wider than the text’s box/.test(row.v) && /In this prototype/.test(row.v), 'it states the rule, what it applies to, how the app keeps to it, the exception and what the prototype does: five cases, one a line');

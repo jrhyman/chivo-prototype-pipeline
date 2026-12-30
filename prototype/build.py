@@ -3315,7 +3315,7 @@ def footer_word_872(t, b):
             raise SystemExit('Main: a footer line is still written as static text')
     return t
 
-# ---- build 873 (Jeff, Dec 30, 2026, 10:44 AM ET, in the UI chat, of the finding that a Safari before 26 does not know
+# ---- build 874 (Jeff, Dec 30, 2026, 10:44 AM ET, in the UI chat, of the finding that a Safari before 26 does not know
 # text-wrap: pretty and leaves a lone last word on 57 of 254 screens and states): "lets add the no widowed word rule and add
 # the engineering requirement."
 # The rule of build 802 is CSS and holds only where the browser knows it. Where it does not, Main now joins the last two words
@@ -3327,8 +3327,8 @@ def footer_word_872(t, b):
 # has no page, see the texts as before. window.__chivoWidowsForce = true before the board loads makes it run in any browser,
 # which is how it is tested (render.js with CHIVO_WIDOWS=1 runs this very block, cut out between its two markers).
 # The requirement for the app is a DEV row on Welcome, Text wrapping, beside the other rules for every screen.
-WIDOWS_AT_873 = "      document.addEventListener('mouseover', tipCol, true); document.addEventListener('focusin', tipCol, true);\n    }\n"
-WIDOWS_JS_873 = r'''    // No widowed words (build 802) where the browser cannot do it by itself (build 873). A browser that knows text-wrap: pretty keeps a lone word off a last line, and nothing here runs. In one that does not (Safari before 26, so every browser on an iPhone before iOS 26) this joins the last two words of a text with a no-break space when its last line holds one word: after a screen is drawn and whenever its texts change. It measures first, so a text without a lone last word is never touched, and it takes the join back when the two words together do not fit their box. Installed once per page; boards mounted here are covered too. window.__chivoWidowsForce = true, set before this runs, makes it run in any browser (for tests).
+WIDOWS_AT_874 = "      document.addEventListener('mouseover', tipCol, true); document.addEventListener('focusin', tipCol, true);\n    }\n"
+WIDOWS_JS_874 = r'''    // No widowed words (build 802) where the browser cannot do it by itself (build 874). A browser that knows text-wrap: pretty keeps a lone word off a last line, and nothing here runs. In one that does not (Safari before 26, so every browser on an iPhone before iOS 26) this joins the last two words of a text with a no-break space when its last line holds one word: after a screen is drawn and whenever its texts change. It measures first, so a text without a lone last word is never touched, and it takes the join back when the two words together do not fit their box. Installed once per page; boards mounted here are covered too. window.__chivoWidowsForce = true, set before this runs, makes it run in any browser (for tests).
     /* widows:start */
     (function () {
       if (typeof window === 'undefined' || typeof document === 'undefined' || !window.MutationObserver || !window.getComputedStyle || !document.createRange || !document.createTreeWalker || window.__chivoWidows) return;
@@ -3386,8 +3386,8 @@ WIDOWS_JS_873 = r'''    // No widowed words (build 802) where the browser cannot
     })();
     /* widows:end */
 '''
-DEV_AT_873 = "      { k: L('App version', 'Versión de la app'), v: L("
-DEV_ROW_873 = (r"      { k: L('Text wrapping', 'Ajuste de texto'), v: L('"
+DEV_AT_874 = "      { k: L('App version', 'Versión de la app'), v: L("
+DEV_ROW_874 = (r"      { k: L('Text wrapping', 'Ajuste de texto'), v: L('"
     r"No text ends on a line that holds a single word: on every screen and in every tray, in English and in Spanish\n"
     r"Applies to every text that takes two lines or more: titles, body copy, helper and error text, and the text of cards, checkboxes and list rows\n"
     r"How: the app keeps the last two words of such a text together when it draws the text, with a no-break space between them or with the platform’s own control for short last lines. Phones differ in width and text size, so no line break is written into a string\n"
@@ -3402,30 +3402,30 @@ DEV_ROW_873 = (r"      { k: L('Text wrapping', 'Ajuste de texto'), v: L('"
     r"') }," + "\n")
 
 
-LANG_EN_A_873 = "applied to every screen. Spanish is a draft; Netki’s Spanish is a placeholder'"
-LANG_EN_B_873 = "applied to every screen. The Spanish is approved'"
-LANG_ES_A_873 = "aplicada a todas las pantallas. El español es un borrador; el de Netki es provisional'"
-LANG_ES_B_873 = "aplicada a todas las pantallas. El español está aprobado'"
-DRAFT_NOTE_A_873 = '// Copy, both languages (Spanish is a draft).'
-DRAFT_NOTE_B_873 = '// Copy, both languages.'
+LANG_EN_A_874 = "applied to every screen. Spanish is a draft; Netki’s Spanish is a placeholder'"
+LANG_EN_B_874 = "applied to every screen. The Spanish is approved'"
+LANG_ES_A_874 = "aplicada a todas las pantallas. El español es un borrador; el de Netki es provisional'"
+LANG_ES_B_874 = "aplicada a todas las pantallas. El español está aprobado'"
+DRAFT_NOTE_A_874 = '// Copy, both languages (Spanish is a draft).'
+DRAFT_NOTE_B_874 = '// Copy, both languages.'
 # Netki keeps its own note (the SDK ships its Spanish). Pep's note said "a draft for compliance to confirm"; Jeff, Dec 30, 12:35 PM ET: "Pep text is approved."
-PEP_NOTE_A_873 = '// Copy, both languages. The Spanish is a draft for compliance to confirm.'
-PEP_NOTE_B_873 = '// Copy, both languages.'
-DRAFT_NOTE_BOARDS_873 = {'Accounts', 'BiometricOffer', 'Contact', 'Otp', 'Outcome', 'Phone', 'PhoneChange', 'PhoneChangeResult', 'PinDone', 'PinEnter', 'PinNew', 'Unlock'}
-def no_widows_873(t, b):
+PEP_NOTE_A_874 = '// Copy, both languages. The Spanish is a draft for compliance to confirm.'
+PEP_NOTE_B_874 = '// Copy, both languages.'
+DRAFT_NOTE_BOARDS_874 = {'Accounts', 'BiometricOffer', 'Contact', 'Otp', 'Outcome', 'Phone', 'PhoneChange', 'PhoneChangeResult', 'PinDone', 'PinEnter', 'PinNew', 'Unlock'}
+def no_widows_874(t, b):
     if b == 'Main':
-        t = rep(t, WIDOWS_AT_873, WIDOWS_AT_873 + WIDOWS_JS_873, b, '873 no widowed words where the browser does not know text-wrap: pretty', n=1)
-        t = rep(t, DEV_AT_873, DEV_ROW_873 + DEV_AT_873, b, '873 DEV row on Welcome: Text wrapping', n=1)
+        t = rep(t, WIDOWS_AT_874, WIDOWS_AT_874 + WIDOWS_JS_874, b, '874 no widowed words where the browser does not know text-wrap: pretty', n=1)
+        t = rep(t, DEV_AT_874, DEV_ROW_874 + DEV_AT_874, b, '874 DEV row on Welcome: Text wrapping', n=1)
         if t.count('/* widows:start */') != 1 or t.count('/* widows:end */') != 1:
             raise SystemExit('Main: the block of the no-widows helper must be there once, between its two markers')
         # Jeff, Dec 30: "engineering doesnt need to know the back and forth other than all spanish is approved."
-        t = rep(t, LANG_EN_A_873, LANG_EN_B_873, b, '873 DEV row Language on Welcome: the Spanish is approved (English note)', n=1)
-        t = rep(t, LANG_ES_A_873, LANG_ES_B_873, b, '873 DEV row Language on Welcome: the Spanish is approved (Spanish note)', n=1)
-    if b in DRAFT_NOTE_BOARDS_873:
+        t = rep(t, LANG_EN_A_874, LANG_EN_B_874, b, '874 DEV row Language on Welcome: the Spanish is approved (English note)', n=1)
+        t = rep(t, LANG_ES_A_874, LANG_ES_B_874, b, '874 DEV row Language on Welcome: the Spanish is approved (Spanish note)', n=1)
+    if b in DRAFT_NOTE_BOARDS_874:
         # the note above a board's copy table said the same thing to whoever reads the source
-        t = rep(t, DRAFT_NOTE_A_873, DRAFT_NOTE_B_873, b, '873 the note above the copy table no longer calls the Spanish a draft', n=1)
+        t = rep(t, DRAFT_NOTE_A_874, DRAFT_NOTE_B_874, b, '874 the note above the copy table no longer calls the Spanish a draft', n=1)
     if b == 'Pep':
-        t = rep(t, PEP_NOTE_A_873, PEP_NOTE_B_873, b, '873 Pep: the note above the copy table no longer calls the Spanish a draft for compliance to confirm', n=1)
+        t = rep(t, PEP_NOTE_A_874, PEP_NOTE_B_874, b, '874 Pep: the note above the copy table no longer calls the Spanish a draft for compliance to confirm', n=1)
     return t
 
 def main():
@@ -3507,7 +3507,7 @@ def main():
         t = notif_copy_870(t, b)
         t = pills_back_871(t, b)
         t = footer_word_872(t, b)
-        t = no_widows_873(t, b)
+        t = no_widows_874(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -3516,7 +3516,7 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 873
+BUILD = 874
 STAMP = 'Dec 30, 2026 · 9:41 AM PT · 17:41 GMT'
 SYNC_EN = 'Dec 30, 2026'
 SYNC_ES = '30 dic 2026'
@@ -3539,8 +3539,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
-LOG_873_EN = 'b873 · Every screen: no text ends on a line that holds one word, in every browser. Chrome, and Safari on iOS 26 or later, already kept to that rule and show no change. On an older iPhone the last two words of such a text now stay together; before, 57 of the 254 screens and states ended a text on a single word there (Jeff, Dec 30). Welcome: the DEV row Text wrapping states the rule for the app, and the DEV row Language says that the Spanish is approved.'
-LOG_873_ES = 'b873 · Todas las pantallas: ningún texto termina en una línea con una sola palabra, en cualquier navegador. Chrome, y Safari en iOS 26 o posterior, ya cumplían esa regla y no cambian. En un iPhone más antiguo las dos últimas palabras de un texto así ahora quedan juntas; antes, 57 de las 254 pantallas y estados terminaban un texto en una sola palabra (Jeff, 30 dic). Bienvenida: la fila DEV Ajuste de texto establece la regla para la app, y la fila DEV Idioma dice que el español está aprobado.'
+LOG_874_EN = 'b874 · Every screen: no text ends on a line that holds one word, in every browser. Chrome, and Safari on iOS 26 or later, already kept to that rule and show no change. On an older iPhone the last two words of such a text now stay together; before, 57 of the 254 screens and states ended a text on a single word there (Jeff, Dec 30). Welcome: the DEV row Text wrapping states the rule for the app, and the DEV row Language says that the Spanish is approved.'
+LOG_874_ES = 'b874 · Todas las pantallas: ningún texto termina en una línea con una sola palabra, en cualquier navegador. Chrome, y Safari en iOS 26 o posterior, ya cumplían esa regla y no cambian. En un iPhone más antiguo las dos últimas palabras de un texto así ahora quedan juntas; antes, 57 de las 254 pantallas y estados terminaban un texto en una sola palabra (Jeff, 30 dic). Bienvenida: la fila DEV Ajuste de texto establece la regla para la app, y la fila DEV Idioma dice que el español está aprobado.'
 LOG_872_EN = 'b872 · Welcome: with Spanish selected the footer line reads “CHIVO, S.A. de C.V. · v4.00 Compilación ###”; in English it stays “CHIVO, S.A. de C.V. · v4.00 Build ###”. Only the word before the build number follows the language (Jeff, Dec 30). The DEV row App version says so. Nothing else changed.'
 LOG_872_ES = 'b872 · Bienvenida: con el español seleccionado la línea al pie dice “CHIVO, S.A. de C.V. · v4.00 Compilación ###”; en inglés sigue diciendo “CHIVO, S.A. de C.V. · v4.00 Build ###”. Solo la palabra antes del número de compilación sigue el idioma (Jeff, 30 dic). La fila DEV Versión de la app lo dice. Nada más cambió.'
 LOG_871_EN = 'b871 · Test pills: with PILLS: OFF, double-click anywhere on the screen to bring the pills back, or double-tap on a phone. A tap on a button, a link, a key or a field stays the app’s own, so entering a PIN with the same digit twice does not bring them back. The two invisible hotspots in the bottom-right corner are gone. With a keyboard, press Tab until SHOW PILLS appears, then Enter. The message that shows when the pills are hidden, the pill’s tooltip and card 8 of the testing guide say so. No screen of the app changed.'
@@ -3712,7 +3712,7 @@ ROWS_827 = {'loginPin', 'rekycPin', 'pinCreate', 'pinNew'}  # build 827: Forgot 
 ROWS_828 = {'register', 'rekycLogin', 'docsUpdate', 'fundsPersonal', 'fundsBusiness', 'contact', 'declaration', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'home', 'homeAbroad', 'outcome', 'pep', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'profile', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 828: the Funds title, 60px buttons in sheets, 14px text on Privacy and updated terms
 ROWS_860 = {'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 860: the checklist row reads Verification pending
 ROWS_859 = {'contact', 'pep', 'fundsPersonal', 'fundsBusiness', 'rekycPin', 'pcIntro', 'reviewStatus', 'idDetails', 'idDetailsBusiness', 'document', 'documentBusiness', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'verifying', 'verifyingBiz', 'pinDone', 'outcome', 'docsUpdate'}  # build 859: Jeff's decisions of Dec 29 on the audit (Yes / No on R7, the country field, the list sheets, the account type statement after L10 and the plain cards after C1, the L14 line, five copy pairs)
-ROWS_873 = {'welcome'}  # build 873: the DEV row Text wrapping on Welcome; the no-widows helper changes no screen in a browser that knows text-wrap: pretty
+ROWS_874 = {'welcome'}  # build 874: the DEV row Text wrapping on Welcome; the no-widows helper changes no screen in a browser that knows text-wrap: pretty
 ROWS_872 = {'welcome'}  # build 872: the Spanish footer line of Welcome says Compilación
 ROWS_871 = set()  # build 871: the way back from PILLS: OFF is a double click; a test control, so no row is marked
 ROWS_870 = {'home', 'outcome', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 870: the text of the tray Turn On Notifications
@@ -3879,11 +3879,11 @@ def copy_entries():
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_873_EN, LOG_873_ES), (LOG_872_EN, LOG_872_ES), (LOG_871_EN, LOG_871_ES), (LOG_870_EN, LOG_870_ES), (LOG_869_EN, LOG_869_ES), (LOG_868_EN, LOG_868_ES), (LOG_867_EN, LOG_867_ES), (LOG_866_EN, LOG_866_ES), (LOG_865_EN, LOG_865_ES), (LOG_864_EN, LOG_864_ES), (LOG_863_EN, LOG_863_ES), (LOG_862_EN, LOG_862_ES), (LOG_861_EN, LOG_861_ES), (LOG_860_EN, LOG_860_ES), (LOG_859_EN, LOG_859_ES), (LOG_858_EN, LOG_858_ES), (LOG_857_EN, LOG_857_ES), (LOG_856_EN, LOG_856_ES), (LOG_855_EN, LOG_855_ES), (LOG_854_EN, LOG_854_ES), (LOG_853_EN, LOG_853_ES), (LOG_852_EN, LOG_852_ES), (LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_874_EN, LOG_874_ES), (LOG_872_EN, LOG_872_ES), (LOG_871_EN, LOG_871_ES), (LOG_870_EN, LOG_870_ES), (LOG_869_EN, LOG_869_ES), (LOG_868_EN, LOG_868_ES), (LOG_867_EN, LOG_867_ES), (LOG_866_EN, LOG_866_ES), (LOG_865_EN, LOG_865_ES), (LOG_864_EN, LOG_864_ES), (LOG_863_EN, LOG_863_ES), (LOG_862_EN, LOG_862_ES), (LOG_861_EN, LOG_861_ES), (LOG_860_EN, LOG_860_ES), (LOG_859_EN, LOG_859_ES), (LOG_858_EN, LOG_858_ES), (LOG_857_EN, LOG_857_ES), (LOG_856_EN, LOG_856_ES), (LOG_855_EN, LOG_855_ES), (LOG_854_EN, LOG_854_ES), (LOG_853_EN, LOG_853_ES), (LOG_852_EN, LOG_852_ES), (LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 873 if k.group(1) in ROWS_873 else 872 if k.group(1) in ROWS_872 else 871 if k.group(1) in ROWS_871 else 870 if k.group(1) in ROWS_870 else 869 if k.group(1) in ROWS_869 else 868 if k.group(1) in ROWS_868 else 867 if k.group(1) in ROWS_867 else 866 if k.group(1) in ROWS_866 else 865 if k.group(1) in ROWS_865 else 864 if k.group(1) in ROWS_864 else 863 if k.group(1) in ROWS_863 else 862 if k.group(1) in ROWS_862 else 861 if k.group(1) in ROWS_861 else 860 if k.group(1) in ROWS_860 else 859 if k.group(1) in ROWS_859 else 858 if k.group(1) in ROWS_858 else 857 if k.group(1) in ROWS_857 else 856 if k.group(1) in ROWS_856 else 855 if k.group(1) in ROWS_855 else 854 if k.group(1) in ROWS_854 else 853 if k.group(1) in ROWS_853 else 852 if k.group(1) in ROWS_852 else 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 874 if k.group(1) in ROWS_874 else 872 if k.group(1) in ROWS_872 else 871 if k.group(1) in ROWS_871 else 870 if k.group(1) in ROWS_870 else 869 if k.group(1) in ROWS_869 else 868 if k.group(1) in ROWS_868 else 867 if k.group(1) in ROWS_867 else 866 if k.group(1) in ROWS_866 else 865 if k.group(1) in ROWS_865 else 864 if k.group(1) in ROWS_864 else 863 if k.group(1) in ROWS_863 else 862 if k.group(1) in ROWS_862 else 861 if k.group(1) in ROWS_861 else 860 if k.group(1) in ROWS_860 else 859 if k.group(1) in ROWS_859 else 858 if k.group(1) in ROWS_858 else 857 if k.group(1) in ROWS_857 else 856 if k.group(1) in ROWS_856 else 855 if k.group(1) in ROWS_855 else 854 if k.group(1) in ROWS_854 else 853 if k.group(1) in ROWS_853 else 852 if k.group(1) in ROWS_852 else 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):
