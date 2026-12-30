@@ -9,6 +9,7 @@ In the master since build 820 (Dec 27, 2026). `build.py` calls `apply.py` when S
 - `scratch/stage.py`: files of the private test copy (paths of the chat that made it).
 - `look_viewer.py`, `look_compare.py`: Welcome and the opening animation in the real viewer, and the comparison of two such runs inside the phone screen (build 856). For a build that changes Welcome; how to run them is at the top of each file.
 - `look_pin.py`: the PIN screens in the real viewer: empty, after wrong PINs, locked, and the way out of the lock (build 861). For a build that changes a PIN screen; compare two runs with `look_compare.py`. How to run it is at the top of the file.
+- `look_pills.py`: the row of five test pills in the real viewer (builds 866 to 868). `look_pills_back.py`: PILLS: OFF and the way back, with a real mouse, a real keyboard and emulated touch (build 871). How to run them is at the top of each file.
 
 ## The illustrations' halftone on Welcome (branch `welcome-dots`, not in the master)
 

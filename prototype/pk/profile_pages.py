@@ -14,15 +14,24 @@ Decided by Jeff on Dec 29 (plan and inventory): no sky and no Follow El Salvador
 and Change Phone open the master's flows at their identity check; biometrics ask for the PIN to turn on and nothing to turn
 off; the top-up page is the website, opened from its row.
 
+The layout (post-KYC build 11). Jeff, Dec 29, 11:04 PM ET, of build 10: "all of the light blue buttons does feel very heavy
+and crowded"; he asked for alternatives in the master's patterns, saw three on the real screen, and chose the third on Dec 30,
+9:51 AM ET: "i think card short is the right way since eveyrthing else is a tap away too." So: Profile is white cards on the
+light page, as Home is. The account card holds who, the phone number and the email, the email as one row that opens the page
+Email Address, where Edit and Resend Link are; the photo is the way to change it. A menu is plain rows (a line icon, the
+label, a chevron, a hairline between rows), in a card on Profile and on the white panel on the pages under it. The grey row
+with the icon in a circle stays where the master uses it, a choice between a few things: the Support numbers. In Settings the
+switch is a row and Language is the ES / EN switch of Welcome.
+
 Not captured on the board, so drawn as far as the captures go and named in the DEV notes: where the five rows of More
 Information lead, Add a Contact, a contact's own screen and Send, what follows the ATM scan, Receive BTC behind the top-up
 tray, and Support (drawn here as the Chivo Support numbers, which is Claude's proposal)."""
 import re
 
-PAGES = ['settings', 'auto', 'more', 'atm', 'atmWithdraw', 'atmScan', 'contacts', 'support', 'bioPin']
+PAGES = ['email', 'settings', 'auto', 'more', 'atm', 'atmWithdraw', 'atmScan', 'contacts', 'support', 'bioPin']
 
 def ico(d, size=20):
-    return ('<svg aria-hidden="true" width="%d" height="%d" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block">%s</svg>' % (size, size, d))
+    return ('<svg aria-hidden="true" width="%d" height="%d" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none">%s</svg>' % (size, size, d))
 
 ICONS = {
     'camera': '<path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.5"></circle>',
@@ -41,6 +50,8 @@ ICONS = {
     'doc': '<path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 13h6M10 17h6"></path>',
     'down': '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path>',
     'up': '<path d="M12 16V5M7 9l5-5 5 5M5 20h14"></path>',
+    'globe': '<circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"></path>',
+    'face': '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"></path><path d="M9 9.5v1.5M15 9.5v1.5M12 9.5v3.5h-1M9 15.5c1.8 1.4 4.2 1.4 6 0"></path>',
 }
 ROW = ('display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; box-sizing: border-box; padding: 12px 16px; border-radius: 12px; '
        'background: linear-gradient(180deg, #F2F3F7 0%, #DCDFEA 100%); border: 0; box-shadow: 0 1px 1px rgba(16,39,95,0.25); text-align: left; text-decoration: none; '
@@ -65,6 +76,25 @@ def row(icon, label, click=None, href=None, chev=''):
 
 def rows(items, chev):
     return '<div style="flex: none; display: flex; flex-direction: column; gap: 16px">\n' + '\n'.join(row(*i, chev=chev) for i in items) + '\n</div>'
+
+# ---- Since post-KYC build 11: the plain row of a menu, and the white card of Home. ----
+CARD = 'flex: none; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 1px rgba(27,39,87,0.25); padding: 0 14px; display: flex; flex-direction: column'
+HAIR = '<div aria-hidden="true" style="flex: none; height: 1px; background: #EAECF5"></div>'
+LROW = ('display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; box-sizing: border-box; padding: 0; border: 0; background: transparent; '
+        'text-align: left; text-decoration: none; color: {{navy}}; font-family: inherit; cursor: pointer')
+LLABEL = 'flex: 1; min-width: 0; font-size: 16px; line-height: 20px; font-weight: 500'
+
+def lrow(icon, label, click=None, href=None, chev=''):
+    """A row of a menu: a 22px line icon with no circle, the label, a chevron; 56px tall. Rows are parted by a hairline."""
+    inner = ico(ICONS[icon], 22) + '<span style="%s">{{t.%s}}</span>' % (LLABEL, label) + chev
+    if href:
+        return '<a href="%s" target="_blank" rel="noopener" data-pk-row="%s" style="%s">%s</a>' % (href, label, LROW, inner)
+    return '<button type="button"%s data-pk-row="%s" style="%s">%s</button>' % ((' onClick="{{%s}}"' % click) if click else '', label, LROW, inner)
+
+def lrows(items, chev, close=False, extra=''):
+    """Rows with hairlines between them. On the white panel the list is closed by one more hairline; in a card the card's edge closes it."""
+    return ('<div data-pk-list="1" style="flex: none; display: flex; flex-direction: column">\n' + ('\n' + HAIR + '\n').join(lrow(*i, chev=chev) for i in items)
+            + extra + ('\n' + HAIR if close else '') + '\n</div>')
 
 def page(flag, title, body, back='pgBack'):
     """One page of the section: the navy bar with the back arrow, the white panel from y 144 to the bottom edge."""
@@ -101,19 +131,25 @@ STATUS = '<p role="status" style="flex: none; margin: 0 0 16px; padding: 10px 14
 # A stand-in for the person's photo: a drawn figure, never a real face.
 PHOTO = ('<svg aria-hidden="true" viewBox="0 0 52 52" style="display: block; width: 100%; height: 100%"><rect width="52" height="52" fill="#C9D3F0"></rect><circle cx="26" cy="21" r="9" fill="#243374"></circle><path d="M8 52c0-11 8-17 18-17s18 6 18 17z" fill="#243374"></path></svg>')
 
-def template(chev, support, phone_svg):
+def template(chev, support, phone_svg, email_cards, logout):
     P = {}
+    SWITCH = ('<button type="button" role="switch" aria-checked="{{bioOn}}" aria-label="{{t.bio}}" onClick="{{toggleBio}}" style="flex: none; width: 52px; height: 44px; border: 0; padding: 0; background: transparent; display: flex; align-items: center; cursor: pointer">'
+              '<span aria-hidden="true" style="position: relative; display: block; width: 52px; height: 32px; border-radius: 999px; background: {{bioTrack}}; box-shadow: inset 0 1px 1px rgba(16,40,95,0.28); outline: {{bioRing}}; outline-offset: 1px">'
+              '<span style="position: absolute; top: 3px; left: {{bioKnob}}; width: 26px; height: 26px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(16,39,95,0.35)"></span></span></button>')
+    def seg(pressed, code, name, click, fill):
+        # One half of the language switch: Welcome's own control (46px wide, 44px to the finger, 38px to the eye), the chosen language in gold.
+        return ('<button type="button" aria-label="%s" lang="%s" aria-pressed="{{%s}}" onClick="{{%s}}" data-pk-lang="%s" style="width: 46px; height: 44px; margin: -3px 0; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer">'
+                '<span style="width: 46px; height: 38px; box-sizing: border-box; border-radius: 9px; background: {{%s}}; color: #121A3A; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; display: flex; align-items: center; justify-content: center">%s</span></button>') % (name, code, pressed, click, code, fill, code.upper())
     P['settings'] = page('pgSettings', 'settings', '\n'.join([
         '<p style="%s">{{t.setIntro}}</p>' % BODY,
-        '<div style="flex: none; height: 20px"></div>',
-        rows([('lock', 'changePin', 'goChangePin'), ('phone', 'changePhone', 'goChangePhone'), ('people', 'contacts', 'goContacts')], chev),
-        '<div style="flex: none; height: 32px"></div>',
-        '<!-- The switch (a control the master did not have): navy with the gold ring when on, as a ticked box is; 44px tall to the finger, 32px to the eye. On asks for the PIN and then the phone\'s own check; off asks nothing (Jeff, Dec 29). -->',
-        '<div style="flex: none; %s; padding: 0 16px; min-height: 64px; display: flex; align-items: center; gap: 12px"><span id="bioLbl" style="flex: 1; min-width: 0; font-size: 16px; line-height: 20px; font-weight: 600">{{t.bio}}</span>'
-        '<button type="button" role="switch" aria-checked="{{bioOn}}" aria-label="{{t.bio}}" onClick="{{toggleBio}}" style="flex: none; width: 52px; height: 44px; border: 0; padding: 0; background: transparent; display: flex; align-items: center; cursor: pointer"><span aria-hidden="true" style="position: relative; display: block; width: 52px; height: 32px; border-radius: 999px; background: {{bioTrack}}; box-shadow: inset 0 1px 1px rgba(16,40,95,0.28); outline: {{bioRing}}; outline-offset: 1px"><span style="position: absolute; top: 3px; left: {{bioKnob}}; width: 26px; height: 26px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(16,39,95,0.35)"></span></span></button></div>' % BOX.replace('; padding: 14px 16px', ''),
-        '<div style="flex: none; height: 32px"></div>',
-        '<h2 id="langLbl" style="flex: none; margin: 0 0 12px; font-size: 16px; line-height: 20px; font-weight: 600">{{t.language}}</h2>',
-        '<div role="radiogroup" aria-labelledby="langLbl" style="flex: none; display: flex; flex-direction: column; gap: 12px">\n' + radio('t.langEs', 'langIsEs', 'pickEs') + '\n' + radio('t.langEn', 'langIsEn', 'pickEn') + '\n</div>',
+        '<div style="flex: none; height: 12px"></div>',
+        lrows([('lock', 'changePin', 'goChangePin'), ('phone', 'changePhone', 'goChangePhone'), ('people', 'contacts', 'goContacts')], chev, close=True, extra='\n' + HAIR + '\n'
+              '<!-- The switch (a control the master did not have): navy with the gold ring when on, as a ticked box is; 44px tall to the finger, 32px to the eye. On asks for the PIN and then the phone\'s own check; off asks nothing (Jeff, Dec 29). -->\n'
+              '<div data-pk-row="bio" style="flex: none; display: flex; align-items: center; gap: 14px; min-height: 56px">' + ico(ICONS['face'], 22) + '<span id="bioLbl" style="%s">{{t.bio}}</span>' % LLABEL + SWITCH + '</div>\n' + HAIR + '\n'
+              '<!-- Language: the ES / EN switch of Welcome, on a light track; the app\'s own setting. -->\n'
+              '<div data-pk-row="language" style="flex: none; display: flex; align-items: center; gap: 14px; min-height: 56px">' + ico(ICONS['globe'], 22) + '<span id="langLbl" style="%s">{{t.language}}</span>' % LLABEL
+              + '<div role="group" aria-labelledby="langLbl" style="flex: none; display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 12px; background: #EAECF5; box-shadow: inset 0 1px 1px rgba(16,40,95,0.18)">'
+              + seg('langIsEs', 'es', 'Español', 'pickEs', 'esSeg') + seg('langIsEn', 'en', 'English', 'pickEn', 'enSeg') + '</div></div>'),
     ]))
     P['auto'] = page('pgAuto', 'auto', '\n'.join([
         '<sc-if value="{{autoSaved}}" hint-placeholder-val="{{ false }}">\n' + STATUS % 't.autoSaved' + '\n</sc-if>',
@@ -122,9 +158,9 @@ def template(chev, support, phone_svg):
         '<div style="flex: 1; min-height: 20px"></div>',
         '<button type="button" onClick="{{autoDone}}" data-btn="primary" style="%s">{{t.done}}</button>' % GOLD,
     ]))
-    P['more'] = page('pgMore', 'more', rows([('bank', 'moreBank'), ('question', 'moreFaq'), ('plus', 'moreTopUp'), ('shield', 'morePrivacy'), ('doc', 'moreTerms')], chev))
+    P['more'] = page('pgMore', 'more', lrows([('bank', 'moreBank'), ('question', 'moreFaq'), ('plus', 'moreTopUp'), ('shield', 'morePrivacy'), ('doc', 'moreTerms')], chev, close=True))
     P['atm'] = page('pgAtm', 'atmBar', '\n'.join([
-        rows([('down', 'atmTopUp', 'atmTopUpOpen'), ('up', 'atmWithdraw', 'goAtmWithdraw')], chev),
+        lrows([('down', 'atmTopUp', 'atmTopUpOpen'), ('up', 'atmWithdraw', 'goAtmWithdraw')], chev, close=True),
         '<button type="button" onClick="{{goMore}}" style="%s">{{t.more}}</button>' % LINK.replace('margin: 8px 0 -8px', 'margin: 16px 0 0'),
     ]))
     P['atmWithdraw'] = page('pgAtmWithdraw', 'atmWdBar', '\n'.join([
@@ -143,8 +179,9 @@ def template(chev, support, phone_svg):
     P['contacts'] = page('pgContacts', 'contactsBar', '\n'.join([
         '<button type="button" style="%s">{{t.addContact}}</button>' % WHITE,
         '<input id="pkContactSearch" type="search" aria-label="{{t.searchContacts}}" placeholder="{{t.searchContacts}}" value="{{contactQuery}}" onChange="{{onContactQuery}}" style="flex: none; margin-top: 16px; height: 56px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(18,26,58,0.12); background: #EDEEF4; padding: 0 24px; font-size: 18px; color: #121A3A; box-shadow: inset 0 1px 1px rgba(16,40,95,0.22), 0 1px 1px #FFFFFF">',
-        '<ul aria-label="{{t.contactsBar}}" style="flex: none; margin: 20px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px">\n<sc-for list="{{contactList}}" as="c" hint-placeholder-count="5">\n'
-        '<li style="%s; cursor: default">' % ROW + (CIRCLE % '<span style="font-size: 14px; font-weight: 600">{{c.initials}}</span>') + '<span style="flex: 1; min-width: 0; font-size: 16px; line-height: 20px; font-weight: 600">{{c.name}}</span>' + chev + '</li>\n</sc-for>\n</ul>',
+        '<ul aria-label="{{t.contactsBar}}" style="flex: none; margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column">\n<sc-for list="{{contactList}}" as="c" hint-placeholder-count="5">\n'
+        '<li style="display: flex; align-items: center; gap: 14px; min-height: 56px; border-bottom: 1px solid #EAECF5"><span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 999px; background: #EAECF5; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">{{c.initials}}</span>'
+        '<span style="%s">{{c.name}}</span>' % LLABEL + chev + '</li>\n</sc-for>\n</ul>',
         '<sc-if value="{{noContacts}}" hint-placeholder-val="{{ false }}">\n<p style="flex: none; margin: 20px 0 0; font-size: 14px; line-height: 18px; color: #5C6279">{{t.noContacts}}</p>\n</sc-if>',
         '<!-- Find and manage contacts: a box that opens and closes. -->',
         '<div style="flex: none; margin-top: 32px; %s; display: flex; flex-direction: column"><button type="button" aria-expanded="{{findOpen}}" onClick="{{toggleFind}}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; margin: -8px 0; padding: 0; border: 0; background: transparent; color: {{navy}}; font-family: inherit; font-size: 16px; line-height: 20px; font-weight: 600; text-align: left; cursor: pointer"><span style="flex: 1">{{t.findHead}}</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.5" stroke-linecap="round" style="flex: none; display: block"><path d="M5 12h14"></path><path d="M12 5v14" style="display: {{findPlus}}"></path></svg></button>' % BOX
@@ -179,11 +216,44 @@ def template(chev, support, phone_svg):
         steps(['tu1', 'tu2', 'tu3']),
         '<button type="button" onClick="{{atmTopUpClose}}" data-btn="primary" style="%s; margin-top: 24px">{{t.done}}</button>' % GOLD,
     ]), 'atmTopUpClose')
-    profile_rows = rows([('camera', 'rowPhoto', 'photoOpen'), ('cash', 'rowAtm', 'goAtm'), ('plus', 'rowTopUp', None, 'https://www.chivowallet.com/recarga.html'),
-                         ('swap', 'auto', 'goAuto'), ('sliders', 'settings', 'goSettings'), ('info', 'more', 'goMore'), ('headset', 'support', 'goSupport')], chev)
-    return P, T, profile_rows
+    # Email Address: the master's email card, view and edit, as it is, on a page of its own (it was on Profile until post-KYC build 10).
+    P['email'] = page('pgEmail', 'emailBar', email_cards, back='emailBack')
 
-STR_EN = ("back: 'Back', close: 'Close', done: 'Done', photoSaved: 'Profile photo updated.',\n"
+    # ---- Profile itself: white cards on the light page, as Home (Jeff, Dec 30: "card short"). ----
+    CHIP = '<span style="flex: none; height: 20px; padding: 0 8px; border-radius: 999px; background: {{chipBg}}; color: {{chipInk}}; display: flex; align-items: center; font-size: 11px; font-weight: 600">{{chipText}}</span>'
+    account = '\n'.join([
+        '<!-- The account: who, the phone number, the email. -->',
+        '<div data-pk-card="account" style="%s">' % CARD,
+        '<div style="flex: none; display: flex; align-items: center; gap: 14px; padding: 16px 0">',
+        '<!-- The photo is the way to change it: the circle is the button, marked with a small camera. Initials until a photo is chosen; the prototype shows a drawn figure, never a real face. -->',
+        '<button type="button" aria-label="{{t.rowPhoto}}" onClick="{{photoOpen}}" data-pk-row="rowPhoto" style="position: relative; width: 52px; height: 52px; flex: none; padding: 0; border: 0; border-radius: 999px; background: transparent; color: {{navy}}; font-family: inherit; cursor: pointer">'
+        '<sc-if value="{{noPhoto}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="display: flex; width: 52px; height: 52px; border-radius: 999px; background: #EAECF5; align-items: center; justify-content: center; font-size: 18px; font-weight: 700">{{initials}}</span></sc-if>'
+        '<sc-if value="{{hasPhoto}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: block; width: 52px; height: 52px; border-radius: 999px; overflow: hidden">' + PHOTO + '</span></sc-if>'
+        '<span aria-hidden="true" style="position: absolute; right: -4px; bottom: -4px; width: 24px; height: 24px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(16,39,95,0.35); display: flex; align-items: center; justify-content: center">' + ico(ICONS['camera'], 14) + '</span></button>',
+        '<div style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 20px; line-height: 24px; font-weight: 700; overflow-wrap: anywhere">{{name}}</span><span style="font-size: 13px; line-height: 16px; color: #5C6279">{{typeLine}}</span></div>',
+        '</div>',
+        '<sc-if value="{{photoSaved}}" hint-placeholder-val="{{ false }}">\n' + (STATUS % 't.photoSaved').replace('margin: 0 0 16px', 'margin: 0 0 14px') + '\n</sc-if>',
+        HAIR,
+        '<!-- The phone number: read-only. -->',
+        '<div data-pk-row="phone" style="flex: none; display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 64px; padding: 8px 0; box-sizing: border-box"><span style="font-size: 13px; line-height: 16px; color: #5C6279">{{t.phoneLabel}}</span><span style="font-size: 15px; line-height: 20px; font-weight: 600">{{phoneValue}}</span></div>',
+        HAIR,
+        '<!-- The email: one row, with its state; Edit and Resend Link are on its page. A long address is cut with an ellipsis here and shown whole on its page. -->',
+        '<button type="button" onClick="{{goEmail}}" data-pk-row="email" style="%s">' % LROW.replace('min-height: 56px', 'min-height: 64px').replace('padding: 0;', 'padding: 8px 0;')
+        + '<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="display: flex; align-items: center; gap: 8px"><span style="font-size: 13px; line-height: 16px; color: #5C6279">{{t.emailLabel}}</span>'
+        + '<sc-if value="{{hasEmail}}" hint-placeholder-val="{{ true }}">' + CHIP + '</sc-if></span>'
+        + '<span style="font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{addrText}}</span></span>' + chev + '</button>',
+        '</div>'])
+    money = '<!-- Money. Top Up Your Chivo opens the website. -->\n<div data-pk-card="money" style="%s">\n' % CARD + lrows([('cash', 'rowAtm', 'goAtm'), ('plus', 'rowTopUp', None, 'https://www.chivowallet.com/recarga.html'), ('swap', 'auto', 'goAuto')], chev) + '\n</div>'
+    helpc = '<!-- Settings and help. -->\n<div data-pk-card="help" style="%s">\n' % CARD + lrows([('sliders', 'settings', 'goSettings'), ('info', 'more', 'goMore'), ('headset', 'support', 'goSupport')], chev) + '\n</div>'
+    # 12px more above Log Out: with the menu at its shortest the button starts just under the fold, so no sliver of it shows above the tab bar.
+    foot = ('<div style="flex: none; display: flex; flex-direction: column; margin-top: 12px">\n' + logout + '\n<button type="button" style="' + LINK.replace('margin: 8px 0 -8px', 'margin: 12px 0 0') + '">{{t.terms}}</button>\n'
+            '<p style="margin: 6px 0 0; text-align: center; font-size: 11px; line-height: 14px; color: #5C6279">{{t.version}}</p>\n</div>')
+    main = ('<!-- Profile (post-KYC build 11): white cards on the light page, as Home; it scrolls above the tab bar. -->\n'
+            '<div data-pk-profile="1" data-pk-main="1" style="position: absolute; top: 125px; left: 0; right: 0; bottom: 95px; box-sizing: border-box; overflow-y: auto; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px">\n'
+            + account + '\n\n' + money + '\n\n' + helpc + '\n\n' + foot + '\n</div>')
+    return P, T, main
+
+STR_EN = ("back: 'Back', close: 'Close', done: 'Done', photoSaved: 'Profile photo updated.', emailBar: 'Email Address',\n"
           "    rowPhoto: 'Change Photo', rowAtm: 'ATM', rowTopUp: 'Top Up Your Chivo', auto: 'Automatic Conversion', settings: 'Settings', more: 'More Information', support: 'Support', terms: 'Terms and Conditions', version: 'v4.00 Build ###',\n"
           "    photoTitle: 'Profile Photo', photoTake: 'Take Photo', photoChoose: 'Choose From Photos', photoUse: 'Use This Photo', photoOther: 'Choose Another Photo',\n"
           "    setIntro: 'Preferences, security and account', changePin: 'Change PIN', changePhone: 'Change Phone', contacts: 'Contacts', bio: 'Face ID / Fingerprint Unlock', language: 'Language', langEs: 'Español', langEn: 'English',\n"
@@ -194,7 +264,7 @@ STR_EN = ("back: 'Back', close: 'Close', done: 'Done', photoSaved: 'Profile phot
           "    scanBar: 'Scan ATM', viewSteps: 'View Withdrawal Instructions', scanHint: 'Place the entire QR code inside the frame. Avoid glare and adjust the distance.', scanAgain: 'Scan Again',\n"
           "    contactsBar: 'Chivo Contacts', addContact: 'Add a Contact', searchContacts: 'Search saved contacts', noContacts: 'No saved contact matches.', findHead: 'Find and Manage Contacts', findBody: 'Use phone numbers from the contacts you allow to find Chivo users and save matches to your Chivo account. Contact names and photos are not uploaded. You can also enter a recipient manually.', findBtn: 'Find Chivo Contacts', findCount: 'Phone numbers checked: 240 · Remaining: 0', findDone: 'Matching complete. Saved contacts are shown above.', findRefresh: 'Refresh Saved Contacts',\n"
           "    supportTitle: 'Chivo Support', supportBody: 'If you have questions, contact Chivo Support:', sv: 'El Salvador', us: 'United States', intl: 'International',\n    ")
-STR_ES = ("back: 'Atrás', close: 'Cerrar', done: 'Listo', photoSaved: 'Foto de perfil actualizada.',\n"
+STR_ES = ("back: 'Atrás', close: 'Cerrar', done: 'Listo', photoSaved: 'Foto de perfil actualizada.', emailBar: 'Correo electrónico',\n"
           "    rowPhoto: 'Cambiar foto', rowAtm: 'Cajero', rowTopUp: 'Recarga tu Chivo', auto: 'Conversión automática', settings: 'Configuración', more: 'Más información', support: 'Soporte', terms: 'Términos y condiciones', version: 'v4.00 Build ###',\n"
           "    photoTitle: 'Foto de perfil', photoTake: 'Tomar foto', photoChoose: 'Elegir de tus fotos', photoUse: 'Usar esta foto', photoOther: 'Elegir otra foto',\n"
           "    setIntro: 'Preferencias, seguridad y cuenta', changePin: 'Cambiar PIN', changePhone: 'Cambiar número', contacts: 'Contactos', bio: 'Desbloqueo con Face ID o huella', language: 'Idioma', langEs: 'Español', langEn: 'English',\n"
@@ -210,7 +280,7 @@ LOCALS = '''    // ---- The Profile section (post-KYC): which page shows, and th
     var pg = this.pg(), go = function (p) { return function () { self.go(p); }; };
     var auto = s.auto || 'none', autoDraft = s.autoDraft || auto;
     var rad = function (on) { return { is: on ? 'true' : 'false', border: on ? '2px solid ' + navy : '1px solid #E2DDD1', dot: on ? navy : '#C9C3B5', fill: on ? navy : 'transparent' }; };
-    var rNone = rad(autoDraft === 'none'), rUsd = rad(autoDraft === 'usd'), rBtc = rad(autoDraft === 'btc'), rEs = rad(lang === 'es'), rEn = rad(lang !== 'es');
+    var rNone = rad(autoDraft === 'none'), rUsd = rad(autoDraft === 'usd'), rBtc = rad(autoDraft === 'btc');
     var bioOn = typeof this.props.onBio === 'function' ? this.props.bio === 'on' : !!s.bioOn;
     var CONTACTS = ['Ana Sofía Rivas', 'Carlos Menjívar', 'Elena Portillo', 'Jorge Alvarenga', 'Rosa Campos'];
     var q = (s.contactQuery || '').trim().toLowerCase();
@@ -219,8 +289,11 @@ LOCALS = '''    // ---- The Profile section (post-KYC): which page shows, and th
 '''
 VALUES = '''      // ---- The Profile section (post-KYC) ----
       noPill: false, pgNone: pg === '',
-      pgSettings: pg === 'settings', pgAuto: pg === 'auto', pgMore: pg === 'more', pgAtm: pg === 'atm', pgAtmWithdraw: pg === 'atmWithdraw', pgAtmScan: pg === 'atmScan', pgContacts: pg === 'contacts', pgSupport: pg === 'support', pgBioPin: pg === 'bioPin',
-      pgBack: go(''), goSettings: go('settings'), goAuto: function () { self.setState({ autoDraft: undefined, autoSaved: false }); self.go('auto'); }, goMore: go('more'), goAtm: go('atm'), goAtmWithdraw: go('atmWithdraw'), goAtmScan: go('atmScan'), goContacts: go('contacts'), goSupport: go('support'),
+      pgEmail: pg === 'email', pgSettings: pg === 'settings', pgAuto: pg === 'auto', pgMore: pg === 'more', pgAtm: pg === 'atm', pgAtmWithdraw: pg === 'atmWithdraw', pgAtmScan: pg === 'atmScan', pgContacts: pg === 'contacts', pgSupport: pg === 'support', pgBioPin: pg === 'bioPin',
+      pgBack: go(''), goSettings: go('settings'),
+      // The email has a page of its own; it opens in view, and leaving it drops an edit that was not saved. Edit on the reminder of Home opens it in edit (prop startEdit).
+      goEmail: function () { self.setState({ editing: false, draft: undefined, touched: false }); self.go('email'); }, emailBack: function () { self.setState({ editing: false, draft: undefined, touched: false }); self.go(''); },
+      goAuto: function () { self.setState({ autoDraft: undefined, autoSaved: false }); self.go('auto'); }, goMore: go('more'), goAtm: go('atm'), goAtmWithdraw: go('atmWithdraw'), goAtmScan: go('atmScan'), goContacts: go('contacts'), goSupport: go('support'),
       // Change PIN and Change Phone leave Profile for the master's flows, at their identity check (Jeff, Dec 29).
       goChangePin: function () { if (typeof self.props.changePin === 'function') self.props.changePin(); },
       goChangePhone: function () { if (typeof self.props.changePhone === 'function') self.props.changePhone(); },
@@ -242,9 +315,9 @@ VALUES = '''      // ---- The Profile section (post-KYC) ----
       bioOsOpen: !!s.bioDialog && pg === 'settings', showIosAlert: s.bioDialog === 'iosAlert', showIosScan: s.bioDialog === 'iosScan', showAndroidSheet: s.bioDialog === 'androidSheet',
       iosAllow: function () { self.setState({ bioPerm: 'allowed' }); self.bioScan(); }, iosDeny: function () { self.setState({ bioDialog: null }); },
       androidScan: function () { self.setState({ bioDialog: null }); self.setBio(true); }, androidCancel: function () { self.setState({ bioDialog: null }); },
-      // Language: the app's own setting, the same one the switch on Welcome sets.
-      langIsEs: rEs.is, langIsEsBorder: rEs.border, langIsEsDot: rEs.dot, langIsEsFill: rEs.fill, pickEs: function () { setLang('es'); },
-      langIsEn: rEn.is, langIsEnBorder: rEn.border, langIsEnDot: rEn.dot, langIsEnFill: rEn.fill, pickEn: function () { setLang('en'); },
+      // Language: the app's own setting, the same one the switch on Welcome sets, and drawn as that switch: the chosen language in gold.
+      langIsEs: lang === 'es' ? 'true' : 'false', esSeg: lang === 'es' ? '#F9AE00' : 'transparent', pickEs: function () { setLang('es'); },
+      langIsEn: lang !== 'es' ? 'true' : 'false', enSeg: lang !== 'es' ? '#F9AE00' : 'transparent', pickEn: function () { setLang('en'); },
       // ATM: the top-up steps are a tray over the ATM page.
       atmTray: !!s.atmTray, atmTopUpOpen: function () { self.setState({ atmTray: true }); }, atmTopUpClose: function () { self.setState({ atmTray: false }); },
       // Contacts: sample names; the search filters them.
@@ -263,12 +336,12 @@ METHODS = '''  // The page of the Profile section that shows: '' is Profile itse
   bioScan() { var self = this; if (this.bioTimer) clearTimeout(this.bioTimer); this.setState({ bioDialog: 'iosScan' }); this.bioTimer = setTimeout(function () { self.bioTimer = null; self.setState({ bioDialog: null }); self.setBio(true); }, 1100); }
   componentWillUnmount() { if (this.bioTimer) clearTimeout(this.bioTimer); }
 '''
-PAGE_NAMES = ("{ '': L('Profile', 'Perfil'), settings: L('Settings', 'Configuración'), auto: L('Automatic Conversion', 'Conversión automática'), more: L('More Information', 'Más información'), atm: L('ATMs', 'Cajeros'), "
+PAGE_NAMES = ("{ '': L('Profile', 'Perfil'), email: L('Email Address', 'Correo electrónico'), settings: L('Settings', 'Configuración'), auto: L('Automatic Conversion', 'Conversión automática'), more: L('More Information', 'Más información'), atm: L('ATMs', 'Cajeros'), "
               "atmWithdraw: L('Withdraw Cash at an ATM', 'Retira efectivo en un cajero'), atmScan: L('Scan ATM', 'Escanear cajero'), contacts: L('Chivo Contacts', 'Contactos Chivo'), support: L('Support', 'Soporte'), bioPin: L('PIN for biometrics', 'PIN para biometría') }")
-DEV_ROWS = ("      { k: L('Section', 'Sección'), v: L('Page: ', 'Página: ') + (" + PAGE_NAMES + ")[this.pg()] + L('\\nProfile → Change Photo (a tray), ATM, Top Up Your Chivo (opens chivowallet.com/recarga.html), Automatic Conversion, Settings, More Information, Support, Log Out, Terms and Conditions\\nSettings → Change PIN, Change Phone, Contacts, the biometric switch, Language\\nATM → the top-up steps (a tray), Withdraw Cash at an ATM → Scan ATM', "
-            "'\\nPerfil → Cambiar foto (una bandeja), Cajero, Recarga tu Chivo (abre chivowallet.com/recarga.html), Conversión automática, Configuración, Más información, Soporte, Cerrar sesión, Términos y condiciones\\nConfiguración → Cambiar PIN, Cambiar número, Contactos, el interruptor de biometría, Idioma\\nCajero → los pasos de recarga (una bandeja), Retira efectivo en un cajero → Escanear cajero') },\n"
-            "      { k: L('Section rules', 'Reglas de la sección'), v: L('Change PIN and Change Phone open the identity check of Reset Your PIN and of Change Number: a PIN or a number changes only after a full ID check\\nBiometrics: turning it on asks for the PIN and then the phone’s own Face ID or fingerprint check, and only a passed check turns it on; turning it off asks nothing; it is the same setting the biometric offer sets and the unlock screen reads\\nAutomatic Conversion: the choice is stored when Done is tapped\\nLanguage changes the language of the whole app\\nThe app has no sky and no “Follow El Salvador time” setting in 4.0, and Settings has no row Profile', "
-            "'Cambiar PIN y Cambiar número abren la verificación de identidad de Restablece tu PIN y de Cambia tu número: un PIN o un número solo cambia tras una verificación completa de identidad\\nBiometría: activarla pide el PIN y luego la verificación de Face ID o huella del propio teléfono, y solo una verificación aprobada la activa; desactivarla no pide nada; es el mismo ajuste que fija la oferta de biometría y que lee la pantalla de desbloqueo\\nConversión automática: la elección se guarda al tocar Listo\\nIdioma cambia el idioma de toda la app\\nLa app no tiene cielo ni el ajuste “Seguir la hora de El Salvador” en 4.0, y Configuración no tiene la fila Perfil') },\n"
+DEV_ROWS = ("      { k: L('Section', 'Sección'), v: L('Page: ', 'Página: ') + (" + PAGE_NAMES + ")[this.pg()] + L('\\nProfile → the photo (Change Photo, a tray), the email row (the page Email Address: Edit, Resend Link), ATM, Top Up Your Chivo (opens chivowallet.com/recarga.html), Automatic Conversion, Settings, More Information, Support, Log Out, Terms and Conditions\\nSettings → Change PIN, Change Phone, Contacts, the biometric switch, Language\\nATM → the top-up steps (a tray), Withdraw Cash at an ATM → Scan ATM', "
+            "'\\nPerfil → la foto (Cambiar foto, una bandeja), la fila del correo (la página Correo electrónico: Editar, Reenviar enlace), Cajero, Recarga tu Chivo (abre chivowallet.com/recarga.html), Conversión automática, Configuración, Más información, Soporte, Cerrar sesión, Términos y condiciones\\nConfiguración → Cambiar PIN, Cambiar número, Contactos, el interruptor de biometría, Idioma\\nCajero → los pasos de recarga (una bandeja), Retira efectivo en un cajero → Escanear cajero') },\n"
+            "      { k: L('Section rules', 'Reglas de la sección'), v: L('Layout: Profile is white cards on the light page, as Home. A menu is plain rows: a line icon, the label, a chevron, a hairline between rows. The grey row with the icon in a circle is for a choice between a few things, the Support numbers\\nThe photo is the control that changes it\\nThe email is one row on Profile, with its state; Edit and Resend Link are on its page, Email Address, and Edit on the reminder of Home opens that page in edit\\nChange PIN and Change Phone open the identity check of Reset Your PIN and of Change Number: a PIN or a number changes only after a full ID check\\nBiometrics: turning it on asks for the PIN and then the phone’s own Face ID or fingerprint check, and only a passed check turns it on; turning it off asks nothing; it is the same setting the biometric offer sets and the unlock screen reads\\nAutomatic Conversion: the choice is stored when Done is tapped\\nLanguage changes the language of the whole app\\nThe app has no sky and no “Follow El Salvador time” setting in 4.0, and Settings has no row Profile', "
+            "'Diseño: Perfil son tarjetas blancas sobre la página clara, como Inicio. Un menú son filas simples: un ícono de línea, la etiqueta, una flecha, una línea fina entre filas. La fila gris con el ícono en un círculo es para elegir entre pocas cosas, los números de Soporte\\nLa foto es el control que la cambia\\nEl correo es una fila en Perfil, con su estado; Editar y Reenviar enlace están en su página, Correo electrónico, y Editar en el aviso de Inicio abre esa página en edición\\nCambiar PIN y Cambiar número abren la verificación de identidad de Restablece tu PIN y de Cambia tu número: un PIN o un número solo cambia tras una verificación completa de identidad\\nBiometría: activarla pide el PIN y luego la verificación de Face ID o huella del propio teléfono, y solo una verificación aprobada la activa; desactivarla no pide nada; es el mismo ajuste que fija la oferta de biometría y que lee la pantalla de desbloqueo\\nConversión automática: la elección se guarda al tocar Listo\\nIdioma cambia el idioma de toda la app\\nLa app no tiene cielo ni el ajuste “Seguir la hora de El Salvador” en 4.0, y Configuración no tiene la fila Perfil') },\n"
             "      { k: L('Section: not captured', 'Sección: sin capturas'), v: L('Drawn as far as the app’s captures go, so these do nothing here: the five rows of More Information; Add a Contact, a contact’s own screen and Send; Find Chivo Contacts and Refresh Saved Contacts; what follows the ATM scan, and Receive BTC behind the top-up steps; Terms and Conditions\\nOn ATMs the link More Information opens More Information: where it leads in the app was not captured\\nSupport is drawn as the Chivo Support numbers: a proposal, the app’s own Support screen was not captured\\nDemo: the photo is a drawn figure; any six digits pass as the PIN; the contacts are sample names; the phone’s own check after the PIN is the simulation of the biometric offer (L5): on iOS the permission alert the first time and then the Face ID scan, on Android the fingerprint sheet (board property platform)', "
             "'Dibujado hasta donde llegan las capturas de la app, así que aquí no hacen nada: las cinco filas de Más información; Agregar un contacto, la pantalla de un contacto y Enviar; Buscar contactos Chivo y Actualizar contactos guardados; lo que sigue al escaneo del cajero, y Recibir BTC tras los pasos de recarga; Términos y condiciones\\nEn Cajeros el enlace Más información abre Más información: no se capturó adónde lleva en la app\\nSoporte se dibuja como los números de Soporte Chivo: una propuesta, la pantalla de Soporte de la app no se capturó\\nDemo: la foto es una figura dibujada; seis dígitos cualesquiera pasan como PIN; los contactos son nombres de ejemplo; la verificación del propio teléfono tras el PIN es la simulación de la oferta de biometría (L5): en iOS la alerta de permiso la primera vez y luego el escaneo de Face ID, en Android la hoja de huella (propiedad platform del tablero)') },\n")
 
@@ -293,7 +366,6 @@ def apply(t, rep, support, offer):
     """Profile board in, Profile board with the section out. `rep(t, a, b, what, n=1)` is postkyc's exact-count replace."""
     svgs = re.findall(r'<svg.*?</svg>', support, re.S)
     chev = svgs[1]
-    P, T, profile_rows = template(chev, support, svgs[0])
     os_blk, os_en, os_es = bio_dialogs(offer)
     # Helmet: children of a scrolling panel keep their height; the thin scrollbar of Home's list.
     t = rep(t, 'input:focus{outline:2px solid #F9AE00;outline-offset:1px}\n',
@@ -302,40 +374,34 @@ def apply(t, rep, support, offer):
             '[data-pk-profile]>*{flex-shrink:0}\n[data-pk-profile]{scrollbar-gutter:auto}\n'
             '@supports not selector(::-webkit-scrollbar){[data-pk-profile]{scrollbar-width:thin;scrollbar-color:#C9CDDB transparent}}\n'
             '[data-pk-profile]::-webkit-scrollbar{width:4px}[data-pk-profile]::-webkit-scrollbar-thumb{background:#C9CDDB;border-radius:999px}[data-pk-profile]::-webkit-scrollbar-button{display:none}\n', 'Profile: helmet')
-    # The panel scrolls; the circle shows the photo once one is chosen; the status line of a new photo.
-    t = rep(t, 'bottom: 95px; background: #FFFFFF; border-radius: 30px 30px 12px 12px; box-shadow: 0 1px 1px rgba(27,39,87,0.25); box-sizing: border-box;',
-            'bottom: 95px; background: #FFFFFF; border-radius: 30px 30px 12px 12px; box-shadow: 0 1px 1px rgba(27,39,87,0.25); box-sizing: border-box; overflow-y: auto;', 'Profile: panel scrolls')
-    t = rep(t, 'bottom: 95px; background: #FFFFFF;', 'bottom: 95px; background: #FFFFFF;', 'Profile: panel found')
-    a = t.index('<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 95px;')
-    t = t[:a] + '<div data-pk-profile="1" ' + t[a + len('<div '):]
-    m = re.search(r'<div aria-hidden="true" style="(width: 52px; height: 52px; flex: none; border-radius: 999px;[^"]*)">\{\{initials\}\}</div>', t)
-    assert m, 'Profile: the initials circle'
-    t = t.replace(m.group(0), '<sc-if value="{{noPhoto}}" hint-placeholder-val="{{ true }}">' + m.group(0) + '</sc-if>'
-                  '<sc-if value="{{hasPhoto}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="width: 52px; height: 52px; flex: none; border-radius: 999px; overflow: hidden">' + PHOTO + '</div></sc-if>')
-    t = rep(t, '<!-- Placeholder rows, not tappable. -->\n',
-            '<sc-if value="{{photoSaved}}" hint-placeholder-val="{{ false }}">\n' + (STATUS % 't.photoSaved').replace('margin: 0 0 16px', 'margin: 0') + '\n</sc-if>\n<!-- The phone number: a box, not tappable. -->\n', 'Profile: status')
-    # The rows, between the email card and Log Out; under Log Out the terms and the version.
-    spacer = '<div style="flex: 1; min-height: 8px"></div>\n<button type="button" onClick="{{logout}}"'
-    assert t.count(spacer) == 1, 'Profile: spacer'
-    t = t.replace(spacer, '<!-- The rows of the app\'s Profile, in the row of every list (an icon in a circle, the label, a chevron). Top Up Your Chivo opens the website. -->\n'
-                  + profile_rows + '\n<div style="flex: none; height: 8px"></div>\n<button type="button" onClick="{{logout}}"')
-    m = re.search(r'(<button type="button" onClick="\{\{logout\}\}"[^>]*>\{\{t\.logout\}\}</button>)\n</div>', t)
-    assert m, 'Profile: Log Out'
-    t = t.replace(m.group(0), m.group(1) + '\n<button type="button" style="' + LINK.replace('margin: 8px 0 -8px', 'margin: -4px 0 -8px') + '">{{t.terms}}</button>\n'
-                  '<p style="margin: 0; text-align: center; font-size: 11px; line-height: 14px; color: #5C6279">{{t.version}}</p>\n</div>')
+    # The master's email card, view and edit, is lifted out as it is: it goes onto the page Email Address.
+    a = t.index('<!-- Email card: view mode. -->')
+    e = t.index('<!-- Email card: edit mode.', a)
+    e = t.index('</sc-if>', t.index('</sc-if>', t.index('{{t.remove}}', e)) + 8) + len('</sc-if>')
+    email_cards = t[a:e]
+    assert email_cards.count('<sc-if') == email_cards.count('</sc-if>') == 7 and 'value="{{viewMode}}"' in email_cards and 'value="{{editMode}}"' in email_cards, 'Profile: the email cards'
+    m = re.search(r'<button type="button" onClick="\{\{logout\}\}"[^>]*>\{\{t\.logout\}\}</button>', t)
+    assert m and 'border: 1.5px solid rgba(18,26,58,0.5)' in m.group(0), 'Profile: Log Out, the white button with the outline'
+    P, T, main = template(chev, support, svgs[0], email_cards, m.group(0))
+    # Profile's panel is replaced whole: the cards. While a page of the section shows, Profile itself and the tab bar are not drawn under it
+    # (nothing behind a page takes the focus).
+    a = t.index('<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 95px; background: #FFFFFF;')
+    b = t.index('<!-- Tab bar (post-KYC draft', a)
+    assert t[a:b].rstrip().endswith('</div>') and t[a:b].count('{{t.logout}}') == 1, 'Profile: the panel'
+    n = t.index('</nav>', b) + len('</nav>')
+    t = t[:a] + '<sc-if value="{{pgNone}}" hint-placeholder-val="{{ true }}">\n' + main + '\n\n' + t[b:n] + '\n</sc-if>' + t[n:]
     # The pages and the trays, over the screen, before the language pill.
     anchor = '<!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->'
     assert t.count(anchor) == 1
     t = t.replace(anchor, '<!-- ===== The pages of the Profile section (post-KYC): layers of this board; see pk/profile_pages.py. ===== -->\n'
-                  + '\n\n'.join(P[k] for k in ['settings', 'auto', 'more', 'atm', 'atmWithdraw', 'atmScan', 'contacts', 'support', 'bioPin'])
+                  + '\n\n'.join(P[k] for k in PAGES)
                   + '\n\n<!-- Trays: Change Photo (two steps) and the ATM top-up steps. -->\n' + '\n\n'.join(T[k] for k in ['photo', 'photo2', 'atm']) + '\n\n' + os_blk + '\n\n' + anchor)
-    # While a page of the section shows, Profile's own panel and the tab bar are not drawn under it (nothing behind a page takes the focus).
-    a = t.index('<div data-pk-profile="1" style="position: absolute; top: 144px; left: 0; right: 0; bottom: 95px;')
-    b = t.index('</nav>', a) + len('</nav>')
-    t = t[:a] + '<sc-if value="{{pgNone}}" hint-placeholder-val="{{ true }}">\n' + t[a:b] + '\n</sc-if>' + t[b:]
-    t = rep(t, '      showEmailPill: true,\n', "      showEmailPill: pg === '',\n", 'Profile: email pill on Profile only')
+    # The test pill for the state of the email shows where that state shows: on Profile and on Email Address.
+    t = rep(t, '      showEmailPill: true,\n', "      showEmailPill: pg === '' || pg === 'email',\n", 'Profile: email pill')
+    # It sits in the navy bar, clear of the account card, and above the page layers so that it shows on Email Address too.
+    t = rep(t, 'data-tip-at="side" style="position: absolute; right: 12px; top: 133px; z-index: 5; height: 28px;', 'data-tip-at="side" style="position: absolute; right: 12px; top: 90px; z-index: 7; height: 28px;', 'Profile: email pill place')
     # Script.
-    t = rep(t, "data-props='{", "data-props='{\"page\":{\"editor\":\"enum\",\"options\":[\"\",\"settings\",\"auto\",\"more\",\"atm\",\"atmWithdraw\",\"atmScan\",\"contacts\",\"support\",\"bioPin\"],\"default\":\"\",\"section\":\"Flow\"},\"onPage\":{\"editor\":null},\"changePin\":{\"editor\":null},\"changePhone\":{\"editor\":null},\"onLang\":{\"editor\":null},\"bio\":{\"editor\":null},\"onBio\":{\"editor\":null},\"platform\":{\"editor\":\"enum\",\"options\":[\"ios\",\"android\"],\"default\":\"ios\",\"section\":\"Flow\"},", 'Profile: props')
+    t = rep(t, "data-props='{", "data-props='{\"page\":{\"editor\":\"enum\",\"options\":[\"\",\"email\",\"settings\",\"auto\",\"more\",\"atm\",\"atmWithdraw\",\"atmScan\",\"contacts\",\"support\",\"bioPin\"],\"default\":\"\",\"section\":\"Flow\"},\"onPage\":{\"editor\":null},\"changePin\":{\"editor\":null},\"changePhone\":{\"editor\":null},\"onLang\":{\"editor\":null},\"bio\":{\"editor\":null},\"onBio\":{\"editor\":null},\"platform\":{\"editor\":\"enum\",\"options\":[\"ios\",\"android\"],\"default\":\"ios\",\"section\":\"Flow\"},", 'Profile: props')
     t = rep(t, "  en: { bar: 'Profile', ", "  en: { bar: 'Profile', " + STR_EN + os_en + '\n    ', 'Profile: STR en')
     t = rep(t, "  es: { bar: 'Perfil', ", "  es: { bar: 'Perfil', " + STR_ES + os_es + '\n    ', 'Profile: STR es')
     t = rep(t, "  editing() { var e = this.state && this.state.editing;", METHODS + "  editing() { var e = this.state && this.state.editing;", 'Profile: methods')
@@ -353,6 +419,7 @@ def pinenter(t, rep):
     return t
 
 # JUMP rows of the section: key, page, English label and row, Spanish label and row.
+JROWS_10 = 8   # the rows that post-KYC build 10 added (A2 to A9); Email Address (A10) came with build 11
 JROWS = [('profSettings', 'settings', 'Profile: Settings', 'Settings', 'Perfil: Configuración', 'Configuración'),
          ('profAuto', 'auto', 'Profile: Automatic Conversion', 'Automatic Conversion', 'Perfil: Conversión automática', 'Conversión automática'),
          ('profMore', 'more', 'Profile: More Information', 'More Information', 'Perfil: Más información', 'Más información'),
@@ -360,7 +427,8 @@ JROWS = [('profSettings', 'settings', 'Profile: Settings', 'Settings', 'Perfil: 
          ('profAtmWd', 'atmWithdraw', 'Profile: Withdraw Cash at an ATM', 'ATM: withdraw', 'Perfil: Retira efectivo en un cajero', 'Cajero: retirar'),
          ('profAtmScan', 'atmScan', 'Profile: Scan ATM', 'ATM: scan', 'Perfil: Escanear cajero', 'Cajero: escanear'),
          ('profContacts', 'contacts', 'Profile: Chivo Contacts', 'Contacts', 'Perfil: Contactos Chivo', 'Contactos'),
-         ('profSupport', 'support', 'Profile: Support', 'Support', 'Perfil: Soporte', 'Soporte')]
+         ('profSupport', 'support', 'Profile: Support', 'Support', 'Perfil: Soporte', 'Soporte'),
+         ('profEmail', 'email', 'Profile: Email Address (edit, resend)', 'Email Address', 'Perfil: Correo electrónico (editar, reenviar)', 'Correo electrónico')]
 
 def main(t, rep, build):
     """The flow player: it holds the page of the Profile section, lists the pages in the JUMP menu, and starts the two flows that leave Profile."""
@@ -377,12 +445,12 @@ def main(t, rep, build):
             "      // The biometric switch of Settings is the same setting the offer (L5) sets and the unlock screen (L6) reads.\n"
             "      profileBio: s.bioOn ? 'on' : '', profileSetBio: function (on) { self.setState({ bioOn: !!on }); },\n", 'Main: Profile handlers')
     t = rep(t, "      homeProfile: function () { self.setState({ screen: 'profile', profileEdit: false, childRows: null }); },", "      homeProfile: function () { self.setState({ screen: 'profile', profileEdit: false, profilePage: '', childRows: null }); },", 'Main: homeProfile')
-    t = rep(t, "      homeEditEmail: function () { self.setState({ screen: 'profile', profileEdit: true, childRows: null }); },", "      homeEditEmail: function () { self.setState({ screen: 'profile', profileEdit: true, profilePage: '', childRows: null }); },", 'Main: homeEditEmail')
+    t = rep(t, "      homeEditEmail: function () { self.setState({ screen: 'profile', profileEdit: true, childRows: null }); },", "      homeEditEmail: function () { self.setState({ screen: 'profile', profileEdit: true, profilePage: 'email', childRows: null }); },", 'Main: homeEditEmail')
     t = rep(t, "  profile: { label: 'Profile: email (edit, resend) and log out', row: 'Profile: email and log out', st: { screen: 'profile', kyc: 'post' } },\n",
-            "  profile: { label: 'Profile: email, the rows and log out', row: 'Profile', st: { screen: 'profile', kyc: 'post', profilePage: '' } },\n"
+            "  profile: { label: 'Profile: the account, the menu and log out', row: 'Profile', st: { screen: 'profile', kyc: 'post', profilePage: '' } },\n"
             + ''.join("  %s: { label: '%s', row: '%s', st: { screen: 'profile', kyc: 'post', profilePage: '%s' } },\n" % (k, en, enr, p) for k, p, en, enr, es, esr in JROWS), 'Main: JUMPS')
     t = rep(t, "  profile: ['Perfil: correo (editar, reenviar) y cerrar sesión', 'Perfil: correo y cerrar sesión'],\n",
-            "  profile: ['Perfil: correo, las filas y cerrar sesión', 'Perfil'],\n" + ''.join("  %s: ['%s', '%s'],\n" % (k, es, esr) for k, p, en, enr, es, esr in JROWS), 'Main: JUMPS_ES')
+            "  profile: ['Perfil: la cuenta, el menú y cerrar sesión', 'Perfil'],\n" + ''.join("  %s: ['%s', '%s'],\n" % (k, es, esr) for k, p, en, enr, es, esr in JROWS), 'Main: JUMPS_ES')
     t = rep(t, "letter: 'A', ids: ['profile'] }", "letter: 'A', ids: ['profile'," + ','.join("'%s'" % r[0] for r in JROWS) + "] }", 'Main: JMENU')
     t = rep(t, "  for (var k in JUMPS) if (JUMPS[k].st.screen === s.screen) return k;\n",
             "  if (s.screen === 'profile') { for (var pk in JUMPS) if (JUMPS[pk].st.screen === 'profile' && (JUMPS[pk].st.profilePage || '') === (s.profilePage || '')) return pk; return 'profile'; }\n"
