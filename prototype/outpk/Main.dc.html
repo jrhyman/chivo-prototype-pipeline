@@ -324,7 +324,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #F9AE00;outline-offset:2p
 <!-- Profile: the email on the account (edit, resend, status) and Log out. Opened from the Profile tab on Home and from Change email on the nudge. -->
 <sc-if value="{{screenProfile}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
-<dc-import name="Profile" lang="{{lang}}" langPill="{{noLangPill}}" navy="{{navy}}" account="{{homeAccount}}" email="{{homeEmailState}}" emailAddr="{{homeEmailAddr}}" startEdit="{{profileEdit}}" name="{{profileName}}" save="{{profileSave}}" logout="{{doLogout}}" back="{{profileBack}}" report="{{devReport}}" hint-size="390px,844px"></dc-import>
+<dc-import name="Profile" lang="{{lang}}" langPill="{{noLangPill}}" navy="{{navy}}" account="{{homeAccount}}" email="{{homeEmailState}}" emailAddr="{{homeEmailAddr}}" startEdit="{{profileEdit}}" name="{{profileName}}" save="{{profileSave}}" logout="{{doLogout}}" back="{{profileBack}}" page="{{profilePage}}" onPage="{{profileSetPage}}" changePin="{{profileChangePin}}" changePhone="{{profileChangePhone}}" onLang="{{profileSetLang}}" bio="{{profileBio}}" onBio="{{profileSetBio}}" report="{{devReport}}" hint-size="390px,844px"></dc-import>
 </div>
 </sc-if>
 
@@ -517,7 +517,15 @@ var JUMPS = {
   reviewStatus: { label: 'Log in: application under review or declined', row: 'Application under review / declined', st: { screen: 'reviewStatus', review: 'pending', kyc: 'pre', device: 'known', path: 'login' } },
   // Updated Privacy Policy or Terms: after the PIN or biometrics on a known device, when a version that must be accepted again is pending. state.docsUpd: 'none' | 'privacy' | 'terms' | 'both' (the DOCS UPDATED pill on the known-device screen).
   docsUpdate: { label: 'Log in: updated Privacy Policy or Terms', row: 'Updated Privacy Policy / Terms (known device)', st: { screen: 'docsUpd', docsUpd: 'both', kyc: 'post', device: 'known', path: 'login' } },
-  profile: { label: 'Profile: email (edit, resend) and log out', row: 'Profile: email and log out', st: { screen: 'profile', kyc: 'post' } },
+  profile: { label: 'Profile: email, the rows and log out', row: 'Profile', st: { screen: 'profile', kyc: 'post', profilePage: '' } },
+  profSettings: { label: 'Profile: Settings', row: 'Settings', st: { screen: 'profile', kyc: 'post', profilePage: 'settings' } },
+  profAuto: { label: 'Profile: Automatic Conversion', row: 'Automatic Conversion', st: { screen: 'profile', kyc: 'post', profilePage: 'auto' } },
+  profMore: { label: 'Profile: More Information', row: 'More Information', st: { screen: 'profile', kyc: 'post', profilePage: 'more' } },
+  profAtm: { label: 'Profile: ATMs', row: 'ATMs', st: { screen: 'profile', kyc: 'post', profilePage: 'atm' } },
+  profAtmWd: { label: 'Profile: Withdraw Cash at an ATM', row: 'ATM: withdraw', st: { screen: 'profile', kyc: 'post', profilePage: 'atmWithdraw' } },
+  profAtmScan: { label: 'Profile: Scan ATM', row: 'ATM: scan', st: { screen: 'profile', kyc: 'post', profilePage: 'atmScan' } },
+  profContacts: { label: 'Profile: Chivo Contacts', row: 'Contacts', st: { screen: 'profile', kyc: 'post', profilePage: 'contacts' } },
+  profSupport: { label: 'Profile: Support', row: 'Support', st: { screen: 'profile', kyc: 'post', profilePage: 'support' } },
   pinPhone: { label: 'PIN reset: phone → SMS code', row: 'Phone number → SMS code', st: { screen: 'authPhone', auth: 'reset', path: 'login', kyc: 'post', device: 'known', resetFrom: 'unlock' } },
   // PIN reset identity check: the same abridged KYC as Change phone (intro → document → Netki capture and selfie), then the new PIN. state.pcGoal ('pin' | 'phone') tells the shared screens which flow they are in.
   pinKycIntro: { label: 'PIN reset: identity check intro', row: 'Identity check: intro', st: { screen: 'pcIntro', pc: true, pcGoal: 'pin', auth: 'reset', kyc: 'post' } },
@@ -573,7 +581,15 @@ var JUMPS_ES = {
   acctMixed: ['Inicio de sesión: elegir una cuenta (algunas sin verificar)', 'Algunas cuentas verificadas: elegir una cuenta'],
   reviewStatus: ['Inicio de sesión: solicitud en revisión o rechazada', 'Solicitud en revisión / rechazada'],
   docsUpdate: ['Inicio de sesión: Política de Privacidad o Términos actualizados', 'Política de Privacidad / Términos actualizados (dispositivo conocido)'],
-  profile: ['Perfil: correo (editar, reenviar) y cerrar sesión', 'Perfil: correo y cerrar sesión'],
+  profile: ['Perfil: correo, las filas y cerrar sesión', 'Perfil'],
+  profSettings: ['Perfil: Configuración', 'Configuración'],
+  profAuto: ['Perfil: Conversión automática', 'Conversión automática'],
+  profMore: ['Perfil: Más información', 'Más información'],
+  profAtm: ['Perfil: Cajeros', 'Cajeros'],
+  profAtmWd: ['Perfil: Retira efectivo en un cajero', 'Cajero: retirar'],
+  profAtmScan: ['Perfil: Escanear cajero', 'Cajero: escanear'],
+  profContacts: ['Perfil: Contactos Chivo', 'Contactos'],
+  profSupport: ['Perfil: Soporte', 'Soporte'],
   pinPhone: ['Restablecer PIN: celular → código SMS', 'Número de celular → código SMS'],
   pinKycIntro: ['Restablecer PIN: introducción de la verificación de identidad', 'Verificación de identidad: introducción'],
   pinKycDoc: ['Restablecer PIN: verificación de documento', 'Verificación de identidad: documento'],
@@ -604,6 +620,8 @@ var BUILD_LINE = 'build 870 · Dec 29, 2026 · 7:40 PM PT · 03:40 GMT';
 
 // Change log for the CHANGE LOG pill: one line per build, newest first; prepend a line on every publish. Builds 512 to 697 are in the project doc claude/chivo-prototype-changelog-512-697.md.
 var CHANGELOG = [
+  { en: 'POST-KYC 10 · Dec 29, 2026 · 8:00 PM PT · 04:00 GMT · THE PROFILE SECTION, a first pass (Jeff: “it is now time for you to attempt to add to this post KYC prototype all the profile section and all of the pages from there”). Profile has the app’s rows: Change Photo, ATM, Top Up Your Chivo, Automatic Conversion, Settings, More Information, Support, then Log Out, Terms and Conditions and the version. New pages, JUMP rows A2 to A9: Settings (Change PIN, Change Phone, Contacts, the Face ID / fingerprint switch, Language), Automatic Conversion, More Information, ATMs, Withdraw Cash at an ATM, Scan ATM, Chivo Contacts, Support. Trays: Profile Photo and the ATM top-up steps. Change PIN and Change Phone open the identity check of Reset Your PIN and of Change Number. The switch asks for the PIN and then the phone’s own Face ID or fingerprint check to turn on, and nothing to turn off; it is the same setting the biometric offer sets. A reskin of the app’s own screens in the 4.0 patterns; what the app’s captures do not show does nothing here and is listed in the DEV notes. Not reviewed.',
+    es: 'POST-KYC 10 · Dec 29, 2026 · 8:00 PM PT · 04:00 GMT · LA SECCIÓN DE PERFIL, una primera pasada (Jeff: “it is now time for you to attempt to add to this post KYC prototype all the profile section and all of the pages from there”). Perfil tiene las filas de la app: Cambiar foto, Cajero, Recarga tu Chivo, Conversión automática, Configuración, Más información, Soporte, luego Cerrar sesión, Términos y condiciones y la versión. Páginas nuevas, filas A2 a A9 de IR A: Configuración (Cambiar PIN, Cambiar número, Contactos, el interruptor de Face ID o huella, Idioma), Conversión automática, Más información, Cajeros, Retira efectivo en un cajero, Escanear cajero, Contactos Chivo, Soporte. Bandejas: Foto de perfil y los pasos de recarga en cajero. Cambiar PIN y Cambiar número abren la verificación de identidad de Restablece tu PIN y de Cambia tu número. El interruptor pide el PIN y luego la verificación de Face ID o huella del propio teléfono para activarse, y nada para desactivarse; es el mismo ajuste que fija la oferta de biometría. Es un cambio de apariencia de las pantallas de la app a los patrones 4.0; lo que las capturas de la app no muestran no hace nada aquí y está en las notas DEV. Sin revisar.' },
   { en: 'POST-KYC 9 · Dec 29, 2026 · 7:39 PM PT · 03:39 GMT · Home outside El Salvador: the Bitcoin row is no longer greyed out. The balance is shown in full; what cannot be used there is not drawn (Receive, Send) or does not respond (Jeff: “do not grey out the bitcoing. we want it to be there. just not accesible”). The standalone now stands on master build 870, which has the new text of the notification trays.',
     es: 'POST-KYC 9 · Dec 29, 2026 · 7:39 PM PT · 03:39 GMT · Inicio fuera de El Salvador: la fila de Bitcoin ya no se atenúa. El saldo se muestra completo; lo que no se puede usar ahí no se dibuja (Recibir, Enviar) o no responde (Jeff: “do not grey out the bitcoing. we want it to be there. just not accesible”). El prototipo independiente ahora parte de la compilación 870 del máster, que trae el texto nuevo de las bandejas de notificaciones.' },
   { en: 'POST-KYC 8 · Dec 29, 2026 · 7:31 PM PT · 03:31 GMT · Home. The balances are two rows in one card: the coin, the name, and the amount with its unit, right-aligned, with the dollar value of the Bitcoin under its amount (Jeff, of four layouts: “agree lets go with 2 rows”). The two pills are gone. The tray Turn On Notifications reads “Know the moment money arrives, and get security alerts for your account. When your phone asks, tap Allow.” (Jeff: “approved”). The pill that opens this screen’s test pills is named TEST STATES (Jeff: “i like that use it”). The standalone now stands on master build 869, which took the handle off every tray.',
@@ -971,7 +989,7 @@ var CHANGELOG = [
 ];
 
 // NEW tags in the JUMP menu: CHANGED_IN maps a jump key to the build that last changed that screen; bump the entry with every publish that touches the screen.
-var CHANGED_IN = { rekycPick: 854, rekycPin: 864, pinKycIntro: 854, pinKycDoc: 869, pinKycVerifying: 870, pinNew: 864, document: 869, welcome: 867, unlock: 865, accounts: 854, profile: 864, home: 870, contact: 869, account: 854, phone: 865, verifying: 870, loginPhone: 865, pinDone: 859, pcResult: 854, fundsPersonal: 869, fundsBusiness: 869, address: 854, pinPhone: 865, pcPhone: 865, netkiDui: 854, netkiPassport: 854, netkiBusiness: 854, verifyingBiz: 870, pcIntro: 859, pcDoc: 869, loginPin: 864, bioOffer: 854, pinCreate: 864, idDetails: 869, documentBusiness: 869, pcVerifying: 870, rekycLogin: 854, rekycResume: 865, rekycRescan: 869, acctMixed: 854, idDetailsBusiness: 869, pep: 869, declaration: 869, outcome: 870, reviewStatus: 859, pinLimit: 854, pcLimit: 854, docsUpdate: 859, register: 854, homeAbroad: 854 };
+var CHANGED_IN = { rekycPick: 854, rekycPin: 864, pinKycIntro: 854, pinKycDoc: 869, pinKycVerifying: 870, pinNew: 864, document: 869, welcome: 867, unlock: 865, accounts: 854, profSettings: 870, profAuto: 870, profMore: 870, profAtm: 870, profAtmWd: 870, profAtmScan: 870, profContacts: 870, profSupport: 870, profile: 870, home: 870, contact: 869, account: 854, phone: 865, verifying: 870, loginPhone: 865, pinDone: 859, pcResult: 854, fundsPersonal: 869, fundsBusiness: 869, address: 854, pinPhone: 865, pcPhone: 865, netkiDui: 854, netkiPassport: 854, netkiBusiness: 854, verifyingBiz: 870, pcIntro: 859, pcDoc: 869, loginPin: 864, bioOffer: 854, pinCreate: 864, idDetails: 869, documentBusiness: 869, pcVerifying: 870, rekycLogin: 854, rekycResume: 865, rekycRescan: 869, acctMixed: 854, idDetailsBusiness: 869, pep: 869, declaration: 869, outcome: 870, reviewStatus: 859, pinLimit: 854, pcLimit: 854, docsUpdate: 859, register: 854, homeAbroad: 854 };
 // Per-viewer seen state: this browser's localStorage, with an in-memory fallback. Prototype only.
 var SEEN_MEM = {};
 function seenMap() {
@@ -992,7 +1010,7 @@ var JMENU = [
   { ids: ['welcome'], solo: 'W' },
   { key: 'reg', head: 'REGISTER', headEs: 'REGISTRO', letter: 'R', ids: ['register','phone','account','idDetails','idDetailsBusiness','pinCreate','contact','address','document','documentBusiness','netkiDui','netkiPassport','netkiBusiness','verifying','verifyingBiz','fundsPersonal','fundsBusiness','pep','declaration','outcome'] },
   { key: 'log', head: 'LOG IN', headEs: 'INICIO DE SESIÓN', letter: 'L', ids: ['rekycLogin','loginPhone','accounts','loginPin','bioOffer','unlock','home','homeAbroad','rekycPick','rekycPin','rekycResume','rekycRescan','acctMixed','reviewStatus','docsUpdate'] },
-  { key: 'acct', head: 'ACCOUNT', headEs: 'CUENTA', letter: 'A', ids: ['profile'] },
+  { key: 'acct', head: 'ACCOUNT', headEs: 'CUENTA', letter: 'A', ids: ['profile','profSettings','profAuto','profMore','profAtm','profAtmWd','profAtmScan','profContacts','profSupport'] },
   { key: 'pin', head: 'PIN RESET', headEs: 'RESTABLECER PIN', letter: 'P', ids: ['pinPhone','pinKycIntro','pinKycDoc','pinKycVerifying','pinNew','pinDone','pinLimit'] },
   { key: 'pc', head: 'CHANGE PHONE', headEs: 'CAMBIO DE NÚMERO', letter: 'C', ids: ['pcIntro','pcDoc','pcVerifying','pcPhone','pcResult','pcLimit'] }
 ];
@@ -1098,6 +1116,7 @@ function jumpWhere(s) {
   if (s.screen === 'home') return s.region === 'abroad' ? 'homeAbroad' : 'home';
   if (s.screen === 'login') return 'rekycLogin';
   if (s.screen === 'phone' && s.path === 'login') return 'loginPhone';
+  if (s.screen === 'profile') { for (var pk in JUMPS) if (JUMPS[pk].st.screen === 'profile' && (JUMPS[pk].st.profilePage || '') === (s.profilePage || '')) return pk; return 'profile'; }
   for (var k in JUMPS) if (JUMPS[k].st.screen === s.screen) return k;
   return s.screen;
 }
@@ -1336,7 +1355,7 @@ class Component extends DCLogic {
       closeJump: function () { self.setState({ jumpOpen: false }); },
       jumpNow: jLabel(jw, en),
       jumpRows: jumpRows,
-      buildLine: en ? 'On master ' + BUILD_LINE : 'Sobre el maestro: ' + buildLineEs(BUILD_LINE), pkLabel: L('POST-KYC STANDALONE: BUILD 9', 'POST-KYC INDEPENDIENTE: COMPILACIÓN 9'), buildFont: L('12px', '11px'),
+      buildLine: en ? 'On master ' + BUILD_LINE : 'Sobre el maestro: ' + buildLineEs(BUILD_LINE), pkLabel: L('POST-KYC STANDALONE: BUILD 10', 'POST-KYC INDEPENDIENTE: COMPILACIÓN 10'), buildFont: L('12px', '11px'),
       // SCREEN NAME pill: copies the current screen reference so a review comment can say which screen it is about.
       copyScreenTag: function () { var tag = (JNUM[jw] ? JNUM[jw] + ' · ' : '') + jLabel(jw, en) + ' · ' + (en ? BUILD_LINE : buildLineEs(BUILD_LINE)).split(' · ')[0]; copyText(tag); if (self.tagTimer) clearTimeout(self.tagTimer); self.tagTimer = setTimeout(function () { self.setState({ tagCopied: false }); }, 1400); self.setState({ tagCopied: true }); },
       screenPillLabel: s.tagCopied ? L('COPIED', 'COPIADO') : L('SCREEN NAME', 'PANTALLA'),
@@ -1480,13 +1499,21 @@ class Component extends DCLogic {
       homeAccount: acctBiz ? 'business' : 'personal',
       homeName: (s.acctCur && s.acctCur.name) || '',
       homeUsd: (s.acctCur && s.acctCur.usd) || '',
-      homeProfile: function () { self.setState({ screen: 'profile', profileEdit: false, childRows: null }); },
-      homeEditEmail: function () { self.setState({ screen: 'profile', profileEdit: true, childRows: null }); },
+      homeProfile: function () { self.setState({ screen: 'profile', profileEdit: false, profilePage: '', childRows: null }); },
+      homeEditEmail: function () { self.setState({ screen: 'profile', profileEdit: true, profilePage: '', childRows: null }); },
       // Profile: a save is stored at once, for Personal and Business alike: unconfirmed until the link in the email is opened, or none when a Personal account removes its address.
       screenProfile: scr === 'profile',
       profileEdit: !!s.profileEdit,
       profileName: (s.acctCur && s.acctCur.name) || '',
-      profileBack: function () { self.setState({ screen: 'home', profileEdit: false, childRows: null }); },
+      profileBack: function () { self.setState({ screen: 'home', profileEdit: false, profilePage: '', childRows: null }); },
+      // Profile section (post-KYC): the page that shows, and the two flows that leave Profile for the identity check.
+      profilePage: s.profilePage || '',
+      profileSetPage: function (p) { self.setState({ profilePage: p || '', childRows: null }); },
+      profileChangePin: function () { self.setState(Object.assign({ profilePage: '', profileEdit: false, childRows: null }, JUMPS.pinKycIntro.st)); },
+      profileChangePhone: function () { self.setState(Object.assign({ profilePage: '', profileEdit: false, childRows: null, pcGoal: null, auth: null }, JUMPS.pcIntro.st)); },
+      profileSetLang: function (l) { self.setState({ lang: l === 'es' ? 'es' : 'en' }); },
+      // The biometric switch of Settings is the same setting the offer (L5) sets and the unlock screen (L6) reads.
+      profileBio: s.bioOn ? 'on' : '', profileSetBio: function (on) { self.setState({ bioOn: !!on }); },
       profileSave: function (p) { self.setState({ emailOver: (p && p.state) || 'unconfirmed', emailAddrOver: (p && p.email) || '', profileEdit: false }); },
       // Change phone number: the abridged KYC flow; state.pc marks it so the shared Netki and Verifying boards swap their copy and destinations.
       screenPcIntro: scr === 'pcIntro',

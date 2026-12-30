@@ -179,27 +179,37 @@ It is the master plus the post-KYC passes, not a fork. `prototype/postkyc.py` ru
 
 `prototype/pk/` holds what the passes read: `home_body.html` (Home from the header to the tab bar), `icons/` (the SVG
 files exported from Jeff's Figma frame "05_Hola-Juan", file Chivo Visual Design, node 487:7758) and
-`figma_05_Hola-Juan.png` (the frame, for comparison). It has build numbers of its own (`PK_BUILD` in `postkyc.py`), so it
+`figma_05_Hola-Juan.png` (the frame, for comparison). Since post-KYC build 10, `profile_pages.py` holds the Profile
+section: the rows of Profile, the nine pages under them (layers of the Profile board, named by its prop `page`; JUMP rows
+A2 to A9) and three trays, with the phone's own Face ID and fingerprint dialogs taken from the built `BiometricOffer`
+board. The standalone has build numbers of its own (`PK_BUILD` in `postkyc.py`), so it
 never takes a number from the master's sequence.
 
 - Build: `cd prototype && python3 postkyc.py`.
-- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 8 on
-  master build 869: journeys 106 / 1,854 checks / 3 with failures, all three by design (the journeys of builds 866 and
+- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 10 on
+  master build 870: journeys 108 / 1,988 checks / 3 with failures, all three by design (the journeys of builds 866 and
   867 expect the row of five test pills at the bottom on L7 and L8, and here it is at the top, since Home has a title
-  bar; the first change-log entry is the standalone's own); JUMP 1,977 checks / 0, English on Spanish 0; 748 suite
-  54 / 0; static 376 distinct, every one a button with no handler, as on the master; fuzz 300 runs / 0. (On master
-  build 866, builds 1 to 7: journeys 103 / 1,747 / 2.)
+  bar; the first change-log entry is the standalone's own); JUMP 58 rows in 2 languages, 2,383 checks / 0, English on
+  Spanish 0; 748 suite 54 / 0; static 472 distinct, every one a button with no handler (the master's, Home's, and since
+  build 10 the rows and buttons of the Profile section whose destination the app's captures do not show) or one of the
+  master's two duplicate DEV row names on Document; fuzz 300 runs / 0. (Build 9 on 870: journeys 107 / 1,864 / 3, JUMP
+  1,977, static 376. Build 8 on 869: 106 / 1,854 / 3. Builds 1 to 7 on 866: 103 / 1,747 / 2.)
 - Render: `CHIVO_SRC=<repo>/prototype/outpk_rig node render.js shots.json outdir`. Its headless browser hides scrollbars,
-  so the list's scrollbar on Home shows only in the real viewer.
+  so the list's scrollbar on Home shows only in the real viewer. A shot may carry `"scrollPk": px` to scroll the panels
+  of the Profile section before the picture (Profile and Chivo Contacts are longer than the phone).
 - Save to the artifact: `list_files` on the slug, check that the live files equal the last commit's `outpk/` by sha256,
   then `publish_files` with `mode: "patch"` and `base_version`.
 - Before the first build of a working session, and before any build that adds a screen or readies a slice for the
   master: `git merge origin/main` into `postkyc`, then build and run the rig on both `out/` and `outpk_rig/`. A look change
   made while Jeff is reviewing a screen may stay on the base it was reviewed on (post-KYC build 2 stayed on 866 while the
   master was at 868); the record says which master build a post-KYC build stands on.
-  `postkyc.py` changes nothing that `build.py` reads. The one shared file this branch changes is `suite/s_journeys.js`:
-  rule 50 of the build 854 journey counts an icon drawn as a filled shape too (`(?:stroke|fill)="#5C6279"`), which the
-  master passes unchanged.
+  `postkyc.py` changes nothing that `build.py` reads. The shared files this branch changes are `suite/s_journeys.js` and
+  `prototype/render.js`. In the journeys: rule 50 of the build 854 journey counts an icon drawn as a filled shape too
+  (`(?:stroke|fill)="#5C6279"`), which the master passes unchanged; and since post-KYC build 10 three counts are the
+  standalone's (57 JUMP rows after Welcome in the build 852 journey, 41 fields in rule 35 of the build 854 journey, and
+  Profile's three trays in the table of the build 869 journey), with a journey of its own, "Post-KYC 10: the Profile
+  section". Those three counts and that journey fail on the master's `out/` until the section is merged, by design. In
+  `render.js`: the picture of the Centro Histórico drawing and the option `scrollPk`.
 - A slice enters the master by moving its passes from `postkyc.py` into `build.py` as a numbered master build, through
   `buildsync.py` like any other build. Until then no other chat needs this branch.
 

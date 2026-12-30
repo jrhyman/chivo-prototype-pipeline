@@ -99,7 +99,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"next":{"editor":null},"back":{"editor":null},"forgot":{"editor":null},"account":{"editor":"text","default":"","section":"Flow"},"purpose":{"editor":"enum","options":["login","rekyc","add"],"default":"login","section":"Flow"},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"next":{"editor":null},"back":{"editor":null},"forgot":{"editor":null},"account":{"editor":"text","default":"","section":"Flow"},"purpose":{"editor":"enum","options":["login","rekyc","add","bio"],"default":"login","section":"Flow"},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
 var PIN_LEN = 6;
 var CHECK_MS = 800;     // stand-in for the server's PIN check
 var MAX_TRIES = 5;      // after this many wrong PINs the keypad locks and the user is sent to the reset. The same in the real app (Jeff, Dec 2 and Dec 7, 2026): no expiry, per account, biometric failures not counted
@@ -111,13 +111,13 @@ function wrong(p) { return /^0+$/.test(p); }
 // Copy, both languages (Spanish is a draft).
 var STR = {
   en: { bar: 'Log In', back: 'Back', del: 'Delete last digit', forgot: 'Forgot Your PIN?', resetPin: 'Reset Your PIN',
-    h2: 'Enter Your PIN', intro: 'Enter the 6-digit PIN you use to open Chivo.', introFor: 'Enter the 6-digit PIN for {a}.',
+    h2: 'Enter Your PIN', barBio: 'Settings', introBio: 'Enter your PIN to turn on Face ID or fingerprint unlock.', intro: 'Enter the 6-digit PIN you use to open Chivo.', introFor: 'Enter the 6-digit PIN for {a}.',
     barAdd: 'Create Account', introAdd: 'Enter the 6-digit PIN of your Chivo account to open another account.', introAddFor: 'Enter the 6-digit PIN for {a} to open another account.',
     okLegacy: 'PIN confirmed.',
     introRekyc: 'Enter your 6-digit PIN to continue your verification.', introRekycFor: 'Enter the 6-digit PIN for {a} to continue your verification.',
     bad: 'Incorrect PIN. Try again.', badLeft: 'Incorrect PIN. 1 attempt left.', locked: 'Too many attempts. Reset your PIN to continue.', checking: 'Checking…', ok: 'Welcome back.' },
   es: { bar: 'Iniciar sesión', back: 'Atrás', del: 'Borrar el último dígito', forgot: '¿Olvidaste tu PIN?', resetPin: 'Restablece tu PIN',
-    h2: 'Ingresa tu PIN', intro: 'Ingresa el PIN de 6 dígitos con el que abres Chivo.', introFor: 'Ingresa el PIN de 6 dígitos de {a}.',
+    h2: 'Ingresa tu PIN', barBio: 'Configuración', introBio: 'Ingresa tu PIN para activar el desbloqueo con Face ID o huella.', intro: 'Ingresa el PIN de 6 dígitos con el que abres Chivo.', introFor: 'Ingresa el PIN de 6 dígitos de {a}.',
     barAdd: 'Crear cuenta', introAdd: 'Ingresa el PIN de 6 dígitos de tu cuenta Chivo para abrir otra cuenta.', introAddFor: 'Ingresa el PIN de 6 dígitos de {a} para abrir otra cuenta.',
     okLegacy: 'PIN confirmado.',
     introRekyc: 'Ingresa tu PIN de 6 dígitos para continuar con tu verificación.', introRekycFor: 'Ingresa el PIN de 6 dígitos de {a} para continuar con tu verificación.',
@@ -229,13 +229,13 @@ class Component extends DCLogic {
       navy: navy,
       showStrip: this.rekyc(),
       // Bar: on purpose rekyc the user is still logging in, so the bar reads Log In; the section strip stays because the verification follows.
-      barTitle: this.rekyc() ? (lang === 'es' ? 'Iniciar sesión' : 'Log In') : (this.add() ? T.barAdd : T.bar),
+      barTitle: this.props.purpose === 'bio' ? T.barBio : this.rekyc() ? (lang === 'es' ? 'Iniciar sesión' : 'Log In') : (this.add() ? T.barAdd : T.bar),
       titlePad: '57px',
       t: T, lang: lang, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
       toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
       h2: T.h2,
       // account: set when the person picked one of several accounts on the number; the screen names whose PIN this is.
-      intro: (this.rekyc() ? (this.props.account ? T.introRekycFor.replace('{a}', this.props.account) : T.introRekyc) : this.add() ? (this.props.account ? T.introAddFor.replace('{a}', this.props.account) : T.introAdd) : (this.props.account ? T.introFor.replace('{a}', this.props.account).replace(/\.\.$/, '.') : T.intro)),
+      intro: this.props.purpose === 'bio' ? T.introBio : (this.rekyc() ? (this.props.account ? T.introRekycFor.replace('{a}', this.props.account) : T.introRekyc) : this.add() ? (this.props.account ? T.introAddFor.replace('{a}', this.props.account) : T.introAdd) : (this.props.account ? T.introFor.replace('{a}', this.props.account).replace(/\.\.$/, '.') : T.intro)),
       boxes: boxes,
       digits: s.digits,
       onType: function (e) { self.setDigits(e.target.value); },
