@@ -263,7 +263,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #F9AE00;outline-offset:2p
 </sc-if>
 <sc-if value="{{screenHome}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
-<dc-import name="Home" lang="{{lang}}" langPill="{{noLangPill}}" navy="{{navy}}" region="{{homeRegion}}" email="{{homeEmailState}}" emailAddr="{{homeEmailAddr}}" account="{{homeAccount}}" displayName="{{homeName}}" usd="{{homeUsd}}" photo="{{profilePhoto}}" profile="{{homeProfile}}" editEmail="{{homeEditEmail}}" exit="{{homeExit}}" back="{{homeBack}}" notifications="{{push}}" onNotifications="{{setPush}}" asked="{{homeAsked}}" onAsked="{{setHomeAsked}}" report="{{devReport}}" hint-size="390px,844px"></dc-import>
+<dc-import name="Home" lang="{{lang}}" langPill="{{noLangPill}}" navy="{{navy}}" region="{{homeRegion}}" email="{{homeEmailState}}" emailAddr="{{homeEmailAddr}}" account="{{homeAccount}}" displayName="{{homeName}}" usd="{{homeUsd}}" photo="{{profilePhoto}}" profile="{{homeProfile}}" receive="{{homeReceive}}" editEmail="{{homeEditEmail}}" exit="{{homeExit}}" back="{{homeBack}}" notifications="{{push}}" onNotifications="{{setPush}}" asked="{{homeAsked}}" onAsked="{{setHomeAsked}}" report="{{devReport}}" hint-size="390px,844px"></dc-import>
 </div>
 </sc-if>
 <!-- Known device: Log in with DEVICE: KNOWN opens here: the PIN or biometrics, no phone number and no SMS code. -->
@@ -324,7 +324,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #F9AE00;outline-offset:2p
 <!-- Profile: the email on the account (edit, resend, status) and Log out. Opened from the Profile tab on Home and from Change email on the nudge. -->
 <sc-if value="{{screenProfile}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
-<dc-import name="Profile" lang="{{lang}}" langPill="{{noLangPill}}" navy="{{navy}}" account="{{homeAccount}}" email="{{homeEmailState}}" emailAddr="{{homeEmailAddr}}" startEdit="{{profileEdit}}" name="{{profileName}}" save="{{profileSave}}" logout="{{doLogout}}" back="{{profileBack}}" page="{{profilePage}}" onPage="{{profileSetPage}}" changePin="{{profileChangePin}}" changePhone="{{profileChangePhone}}" onLang="{{profileSetLang}}" bio="{{profileBio}}" onBio="{{profileSetBio}}" photo="{{profilePhoto}}" onPhoto="{{profileSetPhoto}}" report="{{devReport}}" hint-size="390px,844px"></dc-import>
+<dc-import name="Profile" lang="{{lang}}" langPill="{{noLangPill}}" navy="{{navy}}" account="{{homeAccount}}" email="{{homeEmailState}}" emailAddr="{{homeEmailAddr}}" startEdit="{{profileEdit}}" name="{{profileName}}" save="{{profileSave}}" logout="{{doLogout}}" back="{{profileBack}}" page="{{profilePage}}" onPage="{{profileSetPage}}" changePin="{{profileChangePin}}" changePhone="{{profileChangePhone}}" onLang="{{profileSetLang}}" bio="{{profileBio}}" onBio="{{profileSetBio}}" photo="{{profilePhoto}}" onPhoto="{{profileSetPhoto}}" usd="{{homeUsd}}" report="{{devReport}}" hint-size="390px,844px"></dc-import>
 </div>
 </sc-if>
 
@@ -526,6 +526,8 @@ var JUMPS = {
   profContacts: { label: 'Profile: Chivo Contacts', row: 'Contacts', st: { screen: 'profile', kyc: 'post', profilePage: 'contacts' } },
   profSupport: { label: 'Profile: Support', row: 'Support', st: { screen: 'profile', kyc: 'post', profilePage: 'support' } },
   profEmail: { label: 'Profile: Email Address (edit, resend)', row: 'Email Address', st: { screen: 'profile', kyc: 'post', profilePage: 'email' } },
+  moneyReceive: { label: 'Receive Bitcoin (first draft)', row: 'Receive Bitcoin', st: { screen: 'profile', kyc: 'post', profilePage: 'receive' } },
+  moneySend: { label: 'Send Dollars (first draft)', row: 'Send Dollars', st: { screen: 'profile', kyc: 'post', profilePage: 'send' } },
   pinPhone: { label: 'PIN reset: phone → SMS code', row: 'Phone number → SMS code', st: { screen: 'authPhone', auth: 'reset', path: 'login', kyc: 'post', device: 'known', resetFrom: 'unlock' } },
   // PIN reset identity check: the same abridged KYC as Change phone (intro → document → Netki capture and selfie), then the new PIN. state.pcGoal ('pin' | 'phone') tells the shared screens which flow they are in.
   pinKycIntro: { label: 'PIN reset: identity check intro', row: 'Identity check: intro', st: { screen: 'pcIntro', pc: true, pcGoal: 'pin', auth: 'reset', kyc: 'post' } },
@@ -591,6 +593,8 @@ var JUMPS_ES = {
   profContacts: ['Perfil: Contactos Chivo', 'Contactos'],
   profSupport: ['Perfil: Soporte', 'Soporte'],
   profEmail: ['Perfil: Correo electrónico (editar, reenviar)', 'Correo electrónico'],
+  moneyReceive: ['Recibir Bitcoin (primer borrador)', 'Recibir Bitcoin'],
+  moneySend: ['Enviar dólares (primer borrador)', 'Enviar dólares'],
   pinPhone: ['Restablecer PIN: celular → código SMS', 'Número de celular → código SMS'],
   pinKycIntro: ['Restablecer PIN: introducción de la verificación de identidad', 'Verificación de identidad: introducción'],
   pinKycDoc: ['Restablecer PIN: verificación de documento', 'Verificación de identidad: documento'],
@@ -621,6 +625,8 @@ var BUILD_LINE = 'build 872 · Dec 30, 2026 · 7:12 AM PT · 15:12 GMT';
 
 // Change log for the CHANGE LOG pill: one line per build, newest first; prepend a line on every publish. Builds 512 to 697 are in the project doc claude/chivo-prototype-changelog-512-697.md.
 var CHANGELOG = [
+  { en: 'POST-KYC 17 · Dec 30, 2026 · 9:32 AM PT · 17:32 GMT · RECEIVE BITCOIN AND SEND DOLLARS, FIRST DRAFTS (JUMP M1 and M2; Jeff has not reviewed them). The two screens of the app’s captures that were still not drawn, in the 4.0 patterns. Receive Bitcoin: the QR code and the address in one box with Copy, the choice Dollars or Bitcoin, Receive With Lightning, Request Amount. Receive on Home opens it, and Top Up at an ATM now shows its three steps over it, as the app does, so Done leaves the person on their code. Send Dollars: the available balance, the amount, the recipient, the keypad of the PIN screen with a decimal point, Continue, Change Recipient. A saved contact in Chivo Contacts opens it. Not captured, so they do nothing here: the Dollars side of Receive, Receive With Lightning, Request Amount, everything after Continue, and what Send on Home opens. The code is a drawing that does not scan and the address is made up.',
+    es: 'POST-KYC 17 · Dec 30, 2026 · 9:32 AM PT · 17:32 GMT · RECIBIR BITCOIN Y ENVIAR DÓLARES, PRIMEROS BORRADORES (IR A M1 y M2; Jeff no los ha revisado). Las dos pantallas de las capturas de la app que faltaba dibujar, en los patrones 4.0. Recibir Bitcoin: el código QR y la dirección en un recuadro con Copiar, la elección Dólares o Bitcoin, Recibir con Lightning, Solicitar monto. Recibir en Inicio la abre, y Recargar en un cajero ahora muestra sus tres pasos sobre ella, como en la app, así que Listo deja a la persona en su código. Enviar dólares: el saldo disponible, el monto, el destinatario, el teclado de la pantalla del PIN con un punto decimal, Continuar, Cambiar destinatario. La abre un contacto guardado en Contactos Chivo. Sin capturas, así que aquí no hacen nada: el lado Dólares de Recibir, Recibir con Lightning, Solicitar monto, todo lo que sigue a Continuar y lo que abre Enviar en Inicio. El código es un dibujo que no se puede escanear y la dirección es inventada.' },
   { en: 'POST-KYC 16 · Dec 30, 2026 · 9:01 AM PT · 17:01 GMT · HOME: THE SEVEN OPEN POINTS, DECIDED (Jeff, Dec 30, line by line). The profile circle stays and shows the profile photo once one is set on Profile. The total stays exact, with cents (“it must show the exact balance inclusive of cents”). No USD tag on the screen: “$” means dollars, “BTC” marks Bitcoin. Refresh stays an icon. The greeting keeps the first name. In the list a Bitcoin row leads with the Bitcoin amount, with its dollar value under it, as the balance card does (“agreed make the change”). The scan icon is Google’s Material icon for scanning a QR code (“whatever is the most commonly understood icon”); it was the icon of his Figma frame.',
     es: 'POST-KYC 16 · Dec 30, 2026 · 9:01 AM PT · 17:01 GMT · INICIO: LOS SIETE PUNTOS ABIERTOS, DECIDIDOS (Jeff, 30 dic, línea por línea). El círculo de perfil se queda y muestra la foto de perfil cuando se ha elegido una en Perfil. El total sigue exacto, con centavos (“it must show the exact balance inclusive of cents”). Ninguna etiqueta USD en la pantalla: “$” significa dólares, “BTC” marca Bitcoin. Actualizar sigue como ícono. El saludo conserva el nombre de pila. En la lista, una fila de Bitcoin empieza con la cantidad de Bitcoin, con su valor en dólares debajo, como la tarjeta de saldos (“agreed make the change”). El ícono de escanear es el de Material de Google para escanear un código QR (“whatever is the most commonly understood icon”); era el ícono de su marco de Figma.' },
   { en: 'POST-KYC 15 · Dec 30, 2026 · 8:45 AM PT · 16:45 GMT · SETTINGS: THE ROW READS “CHANGE NUMBER” (Jeff, Dec 30: “yes”). In Settings the row that opens the Change Number flow reads “Change Number” in English. It read “Change Phone”, while its Spanish already read “Cambiar número” and the flow it opens is the one called Change Number. Copy only, English only.',
@@ -1006,7 +1012,7 @@ var CHANGELOG = [
 ];
 
 // NEW tags in the JUMP menu: CHANGED_IN maps a jump key to the build that last changed that screen; bump the entry with every publish that touches the screen.
-var CHANGED_IN = { rekycPick: 854, rekycPin: 864, pinKycIntro: 854, pinKycDoc: 869, pinKycVerifying: 870, pinNew: 864, document: 869, welcome: 872, unlock: 865, accounts: 854, profSettings: 872, profAuto: 872, profMore: 872, profAtm: 872, profAtmWd: 872, profAtmScan: 872, profContacts: 872, profSupport: 872, profEmail: 872, profile: 872, home: 870, contact: 869, account: 854, phone: 865, verifying: 870, loginPhone: 865, pinDone: 859, pcResult: 854, fundsPersonal: 869, fundsBusiness: 869, address: 854, pinPhone: 865, pcPhone: 865, netkiDui: 854, netkiPassport: 854, netkiBusiness: 854, verifyingBiz: 870, pcIntro: 859, pcDoc: 869, loginPin: 864, bioOffer: 854, pinCreate: 864, idDetails: 869, documentBusiness: 869, pcVerifying: 870, rekycLogin: 854, rekycResume: 865, rekycRescan: 869, acctMixed: 854, idDetailsBusiness: 869, pep: 869, declaration: 869, outcome: 870, reviewStatus: 859, pinLimit: 854, pcLimit: 854, docsUpdate: 859, register: 854, homeAbroad: 854 };
+var CHANGED_IN = { rekycPick: 854, rekycPin: 864, pinKycIntro: 854, pinKycDoc: 869, pinKycVerifying: 870, pinNew: 864, document: 869, welcome: 872, unlock: 865, accounts: 854, profSettings: 872, profAuto: 872, profMore: 872, profAtm: 872, profAtmWd: 872, profAtmScan: 872, profContacts: 872, profSupport: 872, profEmail: 872, moneyReceive: 872, moneySend: 872, profile: 872, home: 870, contact: 869, account: 854, phone: 865, verifying: 870, loginPhone: 865, pinDone: 859, pcResult: 854, fundsPersonal: 869, fundsBusiness: 869, address: 854, pinPhone: 865, pcPhone: 865, netkiDui: 854, netkiPassport: 854, netkiBusiness: 854, verifyingBiz: 870, pcIntro: 859, pcDoc: 869, loginPin: 864, bioOffer: 854, pinCreate: 864, idDetails: 869, documentBusiness: 869, pcVerifying: 870, rekycLogin: 854, rekycResume: 865, rekycRescan: 869, acctMixed: 854, idDetailsBusiness: 869, pep: 869, declaration: 869, outcome: 870, reviewStatus: 859, pinLimit: 854, pcLimit: 854, docsUpdate: 859, register: 854, homeAbroad: 854 };
 // Per-viewer seen state: this browser's localStorage, with an in-memory fallback. Prototype only.
 var SEEN_MEM = {};
 function seenMap() {
@@ -1027,6 +1033,7 @@ var JMENU = [
   { ids: ['welcome'], solo: 'W' },
   { key: 'reg', head: 'REGISTER', headEs: 'REGISTRO', letter: 'R', ids: ['register','phone','account','idDetails','idDetailsBusiness','pinCreate','contact','address','document','documentBusiness','netkiDui','netkiPassport','netkiBusiness','verifying','verifyingBiz','fundsPersonal','fundsBusiness','pep','declaration','outcome'] },
   { key: 'log', head: 'LOG IN', headEs: 'INICIO DE SESIÓN', letter: 'L', ids: ['rekycLogin','loginPhone','accounts','loginPin','bioOffer','unlock','home','homeAbroad','rekycPick','rekycPin','rekycResume','rekycRescan','acctMixed','reviewStatus','docsUpdate'] },
+  { key: 'money', head: 'MONEY', headEs: 'DINERO', letter: 'M', ids: ['moneyReceive','moneySend'] },
   { key: 'acct', head: 'ACCOUNT', headEs: 'CUENTA', letter: 'A', ids: ['profile','profSettings','profAuto','profMore','profAtm','profAtmWd','profAtmScan','profContacts','profSupport','profEmail'] },
   { key: 'pin', head: 'PIN RESET', headEs: 'RESTABLECER PIN', letter: 'P', ids: ['pinPhone','pinKycIntro','pinKycDoc','pinKycVerifying','pinNew','pinDone','pinLimit'] },
   { key: 'pc', head: 'CHANGE PHONE', headEs: 'CAMBIO DE NÚMERO', letter: 'C', ids: ['pcIntro','pcDoc','pcVerifying','pcPhone','pcResult','pcLimit'] }
@@ -1372,7 +1379,7 @@ class Component extends DCLogic {
       closeJump: function () { self.setState({ jumpOpen: false }); },
       jumpNow: jLabel(jw, en),
       jumpRows: jumpRows,
-      buildLine: en ? 'On master ' + BUILD_LINE : 'Sobre el maestro: ' + buildLineEs(BUILD_LINE), pkLabel: L('POST-KYC STANDALONE: BUILD 16', 'POST-KYC INDEPENDIENTE: COMPILACIÓN 16'), buildFont: L('12px', '11px'),
+      buildLine: en ? 'On master ' + BUILD_LINE : 'Sobre el maestro: ' + buildLineEs(BUILD_LINE), pkLabel: L('POST-KYC STANDALONE: BUILD 17', 'POST-KYC INDEPENDIENTE: COMPILACIÓN 17'), buildFont: L('12px', '11px'),
       // SCREEN NAME pill: copies the current screen reference so a review comment can say which screen it is about.
       copyScreenTag: function () { var tag = (JNUM[jw] ? JNUM[jw] + ' · ' : '') + jLabel(jw, en) + ' · ' + (en ? BUILD_LINE : buildLineEs(BUILD_LINE)).split(' · ')[0]; copyText(tag); if (self.tagTimer) clearTimeout(self.tagTimer); self.tagTimer = setTimeout(function () { self.setState({ tagCopied: false }); }, 1400); self.setState({ tagCopied: true }); },
       screenPillLabel: s.tagCopied ? L('COPIED', 'COPIADO') : L('SCREEN NAME', 'PANTALLA'),
@@ -1532,6 +1539,8 @@ class Component extends DCLogic {
       homeName: (s.acctCur && s.acctCur.name) || '',
       homeUsd: (s.acctCur && s.acctCur.usd) || '',
       homeProfile: function () { self.setState({ screen: 'profile', profileEdit: false, profilePage: '', childRows: null }); },
+      // Receive on Home opens Receive Bitcoin, a layer of the Profile board for now (post-KYC build 17); its back arrow returns to Home.
+      homeReceive: function () { self.setState({ screen: 'profile', profileEdit: false, profilePage: 'receive', childRows: null }); },
       homeEditEmail: function () { self.setState({ screen: 'profile', profileEdit: true, profilePage: 'email', childRows: null }); },
       // Profile: a save is stored at once, for Personal and Business alike: unconfirmed until the link in the email is opened, or none when a Personal account removes its address.
       screenProfile: scr === 'profile',

@@ -10,7 +10,7 @@ for (let r = 0; r < RUNS; r++) {
   const W = ex.start(); const trail = []; const es = rnd() < 0.4;
   try {
     if (es) { W.click('ES'); trail.push('ES'); }
-    if (rnd() < 0.8) { W.click(es ? 'IR A' : 'JUMP'); const rows = W.clickables().filter(v => /^(W|[RLAPC]\d+) [·↳]/.test(W.label(v))); const row = pick(rows); trail.push(W.label(row).slice(0, 30)); W.click(row); }
+    if (rnd() < 0.8) { W.click(es ? 'IR A' : 'JUMP'); const rows = W.clickables().filter(v => /^(W|[A-Z]\d+) [·↳]/.test(W.label(v))); const row = pick(rows); trail.push(W.label(row).slice(0, 30)); W.click(row); }
     for (let s = 0; s < STEPS; s++) {
       const x = rnd(); actions++;
       if (x < 0.12) { const ms = pick([200, 1500, 4000, 31000]); W.advance(ms); trail.push('wait' + ms); }

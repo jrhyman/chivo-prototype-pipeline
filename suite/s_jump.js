@@ -5,7 +5,7 @@ const JUMPS = new Function(code.slice(code.indexOf('var JUMPS = {'), code.indexO
 const out = { checks: 0, fails: [] }; const ok = (c, msg) => { out.checks++; if (!c) out.fails.push(msg); return c; };
 const BAD = /\bundefined\b|\bNaN\b|\[object Object\]|\{\{|\}\}/;
 const texts = W => { const a = []; (function walk(l) { for (const v of l) { if (v.text != null) { const t = v.text.replace(/\s+/g, ' ').trim(); if (t) a.push(t); } else if (v.tag !== 'option') walk(v.children || []); } })(W.tree); return a; };
-const rowRe = /^(W|[RLAPC]\d+) [·↳] ?/;
+const rowRe = /^(W|[A-Z]\d+) [·↳] ?/;
 const W0 = ex.start(); ex.go(W0, ['JUMP']);
 const rows = W0.clickables().map(W0.label).filter(l => rowRe.test(l));
 ok(rows.length === Object.keys(JUMPS).length, 'JUMP menu shows ' + rows.length + ' rows but JUMPS has ' + Object.keys(JUMPS).length);

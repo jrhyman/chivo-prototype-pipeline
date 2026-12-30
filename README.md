@@ -273,25 +273,35 @@ holds it: `photoSet` in Main, the props `photo` and `onPhoto`); the total is the
 no figure of the list carries USD and a Bitcoin row leads with the Bitcoin amount, with its dollar value under it; Refresh
 stays an icon; the greeting keeps the first name; and the scan icon is Google's Material icon "QR code scanner", taken from
 the candidate on his Figma page (`pk/icons/scan_material.svg`; `icon_scan_frame()` in `postkyc.py` is the frame's icon,
-which builds 1 to 15 had). The DEV row "Amounts and name" of Home states those rules for engineering. Record:
-`claude/chivo-postkyc-changes-2026-12-30.md` in the Project.
+which builds 1 to 15 had). The DEV row "Amounts and name" of Home states those rules for engineering. Since build 17 the
+two screens of the board that had not been drawn exist as first drafts, which Jeff has not reviewed: Receive Bitcoin and
+Send Dollars, in `pk/money_pages.py`. They are layers of the Profile board for now (pages `receive` and `send`), because Send
+Dollars opens from a saved contact of Chivo Contacts and Receive Bitcoin lies under the top-up steps of ATMs, as in the app;
+Receive on Home opens Receive Bitcoin through the flow player (`homeReceive`), after the notification step when that is due
+(Home's `tapReceive`, `pkAfter`). In the JUMP menu they have a section of their own, M · MONEY (M1, M2), and while one of them
+shows, the board reports their own DEV rows (`moneyRows`), which say what was not captured. The QR code is a drawing that does
+not scan (`qr_svg`), and the address is a made-up string with letters no Bitcoin address has (`address`). When Send, Receive
+and Convert are captured whole and drawn, they move to a board of their own. Since this build the suites take any section
+letter in the JUMP menu (`[A-Z]` where they had `[RLAPC]`). Record: `claude/chivo-postkyc-changes-2026-12-30.md` in the Project.
 
 The standalone's new copy is on the copy review sheet as a tab of its own, "Post-KYC (new)", since Dec 30, 2026 (Jeff:
 "add all new spanish to the review sheet"). `prototype/pk/sheet_rows.py` makes its rows: every English/Spanish pair
 that the standalone's boards hold and the master's do not, with the columns of the tab "New since sign-off"; how to
 run it is at the top of the file, and the rows that went onto the sheet are in `prototype/pk/sheet/`. The master's tab
-is still made by `prototype/copy/sheet_tab.py` and is not touched by this. Ten pages: JUMP rows A2 to A10 and the
-PIN step for biometrics. The standalone has build numbers of its own (`PK_BUILD` in `postkyc.py`), so it
+is still made by `prototype/copy/sheet_tab.py` and is not touched by this. Twelve pages: JUMP rows A2 to A10, M1 and M2,
+and the PIN step for biometrics. The standalone has build numbers of its own (`PK_BUILD` in `postkyc.py`), so it
 never takes a number from the master's sequence.
 
 - Build: `cd prototype && python3 postkyc.py`.
-- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 16 on
-  master build 872: journeys 115 / 2,181 checks / 3 with failures, all three by design (the journeys of builds 866 and
+- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 17 on
+  master build 872: journeys 116 / 2,278 checks / 3 with failures, all three by design (the journeys of builds 866 and
   867 expect the row of five test pills at the bottom on L7 and L8, and here it is at the top, since Home has a title
-  bar; the first change-log entry is the standalone's own); JUMP 59 rows in 2 languages, 2,437 checks / 0, English on
-  Spanish 0; 748 suite 54 / 0; static 472 distinct, every one a button with no handler (the master's, Home's, and since
-  build 10 the rows and buttons of the Profile section whose destination the app's captures do not show) or one of the
-  master's two duplicate DEV row names on Document; fuzz 300 runs / 0. (Build 15 on 872: journeys 114 / 2,156 / 3, JUMP 2,433. Build 14 on 872: journeys 113 / 2,145 / 3. Build 13 on 872: journeys 112 / 2,132 / 3. Build 12 on 872: journeys 111 / 2,114 / 3.
+  bar; the first change-log entry is the standalone's own); JUMP 61 rows in 2 languages, 2,505 checks / 0, English on
+  Spanish 0; 748 suite 54 / 0; static 488 distinct, every one a button with no handler (the master's, Home's, since
+  build 10 the rows and buttons of the Profile section whose destination the app's captures do not show, and since build
+  17 the two halves of Dollars / Bitcoin, Receive With Lightning and Request Amount on Receive Bitcoin, 16 of the 488) or
+  one of the master's two duplicate DEV row names on Document; fuzz 300 runs / 0. (Build 16 on 872: journeys 115 / 2,181 / 3,
+  JUMP 59 rows, 2,437, static 472. Build 15 on 872: journeys 114 / 2,156 / 3, JUMP 2,433. Build 14 on 872: journeys 113 / 2,145 / 3. Build 13 on 872: journeys 112 / 2,132 / 3. Build 12 on 872: journeys 111 / 2,114 / 3.
   Build 11 on 871: journeys 109 / 2,072 / 3.
   Build 10 on 870: journeys 108 / 1,988 / 3, JUMP 58 rows, 2,383. Build 9 on 870: 107 / 1,864 / 3, JUMP 1,977, static 376. Build 8 on 869: 106 / 1,854 / 3. Builds 1 to
   7 on 866: 103 / 1,747 / 2.)

@@ -28,7 +28,10 @@ Information lead, Add a Contact, a contact's own screen and Send, what follows t
 tray, and Support (drawn here as the Chivo Support numbers, which is Claude's proposal)."""
 import re
 
-PAGES = ['email', 'settings', 'auto', 'more', 'atm', 'atmWithdraw', 'atmScan', 'contacts', 'support', 'bioPin']
+import sys
+import money_pages as MP   # Receive Bitcoin and Send Dollars (first drafts, post-KYC build 17): layers of this board for now
+
+PAGES = ['email', 'settings', 'auto', 'more', 'atm', 'atmWithdraw', 'atmScan', 'contacts', 'support', 'bioPin'] + MP.PAGES
 
 def ico(d, size=20):
     return ('<svg aria-hidden="true" width="%d" height="%d" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none">%s</svg>' % (size, size, d))
@@ -131,7 +134,7 @@ STATUS = '<p role="status" style="flex: none; margin: 0 0 16px; padding: 10px 14
 # A stand-in for the person's photo: a drawn figure, never a real face.
 PHOTO = ('<svg aria-hidden="true" viewBox="0 0 52 52" style="display: block; width: 100%; height: 100%"><rect width="52" height="52" fill="#C9D3F0"></rect><circle cx="26" cy="21" r="9" fill="#243374"></circle><path d="M8 52c0-11 8-17 18-17s18 6 18 17z" fill="#243374"></path></svg>')
 
-def template(chev, support, phone_svg, email_cards, logout):
+def template(chev, support, phone_svg, email_cards, logout, coin):
     P = {}
     SWITCH = ('<button type="button" role="switch" aria-checked="{{bioOn}}" aria-label="{{t.bio}}" onClick="{{toggleBio}}" style="flex: none; width: 52px; height: 44px; border: 0; padding: 0; background: transparent; display: flex; align-items: center; cursor: pointer">'
               '<span aria-hidden="true" style="position: relative; display: block; width: 52px; height: 32px; border-radius: 999px; background: {{bioTrack}}; box-shadow: inset 0 1px 1px rgba(16,40,95,0.28); outline: {{bioRing}}; outline-offset: 1px">'
@@ -181,9 +184,9 @@ def template(chev, support, phone_svg, email_cards, logout):
     P['contacts'] = page('pgContacts', 'contactsBar', '\n'.join([
         '<button type="button" style="%s">{{t.addContact}}</button>' % WHITE,
         '<input id="pkContactSearch" type="search" aria-label="{{t.searchContacts}}" placeholder="{{t.searchContacts}}" value="{{contactQuery}}" onChange="{{onContactQuery}}" style="flex: none; margin-top: 16px; height: 56px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(18,26,58,0.12); background: #EDEEF4; padding: 0 24px; font-size: 18px; color: #121A3A; box-shadow: inset 0 1px 1px rgba(16,40,95,0.22), 0 1px 1px #FFFFFF">',
+        '<!-- The saved contacts. Since post-KYC build 17 a row is a button: a tap opens Send Dollars to that contact, as in the app. -->\n'
         '<ul aria-label="{{t.contactsBar}}" style="flex: none; margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column">\n<sc-for list="{{contactList}}" as="c" hint-placeholder-count="5">\n'
-        '<li style="display: flex; align-items: center; gap: 14px; min-height: 56px; border-bottom: 1px solid #EAECF5"><span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 999px; background: #EAECF5; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">{{c.initials}}</span>'
-        '<span style="%s">{{c.name}}</span>' % LLABEL + chev + '</li>\n</sc-for>\n</ul>',
+        + MP.contact_row(sys.modules[__name__], chev) + '\n</sc-for>\n</ul>',
         '<sc-if value="{{noContacts}}" hint-placeholder-val="{{ false }}">\n<p style="flex: none; margin: 20px 0 0; font-size: 14px; line-height: 18px; color: #5C6279">{{t.noContacts}}</p>\n</sc-if>',
         '<!-- Find and manage contacts: a box that opens and closes. -->',
         '<div style="flex: none; margin-top: 32px; %s; display: flex; flex-direction: column"><button type="button" aria-expanded="{{findOpen}}" onClick="{{toggleFind}}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; margin: -8px 0; padding: 0; border: 0; background: transparent; color: {{navy}}; font-family: inherit; font-size: 16px; line-height: 20px; font-weight: 600; text-align: left; cursor: pointer"><span style="flex: 1">{{t.findHead}}</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.5" stroke-linecap="round" style="flex: none; display: block"><path d="M5 12h14"></path><path d="M12 5v14" style="display: {{findPlus}}"></path></svg></button>' % BOX
@@ -199,6 +202,8 @@ def template(chev, support, phone_svg, email_cards, logout):
         '<p style="%s">{{t.supportBody}}</p>' % BODY,
         '<div style="flex: none; margin-top: 20px">\n' + support + '\n</div>',
     ]))
+    # Receive Bitcoin and Send Dollars (first drafts, post-KYC build 17).
+    P.update(MP.template(sys.modules[__name__], coin))
     # The PIN that turns biometrics on is typed on the master's own PIN screen.
     P['bioPin'] = ('<sc-if value="{{pgBioPin}}" hint-placeholder-val="{{ false }}">\n<div data-pk-page="pgBioPin" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; z-index: 6">\n'
                    '<dc-import name="PinEnter" lang="{{lang}}" langPill="{{noPill}}" navy="{{navy}}" purpose="bio" next="{{bioPinNext}}" back="{{goSettings}}" forgot="{{goChangePin}}" hint-size="390px,844px">\n</dc-import>\n</div>\n</sc-if>')
@@ -321,11 +326,12 @@ VALUES = '''      // ---- The Profile section (post-KYC) ----
       // Language: the app's own setting, the same one the switch on Welcome sets, and drawn as that switch: the chosen language in gold.
       langIsEs: lang === 'es' ? 'true' : 'false', esSeg: lang === 'es' ? '#243374' : 'transparent', esInk: lang === 'es' ? '#FFFFFF' : '#121A3A', pickEs: function () { setLang('es'); },
       langIsEn: lang !== 'es' ? 'true' : 'false', enSeg: lang !== 'es' ? '#243374' : 'transparent', enInk: lang !== 'es' ? '#FFFFFF' : '#121A3A', pickEn: function () { setLang('en'); },
-      // ATM: the top-up steps are a tray over the ATM page.
-      atmTray: !!s.atmTray, atmTopUpOpen: function () { self.setState({ atmTray: true }); }, atmTopUpClose: function () { self.setState({ atmTray: false }); },
-      // Contacts: sample names; the search filters them.
+      // ATM: Top Up at an ATM opens Receive Bitcoin with the three steps as a tray over it, as the app does (post-KYC build 17; builds 10 to 16 had the
+      // tray over ATMs, because Receive was not drawn). Done, or a tap outside, leaves the person on their code; the back arrow there returns to ATMs.
+      atmTray: !!s.atmTray && pg === 'receive', atmTopUpOpen: function () { self.setState({ atmTray: true, recvVia: 'atm', recvCopied: false }); self.go('receive'); }, atmTopUpClose: function () { self.setState({ atmTray: false }); },
+      // Contacts: sample names; the search filters them. A tap on one opens Send Dollars to that contact (post-KYC build 17).
       contactQuery: s.contactQuery || '', onContactQuery: function (e) { self.setState({ contactQuery: e.target.value || '' }); },
-      contactList: shown.map(function (n) { return { name: n, initials: initials(n) }; }), noContacts: shown.length === 0,
+      contactList: shown.map(function (n) { return { name: n, initials: initials(n), open: function () { self.setState({ sendTo: n, amt: '' }); self.go('send'); } }; }), noContacts: shown.length === 0,
       findOpen: s.findOpen !== false, findPlus: s.findOpen !== false ? 'none' : 'inline', toggleFind: function () { self.setState({ findOpen: s.findOpen === false }); },
 '''
 METHODS = '''  // The page of the Profile section that shows: '' is Profile itself. In the flow the flow player holds it (props page and onPage), so that JUMP,
@@ -339,16 +345,16 @@ METHODS = '''  // The page of the Profile section that shows: '' is Profile itse
   // After the PIN the phone runs its own check: on iOS the one-time permission alert and then the Face ID scan, on Android the fingerprint sheet.
   bioCheck() { var st = this.state || {}; if ((this.props.platform || 'ios') === 'android') { this.setState({ bioDialog: 'androidSheet' }); return; } if ((st.bioPerm || 'ask') === 'ask') { this.setState({ bioDialog: 'iosAlert' }); return; } this.bioScan(); }
   bioScan() { var self = this; if (this.bioTimer) clearTimeout(this.bioTimer); this.setState({ bioDialog: 'iosScan' }); this.bioTimer = setTimeout(function () { self.bioTimer = null; self.setState({ bioDialog: null }); self.setBio(true); }, 1100); }
-  componentWillUnmount() { if (this.bioTimer) clearTimeout(this.bioTimer); }
+  componentWillUnmount() { if (this.bioTimer) clearTimeout(this.bioTimer); if (this.copyTimer) clearTimeout(this.copyTimer); }
 '''
 PAGE_NAMES = ("{ '': L('Profile', 'Perfil'), email: L('Email Address', 'Correo electrónico'), settings: L('Settings', 'Configuración'), auto: L('Automatic Conversion', 'Conversión automática'), more: L('More Information', 'Más información'), atm: L('ATMs', 'Cajeros'), "
-              "atmWithdraw: L('Withdraw Cash at an ATM', 'Retira efectivo en un cajero'), atmScan: L('Scan ATM', 'Escanear cajero'), contacts: L('Chivo Contacts', 'Contactos Chivo'), support: L('Support', 'Soporte'), bioPin: L('PIN for biometrics', 'PIN para biometría') }")
-DEV_ROWS = ("      { k: L('Section', 'Sección'), v: L('Page: ', 'Página: ') + (" + PAGE_NAMES + ")[this.pg()] + L('\\nProfile → the photo (Change Photo, a tray), the email row (the page Email Address: Edit, Resend Link), ATM, Top Up Your Chivo (opens chivowallet.com/recarga.html), Automatic Conversion, Settings, More Information, Support, Log Out, Terms & Conditions\\nSettings → Change PIN, Change Number, Contacts, the biometric switch, Language\\nATM → the top-up steps (a tray), Withdraw Cash at an ATM → Scan ATM', "
-            "'\\nPerfil → la foto (Cambiar foto, una bandeja), la fila del correo (la página Correo electrónico: Editar, Reenviar enlace), Cajero, Recarga tu Chivo (abre chivowallet.com/recarga.html), Conversión automática, Configuración, Más información, Soporte, Cerrar sesión, Términos y Condiciones\\nConfiguración → Cambiar PIN, Cambiar número, Contactos, el interruptor de biometría, Idioma\\nCajero → los pasos de recarga (una bandeja), Retira efectivo en un cajero → Escanear cajero') },\n"
+              "atmWithdraw: L('Withdraw Cash at an ATM', 'Retira efectivo en un cajero'), atmScan: L('Scan ATM', 'Escanear cajero'), contacts: L('Chivo Contacts', 'Contactos Chivo'), support: L('Support', 'Soporte'), bioPin: L('PIN for biometrics', 'PIN para biometría'), " + MP.PAGE_NAMES + " }")
+DEV_ROWS = ("      { k: L('Section', 'Sección'), v: L('Page: ', 'Página: ') + (" + PAGE_NAMES + ")[this.pg()] + L('\\nProfile → the photo (Change Photo, a tray), the email row (the page Email Address: Edit, Resend Link), ATM, Top Up Your Chivo (opens chivowallet.com/recarga.html), Automatic Conversion, Settings, More Information, Support, Log Out, Terms & Conditions\\nSettings → Change PIN, Change Number, Contacts, the biometric switch, Language\\nATM → Top Up at an ATM (its three steps, a tray over Receive Bitcoin), Withdraw Cash at an ATM → Scan ATM\\nChivo Contacts → a saved contact → Send Dollars\\nReceive Bitcoin and Send Dollars are first drafts with DEV rows of their own (JUMP M1 and M2)', "
+            "'\\nPerfil → la foto (Cambiar foto, una bandeja), la fila del correo (la página Correo electrónico: Editar, Reenviar enlace), Cajero, Recarga tu Chivo (abre chivowallet.com/recarga.html), Conversión automática, Configuración, Más información, Soporte, Cerrar sesión, Términos y Condiciones\\nConfiguración → Cambiar PIN, Cambiar número, Contactos, el interruptor de biometría, Idioma\\nCajero → Recargar en un cajero (sus tres pasos, una bandeja sobre Recibir Bitcoin), Retira efectivo en un cajero → Escanear cajero\\nContactos Chivo → un contacto guardado → Enviar dólares\\nRecibir Bitcoin y Enviar dólares son primeros borradores con sus propias filas DEV (IR A M1 y M2)') },\n"
             "      { k: L('Section rules', 'Reglas de la sección'), v: L('Layout: Profile is white cards on the light page, as Home. A menu is plain rows: a line icon, the label, a chevron, a hairline between rows. The grey row with the icon in a circle is for a choice between a few things, the Support numbers\\nThe photo is the control that changes it; once set it also shows in the profile circle of Home\\nThe email is one row on Profile, with its state; Edit and Resend Link are on its page, Email Address, and Change Email on the reminder of Home opens that page in edit\\nOn the page Email Address a long address breaks after the @ and before a dot, and inside a word only when one part is longer than the line by itself; on Profile’s row it stays on one line and is cut with an ellipsis. The break is for the eye only: the address is stored, copied and read out as it was typed\\nChange PIN and Change Number open the identity check of Reset Your PIN and of Change Number: a PIN or a number changes only after a full ID check\\nBiometrics: turning it on asks for the PIN and then the phone’s own Face ID or fingerprint check, and only a passed check turns it on; turning it off asks nothing; it is the same setting the biometric offer sets and the unlock screen reads\\nAutomatic Conversion: the choice is stored when Done is tapped\\nThe switch is navy when on and grey when off. The phone’s own switch tinted navy does it; the gold ring drawn here when it is on is not required\\nLanguage changes the language of the whole app. In Settings the chosen language is navy with white letters; on Welcome it is gold, because there the switch sits on navy\\nSupport shows the three Chivo Support numbers\\nThe app has no sky and no “Follow El Salvador time” setting in 4.0, and Settings has no row Profile', "
             "'Diseño: Perfil son tarjetas blancas sobre la página clara, como Inicio. Un menú son filas simples: un ícono de línea, la etiqueta, una flecha, una línea fina entre filas. La fila gris con el ícono en un círculo es para elegir entre pocas cosas, los números de Soporte\\nLa foto es el control que la cambia; una vez elegida también se muestra en el círculo de perfil de Inicio\\nEl correo es una fila en Perfil, con su estado; Editar y Reenviar enlace están en su página, Correo electrónico, y Cambiar correo en el aviso de Inicio abre esa página en edición\\nEn la página Correo electrónico una dirección larga se corta después de la @ y antes de un punto, y dentro de una palabra solo cuando una parte es más larga que la línea; en la fila de Perfil queda en una sola línea y se recorta con puntos suspensivos. El corte es solo para la vista: la dirección se guarda, se copia y se lee tal como se escribió\\nCambiar PIN y Cambiar número abren la verificación de identidad de Restablece tu PIN y de Cambia tu número: un PIN o un número solo cambia tras una verificación completa de identidad\\nBiometría: activarla pide el PIN y luego la verificación de Face ID o huella del propio teléfono, y solo una verificación aprobada la activa; desactivarla no pide nada; es el mismo ajuste que fija la oferta de biometría y que lee la pantalla de desbloqueo\\nConversión automática: la elección se guarda al tocar Listo\\nEl interruptor es azul marino encendido y gris apagado. Sirve el interruptor del propio teléfono teñido de azul marino; el anillo dorado que se dibuja aquí cuando está encendido no es obligatorio\\nIdioma cambia el idioma de toda la app. En Configuración el idioma elegido va en azul marino con letras blancas; en Bienvenida va en dorado, porque ahí el interruptor está sobre azul marino\\nSoporte muestra los tres números de Soporte Chivo\\nLa app no tiene cielo ni el ajuste “Seguir la hora de El Salvador” en 4.0, y Configuración no tiene la fila Perfil') },\n"
-            "      { k: L('Section: not captured', 'Sección: sin capturas'), v: L('Drawn as far as the app’s captures go, so these do nothing here: the five rows of More Information; Add a Contact, a contact’s own screen and Send; Find Chivo Contacts and Refresh Saved Contacts; what follows the ATM scan, and Receive BTC behind the top-up steps; Terms & Conditions\\nOn ATMs the link More Information opens More Information: where it leads in the app was not captured\\nDemo: the photo is a drawn figure; any six digits pass as the PIN; the contacts are sample names; the phone’s own check after the PIN is the simulation of the biometric offer (L5): on iOS the permission alert the first time and then the Face ID scan, on Android the fingerprint sheet (board property platform)', "
-            "'Dibujado hasta donde llegan las capturas de la app, así que aquí no hacen nada: las cinco filas de Más información; Agregar un contacto, la pantalla de un contacto y Enviar; Buscar contactos Chivo y Actualizar contactos guardados; lo que sigue al escaneo del cajero, y Recibir BTC tras los pasos de recarga; Términos y Condiciones\\nEn Cajeros el enlace Más información abre Más información: no se capturó adónde lleva en la app\\nDemo: la foto es una figura dibujada; seis dígitos cualesquiera pasan como PIN; los contactos son nombres de ejemplo; la verificación del propio teléfono tras el PIN es la simulación de la oferta de biometría (L5): en iOS la alerta de permiso la primera vez y luego el escaneo de Face ID, en Android la hoja de huella (propiedad platform del tablero)') },\n")
+            "      { k: L('Section: not captured', 'Sección: sin capturas'), v: L('Drawn as far as the app’s captures go, so these do nothing here: the five rows of More Information; Add a Contact; Find Chivo Contacts and Refresh Saved Contacts; what follows the ATM scan; Terms & Conditions\\nOn ATMs the link More Information opens More Information: where it leads in the app was not captured\\nDemo: the photo is a drawn figure; any six digits pass as the PIN; the contacts are sample names; the phone’s own check after the PIN is the simulation of the biometric offer (L5): on iOS the permission alert the first time and then the Face ID scan, on Android the fingerprint sheet (board property platform)', "
+            "'Dibujado hasta donde llegan las capturas de la app, así que aquí no hacen nada: las cinco filas de Más información; Agregar un contacto; Buscar contactos Chivo y Actualizar contactos guardados; lo que sigue al escaneo del cajero; Términos y Condiciones\\nEn Cajeros el enlace Más información abre Más información: no se capturó adónde lleva en la app\\nDemo: la foto es una figura dibujada; seis dígitos cualesquiera pasan como PIN; los contactos son nombres de ejemplo; la verificación del propio teléfono tras el PIN es la simulación de la oferta de biometría (L5): en iOS la alerta de permiso la primera vez y luego el escaneo de Face ID, en Android la hoja de huella (propiedad platform del tablero)') },\n")
 
 def bio_dialogs(offer):
     """The phone's own Face ID and fingerprint dialogs and their words, taken as they are from the master's biometric offer (L5),
@@ -372,7 +378,7 @@ ADDR_SPAN = '<span style="font-size: 16px; line-height: 22px; font-weight: 600; 
 # the invisible character itself. It is how the prototype shows the rule; the address itself never changes (see the DEV row Section rules).
 ADDR_BREAK_JS = r"String(%s).replace(/@/g, '@\u200B').replace(/\./g, '\u200B.')"
 
-def apply(t, rep, support, offer):
+def apply(t, rep, support, offer, coin, build):
     """Profile board in, Profile board with the section out. `rep(t, a, b, what, n=1)` is postkyc's exact-count replace."""
     svgs = re.findall(r'<svg.*?</svg>', support, re.S)
     chev = svgs[1]
@@ -396,7 +402,7 @@ def apply(t, rep, support, offer):
     email_cards = email_cards.replace(ADDR_SPAN, ADDR_SPAN.replace('{{addrText}}', '{{addrBreak}}'))
     m = re.search(r'<button type="button" onClick="\{\{logout\}\}"[^>]*>\{\{t\.logout\}\}</button>', t)
     assert m and 'border: 1.5px solid rgba(18,26,58,0.5)' in m.group(0), 'Profile: Log Out, the white button with the outline'
-    P, T, main = template(chev, support, svgs[0], email_cards, m.group(0))
+    P, T, main = template(chev, support, svgs[0], email_cards, m.group(0), coin)
     # Profile's panel is replaced whole: the cards. While a page of the section shows, Profile itself and the tab bar are not drawn under it
     # (nothing behind a page takes the focus).
     a = t.index('<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 95px; background: #FFFFFF;')
@@ -409,20 +415,26 @@ def apply(t, rep, support, offer):
     assert t.count(anchor) == 1
     t = t.replace(anchor, '<!-- ===== The pages of the Profile section (post-KYC): layers of this board; see pk/profile_pages.py. ===== -->\n'
                   + '\n\n'.join(P[k] for k in PAGES)
-                  + '\n\n<!-- Trays: Change Photo (two steps) and the ATM top-up steps. -->\n' + '\n\n'.join(T[k] for k in ['photo', 'photo2', 'atm']) + '\n\n' + os_blk + '\n\n' + anchor)
+                  + '\n\n<!-- Trays: Change Photo (two steps) and the ATM top-up steps (since post-KYC build 17 over Receive Bitcoin, as in the app). -->\n' + '\n\n'.join(T[k] for k in ['photo', 'photo2', 'atm']) + '\n\n' + os_blk + '\n\n' + anchor)
     # The test pill for the state of the email shows where that state shows: on Profile and on Email Address.
     t = rep(t, '      showEmailPill: true,\n', "      showEmailPill: pg === '' || pg === 'email',\n", 'Profile: email pill')
     # It sits in the navy bar, clear of the account card, and above the page layers so that it shows on Email Address too.
     t = rep(t, 'data-tip-at="side" style="position: absolute; right: 12px; top: 133px; z-index: 5; height: 28px;', 'data-tip-at="side" style="position: absolute; right: 12px; top: 90px; z-index: 7; height: 28px;', 'Profile: email pill place')
     # Script.
-    t = rep(t, "data-props='{", "data-props='{\"page\":{\"editor\":\"enum\",\"options\":[\"\",\"email\",\"settings\",\"auto\",\"more\",\"atm\",\"atmWithdraw\",\"atmScan\",\"contacts\",\"support\",\"bioPin\"],\"default\":\"\",\"section\":\"Flow\"},\"onPage\":{\"editor\":null},\"changePin\":{\"editor\":null},\"changePhone\":{\"editor\":null},\"onLang\":{\"editor\":null},\"bio\":{\"editor\":null},\"onBio\":{\"editor\":null},\"photo\":{\"editor\":null},\"onPhoto\":{\"editor\":null},\"platform\":{\"editor\":\"enum\",\"options\":[\"ios\",\"android\"],\"default\":\"ios\",\"section\":\"Flow\"},", 'Profile: props')
-    t = rep(t, "  en: { bar: 'Profile', ", "  en: { bar: 'Profile', " + STR_EN + os_en + '\n    ', 'Profile: STR en')
-    t = rep(t, "  es: { bar: 'Perfil', ", "  es: { bar: 'Perfil', " + STR_ES + os_es + '\n    ', 'Profile: STR es')
-    t = rep(t, "  editing() { var e = this.state && this.state.editing;", METHODS + "  editing() { var e = this.state && this.state.editing;", 'Profile: methods')
-    t = rep(t, "    var canSave = draftOk && (changed || !has);\n    return {\n      navy: navy,\n", "    var canSave = draftOk && (changed || !has);\n" + LOCALS + "    return {\n      navy: navy,\n" + VALUES
+    t = rep(t, "data-props='{", "data-props='{\"page\":{\"editor\":\"enum\",\"options\":[\"\",\"email\",\"settings\",\"auto\",\"more\",\"atm\",\"atmWithdraw\",\"atmScan\",\"contacts\",\"support\",\"bioPin\",\"receive\",\"send\"],\"default\":\"\",\"section\":\"Flow\"},\"onPage\":{\"editor\":null},\"usd\":{\"editor\":null},\"changePin\":{\"editor\":null},\"changePhone\":{\"editor\":null},\"onLang\":{\"editor\":null},\"bio\":{\"editor\":null},\"onBio\":{\"editor\":null},\"photo\":{\"editor\":null},\"onPhoto\":{\"editor\":null},\"platform\":{\"editor\":\"enum\",\"options\":[\"ios\",\"android\"],\"default\":\"ios\",\"section\":\"Flow\"},", 'Profile: props')
+    t = rep(t, "  en: { bar: 'Profile', ", "  en: { bar: 'Profile', " + STR_EN + MP.STR_EN + os_en + '\n    ', 'Profile: STR en')
+    t = rep(t, "  es: { bar: 'Perfil', ", "  es: { bar: 'Perfil', " + STR_ES + MP.STR_ES + os_es + '\n    ', 'Profile: STR es')
+    t = rep(t, "  editing() { var e = this.state && this.state.editing;", METHODS + MP.methods_js(build) + "  editing() { var e = this.state && this.state.editing;", 'Profile: methods')
+    t = rep(t, "    var canSave = draftOk && (changed || !has);\n    return {\n      navy: navy,\n", "    var canSave = draftOk && (changed || !has);\n" + LOCALS + MP.locals_js() + "    return {\n      navy: navy,\n" + VALUES + MP.VALUES
             + "      // Email Address: where a long address may break (after the @, before a dot). Profile's row keeps addrText, on one line.\n"
             + "      addrBreak: has ? " + ADDR_BREAK_JS % 'c.addr' + " : T.none,\n", 'Profile: values')
     t = rep(t, "      { k: L('Rule', 'Regla'), v: L('The account’s email: view, add, change.", DEV_ROWS + "      { k: L('Rule', 'Regla'), v: L('The account’s email: view, add, change.", 'Profile: DEV rows')
+    # Money pages (post-KYC build 17): their own DEV rows while one of them shows; and what belongs to one visit is dropped when the page is left.
+    t = rep(t, "    var key = JSON.stringify(rows);\n    if (key === this.lastReport) return;\n",
+            "    var mpg = this.pg(); if (mpg === 'receive' || mpg === 'send') rows = this.moneyRows(mpg, L);   // the money pages speak for themselves\n"
+            "    var key = JSON.stringify(rows);\n    if (key === this.lastReport) return;\n", 'Profile: DEV rows of the money pages')
+    t = rep(t, '  componentDidMount() { this.report(); this.focusEdit(); }\n  componentDidUpdate() { this.report(); this.focusEdit(); }\n',
+            '  componentDidMount() { this.report(); this.focusEdit(); this.moneySync(); }\n  componentDidUpdate() { this.report(); this.focusEdit(); this.moneySync(); }\n', 'Profile: money pages, state of one visit')
     return t
 
 def pinenter(t, rep):
@@ -449,9 +461,10 @@ JROWS = [('profSettings', 'settings', 'Profile: Settings', 'Settings', 'Perfil: 
 def main(t, rep, build):
     """The flow player: it holds the page of the Profile section, lists the pages in the JUMP menu, and starts the two flows that leave Profile."""
     t = rep(t, 'save="{{profileSave}}" logout="{{doLogout}}" back="{{profileBack}}"',
-            'save="{{profileSave}}" logout="{{doLogout}}" back="{{profileBack}}" page="{{profilePage}}" onPage="{{profileSetPage}}" changePin="{{profileChangePin}}" changePhone="{{profileChangePhone}}" onLang="{{profileSetLang}}" bio="{{profileBio}}" onBio="{{profileSetBio}}" photo="{{profilePhoto}}" onPhoto="{{profileSetPhoto}}"', 'Main: Profile props')
+            'save="{{profileSave}}" logout="{{doLogout}}" back="{{profileBack}}" page="{{profilePage}}" onPage="{{profileSetPage}}" changePin="{{profileChangePin}}" changePhone="{{profileChangePhone}}" onLang="{{profileSetLang}}" bio="{{profileBio}}" onBio="{{profileSetBio}}" photo="{{profilePhoto}}" onPhoto="{{profileSetPhoto}}" usd="{{homeUsd}}"', 'Main: Profile props')
     # The profile photo set on Profile shows in the profile circle of Home too (post-KYC build 16).
-    t = rep(t, 'displayName="{{homeName}}" usd="{{homeUsd}}" profile="{{homeProfile}}"', 'displayName="{{homeName}}" usd="{{homeUsd}}" photo="{{profilePhoto}}" profile="{{homeProfile}}"', 'Main: Home photo prop')
+    # ...and Receive on Home opens Receive Bitcoin (post-KYC build 17).
+    t = rep(t, 'displayName="{{homeName}}" usd="{{homeUsd}}" profile="{{homeProfile}}"', 'displayName="{{homeName}}" usd="{{homeUsd}}" photo="{{profilePhoto}}" profile="{{homeProfile}}" receive="{{homeReceive}}"', 'Main: Home photo and receive props')
     t = rep(t, "      profileBack: function () { self.setState({ screen: 'home', profileEdit: false, childRows: null }); },\n",
             "      profileBack: function () { self.setState({ screen: 'home', profileEdit: false, profilePage: '', childRows: null }); },\n"
             "      // Profile section (post-KYC): the page that shows, and the two flows that leave Profile for the identity check.\n"
@@ -464,18 +477,22 @@ def main(t, rep, build):
             "      profileBio: s.bioOn ? 'on' : '', profileSetBio: function (on) { self.setState({ bioOn: !!on }); },\n"
             "      // The profile photo: set on Profile, shown there and in the profile circle of Home.\n"
             "      profilePhoto: s.photoSet ? 'on' : '', profileSetPhoto: function (on) { self.setState({ photoSet: !!on }); },\n", 'Main: Profile handlers')
-    t = rep(t, "      homeProfile: function () { self.setState({ screen: 'profile', profileEdit: false, childRows: null }); },", "      homeProfile: function () { self.setState({ screen: 'profile', profileEdit: false, profilePage: '', childRows: null }); },", 'Main: homeProfile')
+    t = rep(t, "      homeProfile: function () { self.setState({ screen: 'profile', profileEdit: false, childRows: null }); },", "      homeProfile: function () { self.setState({ screen: 'profile', profileEdit: false, profilePage: '', childRows: null }); },\n"
+            "      // Receive on Home opens Receive Bitcoin, a layer of the Profile board for now (post-KYC build 17); its back arrow returns to Home.\n"
+            "      homeReceive: function () { self.setState({ screen: 'profile', profileEdit: false, profilePage: 'receive', childRows: null }); },", 'Main: homeProfile and homeReceive')
     t = rep(t, "      homeEditEmail: function () { self.setState({ screen: 'profile', profileEdit: true, childRows: null }); },", "      homeEditEmail: function () { self.setState({ screen: 'profile', profileEdit: true, profilePage: 'email', childRows: null }); },", 'Main: homeEditEmail')
     t = rep(t, "  profile: { label: 'Profile: email (edit, resend) and log out', row: 'Profile: email and log out', st: { screen: 'profile', kyc: 'post' } },\n",
             "  profile: { label: 'Profile: the account, the menu and log out', row: 'Profile', st: { screen: 'profile', kyc: 'post', profilePage: '' } },\n"
-            + ''.join("  %s: { label: '%s', row: '%s', st: { screen: 'profile', kyc: 'post', profilePage: '%s' } },\n" % (k, en, enr, p) for k, p, en, enr, es, esr in JROWS), 'Main: JUMPS')
+            + ''.join("  %s: { label: '%s', row: '%s', st: { screen: 'profile', kyc: 'post', profilePage: '%s' } },\n" % (k, en, enr, p) for k, p, en, enr, es, esr in JROWS + MP.JROWS), 'Main: JUMPS')
     t = rep(t, "  profile: ['Perfil: correo (editar, reenviar) y cerrar sesión', 'Perfil: correo y cerrar sesión'],\n",
-            "  profile: ['Perfil: la cuenta, el menú y cerrar sesión', 'Perfil'],\n" + ''.join("  %s: ['%s', '%s'],\n" % (k, es, esr) for k, p, en, enr, es, esr in JROWS), 'Main: JUMPS_ES')
+            "  profile: ['Perfil: la cuenta, el menú y cerrar sesión', 'Perfil'],\n" + ''.join("  %s: ['%s', '%s'],\n" % (k, es, esr) for k, p, en, enr, es, esr in JROWS + MP.JROWS), 'Main: JUMPS_ES')
     t = rep(t, "letter: 'A', ids: ['profile'] }", "letter: 'A', ids: ['profile'," + ','.join("'%s'" % r[0] for r in JROWS) + "] }", 'Main: JMENU')
+    # The money pages have a section of their own in the menu, M · MONEY, between LOG IN (Home is L7) and ACCOUNT.
+    t = rep(t, "  { key: 'acct', head: 'ACCOUNT', headEs: 'CUENTA', letter: 'A', ids: [", "  " + MP.JSECTION + ",\n  { key: 'acct', head: 'ACCOUNT', headEs: 'CUENTA', letter: 'A', ids: [", 'Main: JMENU, the section MONEY')
     t = rep(t, "  for (var k in JUMPS) if (JUMPS[k].st.screen === s.screen) return k;\n",
             "  if (s.screen === 'profile') { for (var pk in JUMPS) if (JUMPS[pk].st.screen === 'profile' && (JUMPS[pk].st.profilePage || '') === (s.profilePage || '')) return pk; return 'profile'; }\n"
             "  for (var k in JUMPS) if (JUMPS[k].st.screen === s.screen) return k;\n", 'Main: where')
     m = re.search(r"(var CHANGED_IN = \{[^\n]*?)\bprofile: \d+", t)
     assert m, 'Main: CHANGED_IN'
-    t = t.replace(m.group(0), m.group(1) + ''.join('%s: %d, ' % (r[0], build) for r in JROWS) + 'profile: %d' % build, 1)
+    t = t.replace(m.group(0), m.group(1) + ''.join('%s: %d, ' % (r[0], build) for r in JROWS + MP.JROWS) + 'profile: %d' % build, 1)
     return t
