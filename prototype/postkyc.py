@@ -19,8 +19,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pk'
 import profile_pages as PP   # the Profile section: Profile's rows and every page under them
 
 PK, OUTPK, OUTPK_RIG = HERE + '/pk', HERE + '/outpk', HERE + '/outpk_rig'
-PK_BUILD = 17
-PK_STAMP = 'Dec 30, 2026 · 9:32 AM PT · 17:32 GMT'
+PK_BUILD = 18
+PK_STAMP = 'Dec 30, 2026 · 12:34 PM PT · 20:34 GMT'
 PK_DATE_EN, PK_DATE_ES = 'Dec 30, 2026', '30 dic 2026'
 PK_ARTIFACT = '50e41bd1-59eb-460f-98d7-05296156c9c5'   # the standalone: https://claude.ai/artifact/AzMEDNFMZrva7yXk97MBcp (a Design artifact, created Dec 29, 2026; its assets are copies of the master's, ids in pk/ids.json)
 PK_TITLE = 'Chivo 4.0 – Post-KYC prototype (standalone)'   # the artifact's title; canvas.json carries the same
@@ -71,9 +71,11 @@ def icon_scan_frame():
             + sq % ('9.125', '9.125') + sq % ('9.125', '15.425') + sq % ('15.425', '9.125')
             + '<circle cx="16.5" cy="15.5" r="1" fill="#FFFFFF"></circle><circle cx="18.5" cy="18.5" r="1" fill="#FFFFFF"></circle></svg>')
 
-# Refresh: Claude's drawing (the frame has no Refresh), in the frame's 2px round strokes.
+# Refresh: Claude's drawing (the frame has no Refresh), in the frame's 2px round strokes. Since post-KYC build 18 its two arrows point
+# clockwise (builds 1 to 17 had the mirror image): the icon is the loader of the list and turns clockwise, as the master's spinner does, so
+# the arrows point the way it turns. The drawing looks the same after half a turn, so it can come to rest after any half turn.
 ICON_REFRESH = ('<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#121A3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none">'
-                '<path d="M20 11a8 8 0 0 0-14.4-4.2L4 8.5"></path><path d="M4 4v4.5h4.5"></path><path d="M4 13a8 8 0 0 0 14.4 4.2L20 15.5"></path><path d="M20 20v-4.5h-4.5"></path></svg>')
+                '<path d="M4 11a8 8 0 0 1 14.4-4.2L20 8.5"></path><path d="M20 4v4.5h-4.5"></path><path d="M20 13a8 8 0 0 1-14.4 4.2L4 15.5"></path><path d="M4 20v-4.5h4.5"></path></svg>')
 
 # The track of the tab bar: a step darker than the screen's ground (#EAECF5), so that the white pill of the current tab stands out
 # (Jeff, Dec 29, on post-KYC build 6: "lets darken the track slighly"). It was white at 50%, lighter than the ground.
@@ -113,6 +115,28 @@ def move_pill(t, handler, pos, tip_at=None):
     notes.append('pill %s → %s' % (handler, pos or 'in the group'))
     return t.replace(tags[0], new)
 
+# ---- The tray "Turn On Notifications": two paragraphs, and a second sentence that says what to tap -----------------------------------
+# Jeff, Dec 30, on post-KYC build 17: 'After you tap "Continue", when your phone asks for permission tap "Allow".', as a paragraph of its own.
+# The comma after "permission" and the typographic quotes are Claude's. The sentence is the same in the tray's three places (Home, the ID check,
+# the application under review), each of which keeps its own first sentence; it was the master's "When your phone asks, tap Allow." (build 870).
+# It is the one sentence of the app that sets a button's name in quotes: the signed-off copy names buttons bare ("Tap Open Settings").
+# The Spanish is Claude's draft, for the reviewers. The two names it quotes are checked against the board's own labels.
+TRAY_EN = 'After you tap “Continue”, when your phone asks for permission, tap “Allow”.'
+TRAY_ES = 'Después de tocar “Continuar”, cuando tu teléfono te pida permiso, toca “Permitir”.'
+
+def tray_pk(t, name):
+    for lab in ("cont: 'Continue'", "cont: 'Continuar'", "iosAllow: 'Allow'", "andAllow: 'Allow'", "iosAllow: 'Permitir'", "andAllow: 'Permitir'"):
+        if lab not in t: raise SystemExit('postkyc: %s: the tray names a button that the board does not have: %s' % (name, lab))
+    t = rep(t, "notifNext: ' When your phone asks, tap Allow.'", "notifNext: '%s'" % TRAY_EN, name + ': tray sentence en')
+    t = rep(t, "notifNext: ' Cuando tu teléfono pregunte, toca Permitir.'", "notifNext: '%s'" % TRAY_ES, name + ': tray sentence es')
+    p = '<p style="margin: 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em">{{notifBody}}</p>'
+    t = rep(t, p, p.replace('{{notifBody}}', '{{t.notifBody}}') + '\n' + p.replace('margin: 0;', 'margin: 10px 0 0;').replace('{{notifBody}}', '{{t.notifNext}}'), name + ': tray, two paragraphs')
+    # The value that joined the two sentences into one paragraph is no longer used.
+    t, c = re.subn(r'\n[ \t]*notifBody: T\.notifBody \+ T\.notifNext,(?=\n)', '', t)
+    if c != 1: raise SystemExit('postkyc: %s: tray value: %d found' % (name, c))
+    notes.append(name + ': tray value removed')
+    return t
+
 # ---- Home ------------------------------------------------------------------------------------------------------
 # The DEV row Draft: what on Home comes from where, and what still waits for Jeff. One case per line (\n inside the note).
 # The DEV row Amounts and name: what engineering builds on Home (Jeff's decisions of Dec 30 on the seven points that were Claude's).
@@ -130,12 +154,25 @@ AMOUNTS_ES = ('El total es el saldo exacto, con centavos: los dólares más el v
               '\\nEl círculo de perfil muestra la foto de perfil cuando se ha elegido una en Perfil y las iniciales hasta entonces; abre Perfil'
               '\\nEscanear: el ícono “QR code scanner” de Material, de Google'
               '\\nDemo: $10.35, 0.00032170 BTC que valen $32.17, cuatro filas de ejemplo; la foto es una figura dibujada')
+# The DEV row Refresh (post-KYC build 18): what engineering builds for the Refresh icon of the list. The turn, its speed, its direction and the
+# rest position are Claude's; that the icon is the loader is Jeff's (Dec 30).
+REFRESH_EN = ('A tap on Refresh reloads the list of transactions. The icon is the loader: it turns clockwise, the way its arrows point, one turn a second at an even speed, for as long as the request runs. The list stays on screen meanwhile'
+              '\\nWhen the answer arrives, the icon finishes the half turn it is in and stops, so it always comes to rest level'
+              '\\nA tap while it turns does nothing. The button stays named Refresh, and the card is marked busy for a screen reader while it turns'
+              '\\nDemo: nothing reloads; the icon turns one and a half times (1.5 s)'
+              '\\nNot captured: whether Refresh also reloads the two balances and the total, and what the app shows when the reload fails')
+REFRESH_ES = ('Un toque en Actualizar recarga la lista de transacciones. El ícono es el indicador de carga: gira en el sentido del reloj, el de sus flechas, una vuelta por segundo a velocidad constante, mientras dura la solicitud. La lista sigue en pantalla mientras tanto'
+              '\\nCuando llega la respuesta, el ícono termina la media vuelta en la que está y se detiene, así que siempre queda derecho'
+              '\\nUn toque mientras gira no hace nada. El botón sigue llamándose Actualizar, y la tarjeta se marca como ocupada para un lector de pantalla mientras gira'
+              '\\nDemo: no se recarga nada; el ícono da una vuelta y media (1.5 s)'
+              '\\nSin capturas: si Actualizar también recarga los dos saldos y el total, y qué muestra la app cuando la recarga falla')
 DRAFT_EN = ('POST-KYC DRAFT, not approved. From Jeff’s Figma frame 05_Hola-Juan: the navy bar, the scan button, the total, Receive and Send side by side, the white Transactions card and its rows, the floating tab bar'
             '\\nJeff, Dec 29, on post-KYC builds 2 and 3: Receive and Send are not gold; they are the app’s white button with the outline, because Home has no single main action. The current tab is a white pill with a navy icon and label, not the frame’s gold. The Confirm Your Email reminder sits under the bar, above the balances, and pushes the rest down while it shows. The test pills of this screen are one group behind one pill'
             '\\nJeff, Dec 29, on post-KYC build 1: the greeting is quieter, one line at the size of every bar title; the total and the pills are smaller; the Bitcoin pill shows the Bitcoin amount, with its dollar value under it, because a dollar figure beside the Bitcoin coin read as Bitcoin'
             '\\nJeff, Dec 30, on the seven points that were Claude’s: the profile circle stays in place of the frame’s back arrow and shows the photo once one is set; the total keeps its cents (“it must show the exact balance inclusive of cents”); no USD on the screen; Refresh stays an icon beside View All; the greeting keeps the first name; the Bitcoin rows of the list lead with the Bitcoin amount; the scan icon is the most commonly understood one, Google’s Material icon. The account line under the greeting is where the master has it'
             '\\nJeff, Dec 29, on post-KYC build 6: the track of the tab bar is slightly darker; the reminder’s close button is in its top right corner; with no transactions the line sits under the heading and the Centro Histórico drawing fills the card (ROWS pill); outside El Salvador the message ends with Chivo Support and the Support numbers, not a link to ChivoWallet.com/abroad. Receive and Send are not drawn outside El Salvador, which makes the room for the three numbers (Jeff: “7 is perfect”)'
             '\\nJeff, Dec 29, on post-KYC build 7: the balances are two rows in one card, the amount of each currency right-aligned with its unit and the dollar value of the Bitcoin under its amount (“agree lets go with 2 rows”); the pills are gone. The tray Turn On Notifications has the text he approved. The group of test pills is named TEST STATES'
+            '\\nJeff, Dec 30, on post-KYC build 17: the Refresh icon turns as the loader when it is tapped (“on the transaction refresh tap we should have that animation spin as a loader”). Claude’s in it, not reviewed: the icon’s arrows now point clockwise, the way it turns; one turn a second; it comes to rest level (row Refresh). The tray Turn On Notifications is two paragraphs, and the second is his sentence that names Continue and Allow'
             '\\nBy the master’s rules where the frame differs: Receive and Send 60px tall; View All as a semibold underlined link; the two tabs that are not current in the muted grey, Regular. The current tab’s label is Bold (the frame asks for Extra Bold, which the prototype does not load), and the three tabs are evenly spaced')
 DRAFT_ES = ('BORRADOR POST-KYC, sin aprobar. Del marco de Figma de Jeff 05_Hola-Juan: la barra azul marino, el botón de escanear, el total, Recibir y Enviar lado a lado, la tarjeta blanca de Transacciones con sus filas, la barra de pestañas flotante'
             '\\nJeff, 29 dic, sobre las compilaciones post-KYC 2 y 3: Recibir y Enviar no son dorados; son el botón blanco con contorno de la app, porque Inicio no tiene una única acción principal. La pestaña actual es una píldora blanca con ícono y etiqueta en azul marino, no el dorado del marco. El aviso Confirma tu correo va bajo la barra, sobre los saldos, y empuja el resto hacia abajo mientras se muestra. Las píldoras de prueba de esta pantalla son un grupo tras una píldora'
@@ -143,6 +180,7 @@ DRAFT_ES = ('BORRADOR POST-KYC, sin aprobar. Del marco de Figma de Jeff 05_Hola-
             '\\nJeff, 30 dic, sobre los siete puntos que eran de Claude: el círculo de perfil se queda en lugar de la flecha de regreso del marco y muestra la foto cuando hay una; el total conserva sus centavos (“it must show the exact balance inclusive of cents”); sin USD en la pantalla; Actualizar sigue como ícono junto a Ver todas; el saludo conserva el nombre de pila; las filas de Bitcoin de la lista empiezan con la cantidad de Bitcoin; el ícono de escanear es el más conocido, el de Material de Google. La línea de cuenta bajo el saludo va donde la tiene el maestro'
             '\\nJeff, 29 dic, sobre la compilación post-KYC 6: el carril de la barra de pestañas es un poco más oscuro; el botón de cerrar del aviso va en su esquina superior derecha; sin transacciones la línea va bajo el título y el dibujo del Centro Histórico llena la tarjeta (píldora FILAS); fuera de El Salvador el mensaje termina con Soporte Chivo y los números de Soporte, no con un enlace a ChivoWallet.com/abroad. Recibir y Enviar no se dibujan fuera de El Salvador, lo que da el espacio para los tres números (Jeff: “7 is perfect”)'
             '\\nJeff, 29 dic, sobre la compilación post-KYC 7: los saldos son dos filas en una tarjeta, la cantidad de cada moneda alineada a la derecha con su unidad y el valor en dólares del Bitcoin bajo su cantidad (“agree lets go with 2 rows”); las píldoras desaparecen. La bandeja Activa las notificaciones tiene el texto que aprobó. El grupo de píldoras de prueba se llama ESTADOS DE PRUEBA'
+            '\\nJeff, 30 dic, sobre la compilación post-KYC 17: el ícono de Actualizar gira como indicador de carga cuando se toca (“on the transaction refresh tap we should have that animation spin as a loader”). De Claude, sin revisar: las flechas del ícono ahora apuntan en el sentido del reloj, el del giro; una vuelta por segundo; queda derecho al detenerse (fila Actualizar). La bandeja Activa las notificaciones tiene dos párrafos, y el segundo es su oración que nombra Continuar y Permitir'
             '\\nSegún las reglas del maestro donde el marco difiere: Recibir y Enviar de 60px de alto; Ver todas como enlace seminegrita subrayado; las dos pestañas que no son la actual en gris atenuado, Regular. La etiqueta de la pestaña actual va en Bold (el marco pide Extra Bold, que el prototipo no carga), y las tres pestañas tienen el mismo espacio entre sí')
 # The Centro Histórico drawing of the empty state: pk/illus/centro_historico_illus_alpha_tight@3x.png (pk/make_illus.py makes it from the
 # master in illustrations/sun-series). The key is the file's md5: it stands in for a master asset id, render.js draws it from the file,
@@ -190,7 +228,7 @@ def home_pk(t):
     notes.append('Home: header to tab bar replaced (%d → %d chars)' % (len(old), len(body)))
 
     # The list's scrollbar, as the frame draws it: 4px, light blue, round.
-    t = rep(t, '</style>\n</helmet>', '@supports not selector(::-webkit-scrollbar){[data-pk-scroll]{scrollbar-width:thin;scrollbar-color:#D3D6E3 transparent}}[data-pk-scroll]::-webkit-scrollbar{width:4px}[data-pk-scroll]::-webkit-scrollbar-button{display:none}[data-pk-scroll]::-webkit-scrollbar-track{background:transparent}[data-pk-scroll]::-webkit-scrollbar-thumb{background:#D3D6E3;border-radius:2px}\n</style>\n</helmet>', 'Home: scrollbar rule')
+    t = rep(t, '</style>\n</helmet>', '@supports not selector(::-webkit-scrollbar){[data-pk-scroll]{scrollbar-width:thin;scrollbar-color:#D3D6E3 transparent}}[data-pk-scroll]::-webkit-scrollbar{width:4px}[data-pk-scroll]::-webkit-scrollbar-button{display:none}[data-pk-scroll]::-webkit-scrollbar-track{background:transparent}[data-pk-scroll]::-webkit-scrollbar-thumb{background:#D3D6E3;border-radius:2px}\n@keyframes chivoSpin{to{transform:rotate(360deg)}}\n</style>\n</helmet>', 'Home: scrollbar rule, and the keyframes of the master’s spinner for Refresh')
 
     # The board's own test pills are one group (Jeff, Dec 29: "all of the pills all over the place are very confusing lets group
     # them all toghere"): the pill STATES, under the scan button, opens them as one column at the right, and they are closed when
@@ -219,7 +257,8 @@ def home_pk(t):
             "abroadBody2: 'Your account and balance are not affected. For more information, contact Chivo Support:', sv: 'El Salvador', us: 'United States', intl: 'International', ", 'Home: abroad en')
     t = rep(t, "abroadBody2: 'Tu cuenta y tu saldo no se ven afectados. Para más información y los próximos pasos, visita ChivoWallet.com/abroad.', abroadLink: 'Ir ahora', ",
             "abroadBody2: 'Tu cuenta y tu saldo no se ven afectados. Para más información, contacta a Soporte Chivo:', sv: 'El Salvador', us: 'Estados Unidos', intl: 'Internacional', ", 'Home: abroad es')
-    # The tray's text (Jeff, Dec 29: "approved") is the master's since build 870; post-KYC build 8 had it as its own replacement.
+    # The tray's text (Jeff, Dec 29: "approved") is the master's since build 870; post-KYC build 8 had it as its own replacement. Since post-KYC
+    # build 18 its second sentence is the standalone's again (tray_pk, at the end of this pass).
     t = rep(t, 'Only the Profile tab, the email nudge, the abroad button and the test pills do anything;', 'Only the Profile tab, the email nudge, the Support numbers outside El Salvador and the test pills do anything;', 'Home: top comment')
 
     # Script: the amounts as numbers for the total, the greeting's name, the list or its empty state.
@@ -247,6 +286,11 @@ def home_pk(t):
             "      hasTx: !pkNoTx, noTx: pkNoTx,\n"
             "      txLabel: (lang === 'es' ? 'FILAS: ' : 'ROWS: ') + (pkNoTx ? '0' : '4'),\n"
             "      toggleTx: function () { self.setState({ noTx: !pkNoTx }); },\n"
+            "      // Refresh (post-KYC build 18; Jeff, Dec 30: “on the transaction refresh tap we should have that animation spin as a loader”): the icon is the\n"
+            "      // loader and turns while the list reloads. Nothing reloads here, so it turns one and a half times (1.5 s) and comes to rest: the drawing looks\n"
+            "      // the same after half a turn. The state is cleared a moment after the animation has ended, so the icon never jumps.\n"
+            "      refreshing: !!st.refreshing, refreshAnim: st.refreshing ? 'chivoSpin 1s linear 1.5' : 'none',\n"
+            "      tapRefresh: function () { self.pkRefresh(); },\n"
             "      // The profile circle: the profile photo once one is set on Profile (the flow player holds it), the initials until then.\n"
             "      hasPhoto: this.props.photo === 'on', noPhoto: this.props.photo !== 'on',\n", 'Home: values')
     t = rep(t, '"displayName":{"editor":null},"profile":{"editor":null},', '"displayName":{"editor":null},"photo":{"editor":null},"profile":{"editor":null},"receive":{"editor":null},', 'Home: photo and receive props')
@@ -264,6 +308,9 @@ def home_pk(t):
             '  // Post-KYC build 17: what the notification step was opened for goes on once the step is answered. Receive → Receive Bitcoin (prop receive).\n'
             '  pkReceive() { if (typeof this.props.receive === \'function\') this.props.receive(); }\n'
             '  pkAfter() { var a = this.state && this.state.pkAfter; if (a) this.setState({ pkAfter: null }); if (a === \'receive\') this.pkReceive(); }\n'
+            '  // Post-KYC build 18: Refresh. One tap starts it; a tap while it turns does nothing. The app turns the icon until the answer arrives.\n'
+            '  pkRefresh() { var self = this; if ((this.state || {}).refreshing) return; this.setState({ refreshing: true }); this.refreshTimer = setTimeout(function () { self.refreshTimer = null; self.setState({ refreshing: false }); }, 1600); }\n'
+            '  componentWillUnmount() { if (this.refreshTimer) { clearTimeout(this.refreshTimer); this.refreshTimer = null; } }\n'
             '  componentDidMount() { this.report(); }\n', 'Home: methods')
     # The list (Jeff, Dec 30): a Bitcoin row leads with the Bitcoin amount and carries its dollar value under it, as the balance card does
     # ("agreed make the change"; builds 1 to 15 had the frame's order, dollars first), and no figure carries a USD tag: "$" means dollars and
@@ -275,6 +322,7 @@ def home_pk(t):
     t = rep(t, "      { k: L('Rule', 'Regla'), v: L('Placeholder of the app’s home screen.",
             "      { k: L('Draft', 'Borrador'), v: L('" + DRAFT_EN + "', '" + DRAFT_ES + "') },\n"
             "      { k: L('Amounts and name', 'Montos y nombre'), v: L('" + AMOUNTS_EN + "', '" + AMOUNTS_ES + "') },\n"
+            "      { k: L('Refresh', 'Actualizar'), v: L('" + REFRESH_EN + "', '" + REFRESH_ES + "') },\n"
             "      { k: L('Rule', 'Regla'), v: L('Placeholder of the app’s home screen.", 'Home: DEV draft row')
     t = rep(t, "The label under the greeting names the open account; no switching inside the app. Greeting: the person’s name (Personal) or the company name (Business)",
             "The line under the greeting names the open account; no switching inside the app. Greeting: one line, the first name (Personal) or the company name on up to two lines (Business)", 'Home: DEV account en')
@@ -289,15 +337,15 @@ def home_pk(t):
     t = rep(t, "Not decided: what other screens show abroad; whether the abroad link opens in the app or the system browser'", "Not decided: what other screens show abroad'", 'Home: DEV not built en')
     t = rep(t, "Sin decidir: qué muestran las demás pantallas en el exterior; si el enlace del exterior abre en la app o en el navegador del sistema'", "Sin decidir: qué muestran las demás pantallas en el exterior'", 'Home: DEV not built es')
     t = rep(t, "Profile tab → Profile · Profile.dc.html\\nSend or Receive → the notification screen when it is due (row Notifications). Otherwise nothing happens in the prototype: they are the existing wallet’s functions",
-            "Profile tab or the profile circle → Profile · Profile.dc.html\\nReceive → Receive Bitcoin · Profile.dc.html (page receive; a first draft), after the notification screen when that is due (row Notifications). That Receive opens this screen is an assumption: no capture shows it\\nSend → the notification screen when it is due; otherwise nothing happens: what Send opens was not captured", 'Home: DEV next en')
+            "Profile tab or the profile circle → Profile · Profile.dc.html\\nReceive → Receive Bitcoin · Profile.dc.html (page receive; a first draft), after the notification screen when that is due (row Notifications). That Receive opens this screen is an assumption: no capture shows it\\nSend → the notification screen when it is due; otherwise nothing happens: what Send opens was not captured\\nRefresh → the list reloads and the icon turns meanwhile (row Refresh)\\nView All, a transaction row, the scan button, the Convert tab → nothing happens: what each opens was not captured (row Not built)", 'Home: DEV next en')
     t = rep(t, "Pestaña Perfil → Perfil · Profile.dc.html\\nEnviar o Recibir → la pantalla de notificaciones cuando corresponde (fila Notificaciones). Si no, no pasa nada en el prototipo: son funciones de la billetera existente",
-            "Pestaña Perfil o el círculo de perfil → Perfil · Profile.dc.html\\nRecibir → Recibir Bitcoin · Profile.dc.html (página receive; un primer borrador), después de la pantalla de notificaciones cuando corresponde (fila Notificaciones). Que Recibir abra esta pantalla es una suposición: ninguna captura lo muestra\\nEnviar → la pantalla de notificaciones cuando corresponde; si no, no pasa nada: no se capturó qué abre Enviar", 'Home: DEV next es')
+            "Pestaña Perfil o el círculo de perfil → Perfil · Profile.dc.html\\nRecibir → Recibir Bitcoin · Profile.dc.html (página receive; un primer borrador), después de la pantalla de notificaciones cuando corresponde (fila Notificaciones). Que Recibir abra esta pantalla es una suposición: ninguna captura lo muestra\\nEnviar → la pantalla de notificaciones cuando corresponde; si no, no pasa nada: no se capturó qué abre Enviar\\nActualizar → la lista se recarga y el ícono gira mientras tanto (fila Actualizar)\\nVer todas, una fila de transacción, el botón de escanear, la pestaña Convertir → no pasa nada: no se capturó qué abre cada uno (fila No construido)", 'Home: DEV next es')
     t = rep(t, "Send and Receive are the existing wallet’s and are not part of this prototype, so here every answer returns to Home", "Here every answer goes on to Receive Bitcoin when Receive was tapped. What Send opens was not captured, so after Send every answer returns to Home", 'Home: DEV notifications en')
     t = rep(t, "Enviar y Recibir son de la billetera existente y no son parte de este prototipo, así que aquí toda respuesta vuelve a Inicio", "Aquí toda respuesta sigue a Recibir Bitcoin cuando se tocó Recibir. No se capturó qué abre Enviar, así que después de Enviar toda respuesta vuelve a Inicio", 'Home: DEV notifications es')
-    t = rep(t, "Send, Receive and Convert are the existing wallet’s functions and are not rebuilt. This work touches them only through the notification step and the region rule", "Send, Receive and Convert are the existing wallet’s functions. Of them only two screens are drawn, as first drafts: Receive Bitcoin and Send Dollars (JUMP M1 and M2). Convert, Send from here and every other step are not drawn", 'Home: DEV not built en')
-    t = rep(t, "Enviar, Recibir y Convertir son funciones de la billetera existente y no se reconstruyen. Este trabajo solo las toca por el paso de notificaciones y la regla de región", "Enviar, Recibir y Convertir son funciones de la billetera existente. De ellas solo se dibujan dos pantallas, como primeros borradores: Recibir Bitcoin y Enviar dólares (IR A M1 y M2). Convertir, Enviar desde aquí y todos los demás pasos no se dibujan", 'Home: DEV not built es')
-    t = rep(t, "Live in the prototype: the Confirm your email nudge, the Profile tab, and the notification step on Send and Receive'", "Live in the prototype: the Confirm your email nudge, the Profile tab, the notification step on Send and Receive, and Receive, which opens Receive Bitcoin'", 'Home: DEV rule en')
-    t = rep(t, "En el prototipo funcionan: el aviso Confirma tu correo, la pestaña Perfil y el paso de notificaciones en Enviar y Recibir'", "En el prototipo funcionan: el aviso Confirma tu correo, la pestaña Perfil, el paso de notificaciones en Enviar y Recibir, y Recibir, que abre Recibir Bitcoin'", 'Home: DEV rule es')
+    t = rep(t, "Send, Receive and Convert are the existing wallet’s functions and are not rebuilt. This work touches them only through the notification step and the region rule", "Send, Receive and Convert are the existing wallet’s functions. Of them only two screens are drawn, as first drafts: Receive Bitcoin and Send Dollars (JUMP M1 and M2). Convert, Send from here and every other step are not drawn\\nNot captured, so not drawn and not simulated: the full list behind View All; a transaction opened from its row; what the scan button opens; what Refresh reloads besides the list, and what it shows when it fails", 'Home: DEV not built en')
+    t = rep(t, "Enviar, Recibir y Convertir son funciones de la billetera existente y no se reconstruyen. Este trabajo solo las toca por el paso de notificaciones y la regla de región", "Enviar, Recibir y Convertir son funciones de la billetera existente. De ellas solo se dibujan dos pantallas, como primeros borradores: Recibir Bitcoin y Enviar dólares (IR A M1 y M2). Convertir, Enviar desde aquí y todos los demás pasos no se dibujan\\nSin capturas, así que no se dibuja ni se simula: la lista completa tras Ver todas; una transacción abierta desde su fila; qué abre el botón de escanear; qué recarga Actualizar además de la lista y qué muestra cuando falla", 'Home: DEV not built es')
+    t = rep(t, "Live in the prototype: the Confirm your email nudge, the Profile tab, and the notification step on Send and Receive'", "Live in the prototype: the Confirm your email nudge, the Profile tab, the notification step on Send and Receive, Receive, which opens Receive Bitcoin, and Refresh, whose icon turns as the loader'", 'Home: DEV rule en')
+    t = rep(t, "En el prototipo funcionan: el aviso Confirma tu correo, la pestaña Perfil y el paso de notificaciones en Enviar y Recibir'", "En el prototipo funcionan: el aviso Confirma tu correo, la pestaña Perfil, el paso de notificaciones en Enviar y Recibir, Recibir, que abre Recibir Bitcoin, y Actualizar, cuyo ícono gira como indicador de carga'", 'Home: DEV rule es')
     # The reminder's sentence is left as the master has it (post-KYC build 12 tried the break points of the page Email Address here and took them
     # out again): an address of up to about 50 characters moves to the second line whole, which reads better than a break at a dot; a longer one
     # still breaks inside a word. To fix that case the address needs a box of its own in the sentence (an inline block that wraps inside only
@@ -305,7 +353,7 @@ def home_pk(t):
     # The tray "Turn On Notifications" lost its handle with master build 869 (it was this file's own pass in post-KYC builds 6 and 7).
     t = rep(t, "Continue goes to the phone's own prompt; Not now closes it. -->",
             "Continue goes to the phone's own prompt; Not now or a tap outside closes it. No handle: a tray is not dragged. -->", 'Home: tray comment')
-    return t
+    return tray_pk(t, 'Home')
 
 # ---- Profile: the floating tab bar, and the panel ends above it ----------------------------------------------------
 def profile_pk(t):
@@ -341,8 +389,10 @@ def profile_pk(t):
 # ---- Main: opens on Home, the row of five at the top on Home, the standalone's label and change log ---------------------
 # The standalone's own change-log entries, newest first; the master's log follows them.
 PK_LOG = [
-    ('POST-KYC 17 · ' + PK_STAMP + ' · RECEIVE BITCOIN AND SEND DOLLARS, FIRST DRAFTS (JUMP M1 and M2; Jeff has not reviewed them). The two screens of the app’s captures that were still not drawn, in the 4.0 patterns. Receive Bitcoin: the QR code and the address in one box with Copy, the choice Dollars or Bitcoin, Receive With Lightning, Request Amount. Receive on Home opens it, and Top Up at an ATM now shows its three steps over it, as the app does, so Done leaves the person on their code. Send Dollars: the available balance, the amount, the recipient, the keypad of the PIN screen with a decimal point, Continue, Change Recipient. A saved contact in Chivo Contacts opens it. Not captured, so they do nothing here: the Dollars side of Receive, Receive With Lightning, Request Amount, everything after Continue, and what Send on Home opens. The code is a drawing that does not scan and the address is made up.',
-     'POST-KYC 17 · ' + PK_STAMP + ' · RECIBIR BITCOIN Y ENVIAR DÓLARES, PRIMEROS BORRADORES (IR A M1 y M2; Jeff no los ha revisado). Las dos pantallas de las capturas de la app que faltaba dibujar, en los patrones 4.0. Recibir Bitcoin: el código QR y la dirección en un recuadro con Copiar, la elección Dólares o Bitcoin, Recibir con Lightning, Solicitar monto. Recibir en Inicio la abre, y Recargar en un cajero ahora muestra sus tres pasos sobre ella, como en la app, así que Listo deja a la persona en su código. Enviar dólares: el saldo disponible, el monto, el destinatario, el teclado de la pantalla del PIN con un punto decimal, Continuar, Cambiar destinatario. La abre un contacto guardado en Contactos Chivo. Sin capturas, así que aquí no hacen nada: el lado Dólares de Recibir, Recibir con Lightning, Solicitar monto, todo lo que sigue a Continuar y lo que abre Enviar en Inicio. El código es un dibujo que no se puede escanear y la dirección es inventada.'),
+    ('POST-KYC 18 · ' + PK_STAMP + ' · REFRESH TURNS AS THE LOADER, THE NOTIFICATION TRAY SAYS WHAT TO TAP, AND PROFILE HAS NO TERMS LINK (Jeff, Dec 30). On Home a tap on Refresh, beside Transactions, turns its icon while the list reloads (“on the transaction refresh tap we should have that animation spin as a loader”): clockwise, one turn a second, and it comes to rest level; a tap while it turns does nothing. The icon’s two arrows now point clockwise, the way it turns. In the prototype nothing reloads: it turns one and a half times. The tray Turn On Notifications is two paragraphs, and the second reads “After you tap “Continue”, when your phone asks for permission, tap “Allow”.” It read “When your phone asks, tap Allow.” The sentence changes in the tray’s other two places as well, the ID check and the application under review; each place keeps its own first sentence. Its Spanish is a draft for the reviewers. Profile no longer has the link Terms & Conditions under Log Out (“we can remove T&C from profile since people already accepted it”); the terms stay a row of More Information, where they can still be read. DEV on Home has a row Refresh and names what Home does not simulate: View All, a transaction row, the scan button, the Convert tab.',
+     'POST-KYC 18 · ' + PK_STAMP + ' · ACTUALIZAR GIRA COMO INDICADOR DE CARGA, LA BANDEJA DE NOTIFICACIONES DICE QUÉ TOCAR, Y PERFIL YA NO TIENE EL ENLACE DE TÉRMINOS (Jeff, 30 dic). En Inicio, un toque en Actualizar, junto a Transacciones, hace girar su ícono mientras la lista se recarga (“on the transaction refresh tap we should have that animation spin as a loader”): en el sentido del reloj, una vuelta por segundo, y queda derecho al detenerse; un toque mientras gira no hace nada. Las dos flechas del ícono ahora apuntan en el sentido del reloj, el del giro. En el prototipo no se recarga nada: da una vuelta y media. La bandeja Activa las notificaciones tiene dos párrafos, y el segundo dice “Después de tocar “Continuar”, cuando tu teléfono te pida permiso, toca “Permitir”.” Decía “Cuando tu teléfono pregunte, toca Permitir.” La oración cambia también en los otros dos lugares de la bandeja, la verificación de identidad y la solicitud en revisión; cada lugar conserva su primera oración. Su español es un borrador para el equipo revisor. Perfil ya no tiene el enlace Términos y Condiciones bajo Cerrar sesión (“we can remove T&C from profile since people already accepted it”); los términos siguen como una fila de Más información, donde se pueden leer. DEV en Inicio tiene una fila Actualizar y nombra lo que Inicio no simula: Ver todas, una fila de transacción, el botón de escanear, la pestaña Convertir.'),
+    ('POST-KYC 17 · Dec 30, 2026 · 9:32 AM PT · 17:32 GMT · RECEIVE BITCOIN AND SEND DOLLARS, FIRST DRAFTS (JUMP M1 and M2; Jeff has not reviewed them). The two screens of the app’s captures that were still not drawn, in the 4.0 patterns. Receive Bitcoin: the QR code and the address in one box with Copy, the choice Dollars or Bitcoin, Receive With Lightning, Request Amount. Receive on Home opens it, and Top Up at an ATM now shows its three steps over it, as the app does, so Done leaves the person on their code. Send Dollars: the available balance, the amount, the recipient, the keypad of the PIN screen with a decimal point, Continue, Change Recipient. A saved contact in Chivo Contacts opens it. Not captured, so they do nothing here: the Dollars side of Receive, Receive With Lightning, Request Amount, everything after Continue, and what Send on Home opens. The code is a drawing that does not scan and the address is made up.',
+     'POST-KYC 17 · Dec 30, 2026 · 9:32 AM PT · 17:32 GMT · RECIBIR BITCOIN Y ENVIAR DÓLARES, PRIMEROS BORRADORES (IR A M1 y M2; Jeff no los ha revisado). Las dos pantallas de las capturas de la app que faltaba dibujar, en los patrones 4.0. Recibir Bitcoin: el código QR y la dirección en un recuadro con Copiar, la elección Dólares o Bitcoin, Recibir con Lightning, Solicitar monto. Recibir en Inicio la abre, y Recargar en un cajero ahora muestra sus tres pasos sobre ella, como en la app, así que Listo deja a la persona en su código. Enviar dólares: el saldo disponible, el monto, el destinatario, el teclado de la pantalla del PIN con un punto decimal, Continuar, Cambiar destinatario. La abre un contacto guardado en Contactos Chivo. Sin capturas, así que aquí no hacen nada: el lado Dólares de Recibir, Recibir con Lightning, Solicitar monto, todo lo que sigue a Continuar y lo que abre Enviar en Inicio. El código es un dibujo que no se puede escanear y la dirección es inventada.'),
     ('POST-KYC 16 · Dec 30, 2026 · 9:01 AM PT · 17:01 GMT · HOME: THE SEVEN OPEN POINTS, DECIDED (Jeff, Dec 30, line by line). The profile circle stays and shows the profile photo once one is set on Profile. The total stays exact, with cents (“it must show the exact balance inclusive of cents”). No USD tag on the screen: “$” means dollars, “BTC” marks Bitcoin. Refresh stays an icon. The greeting keeps the first name. In the list a Bitcoin row leads with the Bitcoin amount, with its dollar value under it, as the balance card does (“agreed make the change”). The scan icon is Google’s Material icon for scanning a QR code (“whatever is the most commonly understood icon”); it was the icon of his Figma frame.',
      'POST-KYC 16 · Dec 30, 2026 · 9:01 AM PT · 17:01 GMT · INICIO: LOS SIETE PUNTOS ABIERTOS, DECIDIDOS (Jeff, 30 dic, línea por línea). El círculo de perfil se queda y muestra la foto de perfil cuando se ha elegido una en Perfil. El total sigue exacto, con centavos (“it must show the exact balance inclusive of cents”). Ninguna etiqueta USD en la pantalla: “$” significa dólares, “BTC” marca Bitcoin. Actualizar sigue como ícono. El saludo conserva el nombre de pila. En la lista, una fila de Bitcoin empieza con la cantidad de Bitcoin, con su valor en dólares debajo, como la tarjeta de saldos (“agreed make the change”). El ícono de escanear es el de Material de Google para escanear un código QR (“whatever is the most commonly understood icon”); era el ícono de su marco de Figma.'),
     ('POST-KYC 15 · Dec 30, 2026 · 8:45 AM PT · 16:45 GMT · SETTINGS: THE ROW READS “CHANGE NUMBER” (Jeff, Dec 30: “yes”). In Settings the row that opens the Change Number flow reads “Change Number” in English. It read “Change Phone”, while its Spanish already read “Cambiar número” and the flow it opens is the one called Change Number. Copy only, English only.',
@@ -402,7 +452,8 @@ def main_pk(t, opens_on_home=True):
     t = PP.main(t, rep, B.BUILD)
     return t
 
-PASSES = {'Home': home_pk, 'Profile': profile_pk, 'Main': main_pk, 'PinEnter': lambda t: PP.pinenter(t, rep)}
+PASSES = {'Home': home_pk, 'Profile': profile_pk, 'Main': main_pk, 'PinEnter': lambda t: PP.pinenter(t, rep),
+          'Verifying': lambda t: tray_pk(t, 'Verifying'), 'Outcome': lambda t: tray_pk(t, 'Outcome')}
 
 def canvas_pk():
     c = json.load(open(HERE + '/canvas.master.json', encoding='utf-8'))

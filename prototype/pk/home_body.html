@@ -39,12 +39,14 @@
 </sc-if>
 </div>
 
-<!-- Transactions card: it takes the room that is left. In El Salvador: the heading with Refresh and View All, then the rows or the empty state. Outside El Salvador: the restriction message instead. -->
-<div style="position: relative; flex: 1; min-height: 0; margin-top: 16px; background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 1px rgba(27,39,87,0.25); overflow: hidden; display: flex; flex-direction: column">
+<!-- Transactions card: it takes the room that is left. In El Salvador: the heading with Refresh and View All, then the rows or the empty state. Outside El Salvador: the restriction message instead.
+     Refresh (post-KYC build 18; Jeff, Dec 30: "on the transaction refresh tap we should have that animation spin as a loader"): its icon is the loader and turns while the list reloads; the card is marked busy meanwhile.
+     View All and the rows do nothing: the full list and an opened transaction were not captured, so a row is not a button here. -->
+<div aria-busy="{{refreshing}}" style="position: relative; flex: 1; min-height: 0; margin-top: 16px; background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 1px rgba(27,39,87,0.25); overflow: hidden; display: flex; flex-direction: column">
 <sc-if value="{{here}}" hint-placeholder-val="{{ true }}">
 <div style="flex: none; margin: 24px 20px 0; height: 32px; display: flex; align-items: center; gap: 4px">
 <h2 style="flex: 1; min-width: 0; margin: 0; font-size: 27px; line-height: 32px; font-weight: 400; white-space: nowrap">{{t.transactions}}</h2>
-<button type="button" aria-label="{{t.refresh}}" style="flex: none; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer">@@ICON_REFRESH@@</button>
+<button type="button" aria-label="{{t.refresh}}" onClick="{{tapRefresh}}" data-pk-refresh="1" style="flex: none; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><span aria-hidden="true" data-pk-spin="1" style="display: block; flex: none; width: 24px; height: 24px; animation: {{refreshAnim}}">@@ICON_REFRESH@@</span></button>
 <button type="button" style="flex: none; height: 44px; padding: 0; border: 0; background: transparent; color: {{navy}}; font-size: 16px; line-height: 22px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; cursor: pointer">{{t.viewAll}}</button>
 </div>
 <sc-if value="{{hasTx}}" hint-placeholder-val="{{ true }}">
