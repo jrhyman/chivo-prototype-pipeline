@@ -137,6 +137,37 @@ often below what a picture shows). A build that adds or changes a DEV row render
 reaches the SMS code screen or the tray with Open Another Account: `{"board":"Otp","pills":["OS: ANDROID"]}` and
 `{"board":"Phone","props":{"path":"register"},"state":{"Phone":{"takenOpen":true,"screen":"otp","code":"503","number":"76676222"}}}`.
 
+### Safari's engine (WebKit), since Dec 30, 2026
+
+Every render and every look in the real viewer is Chromium. Since Dec 30, 2026 `render.js` and `splash26/frames.js` also draw in
+Safari's engine: `CHIVO_ENGINE=webkit`. It is Playwright's WebKit for Linux (26.6 when it was installed), the engine of Safari and
+of every browser on an iPhone, without anything that is the phone's own. Install it once per workspace with
+`python3 -m playwright install webkit`; the workspace must be allowed to reach `cdn.playwright.dev` and
+`playwright.download.prss.microsoft.com` (Jeff allowed both for his account on Dec 30; an open chat got the change at once).
+
+- `sh prototype/engines.sh webkit prototype/out /abs/run_webkit` renders the five pills-hidden shot lists, 254 screens, trays and
+  states in both languages, in about a minute, and `engines.sh chromium …` does the same in Chromium. With `CHIVO_RECTS=1`, which
+  the script sets, `index.json` holds every element's box, its lines and where each line breaks.
+- `python3 prototype/engines.py /abs/run_chromium /abs/run_webkit` compares the two runs element by element.
+- At build 872: 237 of the 254 are laid out the same within 1px. In 17 the checkbox rows (R1, L1, L15, R19 and one tray) sit
+  1.5px lower in Safari's engine and what follows them up to 2px lower, and L12's form is 1px longer. No text takes another number
+  of lines anywhere. 268 texts on 182 screens and states break their lines at other words: both engines honour `text-wrap: pretty`
+  (the no-widows rule of build 802) and each chooses its own breaks, Safari's over the whole paragraph. With it neither engine
+  leaves a lone last word on any screen but Home. All 840 style declarations of the boards are understood by both engines
+  (`CSS.supports`), and the edge of the button bar follows the scroll in both.
+- A Safari that does not know `text-wrap: pretty` or scroll-driven animations (both came with Safari 26, so iOS 18 and earlier)
+  wraps plainly and never shows the edge of the button bar. `CHIVO_CSS='*:not(h1):not(h2):not(h3):not([style*="text-wrap"]){text-wrap:wrap !important}'`
+  renders that: 65 lone last words on 57 of the 254 screens and states outside Home, with every box where it was.
+- What this engine cannot show: the blur behind Welcome's glass tray and language switch (it accepts `backdrop-filter` and does not
+  draw it; an iPhone does, and Main carries the prefixed and the plain form), and everything a phone does on its own: touch
+  gestures, the on-screen keyboard, text size settings, the safe areas. The real viewer cannot be opened in it either: the
+  emulator serves its page to its own Chromium only.
+- Safari's engine decodes a large picture after the page's load event. `render.js` waits until every picture is decoded and a
+  frame is drawn, and draws two frames after a scroll; without that the illustrations were missing from its pictures. The
+  Chromium pictures did not change (241 of 254 identical, the rest at the spinners and the random SMS code).
+- The opening animation: `CHIVO_ENGINE=webkit node splash26/frames.js out <dir> en` gives the same 95 frames; they go through
+  the same stages as Chromium's.
+
 ## Rebuilding the prototype
 
 1. `cd prototype && python3 build.py all` writes `out/` and `outeng/`. Every `rep()` in build.py asserts the exact count of replacements, so a pass that no longer matches fails loudly.
