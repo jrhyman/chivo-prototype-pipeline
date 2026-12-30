@@ -8,7 +8,13 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 # name of the placed file, the master, the slot in px (width, height at 1x)
 SET = [('centro_historico_illus_alpha_tight@3x.png', 'illustrations/sun-series/CENTRO_HISTORICO_up_alpha.png', (300, 273)),
        # The surfer (N3 on the illustration sheet, finished Dec 28), on Support since post-KYC build 20 (Jeff, Dec 30: "Lets' go ahed and add the surfing illustration here.").
-       ('surfer_illus_alpha_tight@3x.png', 'illustrations/sun-series/SURFER_up_alpha.png', (300, 267))]
+       ('surfer_illus_alpha_tight@3x.png', 'illustrations/sun-series/SURFER_up_alpha.png', (300, 267)),
+       # Post-KYC build 21 (Jeff, Dec 30, of Email Address, ATMs and Settings: "We can add illustrations here"). One drawing to a page and none twice
+       # after log in: the Maquilishuat (N117) on Settings, the Izalco volcano (N1) on ATMs, the palm (N19) on Email Address
+       # ("why not use the palm so we dont repeat the bird").
+       ('maquilishuat_illus_alpha_tight@3x.png', 'illustrations/sun-series/MAQUILISHUAT_up_alpha.png', (300, 262)),
+       ('izalco_illus_alpha_tight@3x.png', 'illustrations/sun-series/IZALCO_up_alpha.png', (300, 271)),
+       ('palm_illus_alpha_tight@3x.png', 'illustrations/sun-series/PALM_LEFT_up_alpha.png', (292, 300))]
 for out, src, (w, h) in SET:
     im = Image.open(os.path.join(REPO, src)).convert('RGBA')
     im = im.crop(im.getbbox())
