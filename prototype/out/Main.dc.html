@@ -598,10 +598,12 @@ function buildLineEs(b) {
     .replace(/ AM PT/, ' a. m. PT').replace(/ PM PT/, ' p. m. PT')
     .replace(/\(([A-Z][a-z]{2}) (\d{1,2})\)/, function (m, mo, d) { return '(' + d + ' ' + (MES[mo] || mo) + ')'; });
 }
-var BUILD_LINE = 'build 869 · Dec 29, 2026 · 7:25 PM PT · 03:25 GMT';
+var BUILD_LINE = 'build 870 · Dec 29, 2026 · 7:40 PM PT · 03:40 GMT';
 
 // Change log for the CHANGE LOG pill: one line per build, newest first; prepend a line on every publish. Builds 512 to 697 are in the project doc claude/chivo-prototype-changelog-512-697.md.
 var CHANGELOG = [
+  { en: 'b870 · The tray “Turn On Notifications”, in its three places (Home, the ID check, the application under review): its last sentence reads “When your phone asks, tap Allow.” It said “Allow notifications on the next screen.”, but what comes next is the phone’s own prompt. On Home the first sentence reads “Know the moment money arrives, and get security alerts for your account.” Copy only (Jeff, Dec 29).',
+    es: 'b870 · La bandeja “Activa las notificaciones”, en sus tres lugares (Inicio, la verificación de identidad, la solicitud en revisión): su última oración dice “Cuando tu teléfono pregunte, toca Permitir.” Decía “Permite las notificaciones en la siguiente pantalla.”, pero lo que sigue es el aviso del propio teléfono. En Inicio la primera oración dice “Entérate en cuanto te llegue dinero y recibe alertas de seguridad de tu cuenta.” Solo texto (Jeff, 29 dic).' },
   { en: 'b869 · Trays (the panels that slide up over a screen): the small handle at the top edge is gone from the 19 trays that still had it, so no tray has one. A handle says that a tray can be dragged, and none can (Jeff, Dec 29). The title, the text and the buttons of every tray are where they were, and what a tray does is unchanged.',
     es: 'b869 · Bandejas (los paneles que suben sobre una pantalla): el pequeño tirador del borde superior desaparece de las 19 bandejas que aún lo tenían, así que ninguna lo tiene. Un tirador dice que una bandeja se puede arrastrar, y ninguna se puede (Jeff, 29 dic). El título, el texto y los botones de cada bandeja siguen donde estaban, y lo que hace cada bandeja no cambia.' },
   { en: 'b868 · Change log: the NEW COPY tab is gone from this panel, and with it the dot on the CHANGE LOG pill. New and changed copy is reviewed on the English and Spanish copy review sheet, not in the prototype. The panel shows the change log alone again, one line per build, newest first. No screen of the app changed.',
@@ -949,7 +951,7 @@ var CHANGELOG = [
 ];
 
 // NEW tags in the JUMP menu: CHANGED_IN maps a jump key to the build that last changed that screen; bump the entry with every publish that touches the screen.
-var CHANGED_IN = { rekycPick: 854, rekycPin: 864, pinKycIntro: 854, pinKycDoc: 869, pinKycVerifying: 869, pinNew: 864, document: 869, welcome: 867, unlock: 865, accounts: 854, profile: 864, home: 869, contact: 869, account: 854, phone: 865, verifying: 869, loginPhone: 865, pinDone: 859, pcResult: 854, fundsPersonal: 869, fundsBusiness: 869, address: 854, pinPhone: 865, pcPhone: 865, netkiDui: 854, netkiPassport: 854, netkiBusiness: 854, verifyingBiz: 869, pcIntro: 859, pcDoc: 869, loginPin: 864, bioOffer: 854, pinCreate: 864, idDetails: 869, documentBusiness: 869, pcVerifying: 869, rekycLogin: 854, rekycResume: 865, rekycRescan: 869, acctMixed: 854, idDetailsBusiness: 869, pep: 869, declaration: 869, outcome: 869, reviewStatus: 859, pinLimit: 854, pcLimit: 854, docsUpdate: 859, register: 854, homeAbroad: 854 };
+var CHANGED_IN = { rekycPick: 854, rekycPin: 864, pinKycIntro: 854, pinKycDoc: 869, pinKycVerifying: 870, pinNew: 864, document: 869, welcome: 867, unlock: 865, accounts: 854, profile: 864, home: 870, contact: 869, account: 854, phone: 865, verifying: 870, loginPhone: 865, pinDone: 859, pcResult: 854, fundsPersonal: 869, fundsBusiness: 869, address: 854, pinPhone: 865, pcPhone: 865, netkiDui: 854, netkiPassport: 854, netkiBusiness: 854, verifyingBiz: 870, pcIntro: 859, pcDoc: 869, loginPin: 864, bioOffer: 854, pinCreate: 864, idDetails: 869, documentBusiness: 869, pcVerifying: 870, rekycLogin: 854, rekycResume: 865, rekycRescan: 869, acctMixed: 854, idDetailsBusiness: 869, pep: 869, declaration: 869, outcome: 870, reviewStatus: 859, pinLimit: 854, pcLimit: 854, docsUpdate: 859, register: 854, homeAbroad: 854 };
 // Per-viewer seen state: this browser's localStorage, with an in-memory fallback. Prototype only.
 var SEEN_MEM = {};
 function seenMap() {

@@ -353,6 +353,18 @@
   "xx": null,
   "build": 852
  },
+ "Home.notifBody": {
+  "en": "Know the moment money arrives, and get security alerts for your account.",
+  "es": "Entérate en cuanto te llegue dinero y recibe alertas de seguridad de tu cuenta.",
+  "xx": null,
+  "build": 870
+ },
+ "Home.notifNext": {
+  "en": " When your phone asks, tap Allow.",
+  "es": " Cuando tu teléfono pregunte, toca Permitir.",
+  "xx": null,
+  "build": 870
+ },
  "Main.L:duH1:We’ve Updated Our Privacy Policy": {
   "en": "We’ve Updated Our Privacy Policy",
   "es": "Actualizamos nuestra Política de Privacidad",
@@ -418,6 +430,12 @@
   "es": "Te avisaremos en cuanto termine tu revisión, para que no tengas que estar revisando la app.",
   "xx": null,
   "build": 859
+ },
+ "Outcome.notifNext": {
+  "en": " When your phone asks, tap Allow.",
+  "es": " Cuando tu teléfono pregunte, toca Permitir.",
+  "xx": null,
+  "build": 870
  },
  "Outcome.okH2": {
   "en": "Your Account Is Ready",
@@ -850,6 +868,12 @@
   "es": "Te avisaremos en cuanto termine la verificación de identidad, aunque salgas de la app.",
   "xx": null,
   "build": 859
+ },
+ "Verifying.notifNext": {
+  "en": " When your phone asks, tap Allow.",
+  "es": " Cuando tu teléfono pregunte, toca Permitir.",
+  "xx": null,
+  "build": 870
  },
  "Verifying.pendingReview": {
   "en": "Verification pending",

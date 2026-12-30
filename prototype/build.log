@@ -911,6 +911,10 @@ Home                 854 disabled button, tint of the one gold                  
 Home                 854 inactive tab label                                       2
 Home                 854 inactive tab icon                                        2
 Home                 869 tray without its handle                                  1
+Home                 870 notification tray, last sentence en                      1
+Home                 870 notification tray, last sentence es                      1
+Home                 870 Home tray, first sentence en                             1
+Home                 870 Home tray, first sentence es                             1
 Main                 Google Fonts link removed                                    1
 Main                 font faces + theme css                                       1
 Main                 font family                                                  4
@@ -1237,6 +1241,8 @@ Outcome              854 disabled button, tint of the one gold                  
 Outcome              857 submitting                                               1
 Outcome              859 We’ll                                                    2
 Outcome              869 tray without its handle                                  1
+Outcome              870 notification tray, last sentence en                      1
+Outcome              870 notification tray, last sentence es                      1
 Pep                  Google Fonts link removed                                    1
 Pep                  font faces + theme css                                       1
 Pep                  font family                                                  2
@@ -2205,6 +2211,8 @@ Verifying            866 an inline sentence into the STR table, for the NEW COPY
 Verifying            866 an inline sentence into the STR table, for the NEW COPY list 1
 Verifying            866 an inline sentence into the STR table, for the NEW COPY list 1
 Verifying            869 tray without its handle                                  1
+Verifying            870 notification tray, last sentence en                      1
+Verifying            870 notification tray, last sentence es                      1
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1
