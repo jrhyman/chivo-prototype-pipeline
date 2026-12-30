@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo KYC – Netki document capture</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}@font-face{font-family:'Articulat CF';font-weight:400;font-style:normal;font-display:swap;src:url(/_blob/24fc0c5fc4d2c3ba9dac46d0c2550f67) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:500;font-style:normal;font-display:swap;src:url(/_blob/2591837f31c0c260d9e07c0c236aafd9) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:600;font-style:normal;font-display:swap;src:url(/_blob/9341e13c13976d4c0252af369b2385e9) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:700;font-style:normal;font-display:swap;src:url(/_blob/2c2a29b71fb90f439b50c3176dd3ee9b) format('woff2')}[data-btn="primary"]:disabled{opacity:1 !important;background:#FDE3A6 !important;color:#717689 !important;box-shadow:none !important;text-shadow:none !important;cursor:default}input::placeholder,textarea::placeholder{color:#5C6279;opacity:1}input:focus::placeholder,textarea:focus::placeholder{color:transparent}select option{color:#121A3A}*{text-wrap:pretty}h1,h2,h3{text-wrap:balance}input[type=checkbox]:not([style*='3B6CF6']){appearance:none !important;-webkit-appearance:none !important;width:24px !important;height:24px !important;border-radius:7px !important;border:0 !important;background:rgba(255,255,255,0.92) !important;box-shadow:inset 0 1px 1px rgba(16,40,95,0.28), 0 1px 1px rgba(255,255,255,0.8) !important;cursor:pointer}input[type=checkbox]:not([style*='3B6CF6']):not(:checked):focus:not(:focus-visible){outline:none !important}input[type=checkbox]:not([style*='3B6CF6']):checked{background:#243374 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17' fill='none'><path d='M2.38 8.585L6.46 12.665L14.62 3.485' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>") center/15px 15px no-repeat !important;box-shadow:inset 0 1px 1px #121A3A, 0 1px 0.5px #FFFFFF !important;outline:2px solid #F9AE00 !important;outline-offset:1px !important}[data-check-card]{background:linear-gradient(180deg,#F2F3F7 0%,#DCDFEA 100%);box-shadow:0 1px 1px rgba(16,39,95,0.25)}button[role=radio]{border-radius:12px !important;border:0 !important;background:linear-gradient(180deg,#F2F3F7 0%,#DCDFEA 100%) !important;box-shadow:0 1px 1px rgba(16,39,95,0.25) !important}button[role=radio] > span[aria-hidden]{width:29px !important;height:29px !important;border:0 !important;background:rgba(255,255,255,0.92) !important;box-shadow:inset 0 1px 1px rgba(16,40,95,0.28), 0 1px 1px rgba(255,255,255,0.8) !important}button[role=radio][aria-checked="true"] > span[aria-hidden]{background:radial-gradient(circle at center, #FFFFFF 0 5.75px, rgba(0,0,0,0) 6.4px), #243374 !important;box-shadow:inset 0 1px 1px #121A3A, 0 1px 0.5px #FFFFFF !important;outline:2px solid #F9AE00 !important;outline-offset:1px !important}
+button{font-family:inherit}
+button:focus-visible{outline:2px solid #3B6CF6;outline-offset:2px}
+@keyframes netkiSpin{to{transform:rotate(360deg)}}
+.netki-spin{animation:netkiSpin 1s linear infinite;transform-origin:center}
+/* Test-control tooltips: CSS, from data-tip / data-tip-es; data-tip-at sets where they open. */
+@keyframes chivoTip{from{opacity:0}to{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{position:absolute;top:calc(100% + 6px);right:0;bottom:auto;left:auto;z-index:1;box-sizing:border-box;width:max-content;max-width:230px;padding:7px 10px;border-radius:8px;border:1px solid #F9AE00;background:#080628;color:#FFFFFF;font:400 11px/1.4 'Articulat CF',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;visibility:visible;transition:visibility 0s 99999s;animation:chivoTip .08s ease .1s both}
+[data-tip-at~="left"]::after{left:0;right:auto}
+[data-tip-at~="center"]::after{left:50%;right:auto;transform:translateX(-50%)}
+[data-tip-at~="above"]::after{top:auto;bottom:calc(100% + 6px)}
+[data-tip-at~="side"]::after{top:0;margin-top:clamp(0px,calc((100% - 236px) * 9999),34px);right:min(calc(max(100%,var(--tip-col,0px)) + 6px),max(0px,calc((236px - 100%) * 9999)));max-width:max(min(240px,calc(366px - max(100%,var(--tip-col,0px)))),min(240px,calc((100% - 236px) * 9999)))}
+[data-tip-at~="r118"]::after{margin-top:0;right:calc(100% + 6px);max-width:min(240px,max(110px,calc(260px - 100%)))}
+[data-tip-at~="drop"]::after{margin-top:34px}
+[data-tip]:active::after{visibility:hidden;transition:visibility 0s}
+[data-tip]:focus-visible{z-index:90 !important}
+[data-tip]:focus-visible::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:focus-visible::after{content:attr(data-tip-es)}
+@media (hover:hover){
+[data-tip]:hover{z-index:90 !important}
+[data-tip]:hover::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:hover::after{content:attr(data-tip-es)}
+}
+</style>
+</helmet>
+<!-- Netki capture stand-in. DUI: front of ID → back of ID → selfie → processing, then Verifying.dc.html. Passport: no back-of-ID step. These screens belong to Netki's SDK: the app hands over after consent and camera permission and gets a result back. Capture is simulated: capture screens advance on a timer, five quality checks tick one by one, and the NEXT SCAN pill decides whether the next document capture passes. Card and face images are drawn placeholders. -->
+<div data-lang="{{lang}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: -apple-system, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #FFFFFF; color: #0F1B3D">
+
+<!-- Prototype only: whether the next document capture passes its quality checks. -->
+<sc-if value="{{showQualityPill}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{toggleQuality}}" aria-label="Demo: whether the next document scan passes or fails its quality checks" data-tip="Simulates whether the next photo passes the quality checks.&#10;PASS: all 5 checks pass.&#10;FAIL: 2 of the 5 checks fail, and the user can retake the photo or continue anyway.&#10;Choose it before you tap Continue or Retake." data-tip-es="Simula si la siguiente foto pasa las revisiones de calidad.&#10;PASA: las 5 verificaciones pasan.&#10;FALLA: 2 de las 5 verificaciones fallan, y el usuario puede repetir la foto o continuar de todos modos.&#10;Elígelo antes de tocar Continuar o Repetir." data-tip-at="side" style="position: absolute; right: 12px; top: 12px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{qualityLabel}}</button>
+</sc-if>
+<!-- Prototype only: SKIP marks every capture as passed and goes straight to the verifying screen. -->
+<sc-if value="{{showSkipPill}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{skipCapture}}" aria-label="Demo: skip the rest of the capture to the verifying screen" data-tip="Skips to the end of the Netki capture with every check passed." data-tip-es="Salta al final de la captura de Netki con todas las verificaciones aprobadas." data-tip-at="side" style="position: absolute; right: 12px; top: 46px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{skipPill}}</button>
+</sc-if>
+
+<!-- Prototype only: whether Netki's SDK can start and can send the capture. The two outage screens are the app's own. -->
+<sc-if value="{{showSdkPill}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{toggleSdk}}" aria-label="Demo: whether Netki's SDK can start and send the capture" data-tip="Simulates an outage at Netki.&#10;OK: the capture runs as usual.&#10;CAN’T START: the SDK cannot start, and the app shows its own screen.&#10;CAN’T SEND: the capture runs, then sending fails, and the app shows its own screen." data-tip-es="Simula una caída de Netki.&#10;OK: la captura funciona como siempre.&#10;NO INICIA: el SDK no puede iniciar, y la app muestra su propia pantalla.&#10;NO ENVÍA: la captura funciona, luego el envío falla, y la app muestra su propia pantalla." data-tip-at="side" style="position: absolute; right: 12px; top: 80px; z-index: 5; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{sdkLabel}}</button>
+</sc-if>
+
+<!-- Header: round back/close button, centered title and blue subtitle -->
+<div style="position: absolute; top: 0; left: 0; right: 0; padding: 56px 24px 0; display: flex; align-items: flex-start; gap: 12px">
+<button type="button" aria-label="{{headerBtnLabel}}" onClick="{{headerBack}}" style="width: 48px; height: 48px; flex: none; border-radius: 999px; border: 0; background: #F3F4F6; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<sc-if value="{{isCapture}}" hint-placeholder-val="{{ false }}">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1B3D" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+</sc-if>
+<sc-if value="{{notCapture}}" hint-placeholder-val="{{ true }}">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F1B3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
+</sc-if>
+</button>
+<div style="flex: 1; text-align: center; padding-right: 60px; padding-top: 10px">
+<h1 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600">{{title}}</h1>
+<p style="margin: 4px 0 0; font-size: 13px; line-height: 1.3; font-weight: 600; color: #3B6CF6">{{subtitle}}</p>
+</div>
+</div>
+
+<!-- ===== Intro screens: front of ID, back of ID ===== -->
+<sc-if value="{{isDocIntro}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; top: 150px; left: 24px; right: 24px">
+<div style="box-sizing: border-box; border: 1px solid #E5E7EB; border-radius: 20px; background: #F7F8FA; padding: 18px">
+<div style="position: relative; height: 240px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E7EB; display: flex; align-items: center; justify-content: center">
+<div aria-hidden="true" style="position: absolute; left: 34px; top: 36px; width: 28px; height: 28px; border-left: 2px solid #9DB3F2; border-top: 2px solid #9DB3F2; border-radius: 4px 0 0 0"></div>
+<div aria-hidden="true" style="position: absolute; right: 34px; top: 36px; width: 28px; height: 28px; border-right: 2px solid #9DB3F2; border-top: 2px solid #9DB3F2; border-radius: 0 4px 0 0"></div>
+<div aria-hidden="true" style="position: absolute; left: 34px; bottom: 36px; width: 28px; height: 28px; border-left: 2px solid #9DB3F2; border-bottom: 2px solid #9DB3F2; border-radius: 0 0 0 4px"></div>
+<div aria-hidden="true" style="position: absolute; right: 34px; bottom: 36px; width: 28px; height: 28px; border-right: 2px solid #9DB3F2; border-bottom: 2px solid #9DB3F2; border-radius: 0 0 4px 0"></div>
+<!-- Drawn card: front shows a photo box and text lines, back shows a dark stripe and a barcode -->
+<div role="img" aria-label="{{cardAlt}}" style="width: 236px; height: 150px; border-radius: 10px; background: #FFFFFF; border: 1px solid #D5D9E2; box-shadow: 0 8px 20px rgba(15, 27, 61, 0.12); overflow: hidden; position: relative">
+<sc-if value="{{isFront}}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="position: absolute; left: 14px; top: 30px; width: 58px; height: 72px; border-radius: 6px; background: #C9CFDB"></div>
+<div aria-hidden="true" style="position: absolute; left: 86px; top: 34px; width: 110px; height: 7px; border-radius: 4px; background: #C9CFDB"></div>
+<div aria-hidden="true" style="position: absolute; left: 86px; top: 50px; width: 84px; height: 7px; border-radius: 4px; background: #D9DEE7"></div>
+<div aria-hidden="true" style="position: absolute; left: 86px; top: 66px; width: 100px; height: 7px; border-radius: 4px; background: #D9DEE7"></div>
+<div aria-hidden="true" style="position: absolute; left: 86px; top: 82px; width: 70px; height: 7px; border-radius: 4px; background: #D9DEE7"></div>
+<div aria-hidden="true" style="position: absolute; left: 14px; bottom: 14px; right: 14px; height: 14px; border-radius: 4px; background: #E3E7EE"></div>
+</sc-if>
+<sc-if value="{{isBack}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 14px; right: 0; height: 22px; background: #3A3F4B"></div>
+<svg aria-hidden="true" width="96" height="30" viewBox="0 0 96 30" style="position: absolute; left: 18px; top: 56px"><rect x="0" y="0" width="3" height="30" fill="#0F1B3D"></rect><rect x="5" y="0" width="1.5" height="30" fill="#0F1B3D"></rect><rect x="9" y="0" width="3" height="30" fill="#0F1B3D"></rect><rect x="14" y="0" width="2" height="30" fill="#0F1B3D"></rect><rect x="18" y="0" width="1" height="30" fill="#0F1B3D"></rect><rect x="21" y="0" width="3" height="30" fill="#0F1B3D"></rect><rect x="26" y="0" width="2" height="30" fill="#0F1B3D"></rect><rect x="30" y="0" width="1.5" height="30" fill="#0F1B3D"></rect><rect x="34" y="0" width="3" height="30" fill="#0F1B3D"></rect><rect x="39" y="0" width="1" height="30" fill="#0F1B3D"></rect><rect x="42" y="0" width="2" height="30" fill="#0F1B3D"></rect><rect x="46" y="0" width="3" height="30" fill="#0F1B3D"></rect><rect x="51" y="0" width="1.5" height="30" fill="#0F1B3D"></rect><rect x="55" y="0" width="2" height="30" fill="#0F1B3D"></rect><rect x="59" y="0" width="3" height="30" fill="#0F1B3D"></rect><rect x="64" y="0" width="1" height="30" fill="#0F1B3D"></rect><rect x="67" y="0" width="2" height="30" fill="#0F1B3D"></rect><rect x="71" y="0" width="3" height="30" fill="#0F1B3D"></rect><rect x="76" y="0" width="1.5" height="30" fill="#0F1B3D"></rect><rect x="80" y="0" width="2" height="30" fill="#0F1B3D"></rect><rect x="84" y="0" width="3" height="30" fill="#0F1B3D"></rect><rect x="89" y="0" width="1" height="30" fill="#0F1B3D"></rect><rect x="92" y="0" width="3" height="30" fill="#0F1B3D"></rect></svg>
+<div aria-hidden="true" style="position: absolute; left: 132px; top: 58px; width: 60px; height: 5px; border-radius: 4px; background: #C9CFDB"></div>
+<div aria-hidden="true" style="position: absolute; left: 132px; top: 70px; width: 76px; height: 5px; border-radius: 4px; background: #D9DEE7"></div>
+<div aria-hidden="true" style="position: absolute; left: 132px; top: 82px; width: 50px; height: 5px; border-radius: 4px; background: #D9DEE7"></div>
+<div aria-hidden="true" style="position: absolute; left: 18px; bottom: 16px; right: 18px; height: 22px; border-radius: 5px; background: #C9CFDB"></div>
+</sc-if>
+</div>
+</div>
+</div>
+<div style="margin-top: 20px; box-sizing: border-box; border: 1px solid #E5E7EB; border-radius: 14px; background: #F7F8FA; padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B6CF6" stroke-width="2" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5" stroke-linecap="round"></path><circle cx="12" cy="8" r="1" fill="#3B6CF6" stroke="none"></circle></svg>
+<p style="margin: 0; font-size: 15px; line-height: 1.45">{{introTip}}</p>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== Selfie intro ===== -->
+<sc-if value="{{isSelfieIntro}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 150px; left: 24px; right: 24px">
+<div style="box-sizing: border-box; border: 1px solid #E5E7EB; border-radius: 20px; background: #F7F8FA; padding: 18px">
+<div style="position: relative; height: 260px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E7EB; display: flex; align-items: center; justify-content: center">
+<div aria-hidden="true" style="position: absolute; left: 44px; top: 40px; width: 32px; height: 32px; border-left: 2px solid #9DB3F2; border-top: 2px solid #9DB3F2; border-radius: 4px 0 0 0"></div>
+<div aria-hidden="true" style="position: absolute; right: 44px; top: 40px; width: 32px; height: 32px; border-right: 2px solid #9DB3F2; border-top: 2px solid #9DB3F2; border-radius: 0 4px 0 0"></div>
+<div aria-hidden="true" style="position: absolute; left: 44px; bottom: 40px; width: 32px; height: 32px; border-left: 2px solid #9DB3F2; border-bottom: 2px solid #9DB3F2; border-radius: 0 0 0 4px"></div>
+<div aria-hidden="true" style="position: absolute; right: 44px; bottom: 40px; width: 32px; height: 32px; border-right: 2px solid #9DB3F2; border-bottom: 2px solid #9DB3F2; border-radius: 0 0 4px 0"></div>
+<div role="img" aria-label="Outline of a face inside a circle" style="width: 200px; height: 200px; border-radius: 999px; background: #EEF2FA; border: 3px solid #DCE4F7; overflow: hidden; position: relative">
+<div aria-hidden="true" style="position: absolute; left: 62px; top: 34px; width: 76px; height: 92px; border-radius: 40px 40px 36px 36px; background: #AEB6C6"></div>
+<div aria-hidden="true" style="position: absolute; left: 24px; top: 128px; width: 152px; height: 110px; border-radius: 70px 70px 0 0; background: #AEB6C6"></div>
+</div>
+</div>
+</div>
+<div style="margin-top: 20px; box-sizing: border-box; border: 1px solid #E5E7EB; border-radius: 14px; background: #F7F8FA; padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B6CF6" stroke-width="2" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5" stroke-linecap="round"></path><circle cx="12" cy="8" r="1" fill="#3B6CF6" stroke="none"></circle></svg>
+<p style="margin: 0; font-size: 15px; line-height: 1.45">{{t.selfieTip}}</p>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== Document capture (live camera, auto-capture) ===== -->
+<sc-if value="{{isDocCapture}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 290px; left: 0; right: 0">
+<div role="img" aria-label="Camera view with the document inside the frame" style="margin: 0 12px; height: 240px; border-radius: 12px; background: #1E2433; border: 3px solid #3B6CF6; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 14px; top: 14px; right: 14px; bottom: 14px; border: 2px solid #22A06B; border-radius: 8px"></div>
+<div aria-hidden="true" style="position: absolute; left: 36px; top: 34px; right: 36px; bottom: 34px; border-radius: 8px; background: #D9DEE7; opacity: 0.9"></div>
+</div>
+<div style="margin-top: 40px; text-align: center; padding: 0 24px">
+<p style="margin: 0; font-size: 22px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22A06B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>{{t.holdSteady}}</p>
+<p style="margin: 8px 0 0; font-size: 15px; color: #5B6478">{{t.autoCapture}}</p>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== Document checking / result ===== -->
+<sc-if value="{{isDocReview}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 150px; left: 24px; right: 24px; bottom: 0; display: flex; flex-direction: column">
+<div style="flex: 1; overflow-y: auto">
+<div role="img" aria-label="The captured image of the document" style="height: 230px; border-radius: 16px; background: #1E2433; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 18px; top: 26px; right: 18px; bottom: 26px; border-radius: 10px; background: #D9DEE7"></div>
+<div aria-hidden="true" style="position: absolute; right: 12px; bottom: 12px; width: 36px; height: 36px; border-radius: 999px; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F1B3D" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path><path d="M11 8v6M8 11h6"></path></svg></div>
+</div>
+<!-- Status banner -->
+<div style="margin-top: 16px; box-sizing: border-box; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; background: {{bannerBg}}; color: {{bannerFg}}; font-size: 15px; font-weight: {{bannerWeight}}">
+<sc-if value="{{isChecking}}" hint-placeholder-val="{{ true }}"><svg class="netki-spin" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9AA3B5" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg></sc-if>
+<sc-if value="{{isPass}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#22A06B"></circle><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{isFail}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#D93025"></circle><path d="M12 7v6" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path><circle cx="12" cy="16.5" r="1.4" fill="#FFFFFF"></circle></svg></sc-if>
+<span>{{bannerText}}</span>
+</div>
+<!-- Checklist -->
+<div style="margin-top: 12px; box-sizing: border-box; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border-bottom: 1px solid #EEF0F3; opacity: {{c.opacity}}">
+<div style="min-width: 0">
+<p style="margin: 0; font-size: 15px; font-weight: {{c.weight}}; color: {{c.color}}">{{c.label}}</p>
+<sc-if value="{{c.hasHint}}" hint-placeholder-val="{{ false }}"><p style="margin: 3px 0 0; font-size: 13px; line-height: 1.35; color: #5B6478">{{c.hint}}</p></sc-if>
+</div>
+<sc-if value="{{c.isDone}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><circle cx="12" cy="12" r="11" fill="#22A06B"></circle><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{c.isBad}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><circle cx="12" cy="12" r="11" fill="#D93025"></circle><path d="M12 7v6" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path><circle cx="12" cy="16.5" r="1.4" fill="#FFFFFF"></circle></svg></sc-if>
+<sc-if value="{{c.isCurrent}}" hint-placeholder-val="{{ false }}"><svg class="netki-spin" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B6CF6" stroke-width="2.4" stroke-linecap="round" style="flex: none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg></sc-if>
+<sc-if value="{{c.isPending}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="flex: none; width: 22px; height: 22px; border-radius: 999px; border: 2px solid #D5D9E2"></div></sc-if>
+</div>
+</sc-for>
+</div>
+<!-- Pass: text Retake + Continue. Fail: Retake button, acknowledgment, Continue Anyway. -->
+<sc-if value="{{isPass}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 22px; display: flex; flex-direction: column; gap: 12px; padding-bottom: 32px">
+<button type="button" onClick="{{retake}}" style="height: 32px; border: 0; background: transparent; color: #5B6478; font-size: 15px; font-weight: 600; cursor: pointer">{{t.retake}}</button>
+<button type="button" onClick="{{continueFrom}}" style="height: 56px; border-radius: 14px; border: 0; background: #3B6CF6; color: #FFFFFF; font-size: 17px; font-weight: 600; cursor: pointer">{{t.cont}}</button>
+</div>
+</sc-if>
+<sc-if value="{{isFail}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 18px; display: flex; flex-direction: column; gap: 12px; padding-bottom: 32px">
+<button type="button" onClick="{{retake}}" style="height: 56px; border-radius: 14px; border: 0; background: #3B6CF6; color: #FFFFFF; font-size: 17px; font-weight: 600; cursor: pointer">{{t.retake}}</button>
+<div style="box-sizing: border-box; border: 1px solid #E5E7EB; border-radius: 14px; padding: 14px 16px 16px">
+<label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer; font-size: 14px; line-height: 1.4">
+<input type="checkbox" checked="{{ackRisk}}" onChange="{{toggleAck}}" style="width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: #3B6CF6">
+<span>{{t.ack}}</span>
+</label>
+<button type="button" disabled="{{anywayDisabled}}" onClick="{{continueFrom}}" style="margin-top: 12px; width: 100%; height: 52px; border-radius: 12px; border: 1px solid #E5E7EB; background: {{anywayBg}}; color: {{anywayFg}}; font-size: 16px; font-weight: 600; cursor: pointer">{{t.anyway}}</button>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== Selfie capture (live) ===== -->
+<sc-if value="{{isSelfieCapture}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 230px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center">
+<div role="img" aria-label="Camera view with the face inside the circle" style="position: relative; width: 300px; height: 300px; border-radius: 999px; border: 3px solid #22A06B; background: #CFD6E3; overflow: visible">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 300px; height: 300px; border-radius: 999px; overflow: hidden">
+<div style="position: absolute; left: 106px; top: 56px; width: 88px; height: 108px; border-radius: 46px 46px 40px 40px; background: #8E99AE"></div>
+<div style="position: absolute; left: 50px; top: 172px; width: 200px; height: 150px; border-radius: 90px 90px 0 0; background: #8E99AE"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 124px; bottom: -22px; width: 52px; height: 52px; border-radius: 999px; background: #22A06B; border: 4px solid #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></div>
+</div>
+<p style="margin: 44px 0 0; font-size: 22px; font-weight: 600; color: #22A06B">{{t.great}}</p>
+</div>
+</sc-if>
+
+<!-- ===== Selfie result ===== -->
+<sc-if value="{{isSelfieOk}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 150px; left: 24px; right: 24px; bottom: 0; display: flex; flex-direction: column">
+<div style="flex: 1">
+<div style="display: flex; justify-content: center">
+<div role="img" aria-label="The captured selfie" style="position: relative; width: 300px; height: 300px; border-radius: 999px; background: #CFD6E3; overflow: hidden; box-shadow: 0 6px 20px rgba(15, 27, 61, 0.12)">
+<div aria-hidden="true" style="position: absolute; left: 106px; top: 56px; width: 88px; height: 108px; border-radius: 46px 46px 40px 40px; background: #8E99AE"></div>
+<div aria-hidden="true" style="position: absolute; left: 50px; top: 172px; width: 200px; height: 150px; border-radius: 90px 90px 0 0; background: #8E99AE"></div>
+</div>
+</div>
+<div style="margin-top: 20px; box-sizing: border-box; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; background: #E6F5EC; color: #1B7F4F; font-size: 15px; font-weight: 600">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#22A06B"></circle><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span>{{t.selfiePassed}}</span>
+</div>
+<div style="margin-top: 12px; box-sizing: border-box; border: 1px solid #E5E7EB; border-radius: 14px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between">
+<p style="margin: 0; font-size: 15px">{{t.fullFace}}</p>
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#22A06B"></circle><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding-bottom: 32px">
+<button type="button" onClick="{{retake}}" style="height: 32px; border: 0; background: transparent; color: #5B6478; font-size: 15px; font-weight: 600; cursor: pointer">{{t.retake}}</button>
+<button type="button" onClick="{{continueFrom}}" style="height: 56px; border-radius: 14px; border: 0; background: #3B6CF6; color: #FFFFFF; font-size: 17px; font-weight: 600; cursor: pointer">{{t.cont}}</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== Selfie failed: Retake is the only way on ===== -->
+<sc-if value="{{isSelfieFail}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 150px; left: 24px; right: 24px; bottom: 0; display: flex; flex-direction: column">
+<div style="flex: 1">
+<div style="display: flex; justify-content: center">
+<div role="img" aria-label="The captured selfie, face not fully in frame" style="position: relative; width: 300px; height: 300px; border-radius: 999px; background: #CFD6E3; overflow: hidden; box-shadow: 0 6px 20px rgba(15, 27, 61, 0.12)">
+<div aria-hidden="true" style="position: absolute; left: 150px; top: 30px; width: 88px; height: 108px; border-radius: 46px 46px 40px 40px; background: #8E99AE"></div>
+<div aria-hidden="true" style="position: absolute; left: 94px; top: 146px; width: 200px; height: 150px; border-radius: 90px 90px 0 0; background: #8E99AE"></div>
+</div>
+</div>
+<div style="margin-top: 20px; box-sizing: border-box; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; background: #FCE8E6; color: #B3261E; font-size: 15px; font-weight: 600">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#D93025"></circle><path d="M12 7v6" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path><circle cx="12" cy="16.5" r="1.4" fill="#FFFFFF"></circle></svg>
+<span>{{t.oneFailed}}</span>
+</div>
+<div style="margin-top: 12px; box-sizing: border-box; border: 1px solid #E5E7EB; border-radius: 14px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div><p style="margin: 0; font-size: 15px">{{t.faceNot}}</p><p style="margin: 4px 0 0; font-size: 13px; color: #5B6478">{{t.faceHint}}</p></div>
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><circle cx="12" cy="12" r="11" fill="#D93025"></circle><path d="M12 7v6" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path><circle cx="12" cy="16.5" r="1.4" fill="#FFFFFF"></circle></svg>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding-bottom: 32px">
+<button type="button" onClick="{{retake}}" style="height: 56px; border-radius: 14px; border: 0; background: #3B6CF6; color: #FFFFFF; font-size: 17px; font-weight: 600; cursor: pointer">{{t.retake}}</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== Processing ===== -->
+<sc-if value="{{isProcessing}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 230px; left: 40px; right: 40px; display: flex; flex-direction: column; gap: 26px">
+<sc-for list="{{processItems}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 18px">
+<sc-if value="{{p.done}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="flex: none; width: 56px; height: 56px; border-radius: 999px; background: #22A06B; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></div></sc-if>
+<sc-if value="{{p.active}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="flex: none; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center"><svg class="netki-spin" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#9AA3B5" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg></div></sc-if>
+<sc-if value="{{p.pending}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="flex: none; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center"><div style="width: 30px; height: 30px; border-radius: 999px; border: 2px solid #D5D9E2"></div></div></sc-if>
+<div>
+<p style="margin: 0; font-size: 17px; font-weight: 600; color: {{p.color}}">{{p.title}}</p>
+<p style="margin: 3px 0 0; font-size: 14px; color: #5B6478">{{p.sub}}</p>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- ===== Back in the app: Netki has returned. Verifying.dc.html shows over everything on this board. ===== -->
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; z-index: 10">
+<dc-import name="Verifying" lang="{{lang}}" langPill="{{noPill}}" copy="{{verifCopy}}" account="{{verifAccount}}" path="{{verifPath}}" next="{{finish}}" back="{{replay}}" login="{{verifLogin}}" exit="{{verifExit}}" notifications="{{verifNotif}}" onNotifications="{{verifTell}}" report="{{passReport}}" hint-size="390px,844px"></dc-import>
+</div>
+</sc-if>
+
+<!-- Intro Continue button, pinned at the bottom -->
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 24px; right: 24px; bottom: 32px">
+<button type="button" onClick="{{startCapture}}" style="width: 100%; height: 56px; border-radius: 14px; border: 0; background: #3B6CF6; color: #FFFFFF; font-size: 17px; font-weight: 600; cursor: pointer">{{t.cont}}</button>
+</div>
+</sc-if>
+
+
+<!-- ===== The app's own screens for an outage at Netki: the SDK cannot start, or sending fails after the capture. Shown over the capture. Same pattern as the app's other result screens (PhoneChangeResult.dc.html, fail state): centered red alert icon, heading, body text, buttons at the bottom, on the white panel. ===== -->
+<sc-if value="{{isOut}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; z-index: 4; background: #EAECF5; font-family: 'Articulat CF', system-ui, sans-serif; color: {{navy}}">
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 125px; background: {{navy}}">
+<div style="position: relative; display: flex; align-items: center; justify-content: center; padding: 51px 20px 0; height: 45px">
+<h1 style="margin: 0; text-align: center; color: #FFFFFF; font-size: 20px; line-height: 44px; font-weight: 400; letter-spacing: 0.01em; white-space: nowrap">{{outBar}}</h1>
+</div>
+</div>
+<div style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; align-items: center; padding: 35px 20px 20px; box-sizing: border-box; text-align: center">
+<div aria-hidden="true" style="width: 84px; height: 84px; flex: none"><svg width="84" height="84" viewBox="0 0 100 100" fill="none" aria-hidden="true" data-icon="alert" style="display: block; flex: none"><circle cx="50" cy="50" r="50" fill="#F6DBD9"></circle><circle cx="50" cy="51.6" r="35" fill="#FFFFFF" fill-opacity="0.9"></circle><circle cx="50" cy="50" r="35" fill="#7D1510"></circle><circle cx="50" cy="51" r="34.2" fill="#B3261E"></circle><path d="M50 33.6V55.6" stroke="#FFFFFF" stroke-width="7.9" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="50" cy="68.2" r="4.7" fill="#FFFFFF"></circle></svg></div>
+<h2 style="margin: 24px 0 0; font-size: 24px; line-height: 28px; font-weight: 600; text-align: center">{{t.outH}}</h2>
+<p role="alert" style="margin: 14px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em; color: #121A3A">{{outText}}</p>
+<!-- The Error illustration (agency brief, slot 3); shrinks when there is less room. -->
+<div style="flex: 1 1 0; min-height: 0; width: 100%; box-sizing: border-box; padding: 0 0 8px; display: flex; flex-direction: column; align-items: center"><div aria-hidden="true" style="flex: 0 0 12px"></div><div style="flex: 1 1 0; min-height: 0; align-self: stretch; margin: 0 -20px; overflow: hidden; display: flex; align-items: center; justify-content: center"><img src="/_blob/dd20a536f92e09458231d8b52a373485" alt="" aria-hidden="true" data-illus="error" style="display: block; flex: none; height: 100%; max-height: 330px; width: auto; max-width: none; aspect-ratio: 1538 / 990; pointer-events: none"></div></div>
+<button type="button" onClick="{{outRetry}}" data-btn="primary" style="width: 100%; height: 60px; border-radius: 12px; border: 0; background: #F9AE00; color: #121A3A; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.tryAgain}}</button>
+<button type="button" onClick="{{outExit}}" data-bar-link style="align-self: center; height: 44px; margin: 8px 0 -8px; padding: 0 14px; border: 0; background: transparent; font-size: 15px; font-weight: 600; color: #121A3A; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer">{{t.exit}}</button>
+</div>
+</div>
+</sc-if>
+
+<!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->
+<sc-if value="{{langPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleLang}}" aria-label="Prototype only: switch language" data-tip="Switches this screen between English and Spanish." data-tip-es="Cambia esta pantalla entre inglés y español." data-tip-at="above left" style="position: absolute; left: 12px; bottom: 12px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{langLabel}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"document":{"editor":"enum","options":["dui","passport"],"default":"dui","section":"Flow"},"quality":{"editor":"enum","options":["pass","fail"],"default":"pass","section":"Flow"},"verifCopy":{"editor":null},"account":{"editor":null},"path":{"editor":null},"notifications":{"editor":null},"onNotifications":{"editor":null},"next":{"editor":null},"back":{"editor":null},"login":{"editor":null},"exit":{"editor":null},"quit":{"editor":null},"barLabel":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+// Steps, in order. Capture and check steps advance on timers; the rest on taps.
+var CAPTURE_MS = 1800, CHECK_MS = 550, SELFIE_MS = 1500, PROCESS_MS = 1200;
+var FRONT_CHECKS = ['Document centered', 'Face detected on identification', 'No glare present', 'Sharp image', 'Correct lighting'];
+var BACK_CHECKS = ['Document centered', 'Barcode readable', 'No glare present', 'Sharp image', 'Correct lighting'];
+// On a failed capture these two checks fail (keys are the English check names; the wording comes from STR).
+var FAIL = { 'Correct lighting': true, 'Sharp image': true };
+// Copy, both languages. The English is Netki's. The Spanish is a placeholder: Netki's SDK ships its own.
+var STR = {
+  en: { outBar: 'Identity Check', outH: 'Identity Check Unavailable', outStart: 'Sorry, we can’t start your identity check right now. Please try again later.', outSend: 'Sorry, we can’t complete your identity check right now. Please try again later.', tryAgain: 'Try Again', exit: 'Exit', back: 'Back', cancel: 'Cancel capture', passportIntro: ['Your passport', 'Get ready to scan the photo page'], frontIntro: ['Front of ID', 'Get ready to scan the front side'], backIntro: ['Back of ID', 'Get ready to scan the back side'],
+    capturingPassport: 'Capturing Passport', capturingFront: 'Capturing Front', capturingBack: 'Capturing Back', stepA: 'Step ', stepB: ' of ',
+    checking: ['Checking your image', 'This only takes a moment'], pass: ['Looks good', 'All checks passed'], fail: ['Let’s try that again', 'A couple of things need fixing'],
+    selfieIntro: ['Take a Selfie', 'Position your face in the frame'], selfieCapture: 'Selfie Verification', selfieFail: ['Let’s try that again', 'Your selfie didn’t pass'], processing: ['Processing Your Images', 'Please wait while we verify your documents'],
+    checksFront: ['Document centered', 'Face detected on identification', 'No glare present', 'Sharp image', 'Correct lighting'], checksBack: ['Document centered', 'Barcode readable', 'No glare present', 'Sharp image', 'Correct lighting'],
+    failLighting: ['Too dark or overexposed', 'Move to even, indirect light.'], failSharp: ['Image is blurry', 'Hold still until the camera focuses, then capture.'],
+    tipPassport: 'Lay your passport open on a dark surface. Fit the photo page to frame. Scan the page.', tipFront: 'Lay ID on a dark surface. Fit ID to frame. Scan the front.', tipBack: 'Lay ID on a dark surface. Fit ID to frame. Scan the back.',
+    selfieTip: 'Please remove any mask, hats and glasses, and look straight into the camera. Take a selfie.', holdSteady: 'Please hold phone steady', autoCapture: 'Looks good, capturing automatically',
+    bannerChecking: 'Checking quality... ', bannerOf: ' of 5', bannerPass: 'All 5 checks passed', bannerFail: '2 of 5 checks need attention',
+    retake: 'Retake', cont: 'Continue', ack: 'I understand this photo may be rejected later and want to continue anyway', anyway: 'Continue Anyway', great: 'Great!',
+    selfiePassed: 'All 1 checks passed', fullFace: 'Full face detected', oneFailed: '1 check failed', faceNot: 'Face not fully detected', faceHint: 'Center your face in the circle, in even light, with nothing covering it.',
+    p1: ['Images Captured', 'All photos taken successfully'], p2: ['Images Confirmed', 'Approved by you'], p3: ['Processing pictures', 'Securely transmitting data...'] },
+  es: { outBar: 'Verificación', outH: 'Verificación de identidad no disponible', outStart: 'Lo sentimos, no podemos iniciar tu verificación de identidad en este momento. Inténtalo más tarde.', outSend: 'Lo sentimos, no podemos completar tu verificación de identidad en este momento. Inténtalo más tarde.', tryAgain: 'Reintentar', exit: 'Salir', back: 'Atrás', cancel: 'Cancelar captura', passportIntro: ['Tu pasaporte', 'Prepárate para escanear la página de la foto'], frontIntro: ['Frente del documento', 'Prepárate para escanear el frente'], backIntro: ['Reverso del documento', 'Prepárate para escanear el reverso'],
+    capturingPassport: 'Capturando pasaporte', capturingFront: 'Capturando el frente', capturingBack: 'Capturando el reverso', stepA: 'Paso ', stepB: ' de ',
+    checking: ['Revisando tu imagen', 'Solo toma un momento'], pass: ['Se ve bien', 'Todas las verificaciones pasaron'], fail: ['Intentémoslo de nuevo', 'Hay que corregir un par de cosas'],
+    selfieIntro: ['Tómate una selfie', 'Ubica tu rostro dentro del marco'], selfieCapture: 'Verificación de selfie', selfieFail: ['Intentémoslo de nuevo', 'Tu selfie no pasó'], processing: ['Procesando tus imágenes', 'Espera mientras verificamos tus documentos'],
+    checksFront: ['Documento centrado', 'Rostro detectado en el documento', 'Sin reflejos', 'Imagen nítida', 'Iluminación correcta'], checksBack: ['Documento centrado', 'Código de barras legible', 'Sin reflejos', 'Imagen nítida', 'Iluminación correcta'],
+    failLighting: ['Muy oscura o sobreexpuesta', 'Busca luz uniforme e indirecta.'], failSharp: ['La imagen está borrosa', 'Mantén el teléfono quieto hasta que la cámara enfoque y vuelve a capturar.'],
+    tipPassport: 'Abre tu pasaporte sobre una superficie oscura. Ajusta la página de la foto al marco. Escanea la página.', tipFront: 'Coloca el documento sobre una superficie oscura. Ajústalo al marco. Escanea el frente.', tipBack: 'Coloca el documento sobre una superficie oscura. Ajústalo al marco. Escanea el reverso.',
+    selfieTip: 'Quítate mascarilla, gorra y lentes, y mira de frente a la cámara. Tómate una selfie.', holdSteady: 'Mantén el teléfono quieto', autoCapture: 'Se ve bien, capturando automáticamente',
+    bannerChecking: 'Revisando la calidad... ', bannerOf: ' de 5', bannerPass: 'Las 5 verificaciones pasaron', bannerFail: '2 de 5 verificaciones necesitan atención',
+    retake: 'Repetir', cont: 'Continuar', ack: 'Entiendo que esta foto podría ser rechazada después y quiero continuar de todos modos', anyway: 'Continuar de todos modos', great: '¡Excelente!',
+    selfiePassed: 'La verificación pasó', fullFace: 'Rostro completo detectado', oneFailed: '1 verificación falló', faceNot: 'No se detectó el rostro completo', faceHint: 'Centra tu rostro en el círculo, con luz uniforme y sin nada que lo cubra.',
+    p1: ['Imágenes capturadas', 'Todas las fotos se tomaron correctamente'], p2: ['Imágenes confirmadas', 'Aprobadas por ti'], p3: ['Procesando imágenes', 'Enviando datos de forma segura...'] }
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // step: frontIntro | frontCapture | frontCheck | frontPass | frontFail | backIntro | backCapture | backCheck | backPass | backFail | selfieIntro | selfieCapture | selfieOk | selfieFail | processing | done
+    // checkIndex: how many checks have finished on the current check screen. processIndex: how many processing rows are done.
+    // quality: what the next document capture will do (the NEXT SCAN pill). results: what each capture ended with.
+    // doc: dui (front, back, selfie) or passport (photo page, selfie), from the document prop.
+    // sdk: ok | start | send (the SDK pill). outStart and outSend are the app's own outage screens.
+    this.state = { sdk: 'ok', step: 'frontIntro', checkIndex: 0, processIndex: 0, ackRisk: false, quality: (props.quality ?? 'pass'), doc: (props.document ?? 'dui'), results: { front: null, back: null, selfie: null } };
+    this.lastReport = '';
+    this.timer = null;
+  }
+  componentWillUnmount() { if (this.timer) clearTimeout(this.timer); }
+  componentDidMount() { this.schedule(); this.report(); }
+  componentDidUpdate() { this.schedule(); this.report(); }
+  // One pending timer at a time, keyed on the step it was set for, so a re-render never doubles it.
+  schedule() {
+    var self = this, s = this.state;
+    var key = s.step + ':' + s.checkIndex + ':' + s.processIndex;
+    if (this.timerKey === key) return;
+    if (this.timer) clearTimeout(this.timer);
+    this.timer = null; this.timerKey = key;
+    if (s.step === 'frontCapture' || s.step === 'backCapture') {
+      this.timer = setTimeout(function () { self.setState({ step: s.step === 'frontCapture' ? 'frontCheck' : 'backCheck', checkIndex: 0 }); }, CAPTURE_MS);
+    } else if (s.step === 'frontCheck' || s.step === 'backCheck') {
+      this.timer = setTimeout(function () {
+        var side = s.step === 'frontCheck' ? 'front' : 'back';
+        if (s.checkIndex + 1 < 5) { self.setState({ checkIndex: s.checkIndex + 1 }); return; }
+        var r = Object.assign({}, self.state.results); r[side] = self.state.quality;
+        self.setState({ step: side + (self.state.quality === 'pass' ? 'Pass' : 'Fail'), checkIndex: 5, ackRisk: false, results: r });
+      }, CHECK_MS);
+    } else if (s.step === 'selfieCapture') {
+      this.timer = setTimeout(function () { var r = Object.assign({}, self.state.results); var ok = self.state.quality !== 'fail'; r.selfie = ok ? 'pass' : 'fail'; self.setState({ step: ok ? 'selfieOk' : 'selfieFail', results: r }); }, SELFIE_MS);
+    } else if (s.step === 'processing') {
+      this.timer = setTimeout(function () {
+        if (s.processIndex < 2) { self.setState({ processIndex: s.processIndex + 1 }); return; }
+        self.setState({ step: self.state.sdk === 'send' ? 'outSend' : 'done', processIndex: 3 });
+      }, PROCESS_MS);
+    }
+  }
+  payload() {
+    var r = this.state.results;
+    return { proveedor: 'netki', documento: this.state.doc, captura_frente: r.front, captura_reverso: this.state.doc === 'dui' ? r.back : 'n/a', selfie: r.selfie, estado: 'enviado' };
+  }
+  report() {
+    if (typeof this.props.report !== 'function') return;
+    var s = this.state;
+    if (s.step === 'done') return;   // the app's verifying screen reports its own rows
+    var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
+    var L = function (a, b) { return es ? b : a; };
+    var S = STR[es ? 'es' : 'en'];
+    var rows = [
+      { k: L('Screen', 'Pantalla'), v: L('Netki document capture (', 'Captura de documento de Netki (') + (s.doc === 'passport' ? L('passport', 'pasaporte') : 'DUI') + ') · Netki.dc.html' },
+      { k: L('Rule', 'Regla'), v: L('Netki’s SDK, shown after consent and camera permission: the app hands over the document type and gets a result back. Screens, copy and behavior are Netki’s, reproduced here as a reference', 'SDK de Netki, mostrado después del consentimiento y del permiso de cámara: la app entrega el tipo de documento y recibe un resultado. Pantallas, textos y comportamiento son de Netki, reproducidos aquí como referencia') },
+      { k: L('Steps', 'Pasos'), v: L('DUI: front, back, selfie, processing\nPassport: photo page, selfie, processing\nFailed capture: ', 'DUI: frente, reverso, selfie, procesamiento\nPasaporte: página de la foto, selfie, procesamiento\nCaptura fallida: ') + S.retake + L(', or ', ', o ') + S.anyway + L(' after the acknowledgment (flagged as a failed capture)\nFailed selfie: ', ' tras la confirmación (queda marcada como captura fallida)\nSelfie fallida: solo ') + S.retake + L(' only', '') },
+      { k: 'Demo', v: L('Simulated: capture ', 'Simulado: captura ') + (CAPTURE_MS / 1000) + L(' s, one check every ', ' s, una revisión cada ') + (CHECK_MS / 1000) + ' s, selfie ' + (SELFIE_MS / 1000) + L(' s, processing ', ' s, procesamiento ') + (PROCESS_MS / 1000) + L(' s a row', ' s por fila') },
+      { k: L('Attempts', 'Intentos'), v: L('The user can retake a capture any number of times; there is no limit\nNetki returns one result per submission. A number of processing tries by Netki is not confirmed (asked Dec 2026) and is not in its documentation\nA capture Netki cannot process → the user moves on to Verifying your identity (Verifying.dc.html), which shows the Problem result', 'La persona puede repetir una captura las veces que quiera; no hay límite\nNetki devuelve un resultado por envío. Un número de intentos de procesamiento de Netki no está confirmado (consultado en dic 2026) ni figura en su documentación\nUna captura que Netki no puede procesar → la persona pasa a Validando tu identidad (Verifying.dc.html), que muestra el resultado Problema') },
+      { k: L('Outage', 'Caída'), v: L('Two screens of the app, not Netki’s, for an outage at Netki. Same heading, Try Again and Exit\nThe SDK cannot start → the app retries for about 10 seconds, then “Sorry, we can’t start your identity check right now. Please try again later.” Try Again starts the check again\nSending fails after the capture → the app retries with back-off for up to 2 minutes, then “Sorry, we can’t complete your identity check right now. Please try again later.” The images are deleted. Try Again restarts the capture\nExit → Welcome. Registration and first 4.0 log in: progress is saved. PIN reset and Change phone: nothing has changed\nNeither is a Problem: no review, and no count toward the limit of failed ID checks (row No result on the ID check outcomes)\nIn Netki’s SDK: cannot start = initialize or configureWithToken fails; sending fails = submitIdentification fails after identificationFlowSuccess. A capture error (identificationFlowError) is handled like cannot start\nPrototype: the SDK pill on the first screen (OK, CAN’T START, CAN’T SEND). Try Again always works and sets the pill back to OK', 'Dos pantallas de la app, no de Netki, para una caída de Netki. Mismo título, Reintentar y Salir\nEl SDK no puede iniciar → la app reintenta unos 10 segundos, luego “Lo sentimos, no podemos iniciar tu verificación de identidad en este momento. Inténtalo más tarde.” Reintentar inicia la verificación otra vez\nEl envío falla después de la captura → la app reintenta con espera creciente hasta 2 minutos, luego “Lo sentimos, no podemos completar tu verificación de identidad en este momento. Inténtalo más tarde.” Las imágenes se borran. Reintentar reinicia la captura\nSalir → Bienvenida. Registro y primer inicio en 4.0: el progreso queda guardado. Restablecer PIN y Cambio de número: nada cambió\nNinguna es un Problema: sin revisión, y no cuenta para el límite de verificaciones de ID fallidas (fila Sin resultado en los resultados de la verificación de ID)\nEn el SDK de Netki: no inicia = falla initialize o configureWithToken; el envío falla = falla submitIdentification después de identificationFlowSuccess. Un error de captura (identificationFlowError) se trata como no inicia\nPrototipo: la píldora SDK en la primera pantalla (OK, NO INICIA, NO ENVÍA). Reintentar siempre funciona y devuelve la píldora a OK') },
+      { k: L('Not built', 'No construido'), v: L('Real capture. Spanish strings are placeholders: Netki’s SDK ships its own', 'Captura real. Los textos en español son provisionales: el SDK de Netki trae los suyos') },
+      { k: L('Back', 'Atrás'), v: L('Back and X inside the capture belong to Netki’s SDK, not to the app. What they do inside each step is Netki’s\nWhen the user leaves the capture without finishing, the SDK fires identificationFlowCancel (Netki, Dec 2026). The app’s part: on that event → Document verification\nIn the prototype:\nBack on the first screen → Document verification\nBack on a later “get ready” screen → the result of the step before it\nX on a camera screen → that step’s “get ready” screen', 'Atrás y X dentro de la captura son del SDK de Netki, no de la app. Lo que hacen dentro de cada paso es de Netki\nCuando la persona sale de la captura sin terminar, el SDK emite identificationFlowCancel (Netki, dic 2026). Lo que le toca a la app: con ese evento → Verificación de documento\nEn el prototipo:\nAtrás en la primera pantalla → Verificación de documento\nAtrás en una pantalla “prepárate” posterior → el resultado del paso anterior\nX en una pantalla de cámara → la pantalla “prepárate” de ese paso') },
+      { k: L('Next', 'Siguiente'), v: L('Processing complete → Verifying.dc.html', 'Procesamiento completo → Verifying.dc.html') },
+      { k: L('Payload', 'Datos enviados'), v: L('When the SDK returns: ', 'Cuando el SDK regresa: ') + JSON.stringify(this.payload()) + L('  (null until that side is captured; the result arrives on the verifying screen)', '  (null hasta capturar ese lado; el resultado llega en la pantalla de verificación)') }
+    ];
+    var key = JSON.stringify(rows);
+    if (key === this.lastReport) return;
+    this.lastReport = key;
+    this.props.report(rows);
+  }
+  renderVals() {
+    var s = this.state, self = this;
+    var lang = s.langOverride || this.props.lang || 'en'; var T = STR[lang];
+    var st = s.step;
+    var isFront = st.indexOf('front') === 0, isBack = st.indexOf('back') === 0, isSelfie = st.indexOf('selfie') === 0;
+    var isDocIntro = st === 'frontIntro' || st === 'backIntro';
+    var isDocCapture = st === 'frontCapture' || st === 'backCapture';
+    var isCheck = st === 'frontCheck' || st === 'backCheck';
+    var isPass = st === 'frontPass' || st === 'backPass';
+    var isFail = st === 'frontFail' || st === 'backFail';
+    var isDocReview = isCheck || isPass || isFail;
+    var isPassport = s.doc === 'passport', total = isPassport ? 2 : 3;
+    var titles = {
+      frontIntro: isPassport ? T.passportIntro : T.frontIntro, frontCapture: [isPassport ? T.capturingPassport : T.capturingFront, T.stepA + '1' + T.stepB + total], frontCheck: T.checking, frontPass: T.pass, frontFail: T.fail,
+      backIntro: T.backIntro, backCapture: [T.capturingBack, T.stepA + '2' + T.stepB + '3'], backCheck: T.checking, backPass: T.pass, backFail: T.fail,
+      selfieIntro: T.selfieIntro, selfieCapture: [T.selfieCapture, T.stepA + total + T.stepB + total], selfieOk: T.pass, selfieFail: T.selfieFail,
+      processing: T.processing, done: ['', ''], outStart: ['', ''], outSend: ['', '']
+    }[st];
+    var labels = isBack ? BACK_CHECKS : FRONT_CHECKS, shown = isBack ? T.checksBack : T.checksFront;
+    var checks = labels.map(function (label, i) {
+      var done = isPass || (isCheck && i < s.checkIndex) || (isFail && !FAIL[label]);
+      var bad = isFail && !!FAIL[label];
+      var current = isCheck && i === s.checkIndex;
+      var pending = isCheck && i > s.checkIndex;
+      var failText = label === 'Correct lighting' ? T.failLighting : T.failSharp;
+      return { label: bad ? failText[0] : shown[i], hint: bad ? failText[1] : '', hasHint: bad, isDone: done, isBad: bad, isCurrent: current, isPending: pending,
+        color: bad ? '#D93025' : (pending ? '#8A93A6' : '#0F1B3D'), weight: (bad || current) ? 700 : 500, opacity: pending ? 0.75 : 1 };
+    });
+    var side = isFront ? 'front' : 'back';
+    var hasBack = typeof this.props.back === 'function', hasNext = typeof this.props.next === 'function';
+    var isOut = st === 'outStart' || st === 'outSend';
+    var fresh = { step: 'frontIntro', checkIndex: 0, processIndex: 0, ackRisk: false, results: { front: null, back: null, selfie: null } };
+    return {
+      navy: this.props.navy ?? '#121A3A',
+      // The app's outage screens. SDK pill: OK → CAN'T START (the screen shows at once) → CAN'T SEND (the screen shows after processing) → OK.
+      isOut: isOut, outText: st === 'outSend' ? T.outSend : T.outStart, outBar: this.props.barLabel || T.outBar,
+      showSdkPill: st === 'frontIntro' || isOut,
+      sdkLabel: 'SDK: ' + (s.sdk === 'ok' ? 'OK' : (s.sdk === 'start' ? (lang === 'es' ? 'NO INICIA' : 'CAN’T START') : (lang === 'es' ? 'NO ENVÍA' : 'CAN’T SEND'))),
+      toggleSdk: function () {
+        var nx = { ok: 'start', start: 'send', send: 'ok' }[s.sdk];
+        if (nx === 'start') self.setState({ sdk: nx, step: 'outStart' });
+        else self.setState(Object.assign({ sdk: nx }, isOut ? fresh : {}));
+      },
+      // Try again: the prototype always succeeds; the pill goes back to OK. After a failed send the capture starts over (the images were deleted).
+      outRetry: function () { self.setState(Object.assign({ sdk: 'ok' }, fresh)); },
+      outExit: function () { if (typeof self.props.quit === 'function') self.props.quit(); },
+      t: T, lang: lang, noPill: false, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
+      toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
+      title: titles[0], subtitle: titles[1],
+      isCapture: isDocCapture || st === 'selfieCapture', notCapture: !(isDocCapture || st === 'selfieCapture'),
+      headerBtnLabel: (isDocCapture || st === 'selfieCapture') ? T.cancel : T.back,
+      headerBack: function () {
+        if (st === 'frontIntro') { if (hasBack) self.props.back(); return; }
+        if (st === 'frontCapture' || st === 'frontCheck' || st === 'frontPass' || st === 'frontFail') { self.setState({ step: 'frontIntro' }); return; }
+        if (st === 'backIntro') { self.setState({ step: 'frontPass' }); return; }
+        if (st === 'backCapture' || st === 'backCheck' || st === 'backPass' || st === 'backFail') { self.setState({ step: 'backIntro' }); return; }
+        if (st === 'selfieIntro') { self.setState({ step: isPassport ? 'frontPass' : 'backPass' }); return; }
+        if (st === 'selfieCapture' || st === 'selfieOk' || st === 'selfieFail') { self.setState({ step: 'selfieIntro' }); return; }
+        if (st === 'processing' || st === 'done') { self.setState({ step: 'selfieOk' }); return; }
+      },
+      isDocIntro: isDocIntro, isFront: isFront, isBack: isBack,
+      cardAlt: isFront ? (isPassport ? 'Illustration of a passport photo page' : 'Illustration of the front of an ID card') : 'Illustration of the back of an ID card',
+      introTip: isFront ? (isPassport ? T.tipPassport : T.tipFront) : T.tipBack,
+      isSelfieIntro: st === 'selfieIntro',
+      isIntro: isDocIntro || st === 'selfieIntro',
+      startCapture: function () { self.setState({ step: st === 'frontIntro' ? 'frontCapture' : (st === 'backIntro' ? 'backCapture' : 'selfieCapture'), checkIndex: 0 }); },
+      isDocCapture: isDocCapture,
+      isDocReview: isDocReview, isChecking: isCheck, isPass: isPass, isFail: isFail,
+      bannerBg: isCheck ? '#F3F4F6' : (isPass ? '#E6F5EC' : '#FDECEB'),
+      bannerFg: isCheck ? '#0F1B3D' : (isPass ? '#1B7F4F' : '#C5221F'),
+      bannerWeight: isCheck ? 500 : 600,
+      bannerText: isCheck ? T.bannerChecking + Math.min(s.checkIndex + 1, 5) + T.bannerOf : (isPass ? T.bannerPass : T.bannerFail),
+      checks: checks,
+      retake: function () { self.setState({ step: isSelfie ? 'selfieCapture' : side + 'Capture', checkIndex: 0, ackRisk: false }); },
+      continueFrom: function () {
+        if (isFront) { self.setState({ step: isPassport ? 'selfieIntro' : 'backIntro' }); return; }   // a passport has no back-of-ID step
+        if (isBack) { self.setState({ step: 'selfieIntro' }); return; }
+        if (st === 'selfieOk') { self.setState({ step: 'processing', processIndex: 0 }); return; }
+      },
+      ackRisk: s.ackRisk,
+      toggleAck: function (e) { self.setState({ ackRisk: !!(e && e.target ? e.target.checked : !s.ackRisk) }); },
+      anywayDisabled: !s.ackRisk,
+      anywayBg: s.ackRisk ? '#3B6CF6' : '#F3F4F6',
+      anywayFg: s.ackRisk ? '#FFFFFF' : '#8A93A6',
+      isSelfieCapture: st === 'selfieCapture',
+      isSelfieOk: st === 'selfieOk',
+      isSelfieFail: st === 'selfieFail',
+      isProcessing: st === 'processing',
+      processItems: [
+        { title: T.p1[0], sub: T.p1[1], done: s.processIndex >= 1, active: s.processIndex === 0, pending: false, color: s.processIndex >= 1 ? '#0F1B3D' : '#3B6CF6' },
+        { title: T.p2[0], sub: T.p2[1], done: s.processIndex >= 2, active: s.processIndex === 1, pending: s.processIndex < 1, color: s.processIndex >= 2 ? '#0F1B3D' : (s.processIndex === 1 ? '#3B6CF6' : '#8A93A6') },
+        { title: T.p3[0], sub: T.p3[1], done: s.processIndex >= 3, active: s.processIndex === 2, pending: s.processIndex < 2, color: s.processIndex === 2 ? '#3B6CF6' : (s.processIndex >= 3 ? '#0F1B3D' : '#8A93A6') }
+      ],
+      isDone: st === 'done',
+      // Netki is done: Verifying.dc.html takes over; its Continue hands the flow on.
+      finish: function (r) { if (hasNext) self.props.next(Object.assign({}, self.payload(), r || {})); },
+      // Change phone: the flow player passes verifCopy="phoneChange" so the Verifying problem copy names the phone change.
+      verifCopy: this.props.verifCopy || '',
+      // Passed through so the Verifying screen mounted here shows the Business variant and the copy of the current flow.
+      verifAccount: this.props.account || 'personal',
+      verifPath: this.props.path || 'register',
+      // Person lookup on the Verifying screen: its Log in and Close & Exit end the registration, so the flow player's handlers are passed through.
+      verifLogin: typeof this.props.login === 'function' ? function () { self.props.login(); } : null,
+      verifExit: typeof this.props.exit === 'function' ? function () { self.props.exit(); } : null,
+      // Notification permission: the flow player keeps the phone's answer; it is passed through to the Verifying screen, which asks when its wait starts.
+      verifNotif: this.props.notifications || 'ask',
+      verifTell: typeof this.props.onNotifications === 'function' ? function (v) { self.props.onNotifications(v); } : null,
+      // Prototype only (pill on the verifying screen): back into this flow at the selfie result, to replay processing.
+      replay: function () { self.setState({ step: 'selfieOk', processIndex: 0 }); },
+      passReport: function (rows) { if (typeof self.props.report === 'function') self.props.report(rows); },
+      // Shown only where "next scan" is unambiguous: the three intro screens (the scan about to start) and the fail screens (the retake). Hidden on pass screens and during capture and checks.
+      showQualityPill: st === 'frontIntro' || st === 'backIntro' || st === 'selfieIntro' || st === 'frontFail' || st === 'backFail' || st === 'selfieFail',
+      qualityLabel: lang === 'es' ? ('SIGUIENTE ESCANEO: ' + (s.quality === 'fail' ? 'FALLA' : 'PASA')) : ('NEXT SCAN: ' + s.quality.toUpperCase()),
+      skipPill: lang === 'es' ? 'SALTAR: SOLO PRUEBA' : 'SKIP: TEST ONLY',
+      toggleQuality: function () { self.setState({ quality: s.quality === 'pass' ? 'fail' : 'pass' }); },
+      // SKIP: jump to the end of the capture, every capture marked pass; the pending step timer is cleared so it cannot pull the flow back.
+      showSkipPill: st !== 'done' && !isOut,
+      skipCapture: function () {
+        if (self.timer) { clearTimeout(self.timer); self.timer = null; }
+        self.setState({ step: 'done', processIndex: 3, checkIndex: 5, ackRisk: false, results: { front: 'pass', back: isPassport ? null : 'pass', selfie: 'pass' } });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

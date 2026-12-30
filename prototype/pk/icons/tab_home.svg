@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="30" height="24" viewBox="0 0 30 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="SVG" clip-path="url(#clip0_0_21)">
+<g id="Union" filter="url(#filter0_d_0_21)">
+<path d="M14.3893 0.145082C14.7488 -0.131699 15.2505 -0.131503 15.61 0.145082L28.11 9.77008C28.5473 10.1071 28.6284 10.7349 28.2917 11.1724C27.9547 11.6097 27.3268 11.6909 26.8893 11.3541L24.7497 9.70563V21.1041C24.7495 21.6562 24.3019 22.1041 23.7497 22.1041H17.4997C16.9477 22.1039 16.4999 21.6561 16.4997 21.1041V15.3961H13.4997V21.1041C13.4995 21.6562 13.0519 22.1041 12.4997 22.1041H6.24969C5.69765 22.1039 5.24986 21.6561 5.24969 21.1041V9.70563L3.11005 11.3541C2.67256 11.6909 2.04471 11.6097 1.7077 11.1724C1.37121 10.735 1.45217 10.107 1.88934 9.77008L14.3893 0.145082ZM7.16083 8.23395C7.21773 8.3596 7.24969 8.49915 7.24969 8.64606V20.1041H11.4997V14.3961C11.4997 13.8439 11.9476 13.3962 12.4997 13.3961H17.4997C18.052 13.3961 18.4997 13.8438 18.4997 14.3961V20.1041H22.7497V8.64606C22.7497 8.49956 22.782 8.36031 22.8386 8.23493L14.9997 2.19879L7.16083 8.23395Z" fill="#121A3A"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_21" x="1.50067" y="-0.0619492" width="26.9994" height="23.1656" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.51 0"/>
+<feBlend mode="soft-light" in2="BackgroundImageFix" result="effect1_dropShadow_0_21"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_21" result="shape"/>
+</filter>
+<clipPath id="clip0_0_21">
+<rect width="30" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>

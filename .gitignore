@@ -3,3 +3,5 @@ node_modules/
 *.pyc
 .DS_Store
 prototype/p797/
+prototype/outpk_rig/
+prototype/postkyc.log

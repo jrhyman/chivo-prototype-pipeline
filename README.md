@@ -140,4 +140,42 @@ them by name.
 
 A tree that comes from a chat that cannot push (a zip hand-off) is merged, never copied over a clone; the procedure is in `claude/chivo-pipeline-repo-setup.md`.
 
+## The post-KYC standalone (branch `postkyc`, not on main)
+
+The app after log in (Home, Profile and everything under them) is redrawn in the 4.0 patterns in a prototype of its own
+before any of it enters the master: the Design artifact `50e41bd1-59eb-460f-98d7-05296156c9c5`
+(https://claude.ai/artifact/AzMEDNFMZrva7yXk97MBcp), private to Jeff, first made on Dec 29, 2026. Plan, inventory and
+decisions: `claude/chivo-postkyc-plan.md`, `claude/chivo-postkyc-inventory.md` and the records `claude/chivo-postkyc-changes-*.md`
+in the Project.
+
+It is the master plus the post-KYC passes, not a fork. `prototype/postkyc.py` runs `build.py`'s `build_all()` (so `out/` and
+`outeng/` are the master's, unchanged), lays its own passes over a copy of `out/` and writes:
+
+- `prototype/outpk/`: the files of the standalone as saved to the artifact, with the standalone's own asset ids
+  (`prototype/pk/ids.json`: master asset id → the copy in the standalone). Its Main opens on Home, logged in.
+- `prototype/outpk_rig/` (not tracked): the same boards with the master's asset ids and a Main that opens on Welcome,
+  because every suite and `render.js` start on Welcome and `render.js` knows the master's ids.
+
+`prototype/pk/` holds what the passes read: `home_body.html` (Home from the header to the tab bar), `icons/` (the SVG
+files exported from Jeff's Figma frame "05_Hola-Juan", file Chivo Visual Design, node 487:7758) and
+`figma_05_Hola-Juan.png` (the frame, for comparison). It has build numbers of its own (`PK_BUILD` in `postkyc.py`), so it
+never takes a number from the master's sequence.
+
+- Build: `cd prototype && python3 postkyc.py`.
+- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 1 on
+  master build 866: journeys 103 / 1,747 checks / 2 with failures, both by design (the row of five test pills is at the
+  top on L7 and L8, since Home has a title bar here; the first change-log entry is the standalone's own); JUMP 1,977
+  checks / 0, English on Spanish 0; 748 suite 54 / 0; static 376 distinct, every one a button with no handler, as on the
+  master; fuzz 300 runs / 0.
+- Render: `CHIVO_SRC=<repo>/prototype/outpk_rig node render.js shots.json outdir`. Its headless browser hides scrollbars,
+  so the list's scrollbar on Home shows only in the real viewer.
+- Save to the artifact: `list_files` on the slug, check that the live files equal the last commit's `outpk/` by sha256,
+  then `publish_files` with `mode: "patch"` and `base_version`.
+- Before each build: `git merge origin/main` into `postkyc`, then build and run the rig on both `out/` and `outpk_rig/`.
+  `postkyc.py` changes nothing that `build.py` reads. The one shared file this branch changes is `suite/s_journeys.js`:
+  rule 50 of the build 854 journey counts an icon drawn as a filled shape too (`(?:stroke|fill)="#5C6279"`), which the
+  master passes unchanged.
+- A slice enters the master by moving its passes from `postkyc.py` into `build.py` as a numbered master build, through
+  `buildsync.py` like any other build. Until then no other chat needs this branch.
+
 Records of every build, decision and open question live in the claude.ai Project "Chivo" (named "Chivo Copywriting" until Dec 26, 2026): documents `claude/chivo-prototype-changes-*.md`, `claude/chivo-working-handbook.md`, `claude/chivo-open-questions.md`, `claude/chivo-illustration-style.md`, `claude/chivo-pipeline-repo-setup.md`.
