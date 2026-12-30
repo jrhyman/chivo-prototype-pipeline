@@ -3111,6 +3111,72 @@ def pills_top_inline_copy_866(t, b):
             t = rep(t, a, z, b, '866 an inline sentence into the STR table, for the NEW COPY list', n=1)
     return t
 
+# ---- build 867 (Jeff, Dec 29, 2026, 7:34 and 7:35 PM ET) -----------------------------------------------------------------
+# 1. "plese do that." and "do it", of the ID scan's outage screens, where the row of test pills still sat at the bottom and
+#    covered Exit: the scan board tells the frame around it (Main) when it shows a screen of the app and not Netki's capture.
+#    Those are its two outage screens and the verifying screens (step done). The JUMP rows R14 and R15 open the verifying
+#    screens with the row at the top already; reached through the scan they had it at the bottom, over Not Now and Exit for
+#    Now. During the capture the row stays at the bottom, because the NEXT SCAN pill is in the top strip there.
+# 2. "please add this", of the bar title Verificación: copy_entries() lists it (COPY_BEFORE_BASE, further down).
+# 3. "Change CHIVO, S.A. de C.V. · v4.00 so it says CHIVO, S.A. de C.V. · v4.00 Build ### where ### will be supplied by
+#    engineering.": the footer line of Welcome, the same in both languages, and the DEV row App version.
+ROW_LOW_867 = ("    var rowLow = s.screen === 'welcome' || s.screen === 'netki' || s.screen === 'home';\n",
+               "    // Build 867: the ID scan keeps the row at the bottom only during Netki's capture. On the screens of the app that the\n"
+               "    // scan board shows itself, its two outage screens and the verifying screens, the board says so (netkiApp) and the\n"
+               "    // row sits at the top, where it does not cover Exit, Not Now or Exit for Now.\n"
+               "    var rowLow = s.screen === 'welcome' || (s.screen === 'netki' && !s.netkiApp) || s.screen === 'home';\n")
+ROW_HANDLER_867 = ("      devReport: function (rows) { self.setState({ childRows: rows }); },\n",
+                   "      devReport: function (rows) { self.setState({ childRows: rows }); },\n"
+                   "      netkiAppScreen: function (own) { if (!!self.state.netkiApp !== !!own) self.setState({ netkiApp: !!own }); },\n")
+ROW_MOUNT_867 = ('quit="{{netkiQuit}}" navy="{{navy}}" barLabel="{{netkiBar}}"',
+                 'quit="{{netkiQuit}}" onAppScreen="{{netkiAppScreen}}" navy="{{navy}}" barLabel="{{netkiBar}}"')
+NETKI_867 = [
+    ('"report":{"editor":null},"$preview"', '"report":{"editor":null},"onAppScreen":{"editor":null},"$preview"', '867 the prop onAppScreen is declared'),
+    ("    this.lastReport = '';\n    this.timer = null;\n", "    this.lastReport = '';\n    this.lastOwn = null;\n    this.timer = null;\n", '867 lastOwn'),
+    ("  componentDidMount() { this.schedule(); this.report(); }\n  componentDidUpdate() { this.schedule(); this.report(); }\n",
+     "  componentDidMount() { this.schedule(); this.report(); this.tellFrame(); }\n  componentDidUpdate() { this.schedule(); this.report(); this.tellFrame(); }\n",
+     '867 the board tells the frame after it mounts and after every update'),
+    ("  payload() {\n",
+     "  // Build 867, prototype only: tells the frame around the board (Main) whether the board shows a screen of the app, one of\n"
+     "  // the two outage screens or the verifying screen, and not Netki's capture. The frame keeps its row of test pills at the\n"
+     "  // bottom during the capture, whose top strip holds the NEXT SCAN pill, and at the top on the app's screens.\n"
+     "  tellFrame() {\n"
+     "    if (typeof this.props.onAppScreen !== 'function') return;\n"
+     "    var st = this.state.step, own = st === 'outStart' || st === 'outSend' || st === 'done';\n"
+     "    if (own === this.lastOwn) return;\n"
+     "    this.lastOwn = own;\n"
+     "    this.props.onAppScreen(own);\n"
+     "  }\n"
+     "  payload() {\n", '867 tellFrame'),
+]
+# The footer line: the version, a space, the word Build and the build number. ### is what the prototype shows for the number.
+BUILD_NO_867 = 'Build ###'
+FOOTER_867 = ('letter-spacing: 0.02em; white-space: nowrap">CHIVO, S.A. de C.V. · ' + VERSION_858 + '</p>',
+              'letter-spacing: 0.02em; white-space: nowrap">CHIVO, S.A. de C.V. · ' + VERSION_858 + ' ' + BUILD_NO_867 + '</p>')
+DEV_867 = (DEV_858[1].split("      { k: L('Not built', 'No construido')")[0],
+           "      { k: L('App version', 'Versión de la app'), v: L('The footer line ends with the version and the build number of the installed app: “v” and the version number, a space, the word “Build” and the build number"
+           "\\nVersion number: iOS CFBundleShortVersionString, Android versionName, read from the installed build, never typed in"
+           "\\nBuild number: supplied by engineering, read from the installed build (normally iOS CFBundleVersion, Android versionCode), never typed in"
+           "\\nThe line is the same in English and Spanish"
+           "\\nDemo values: " + VERSION_858 + " and ###. ### stands for the build number; it is not the prototype’s own build number, which the test pills show under the logo', "
+           "'La línea al pie termina con la versión y el número de compilación de la app instalada: “v” y el número de versión, un espacio, la palabra “Build” y el número de compilación"
+           "\\nNúmero de versión: iOS CFBundleShortVersionString, Android versionName, leído de la compilación instalada, nunca escrito a mano"
+           "\\nNúmero de compilación: lo proporciona ingeniería, leído de la compilación instalada (normalmente iOS CFBundleVersion, Android versionCode), nunca escrito a mano"
+           "\\nLa línea es igual en inglés y en español"
+           "\\nValores de demostración: " + VERSION_858 + " y ###. ### representa el número de compilación; no es el número de compilación del prototipo, que las píldoras de prueba muestran bajo el logo') },\n")
+
+def outage_row_footer_867(t, b):
+    if b == 'Main':
+        t = rep(t, ROW_LOW_867[0], ROW_LOW_867[1], b, '867 the scan keeps the row at the bottom only during the capture', n=1)
+        t = rep(t, ROW_HANDLER_867[0], ROW_HANDLER_867[1], b, '867 netkiAppScreen: what the scan board reports', n=1)
+        t = rep(t, ROW_MOUNT_867[0], ROW_MOUNT_867[1], b, '867 the scan board gets onAppScreen', n=1)
+        t = rep(t, FOOTER_867[0], FOOTER_867[1], b, '867 Build ### on the footer line of Welcome', n=1)
+        t = rep(t, DEV_867[0], DEV_867[1], b, '867 DEV row App version: the build number', n=1)
+    if b == 'Netki':
+        for a, c, what in NETKI_867:
+            t = rep(t, a, c, b, what, n=1)
+    return t
+
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -3185,6 +3251,7 @@ def main():
         t = white_and_keypad_notes_864(t, b)
         t = small_fixes_865(t, b)
         t = pills_top_inline_copy_866(t, b)
+        t = outage_row_footer_867(t, b)
         open(OUT + '/' + f, 'w', encoding='utf-8').write(t)
     open(HERE + '/build.log', 'w').write('\n'.join(log) + '\n')
     print(len(log), 'edits logged; boards written to', OUT)
@@ -3193,8 +3260,8 @@ if __name__ == '__main__' and 'all' not in sys.argv:
     main()
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
-BUILD = 866
-STAMP = 'Dec 29, 2026 · 3:13 PM PT · 23:13 GMT'
+BUILD = 867
+STAMP = 'Dec 29, 2026 · 5:01 PM PT · 01:01 GMT'
 SYNC_EN = 'Dec 29, 2026'
 SYNC_ES = '29 dic 2026'
 SPLASH26 = True  # the 00D26 opening animation, prototype/splash26 (replaces SPLASH, the build 803 attempt)
@@ -3216,6 +3283,8 @@ LOG_795_EN = ("b795 · Vertical rhythm of the form screens now follows the Figma
 LOG_795_ES = ("b795 · El ritmo vertical de los formularios sigue el Figma: título a la misma altura que en el diseño, introducción 10 px debajo, etiquetas de 24 px con el campo 8 px debajo, 32 px entre grupos de campos; las tarjetas de Tipo de registro quedan donde las pone el Figma. "
           "Las listas desplegables siguen siendo rectángulos redondeados y los campos de texto, píldoras, por decisión.")
 LOG_796_EN = ("b796 · Fields read as selectable: text-field placeholders are the secondary navy instead of pale grey, empty dropdowns show their label in full navy (as in the Figma), and pill text fields get a hairline border so they stand out on the white panel.")
+LOG_867_EN = 'b867 · Welcome: the footer line reads “CHIVO, S.A. de C.V. · v4.00 Build ###”, the same in English and Spanish. ### stands for the app’s build number, which engineering supplies; the DEV row App version says where both numbers come from. Test pills: on the screens of the app that the ID scan opens, its two outage screens (“Identity Check Unavailable”) and the verifying screens, the row of five sits at the top, as on every screen with a title bar. At the bottom it covered Exit, Not Now and Exit for Now. During Netki’s capture it stays at the bottom. Copy list: the NEW COPY tab also lists the six bar titles that changed at build 805, after the copy review sheet and before the list’s baseline: “Identity Check” / “Verificación” in four places, and “Change Number” in two, where only the English changed. Their words did not change.'
+LOG_867_ES = 'b867 · Bienvenida: la línea al pie dice “CHIVO, S.A. de C.V. · v4.00 Build ###”, igual en inglés y en español. ### representa el número de compilación de la app, que proporciona ingeniería; la fila DEV Versión de la app dice de dónde salen los dos números. Píldoras de prueba: en las pantallas de la app que abre el escaneo del documento, sus dos pantallas de caída (“Verificación de identidad no disponible”) y las pantallas de verificación, la fila de cinco está arriba, como en toda pantalla con barra de título. Abajo tapaba Salir, Ahora no y Salir por ahora. Durante la captura de Netki sigue abajo. Lista de textos: la pestaña TEXTOS NUEVOS también lista los seis títulos de barra que cambiaron en la compilación 805, después de la hoja de revisión de textos y antes de la base de la lista: “Identity Check” / “Verificación” en cuatro lugares, y “Change Number” en dos, donde solo cambió el inglés. Sus palabras no cambiaron.'
 LOG_866_EN = 'b866 · Test pills: the row of five (JUMP, SCREEN NAME, PILLS, CHANGE LOG, DEV) sits at the top of the screen now, on the navy strip above the title bar. At the bottom it covered the link under a main button (Verify Later, Save Draft, Not Now, Cancel, Changed Your Number?). On Welcome, the ID scan (R11 to R13) and the home screen (L7, L8) the top is taken, so there the row stays at the bottom. At the top its tooltips open downward, and on the SMS code screen the SMS banner slides over the row for the seconds it shows. The testing guide says where the row is. No screen of the app changed. Copy list: ten sentences that were written outside the copy tables are in them now, so the NEW COPY tab lists them for the translation review: the tray behind Cancel on the ID check (P3, C2), the new number screen (C4), the ID check results of Reset Your PIN, Change Number and the first 4.0 log in, and the messages of the could-not-verify screen (P7, C6). Their words did not change.'
 LOG_866_ES = 'b866 · Píldoras de prueba: la fila de cinco (IR A, PANTALLA, PÍLDORAS, CAMBIOS, DEV) ahora está arriba, en la franja azul marino sobre la barra del título. Abajo tapaba el enlace que está bajo el botón principal (Verificar después, Guardar borrador, Ahora no, Cancelar, ¿Cambiaste de número?). En Bienvenida, en el escaneo del documento (R11 a R13) y en la pantalla de inicio (L7, L8) no hay lugar arriba, así que ahí la fila sigue abajo. Arriba, sus descripciones se abren hacia abajo, y en la pantalla del código SMS el aviso del SMS pasa por encima de la fila durante los segundos que se muestra. La guía de pruebas dice dónde está la fila. Ninguna pantalla de la app cambió. Lista de textos: diez frases que estaban escritas fuera de las tablas de textos ahora están en ellas, así que la pestaña TEXTOS NUEVOS las lista para la revisión de la traducción: la bandeja de Cancelar en la verificación de identidad (P3, C2), la pantalla del número nuevo (C4), los resultados de la verificación de identidad en Restablece tu PIN, Cambia tu número y el primer inicio de sesión en 4.0, y los mensajes de la pantalla de no pudimos verificar (P7, C6). Sus palabras no cambiaron.'
 LOG_865_EN = 'b865 · Known-device log in (L6, L11): the PIN boxes sit 32px under the intro and the message line 14px under the boxes, as on the other PIN screens; they were 24px and 8px. SMS code screen (R2, L2, P1, C4): “Enter the code sent by SMS to:” is body text, navy on an 18px line; it was grey on a looser line. Two titles joined the NEW COPY list, with nothing changed on a screen: “Your Account Type” (Change Number) and “Exit the Identity Check” (the tray of the identity check in PIN reset and Change Number).'
@@ -3375,6 +3444,7 @@ ROWS_827 = {'loginPin', 'rekycPin', 'pinCreate', 'pinNew'}  # build 827: Forgot 
 ROWS_828 = {'register', 'rekycLogin', 'docsUpdate', 'fundsPersonal', 'fundsBusiness', 'contact', 'declaration', 'idDetails', 'document', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'idDetailsBusiness', 'documentBusiness', 'home', 'homeAbroad', 'outcome', 'pep', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'profile', 'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 828: the Funds title, 60px buttons in sheets, 14px text on Privacy and updated terms
 ROWS_860 = {'verifying', 'verifyingBiz', 'pinKycVerifying', 'pcVerifying'}  # build 860: the checklist row reads Verification pending
 ROWS_859 = {'contact', 'pep', 'fundsPersonal', 'fundsBusiness', 'rekycPin', 'pcIntro', 'reviewStatus', 'idDetails', 'idDetailsBusiness', 'document', 'documentBusiness', 'rekycRescan', 'pinKycDoc', 'pcDoc', 'verifying', 'verifyingBiz', 'pinDone', 'outcome', 'docsUpdate'}  # build 859: Jeff's decisions of Dec 29 on the audit (Yes / No on R7, the country field, the list sheets, the account type statement after L10 and the plain cards after C1, the L14 line, five copy pairs)
+ROWS_867 = {'welcome'}  # build 867: Build ### on the footer line of Welcome; the row of test pills and the copy list change no screen of the app
 ROWS_866 = set()  # build 866: the row of test pills moved and ten sentences moved into the copy tables; no screen of the app changed, so no row is marked
 ROWS_865 = {'unlock', 'rekycResume', 'phone', 'loginPhone', 'pinPhone', 'pcPhone'}  # build 865: the PIN boxes' spacing on L6 and L11; the line above the number on the SMS code step of the four phone rows
 ROWS_864 = {'pinCreate', 'pinNew', 'loginPin', 'rekycPin', 'unlock', 'rekycResume', 'phone', 'loginPhone', 'pinPhone', 'pcPhone', 'idDetails', 'idDetailsBusiness', 'pinKycDoc', 'pcDoc', 'profile'}  # build 864: the DEV row Keypad on the PIN screens and the SMS code step; the white buttons on Profile and in the trays of the phone number and ID screens
@@ -3476,6 +3546,20 @@ def node_json(script, src):
 
 def texts(v): return (v.get('en'), v.get('es'), v.get('xx'))
 
+# Build 867 (Jeff, Dec 29, 2026: "please add this", of the bar title Verificación): texts that changed after the copy review
+# sheet (build 780) and before the baseline of this list (812) are listed too, under the build they changed in. The baseline
+# cannot show them, because it already holds their new words. They are the bar titles shortened at build 805: "Identity Check" /
+# "Verificación" (was "Validating Your Identity" / "Validando tu identidad") under four keys, and "Change Number" under two,
+# where only the English changed (was "Change Phone Number"; "Cambia tu número" stayed). The one other text that changed
+# between 792 and 812 and not since, the Spanish intro of Create a New PIN, came from the copy review itself (812).
+# Found at 867 by running copy_registry.js on src (the boards at 792) against base_812.json.
+# key: (the build it changed in, which language changed). They are not written to copy/log.json, which files a text under
+# the build of the branch that changed it. A key that changes again is listed like any changed key.
+COPY_BEFORE_BASE = {
+    'Document.bar': (805, 'both'), 'DocumentBusiness.bar': (805, 'both'), 'Netki.outBar': (805, 'both'), 'Verifying.title': (805, 'both'),
+    'PhoneChange.bar': (805, 'en'), 'PhoneChangeResult.bar': (805, 'en'),
+}
+
 def copy_entries():
     base = json.load(open(COPY_DIR + '/base_%d.json' % COPY_BASE, encoding='utf-8'))
     cur = node_json('copy_registry.js', OUT)
@@ -3483,17 +3567,23 @@ def copy_entries():
     log = json.load(open(logp, encoding='utf-8')) if os.path.exists(logp) else {}
     chkp = COPY_DIR + '/checked.json'
     checked = json.load(open(chkp, encoding='utf-8')) if os.path.exists(chkp) else {}
+    gone = [k for k in COPY_BEFORE_BASE if k not in cur or k not in base]
+    if gone: raise SystemExit('copy_entries: COPY_BEFORE_BASE names keys that the boards or the baseline do not have: ' + ', '.join(gone))
     newlog, entries = {}, []
     for k, v in cur.items():
         b = base.get(k)
-        if b is not None and texts(b) == texts(v): continue
-        prev = log.get(k)
-        build = prev['build'] if prev and texts(prev) == texts(v) else BUILD
-        newlog[k] = {'en': v.get('en'), 'es': v.get('es'), 'xx': v.get('xx'), 'build': build}
-        if b is None: st = 'new'
+        same = b is not None and texts(b) == texts(v)
+        if same and k not in COPY_BEFORE_BASE: continue
+        if same:
+            build, st = COPY_BEFORE_BASE[k]
         else:
-            en_ch, es_ch = b.get('en') != v.get('en'), b.get('es') != v.get('es')
-            st = 'both' if en_ch and es_ch else 'en' if en_ch else 'es' if es_ch else 'xx'
+            prev = log.get(k)
+            build = prev['build'] if prev and texts(prev) == texts(v) else BUILD
+            newlog[k] = {'en': v.get('en'), 'es': v.get('es'), 'xx': v.get('xx'), 'build': build}
+            if b is None: st = 'new'
+            else:
+                en_ch, es_ch = b.get('en') != v.get('en'), b.get('es') != v.get('es')
+                st = 'both' if en_ch and es_ch else 'en' if en_ch else 'es' if es_ch else 'xx'
         c = checked.get(k)
         if c and texts(c) == texts(v): continue
         e = {'k': k, 'b': k.split('.')[0], 'st': st, 'build': build}
@@ -3532,7 +3622,9 @@ def copy_flag(t, entries, rows):
             "        var noop = function () {};\n"
             "        if (!NEW_COPY.length) { rows.push({ text: L('No new copy since build ' + COPY_BASE + '.', 'No hay textos nuevos desde la compilación ' + COPY_BASE + '.'), go: noop, st: txt }); return rows; }\n"
             "        rows.push({ text: s.copyCopied ? L('COPIED', 'COPIADO') : L('COPY LIST', 'COPIAR LISTA'), st: tool, go: function () { var lines = NEW_COPY.map(function (e) { return ['b' + e.build, e.st, e.k, (COPY_ROWS[e.b] || []).join(' '), e.en || e.xx || '', e.es || ''].join('\\t'); }); copyText(L('build\\tchange\\tkey\\tscreens\\tEN\\tES', 'compilación\\tcambio\\tclave\\tpantallas\\tEN\\tES') + '\\n' + lines.join('\\n')); if (self.copyTimer) clearTimeout(self.copyTimer); self.copyTimer = setTimeout(function () { self.setState({ copyCopied: false }); }, 1400); self.setState({ copyCopied: true }); } });\n"
+            "        var early = false;\n"
             "        NEW_COPY.forEach(function (e) {\n"
+            "          if (!early && e.build <= COPY_BASE) { early = true; rows.push({ text: L('BEFORE BUILD ' + COPY_BASE + ' · changed after the copy review sheet (build 780) and before this list’s baseline, so they are listed too', 'ANTES DE LA COMPILACIÓN ' + COPY_BASE + ' · cambiaron después de la hoja de revisión de textos (compilación 780) y antes de la base de esta lista, por eso también están aquí'), go: noop, st: head + '; margin-top: 18px; color: #FFFFFF' }); }\n"
             "          var st = e.st === 'new' ? L('NEW', 'NUEVO') : e.st === 'en' ? L('ENGLISH CHANGED', 'CAMBIÓ EL INGLÉS') : e.st === 'es' ? L('SPANISH CHANGED', 'CAMBIÓ EL ESPAÑOL') : L('CHANGED', 'CAMBIADO');\n"
             "          rows.push({ text: 'b' + e.build + ' · ' + st + ' · ' + e.k, go: noop, st: head });\n"
             "          (COPY_ROWS[e.b] || []).forEach(function (n) { var id = null; for (var key in JNUM) if (JNUM[key] === n) { id = key; break; } if (!id) return; rows.push({ text: n + ' · ' + jRow(id, en), st: go, go: (function (jid) { return function () { self.setState({ logOpen: false }); jump(jid)(); }; })(id) }); });\n"
@@ -3564,11 +3656,11 @@ def copy_flag(t, entries, rows):
 def finalize_main(t):
     b = 'Main'
     t = rx(t, r"var BUILD_LINE = 'build 792 · [^']*';", "var BUILD_LINE = 'build %d · %s';" % (BUILD, STAMP), b, 'build line', n=1)
-    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_866_EN, LOG_866_ES), (LOG_865_EN, LOG_865_ES), (LOG_864_EN, LOG_864_ES), (LOG_863_EN, LOG_863_ES), (LOG_862_EN, LOG_862_ES), (LOG_861_EN, LOG_861_ES), (LOG_860_EN, LOG_860_ES), (LOG_859_EN, LOG_859_ES), (LOG_858_EN, LOG_858_ES), (LOG_857_EN, LOG_857_ES), (LOG_856_EN, LOG_856_ES), (LOG_855_EN, LOG_855_ES), (LOG_854_EN, LOG_854_ES), (LOG_853_EN, LOG_853_ES), (LOG_852_EN, LOG_852_ES), (LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
+    entries = ''.join("  { en: '%s',\n    es: '%s' },\n" % (en.replace("'", "\\'"), es.replace("'", "\\'")) for en, es in [(LOG_867_EN, LOG_867_ES), (LOG_866_EN, LOG_866_ES), (LOG_865_EN, LOG_865_ES), (LOG_864_EN, LOG_864_ES), (LOG_863_EN, LOG_863_ES), (LOG_862_EN, LOG_862_ES), (LOG_861_EN, LOG_861_ES), (LOG_860_EN, LOG_860_ES), (LOG_859_EN, LOG_859_ES), (LOG_858_EN, LOG_858_ES), (LOG_857_EN, LOG_857_ES), (LOG_856_EN, LOG_856_ES), (LOG_855_EN, LOG_855_ES), (LOG_854_EN, LOG_854_ES), (LOG_853_EN, LOG_853_ES), (LOG_852_EN, LOG_852_ES), (LOG_851_EN, LOG_851_ES), (LOG_850_EN, LOG_850_ES), (LOG_849_EN, LOG_849_ES), (LOG_848_EN, LOG_848_ES), (LOG_847_EN, LOG_847_ES), (LOG_846_EN, LOG_846_ES), (LOG_845_EN, LOG_845_ES), (LOG_844_EN, LOG_844_ES), (LOG_843_EN, LOG_843_ES), (LOG_842_EN, LOG_842_ES), (LOG_841_EN, LOG_841_ES), (LOG_840_EN, LOG_840_ES), (LOG_839_EN, LOG_839_ES), (LOG_838_EN, LOG_838_ES), (LOG_837_EN, LOG_837_ES), (LOG_836_EN, LOG_836_ES), (LOG_835_EN, LOG_835_ES), (LOG_834_EN, LOG_834_ES), (LOG_833_EN, LOG_833_ES), (LOG_832_EN, LOG_832_ES), (LOG_831_EN, LOG_831_ES), (LOG_830_EN, LOG_830_ES), (LOG_829_EN, LOG_829_ES), (LOG_828_EN, LOG_828_ES), (LOG_827_EN, LOG_827_ES), (LOG_826_EN, LOG_826_ES), (LOG_825_EN, LOG_825_ES), (LOG_824_EN, LOG_824_ES), (LOG_823_EN, LOG_823_ES), (LOG_822_EN, LOG_822_ES), (LOG_821_EN, LOG_821_ES), (LOG_820_EN, LOG_820_ES), (LOG_819_EN, LOG_819_ES), (LOG_818_EN, LOG_818_ES), (LOG_817_EN, LOG_817_ES), (LOG_816_EN, LOG_816_ES), (LOG_815_EN, LOG_815_ES), (LOG_814_EN, LOG_814_ES), (LOG_813_EN, LOG_813_ES), (LOG_812_EN, LOG_812_ES), (LOG_811_EN, LOG_811_ES), (LOG_810_EN, LOG_810_ES), (LOG_809_EN, LOG_809_ES), (LOG_808_EN, LOG_808_ES), (LOG_807_EN, LOG_807_ES), (LOG_806_EN, LOG_806_ES), (LOG_805_EN, LOG_805_ES), (LOG_804_EN, LOG_804_ES), (LOG_803_EN, LOG_803_ES), (LOG_802_EN, LOG_802_ES), (LOG_801_EN, LOG_801_ES), (LOG_800_EN, LOG_800_ES), (LOG_799_EN, LOG_799_ES), (LOG_798_EN, LOG_798_ES), (LOG_797_EN, LOG_797_ES), (LOG_796_EN, LOG_796_ES), (LOG_795_EN, LOG_795_ES), (LOG_794_EN, LOG_794_ES), (LOG_793_EN, LOG_793_ES)])
     t = rep(t, 'var CHANGELOG = [\n', 'var CHANGELOG = [\n' + entries, b, 'change log entries', n=1)
     # Every screen changed in 793; the badge screens again in 794.
     FORM_ROWS = ['account', 'idDetails', 'idDetailsBusiness', 'contact', 'address', 'document', 'documentBusiness', 'fundsPersonal', 'fundsBusiness', 'pep', 'declaration', 'pinKycDoc', 'pcDoc', 'register', 'rekycLogin', 'docsUpdate', 'phone', 'loginPhone', 'pinPhone', 'pcPhone']
-    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 866 if k.group(1) in ROWS_866 else 865 if k.group(1) in ROWS_865 else 864 if k.group(1) in ROWS_864 else 863 if k.group(1) in ROWS_863 else 862 if k.group(1) in ROWS_862 else 861 if k.group(1) in ROWS_861 else 860 if k.group(1) in ROWS_860 else 859 if k.group(1) in ROWS_859 else 858 if k.group(1) in ROWS_858 else 857 if k.group(1) in ROWS_857 else 856 if k.group(1) in ROWS_856 else 855 if k.group(1) in ROWS_855 else 854 if k.group(1) in ROWS_854 else 853 if k.group(1) in ROWS_853 else 852 if k.group(1) in ROWS_852 else 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
+    t = rx(t, r'(var CHANGED_IN = \{[^\n]*\})', lambda m: re.sub(r'(\w+): \d+', lambda k: '%s: %d' % (k.group(1), 867 if k.group(1) in ROWS_867 else 866 if k.group(1) in ROWS_866 else 865 if k.group(1) in ROWS_865 else 864 if k.group(1) in ROWS_864 else 863 if k.group(1) in ROWS_863 else 862 if k.group(1) in ROWS_862 else 861 if k.group(1) in ROWS_861 else 860 if k.group(1) in ROWS_860 else 859 if k.group(1) in ROWS_859 else 858 if k.group(1) in ROWS_858 else 857 if k.group(1) in ROWS_857 else 856 if k.group(1) in ROWS_856 else 855 if k.group(1) in ROWS_855 else 854 if k.group(1) in ROWS_854 else 853 if k.group(1) in ROWS_853 else 852 if k.group(1) in ROWS_852 else 851 if k.group(1) in ROWS_851 else 850 if k.group(1) in ROWS_850 else 849 if k.group(1) in ROWS_849 else 848 if k.group(1) in ROWS_848 else 847 if k.group(1) in ROWS_847 else 846 if k.group(1) in ROWS_846 else 845 if k.group(1) in ROWS_845 else 844 if k.group(1) in ROWS_844 else 843 if k.group(1) in ROWS_843 else 842 if k.group(1) in ROWS_842 else 841 if k.group(1) in ROWS_841 else 840 if k.group(1) in ROWS_840 else 839 if k.group(1) in ROWS_839 else 838 if k.group(1) in ROWS_838 else 837 if k.group(1) in ROWS_837 else 836 if k.group(1) in ROWS_836 else 835 if k.group(1) in ROWS_835 else 834 if k.group(1) in ROWS_834 else 833 if k.group(1) in ROWS_833 else 832 if k.group(1) in ROWS_832 else 831 if k.group(1) in ROWS_831 else 830 if k.group(1) in ROWS_830 else 829 if k.group(1) in ROWS_829 else 828 if k.group(1) in ROWS_828 else 827 if k.group(1) in ROWS_827 else 826 if k.group(1) in ROWS_826 else 825 if k.group(1) in ROWS_825 else 824 if k.group(1) in ROWS_824 else 823 if k.group(1) in ROWS_823 else 822 if k.group(1) not in ROWS_822_EXCEPT else 821 if k.group(1) in ROWS_821 else 820 if k.group(1) in ROWS_820 else 819 if k.group(1) in ROWS_819 else 818 if k.group(1) in ROWS_818 else 817 if k.group(1) in ROWS_817 else 816 if k.group(1) in ROWS_816 else 815 if k.group(1) in ROWS_815 else 814 if k.group(1) in ROWS_814 else 813 if k.group(1) in ROWS_813 else 812 if k.group(1) in ROWS_812 else 811 if k.group(1) in ROWS_811 else 810 if k.group(1) in ROWS_810 else 809 if k.group(1) in ROWS_809 else 808 if k.group(1) in ROWS_808 else 807 if k.group(1) in ROWS_807 else 806 if k.group(1) in ROWS_806 else 805 if k.group(1) in ROWS_805 else 802 if k.group(1) in LEFT_ROWS else 801 if k.group(1) == 'account' else 800 if k.group(1) in ('register', 'rekycLogin', 'declaration', 'docsUpdate', 'fundsPersonal', 'pep') else 797 if k.group(1) in FORM_ROWS else (794 if k.group(1) in BADGE_ROWS else 793)), m.group(1)), b, 'CHANGED_IN', n=1)
     return t
 
 def eng_main(t):
@@ -3597,7 +3689,8 @@ def build_all():
     rows = node_json('jump_boards.js', OUT)
     json.dump(registry, open(COPY_DIR + '/registry_%d.json' % BUILD, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     p = OUT + '/Main.dc.html'; t = open(p, encoding='utf-8').read(); t = finalize_main(t); t = copy_flag(t, entries, rows); open(p, 'w', encoding='utf-8').write(t)
-    print('new copy since %d: %d entries' % (COPY_BASE, len(entries)), [e['k'] for e in entries][:12])
+    early_n = sum(1 for e in entries if e['build'] <= COPY_BASE)
+    print('new copy since %d: %d entries' % (COPY_BASE, len(entries)) + (' (%d of them from before it: COPY_BEFORE_BASE)' % early_n if early_n else ''), [e['k'] for e in entries][:12])
     # engineering copy: same boards with its own asset ids, Main with the ENG COPY lines
     if os.path.exists(OUTENG): shutil.rmtree(OUTENG)
     os.makedirs(OUTENG)

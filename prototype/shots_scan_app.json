@@ -1,0 +1,18 @@
+[
+ {"id": "R11", "lang": "en", "name": "R11_en_out_start", "state": {"Netki": {"sdk": "start", "step": "outStart"}}},
+ {"id": "R11", "lang": "es", "name": "R11_es_out_start", "state": {"Netki": {"sdk": "start", "step": "outStart"}}},
+ {"id": "R11", "lang": "en", "name": "R11_en_out_send", "state": {"Netki": {"sdk": "send", "step": "outSend"}}},
+ {"id": "R11", "lang": "es", "name": "R11_es_out_send", "state": {"Netki": {"sdk": "send", "step": "outSend"}}},
+ {"id": "R11", "lang": "en", "name": "R11_en_scan_verifying", "steps": ["SKIP: TEST ONLY", 800]},
+ {"id": "R11", "lang": "es", "name": "R11_es_scan_verifying", "steps": ["SALTAR: SOLO PRUEBA", 800]},
+ {"id": "R11", "lang": "en", "name": "R11_en_scan_expired", "steps": ["SKIP: TEST ONLY", 800, "Not Now", 400, "NETKI*", 200, "NETKI*", 7500]},
+ {"id": "R11", "lang": "es", "name": "R11_es_scan_expired", "steps": ["SALTAR: SOLO PRUEBA", 800, "Ahora no", 400, "NETKI*", 200, "NETKI*", 7500]},
+ {"id": "R11", "lang": "en", "name": "R11_en_out_start_pills", "keepChrome": true, "state": {"Netki": {"sdk": "start", "step": "outStart"}}},
+ {"id": "R11", "lang": "es", "name": "R11_es_out_start_pills", "keepChrome": true, "state": {"Netki": {"sdk": "start", "step": "outStart"}}},
+ {"id": "R11", "lang": "en", "name": "R11_en_out_send_pills", "keepChrome": true, "state": {"Netki": {"sdk": "send", "step": "outSend"}}},
+ {"id": "R11", "lang": "es", "name": "R11_es_out_send_pills", "keepChrome": true, "state": {"Netki": {"sdk": "send", "step": "outSend"}}},
+ {"id": "R11", "lang": "en", "name": "R11_en_scan_verifying_pills", "keepChrome": true, "steps": ["SKIP: TEST ONLY", 800]},
+ {"id": "R11", "lang": "es", "name": "R11_es_scan_verifying_pills", "keepChrome": true, "steps": ["SALTAR: SOLO PRUEBA", 800]},
+ {"id": "R11", "lang": "en", "name": "R11_en_scan_expired_pills", "keepChrome": true, "steps": ["SKIP: TEST ONLY", 800, "Not Now", 400, "NETKI*", 200, "NETKI*", 7500]},
+ {"id": "R11", "lang": "es", "name": "R11_es_scan_expired_pills", "keepChrome": true, "steps": ["SALTAR: SOLO PRUEBA", 800, "Ahora no", 400, "NETKI*", 200, "NETKI*", 7500]}
+]

@@ -1025,6 +1025,11 @@ Main                 866 pcFailBody as an L pair                                
 Main                 866 pcFailBody as an L pair                                  1
 Main                 866 pcFailBody as an L pair                                  1
 Main                 866 pcFailBody as an L pair                                  1
+Main                 867 the scan keeps the row at the bottom only during the capture 1
+Main                 867 netkiAppScreen: what the scan board reports              1
+Main                 867 the scan board gets onAppScreen                          1
+Main                 867 Build ### on the footer line of Welcome                  1
+Main                 867 DEV row App version: the build number                    1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
@@ -1063,6 +1068,10 @@ Netki                845 larger umbrella drawing                                
 Netki                854 one gold                                                 12
 Netki                854 disabled button, tint of the one gold                    1
 Netki                854 Exit is a link                                           1
+Netki                867 the prop onAppScreen is declared                         1
+Netki                867 lastOwn                                                  1
+Netki                867 the board tells the frame after it mounts and after every update 1
+Netki                867 tellFrame                                                1
 Otp                  Google Fonts link removed                                    1
 Otp                  font faces + theme css                                       1
 Otp                  font family                                                  2
