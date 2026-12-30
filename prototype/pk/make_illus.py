@@ -12,6 +12,8 @@ SET = [('centro_historico_illus_alpha_tight@3x.png', 'illustrations/sun-series/C
        # Post-KYC build 21 (Jeff, Dec 30, of Email Address, ATMs and Settings: "We can add illustrations here"). One drawing to a page and none twice
        # after log in: the Maquilishuat (N117) on Settings, the Izalco volcano (N1) on ATMs, the palm (N19) on Email Address
        # ("why not use the palm so we dont repeat the bird").
+       # Since post-KYC build 23 the palm is on More Information and the torogoz on Email Address ("Ok leave the bird"). The torogoz is the master's
+       # own placed file (illustrations/masters/submitting_mirror_illus_alpha_tight@3x.png, under the master's asset id), so it is not made here.
        # Since post-KYC build 22 the master is the tree with the pink blossom (the illustrations chat, Dec 30, `main` at e574f08; Jeff: "lets update it
        # everywhere including the master prototype and the POST KYC porotype where it appears"). Build 21 had placed the white tree, the file this
        # branch held until then.
