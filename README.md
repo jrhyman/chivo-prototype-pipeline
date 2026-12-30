@@ -30,6 +30,7 @@ Not included: rendered screenshot folders (`prototype/p797/` is ignored; regener
 ## Testing (the rig)
 
 In `suite/`: `node s_journeys.js`, `node s_jump.js`, `node s_748.js`, `node s_static.js`, `node s_fuzz.js`.
+In `prototype/`, since Dec 30, 2026: `python3 fit_gate.py`, the fit gate (about a minute and a half; see "Other screen sizes" below).
 
 Every suite tests `prototype/out`, the boards `build.py` just wrote, and says which build it is testing
 (`rig: testing build 873 · …`, on stderr). `CHIVO_SRC=<folder>` tests another folder of boards, for example
@@ -42,6 +43,7 @@ Every suite tests `prototype/out`, the boards `build.py` just wrote, and says wh
 | 748 suite | 0 failures | 54 checks |
 | Static | exactly 384 distinct failures, all known: buttons with no action on Home, Profile and Main (Point of Sale), and two DEV rows with the same name on the Document board | 31 boards, 684 variants, 37,166 checks (24 more than at builds 867 to 872, which had 37,142: build 873 added one control to Main, the SIZE pill; those builds had six more than build 865, which had 37,136: the six keys build 866 added to the STR tables, one check each; build 865 had three more than build 864, which had 37,133: its three new keys; build 864 had 240 more than builds 862 and 863, which had 36,893: the DEV row Keypad on four boards; the 384 failures are the same lines) |
 | Fuzz | 0 distinct problems | 300 runs, 24,000 actions |
+| Fit gate | `fit gate: PASS`: no finding that `prototype/fit_known.json` does not hold | 448 states at the 5 frames of the SIZE pill's phones. Known at build 873: Galaxy A16 none; 360 × 800 six, all L8 (the card covers Refresh; Home is being redrawn in the post-KYC standalone); 360 × 780 those six and 16 states of L6 and L11 whose keypad has its last row 12px under the phone's bar (the keypad that takes the room left is drafted for Jeff and not built); iPhone SE 41 on 35 states; 320 × 569 160 on 93 states |
 
 Since build 868 the list of new and changed copy is a file, `prototype/copy/new_copy.json`, and nothing in the prototype shows it: the NEW COPY tab of the CHANGE LOG panel, which held it from build 813 to build 867, is gone, and so is `copy_flag()` in `build.py` (Jeff, Dec 29: he wants that list on the copy review sheet only, the Sheets artifact `49cf6097-57a1-4435-bcd8-d6ea9bb4c269`). `build_all()` writes the file on every build: `build`, `base` (812), `entries` (one per key: `k`, the board `b`, `st` = `new`, `both`, `en` or `es` for what changed, the `build` it changed in, and `en` and `es`, or `xx` for a text that is the same in both languages) and `rows` (the JUMP rows of each board). The tab New since sign-off on the review sheet is filled from it; `claude/chivo-copy-review-matrix.md` in the project says how. At build 868 the count is the same 154 and `copy/registry_868.json` holds 840 keys.
 
@@ -177,8 +179,7 @@ measures what is cut off, covered, overlapping or clipped sideways, how far each
 and how many lines each text takes. `prototype/fit_report.py` reports what is new against 390 × 844.
 `prototype/fit_sizes.json` is the ladder of 50 sizes used on build 872, and `prototype/shots_fit_extra.json` holds the two
 rows that open under a tray (R14, R15) with the tray closed. How to run them, and how a screen height becomes a frame
-height once the status bar and the three-button bar are taken off, is at the top of `fit.js`. Nothing in the rig runs it
-by itself yet. Since build 873 the boards read their frame from `--fw` and `--fh` themselves and Welcome is held to the
+height once the status bar and the three-button bar are taken off, is at the top of `fit.js`. Since build 873 the boards read their frame from `--fw` and `--fh` themselves and Welcome is held to the
 bottom edge by `--sh`; `fit.js` sets the three and replaces only Main's own box and the phone's, and `RULE8=1` matters only
 for boards older than 873.
 
@@ -186,6 +187,23 @@ On build 872 (448 states, both languages): nothing is cut or covered down to a f
 L8 (Home outside El Salvador) breaks from 810, and Welcome as the prototype draws it, from the top, from 790; with
 `RULE8=1`, the way the app anchors it, Welcome holds at all 50 sizes. L6 and L11 need a frame of 770. Everything else
 fits down to 719. At 360 and at 320 wide nothing is clipped sideways but the name in the box of L6 and L11, at 320.
+
+**The fit gate.** `python3 fit_gate.py`, from `prototype/`, is run on every build with the rig. It runs `fit.js` at
+390 × 844 and at the five frames of the SIZE pill's phones (384 × 823, 360 × 791, 360 × 771, 375 × 698, 320 × 560) over
+the eight shot lists, and fails when a state has a finding that `prototype/fit_known.json` does not hold. A finding is
+(state, frame, kind): cut off, covered, overlapping a control or clipped sideways where 390 × 844 is not, or under the
+phone's own bar. That last kind is new with the gate: a size may carry a third number, the px at the bottom of the frame
+that lie under the phone's bar (12 with the three-button bar, because a button 20px above the frame's bottom is 8px above
+the bar; 0 on the iPhone SE), and text or a control with a box of its own that shows there is recorded as `bar`. A bare
+control such as a tab counts through its text.
+
+The rule for `fit_known.json` is at the top of `fit_gate.py`. Galaxy A16, 360 × 800 and 360 × 780 are the sizes the
+design is judged at: a new finding there is a defect of the build and is fixed, not recorded. iPhone SE and 320 × 569
+are below the design target: a new finding there is looked at and, if the screen is simply not fitted for that size yet,
+recorded with `--update`, with a line in the change record. `--update` also drops findings that are gone; commit the file
+with the build. `--src outeng` tests another folder, `--keep <dir>` keeps the two result files for `fit_report.py`.
+Checked when it was written: with the keys of PinNew made 92px high the gate fails with 16 new findings (R6 and P5, the 0
+key cut off, from 360 × 800 down) and names them.
 
 ### The SIZE pill and the frame, since build 873
 

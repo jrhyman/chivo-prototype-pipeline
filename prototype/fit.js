@@ -16,6 +16,9 @@
 //   python3 fit_report.py out.json out2.json
 // Options (environment): CHIVO_SRC=<boards> (default: out/), ONLY=<regex on shot names>, SHOTDIR=<folder> with PICS="360x780,384x810" for pictures at those sizes,
 // DPR=2 for sharp pictures, RULE8=1 (boards older than 873 only) to hold Welcome's tray, buttons and footer line to the bottom edge and centre the logo, as the app does; since build 873 the boards do that themselves.
+// A size may carry a third number, [w, h, bar]: the px at the bottom of the frame that lie under the phone's own bar. Text and controls outside a scrolling area
+// that show there are recorded as "bar". With the three-button bar it is 12: a button 20px above the frame's bottom is 8px above the bar, so the bar's top is 12px above the frame's bottom.
+// fit_gate.py runs the check at the frames of the SIZE pill's phones and fails on anything new; it is part of the tests of every build.
 // A frame height is not a screen height: with the header's top padding as the status bar (S) and the button bar max(20, bottom inset + 8) above the edge,
 // a phone of height H behaves like a frame of H + 51 - S - (max(20, inset + 8) - 20). Android with the three-button bar (inset 48): H + 15 - S, with S between 24 and about 40.
 const fs = require('fs'); const path = require('path'); const { chromium } = require('playwright');
@@ -81,7 +84,7 @@ const SIZES = JSON.parse(process.env.SIZES);            // [[w,h],...]
 const SHOTDIR = process.env.SHOTDIR || '';              // where pictures go
 const PICS = new Set((process.env.PICS || '').split(',').filter(Boolean)); // "w x h" sizes to photograph
 const RULE8 = process.env.RULE8 === '1';                // Welcome anchored to the bottom (rule 8 of the small-screen page)
-function measure(W, H) {
+function measure(W, H, B) {
   const root = document.querySelector('[data-lang]') || document.body.firstElementChild;
   const R = e => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; };
   const f1 = n => Math.round(n * 10) / 10;
@@ -97,7 +100,7 @@ function measure(W, H) {
   const texts = [...scope.querySelectorAll('h1, h2, h3, p, span, label, li, div')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 0));
   const ctrls = [...scope.querySelectorAll(CTRL)];
   const cand = [...new Set([...ctrls, ...texts])].filter(e => shown(e) && !inAlert(e));
-  const out = { W, H, dialog: dialogs.length ? label(dialogs[dialogs.length - 1]).slice(0, 30) : null, alert: alerts.length, cut: [], covered: [], small: [], lines: [], clipx: [], illus: [], scroll: [], overlap: [], sheet: null, n: cand.length };
+  const out = { W, H, dialog: dialogs.length ? label(dialogs[dialogs.length - 1]).slice(0, 30) : null, alert: alerts.length, B: B || 0, cut: [], bar: [], covered: [], small: [], lines: [], clipx: [], illus: [], scroll: [], overlap: [], sheet: null, n: cand.length };
   const frame = R(root);
   out.frame = { w: f1(frame.w), h: f1(frame.h) };
   for (const e of cand) {
@@ -116,6 +119,12 @@ function measure(W, H) {
     if (!scY) {
       const up = clip.t - r.t, down = r.b - clip.b;
       if (up > 1.5 || down > 1.5) out.cut.push({ k: kind, t: label(e), up: f1(Math.max(0, up)), down: f1(Math.max(0, down)), y: f1(r.t), h: f1(r.h) });
+      // the phone's own bar: the last B px of the frame lie under it (12 with the three-button bar, see the header). What shows there and is not cut already is under the bar.
+      // A control counts with its box only when the box shows (a fill or an edge), as a key or a button does; a bare one, such as a tab, counts through its text.
+      else if (B > 0 && r.t < H && Math.min(r.b, clip.b, H) - (H - B) > 1.5) {
+        const c0 = getComputedStyle(e); const boxed = kind === 'text' || !/^(rgba\(0, 0, 0, 0\)|transparent)$/.test(c0.backgroundColor) || c0.backgroundImage !== 'none' || parseFloat(c0.borderBottomWidth) > 0;
+        if (boxed) out.bar.push({ k: kind, t: label(e), into: f1(Math.min(r.b, clip.b, H) - (H - B)), y: f1(r.t), h: f1(r.h) });
+      }
     }
     if (!scX) {
       const lf = clip.l - r.l, rt = r.r - clip.r;
@@ -192,11 +201,11 @@ function measure(W, H) {
     await p.setViewportSize({ width: 390, height: 844 });
     await p.setContent(page_html('<style>:root{--fw:390px;--fh:844px;--sh:844px}html,body{margin:0;padding:0}</style>' + html, boards), { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
     const rec = { name: s.name, list: s.list, id: s.id || null, board, lang: s.lang || 'en', where: w.where(), frames: n0, sizes: [] };
-    for (const [W, H] of SIZES) {
+    for (const [W, H, B = 0] of SIZES) {
       await p.setViewportSize({ width: W, height: H });
       await p.evaluate(([W, H]) => { document.documentElement.style.setProperty('--fw', W + 'px'); document.documentElement.style.setProperty('--fh', H + 'px'); document.documentElement.style.setProperty('--sh', H + 'px'); }, [W, H]);
       await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
-      rec.sizes.push(await p.evaluate(`(${measure.toString()})(${W}, ${H})`));
+      rec.sizes.push(await p.evaluate(`(${measure.toString()})(${W}, ${H}, ${B})`));
       if (SHOTDIR && PICS.has(W + 'x' + H)) { fs.mkdirSync(path.join(SHOTDIR, W + 'x' + H), { recursive: true }); await p.screenshot({ path: path.join(SHOTDIR, W + 'x' + H, s.name + '.png') }); }
     }
     res.push(rec);
