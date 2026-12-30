@@ -227,6 +227,8 @@ def cmd_check(args):
     print_notices(me)
     print('Git cannot see the live prototype: call get_artifact on the master and the engineering copy as well. '
           'If a version is not the one you saw when you started, a build is landing: fetch again in a minute.')
+    print('Tests of every build: the five suites in suite/ and, since Dec 30, 2026, the fit gate: from prototype/, '
+          'python3 fit_gate.py, which must end "fit gate: PASS" (README, "Other screen sizes").')
     return 1 if moved else 0
 
 
