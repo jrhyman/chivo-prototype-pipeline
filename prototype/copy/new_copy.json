@@ -1,7 +1,39 @@
 {
- "build": 869,
+ "build": 870,
  "base": 812,
  "entries": [
+  {
+   "k": "Home.notifBody",
+   "b": "Home",
+   "st": "both",
+   "build": 870,
+   "en": "Know the moment money arrives, and get security alerts for your account.",
+   "es": "Entérate en cuanto te llegue dinero y recibe alertas de seguridad de tu cuenta."
+  },
+  {
+   "k": "Home.notifNext",
+   "b": "Home",
+   "st": "both",
+   "build": 870,
+   "en": " When your phone asks, tap Allow.",
+   "es": " Cuando tu teléfono pregunte, toca Permitir."
+  },
+  {
+   "k": "Outcome.notifNext",
+   "b": "Outcome",
+   "st": "both",
+   "build": 870,
+   "en": " When your phone asks, tap Allow.",
+   "es": " Cuando tu teléfono pregunte, toca Permitir."
+  },
+  {
+   "k": "Verifying.notifNext",
+   "b": "Verifying",
+   "st": "both",
+   "build": 870,
+   "en": " When your phone asks, tap Allow.",
+   "es": " Cuando tu teléfono pregunte, toca Permitir."
+  },
   {
    "k": "Main.text:CHIVO, S.A. de C.V. · v4.00 Build ###",
    "b": "Main",
