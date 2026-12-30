@@ -53,6 +53,8 @@ const BLOBS = {
   '04400cb4052d49a621e3937443e6e06b': B64('/home/claude/halftone/prod/error_illus_cloud_behind_alpha@3x.png', 'image/png'),
   '88267c5336f5df165145e5dfae4c03a6': B64('/home/claude/halftone/prod/error_illus_alpha_tight@3x.png', 'image/png'),
   'c42500cfed54a086c9c38caf28f42a4e': B64('/home/claude/halftone/prod/coast_illus_alpha_tight@3x.png', 'image/png'),
+  // The post-KYC standalone's own images (branch postkyc): the key is the file's md5, which stands in for a master asset id until the slice is merged and the file is uploaded to the master.
+  ...(fs.existsSync(__dirname + '/pk/illus/centro_historico_illus_alpha_tight@3x.png') ? { '601d0da895539558fa92afc46c7469a2': B64(__dirname + '/pk/illus/centro_historico_illus_alpha_tight@3x.png', 'image/png') } : {}),
 };
 const blobs = s => s.replace(/\/_blob\/([a-f0-9]{32})/g, (m, id) => BLOBS[id] || m);
 const helmetCss = b => { const t = fs.readFileSync(SRC + '/' + b + '.dc.html', 'utf8'); const h = t.match(/<helmet>([\s\S]*?)<\/helmet>/); if (!h) return ''; return [...h[1].matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n'); };

@@ -17,8 +17,8 @@ sys.path.insert(0, HERE)
 import build as B   # the master's pipeline; importing it builds nothing
 
 PK, OUTPK, OUTPK_RIG = HERE + '/pk', HERE + '/outpk', HERE + '/outpk_rig'
-PK_BUILD = 6
-PK_STAMP = 'Dec 29, 2026 · 6:15 PM PT · 02:15 GMT'
+PK_BUILD = 7
+PK_STAMP = 'Dec 29, 2026 · 7:15 PM PT · 03:15 GMT'
 PK_DATE_EN, PK_DATE_ES = 'Dec 29, 2026', '29 dic 2026'
 PK_ARTIFACT = '50e41bd1-59eb-460f-98d7-05296156c9c5'   # the standalone: https://claude.ai/artifact/AzMEDNFMZrva7yXk97MBcp (a Design artifact, created Dec 29, 2026; its assets are copies of the master's, ids in pk/ids.json)
 PK_TITLE = 'Chivo 4.0 – Post-KYC prototype (standalone)'   # the artifact's title; canvas.json carries the same
@@ -61,6 +61,10 @@ def icon_scan():
 ICON_REFRESH = ('<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#121A3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none">'
                 '<path d="M20 11a8 8 0 0 0-14.4-4.2L4 8.5"></path><path d="M4 4v4.5h4.5"></path><path d="M4 13a8 8 0 0 0 14.4 4.2L20 15.5"></path><path d="M20 20v-4.5h-4.5"></path></svg>')
 
+# The track of the tab bar: a step darker than the screen's ground (#EAECF5), so that the white pill of the current tab stands out
+# (Jeff, Dec 29, on post-KYC build 6: "lets darken the track slighly"). It was white at 50%, lighter than the ground.
+TRACK = os.environ.get('PK_TRACK', '#DFE2EC')
+
 def tabbar(cur, home_click, profile_click, dim=''):
     """The floating tab bar of the frame: a pill 350 × 65 at 20, 764; the current tab has a pill (107 × 57) behind it.
     That pill is white, with the icon and the label in navy, since post-KYC build 4 (Jeff, Dec 29, of three versions on
@@ -76,7 +80,7 @@ def tabbar(cur, home_click, profile_click, dim=''):
         return '<button type="button"%s%s style="%s">%s<span>{{t.%s}}</span></button>' % (
             ' aria-current="page"' if on else '', (' onClick="{{%s}}"' % click) if click else '', st, icon if on else icon.replace('#121A3A', '#5C6279'), key)
     return ('<!-- Tab bar (post-KYC draft, after Jeff\'s Figma frame 05_Hola-Juan): a floating pill; the current tab has a white pill behind it, with its icon and label in navy. Convert does nothing yet. -->\n'
-            '<nav aria-label="{{t.navMain}}" style="position: absolute; left: 20px; top: 764px; width: 350px; height: 65px; border-radius: 100px; background: rgba(255,255,255,0.5); box-shadow: 0 1px 1px rgba(27,39,87,0.25)%s">\n' % (('; ' + dim) if dim else '')
+            '<nav aria-label="{{t.navMain}}" style="position: absolute; left: 20px; top: 764px; width: 350px; height: 65px; border-radius: 100px; background: ' + TRACK + '; box-shadow: 0 1px 1px rgba(27,39,87,0.25)%s">\n' % (('; ' + dim) if dim else '')
             + tab('home', '4', svg('tab_home', 'th'), home_click) + '\n'
             + tab('convert', '121.5', svg('tab_convert', 'tc'), None) + '\n'
             + tab('profile', '239', svg('tab_profile', 'tp'), profile_click) + '\n</nav>')
@@ -100,13 +104,30 @@ def move_pill(t, handler, pos, tip_at=None):
 DRAFT_EN = ('POST-KYC DRAFT, not approved. From Jeff’s Figma frame 05_Hola-Juan: the navy bar, scan, the total with USD, the two balance pills, Receive and Send side by side, the white Transactions card and its rows, the floating tab bar'
             '\\nJeff, Dec 29, on post-KYC builds 2 and 3: Receive and Send are not gold; they are the app’s white button with the outline, because Home has no single main action. The current tab is a white pill with a navy icon and label, not the frame’s gold. The Confirm Your Email reminder sits under the bar, above the balances, and pushes the rest down while it shows. The test pills of this screen are one group behind the pill STATES'
             '\\nJeff, Dec 29, on post-KYC build 1: the greeting is quieter, one line at the size of every bar title; the total and the pills are smaller; the Bitcoin pill shows the Bitcoin amount, with its dollar value under it, because a dollar figure beside the Bitcoin coin read as Bitcoin'
-            '\\nClaude’s pass, each point waiting for Jeff: the profile circle in place of the frame’s back arrow (it opens Profile); the account line under the greeting, where the master has it; cents in the total; Refresh as an icon beside View All; the empty state (ROWS pill); the message for users outside El Salvador inside the card'
+            '\\nClaude’s pass, each point waiting for Jeff: the profile circle in place of the frame’s back arrow (it opens Profile); the account line under the greeting, where the master has it; cents in the total; Refresh as an icon beside View All'
+            '\\nJeff, Dec 29, on post-KYC build 6: the track of the tab bar is slightly darker; the reminder’s close button is in its top right corner; with no transactions the line sits under the heading and the Centro Histórico drawing fills the card (ROWS pill); outside El Salvador the message ends with Chivo Support and the Support numbers, not a link to ChivoWallet.com/abroad. Claude’s call there, waiting for Jeff: Receive and Send are not drawn outside El Salvador, which makes the room for the three numbers'
             '\\nBy the master’s rules where the frame differs: Receive and Send 60px tall; View All as a semibold underlined link; the two tabs that are not current in the muted grey, Regular. The current tab’s label is Bold (the frame asks for Extra Bold, which the prototype does not load), and the three tabs are evenly spaced')
 DRAFT_ES = ('BORRADOR POST-KYC, sin aprobar. Del marco de Figma de Jeff 05_Hola-Juan: la barra azul marino, escanear, el total con USD, las dos píldoras de saldo, Recibir y Enviar lado a lado, la tarjeta blanca de Transacciones con sus filas, la barra de pestañas flotante'
             '\\nJeff, 29 dic, sobre las compilaciones post-KYC 2 y 3: Recibir y Enviar no son dorados; son el botón blanco con contorno de la app, porque Inicio no tiene una única acción principal. La pestaña actual es una píldora blanca con ícono y etiqueta en azul marino, no el dorado del marco. El aviso Confirma tu correo va bajo la barra, sobre los saldos, y empuja el resto hacia abajo mientras se muestra. Las píldoras de prueba de esta pantalla son un grupo tras la píldora ESTADOS'
             '\\nJeff, 29 dic, sobre la compilación post-KYC 1: el saludo es más discreto, una línea al tamaño de todos los títulos de barra; el total y las píldoras son más pequeños; la píldora de Bitcoin muestra la cantidad de Bitcoin, con su valor en dólares debajo, porque una cifra en dólares junto a la moneda de Bitcoin se leía como Bitcoin'
-            '\\nAporte de Claude, cada punto a la espera de Jeff: el círculo de perfil en lugar de la flecha de regreso del marco (abre Perfil); la línea de cuenta bajo el saludo, donde la tiene el maestro; centavos en el total; Actualizar como ícono junto a Ver todas; el estado vacío (píldora FILAS); el mensaje para usuarios fuera de El Salvador dentro de la tarjeta'
+            '\\nAporte de Claude, cada punto a la espera de Jeff: el círculo de perfil en lugar de la flecha de regreso del marco (abre Perfil); la línea de cuenta bajo el saludo, donde la tiene el maestro; centavos en el total; Actualizar como ícono junto a Ver todas'
+            '\\nJeff, 29 dic, sobre la compilación post-KYC 6: el carril de la barra de pestañas es un poco más oscuro; el botón de cerrar del aviso va en su esquina superior derecha; sin transacciones la línea va bajo el título y el dibujo del Centro Histórico llena la tarjeta (píldora FILAS); fuera de El Salvador el mensaje termina con Soporte Chivo y los números de Soporte, no con un enlace a ChivoWallet.com/abroad. Decisión de Claude ahí, a la espera de Jeff: Recibir y Enviar no se dibujan fuera de El Salvador, lo que da el espacio para los tres números'
             '\\nSegún las reglas del maestro donde el marco difiere: Recibir y Enviar de 60px de alto; Ver todas como enlace seminegrita subrayado; las dos pestañas que no son la actual en gris atenuado, Regular. La etiqueta de la pestaña actual va en Bold (el marco pide Extra Bold, que el prototipo no carga), y las tres pestañas tienen el mismo espacio entre sí')
+# The Centro Histórico drawing of the empty state: pk/illus/centro_historico_illus_alpha_tight@3x.png (pk/make_illus.py makes it from the
+# master in illustrations/sun-series). The key is the file's md5: it stands in for a master asset id, render.js draws it from the file,
+# and pk/ids.json maps it to the standalone's own asset.
+ILLUS_CENTRO = '601d0da895539558fa92afc46c7469a2'
+
+def support_rows():
+    """The three Chivo Support rows exactly as the master builds them (the account-row build since 844), taken from a built board
+    so that they stay the master's own."""
+    t = open(B.OUT + '/PhoneChangeResult.dc.html', encoding='utf-8').read()
+    a = t.index('<div style="display: flex; flex-direction: column; gap: 16px">\n<a href="tel:')
+    e = t.index('</a>\n</div>', a) + len('</a>\n</div>')
+    blk = t[a:e]
+    assert blk.count('data-support-row') == 3 and blk.count('<div') == 1, 'support rows'
+    return blk
+
 def home_pk(t):
     a0, a1 = t.index('<!-- Header: solid navy. -->'), t.index('<!-- Prototype only: where the app thinks the user is. -->')
     old = t[a0:a1]
@@ -115,10 +136,21 @@ def home_pk(t):
     nudge, c = re.subn(r'^<div role="region" aria-label="\{\{t\.nudgeTitle\}\}" style="[^"]*"',
                        '<div role="region" aria-label="{{t.nudgeTitle}}" style="flex: none; margin: 12px 20px 0; padding: 8px 2px 4px 14px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: flex-start; gap: 4px"', nudge)
     assert c == 1
+    # The close button sits in the box's top right corner (Jeff, Dec 29: "move the X close button to the top right"): its mark is level with
+    # the title's line and as far from the right edge as the text is from the left one; the tap area stays 44px. The text takes the full width.
+    nudge = nudge.replace('padding: 8px 2px 4px 14px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: flex-start; gap: 4px"',
+                          'position: relative; padding: 8px 14px 4px 14px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: flex-start"')
+    for a, b_ in (('<span style="font-size: 15px; line-height: 20px; font-weight: 600">{{t.nudgeTitle}}</span>', '<span style="padding-right: 30px; font-size: 15px; line-height: 20px; font-weight: 600">{{t.nudgeTitle}}</span>'),
+                  ('onClick="{{nudgeDismiss}}" style="flex: none; width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">',
+                   'onClick="{{nudgeDismiss}}" style="position: absolute; top: 0; right: 0; width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: flex-start; justify-content: flex-end; cursor: pointer; padding: 9px 10px 0 0">')):
+        assert nudge.count(a) == 1, a
+        nudge = nudge.replace(a, b_)
+    assert 'position: relative; padding: 8px 14px 4px 14px' in nudge
     body = open(PK + '/home_body.html', encoding='utf-8').read()
     parts = {'ICON_SCAN': icon_scan(), 'COIN_USD': svg('coin_usd', 'cu', '; width: 32px; height: 32.8px'), 'COIN_BTC': svg('coin_btc', 'cb', '; width: 32px; height: 32.8px'),
              'ICON_RECEIVE': svg('btn_receive', 'br'), 'ICON_SEND': svg('btn_send', 'bs'), 'ICON_REFRESH': ICON_REFRESH,
-             'ICON_TX': svg('tx_arrow', 'tx'), 'NUDGE': nudge, 'TABBAR': tabbar('home', None, 'openProfile', '{{dim}}')}
+             'ICON_TX': svg('tx_arrow', 'tx'), 'NUDGE': nudge, 'TABBAR': tabbar('home', None, 'openProfile', '{{dim}}'),
+             'SUPPORT': support_rows(), 'ILLUS_CENTRO': ILLUS_CENTRO}
     for k, v in parts.items():
         assert body.count('@@%s@@' % k) == 1, k
         body = body.replace('@@%s@@' % k, v)
@@ -150,6 +182,13 @@ def home_pk(t):
     t = rep(t, "balances: 'Your balances',", "balances: 'Your balances', total: 'Your total balance:', openProfile: 'Open your profile',", 'Home: STR en')
     t = rep(t, "balances: 'Tus saldos',", "balances: 'Tus saldos', total: 'Tu saldo total:', openProfile: 'Abrir tu perfil',", 'Home: STR es')
     t = rep(t, "viewAll: 'Ver todo'", "viewAll: 'Ver todas'", 'Home: Ver todas')
+    # Outside El Salvador (Jeff, Dec 29): "For more information contact Chivo Support", then the Support rows. The comma and the colon are the
+    # house form of the line that stands before the rows ("If you have questions, contact Chivo Support:"); the row labels are the master's.
+    t = rep(t, "abroadBody2: 'Your account and balance are not affected. For more information and next steps, go to ChivoWallet.com/abroad.', abroadLink: 'Go Now', ",
+            "abroadBody2: 'Your account and balance are not affected. For more information, contact Chivo Support:', sv: 'El Salvador', us: 'United States', intl: 'International', ", 'Home: abroad en')
+    t = rep(t, "abroadBody2: 'Tu cuenta y tu saldo no se ven afectados. Para más información y los próximos pasos, visita ChivoWallet.com/abroad.', abroadLink: 'Ir ahora', ",
+            "abroadBody2: 'Tu cuenta y tu saldo no se ven afectados. Para más información, contacta a Soporte Chivo:', sv: 'El Salvador', us: 'Estados Unidos', intl: 'Internacional', ", 'Home: abroad es')
+    t = rep(t, 'Only the Profile tab, the email nudge, the abroad button and the test pills do anything;', 'Only the Profile tab, the email nudge, the Support numbers outside El Salvador and the test pills do anything;', 'Home: top comment')
 
     # Script: the amounts as numbers for the total, the greeting's name, the list or its empty state.
     t = rep(t, "    var st = this.state || {}, notif = this.notif(), platform = st.platform || 'ios', here = region !== 'abroad';\n",
@@ -167,7 +206,7 @@ def home_pk(t):
             "      headName: biz ? greet : greet.split(/\\s+/)[0],\n"
             "      total: pkTotal, totalSize: pkTotal.length > 11 ? '30px' : (pkTotal.length > 9 ? '34px' : '40px'),\n"
             "      usdNum: pkUsd.replace('$', ''), btcUsdNum: pkBtcUsd.replace('$', ''), usdSize: pkFit(pkUsd.replace('$', '')), btcSize: pkFit(btc),\n"
-            "      here: here,\n"
+            "      here: here, balH: here ? '232px' : '164px',\n"
             "      // Test pills: STATES opens this screen's own test controls as one column; closed when the screen opens.\n"
             "      statesOpen: !!st.statesOpen, statesDisplay: st.statesOpen ? 'flex' : 'none',\n"
             "      statesLabel: (lang === 'es' ? 'ESTADOS' : 'STATES') + (st.statesOpen ? ' ▴' : ' ▾'),\n"
@@ -189,9 +228,13 @@ def home_pk(t):
     t = rep(t, "La etiqueta bajo el saludo nombra la cuenta abierta; no se cambia de cuenta dentro de la app. Saludo: nombre de la persona (Personal) o del negocio (Negocio)",
             "La línea bajo el saludo nombra la cuenta abierta; no se cambia de cuenta dentro de la app. Saludo: una línea, el nombre de pila (Personal) o el nombre del negocio en hasta dos líneas (Negocio)", 'Home: DEV account es')
     t = rep(t, "Outside El Salvador the greeting, name and USD balance stay readable and nothing else responds. A message links to ChivoWallet.com/abroad",
-            "Outside El Salvador the greeting, the name, the total and the dollar balance stay readable and nothing else responds. The message takes the place of the transactions and links to ChivoWallet.com/abroad", 'Home: DEV region en')
+            "Outside El Salvador the greeting, the name, the total and the dollar balance stay readable and nothing else responds. Receive and Send are not drawn. The message takes the place of the transactions and ends with the Chivo Support numbers, the only thing there that responds", 'Home: DEV region en')
     t = rep(t, "Fuera de El Salvador el saludo, el nombre y el saldo en USD siguen legibles y nada más responde. Un mensaje enlaza a ChivoWallet.com/abroad",
-            "Fuera de El Salvador el saludo, el nombre, el total y el saldo en dólares siguen legibles y nada más responde. El mensaje ocupa el lugar de las transacciones y enlaza a ChivoWallet.com/abroad", 'Home: DEV region es')
+            "Fuera de El Salvador el saludo, el nombre, el total y el saldo en dólares siguen legibles y nada más responde. Recibir y Enviar no se dibujan. El mensaje ocupa el lugar de las transacciones y termina con los números de Soporte Chivo, lo único que responde ahí", 'Home: DEV region es')
+    t = rep(t, " Compliance approves the list of supported regions. Not decided: what the abroad page says'", " Compliance approves the list of supported regions'", 'Home: DEV should en')
+    t = rep(t, " Cumplimiento aprueba la lista de regiones admitidas. Sin decidir: qué dice la página para el exterior'", " Cumplimiento aprueba la lista de regiones admitidas'", 'Home: DEV should es')
+    t = rep(t, "Not decided: what other screens show abroad; whether the abroad link opens in the app or the system browser'", "Not decided: what other screens show abroad'", 'Home: DEV not built en')
+    t = rep(t, "Sin decidir: qué muestran las demás pantallas en el exterior; si el enlace del exterior abre en la app o en el navegador del sistema'", "Sin decidir: qué muestran las demás pantallas en el exterior'", 'Home: DEV not built es')
     t = rep(t, "Profile tab → Profile · Profile.dc.html\\nSend or Receive", "Profile tab or the profile circle → Profile · Profile.dc.html\\nSend or Receive", 'Home: DEV next en')
     t = rep(t, "Pestaña Perfil → Perfil · Profile.dc.html\\nEnviar o Recibir", "Pestaña Perfil o el círculo de perfil → Perfil · Profile.dc.html\\nEnviar o Recibir", 'Home: DEV next es')
     # The tray "Turn On Notifications": no handle (Jeff, Dec 29: "the line or grip was wrong because it means that the user can drag
@@ -210,21 +253,33 @@ def home_pk(t):
 def profile_pk(t):
     t = rep(t, 'top: 144px; left: 0; right: 0; bottom: 70px; background: #FFFFFF; border-radius: 30px 30px 0 0; box-sizing: border-box;',
             'top: 144px; left: 0; right: 0; bottom: 95px; background: #FFFFFF; border-radius: 30px 30px 12px 12px; box-shadow: 0 1px 1px rgba(27,39,87,0.25); box-sizing: border-box;', 'Profile: panel')
+    # The email field (Jeff, Dec 29: "this field does not look active and doesnt follow the design patterns of other active file.ds"): when the
+    # edit card opens the field takes the cursor, so it shows the gold ring of every active field, as the phone number field does; empty, it
+    # shows the example address of the registration's email field.
+    t = rep(t, '  componentDidMount() { this.report(); }\n  componentDidUpdate() { this.report(); }\n',
+            '  // The email field takes the cursor when the edit card opens (once per opening).\n'
+            '  focusEdit() { var on = this.editing(); if (on && !this._wasEditing) setTimeout(function () { if (typeof document === \'undefined\') return; var el = document.getElementById(\'pemail\'); if (el) el.focus(); }, 0); this._wasEditing = on; }\n'
+            '  componentDidMount() { this.report(); this.focusEdit(); }\n  componentDidUpdate() { this.report(); this.focusEdit(); }\n', 'Profile: focus')
+    t = rep(t, 'spellCheck="false" value="{{draft}}" onChange="{{onDraft}}"', 'spellCheck="false" placeholder="{{t.emailPh}}" value="{{draft}}" onChange="{{onDraft}}"', 'Profile: placeholder')
+    t = rep(t, "editTitle: 'Email address', ", "editTitle: 'Email address', emailPh: 'name@example.com', ", 'Profile: STR en')
+    t = rep(t, "editTitle: 'Correo electrónico', ", "editTitle: 'Correo electrónico', emailPh: 'nombre@ejemplo.com', ", 'Profile: STR es')
     a0 = t.index('<!-- Tab bar as on Home; Profile is current. Home returns to Home; Convert does nothing. -->')
     a1 = t.index('</nav>', a0) + len('</nav>')
     t = t[:a0] + tabbar('profile', 'back', None) + t[a1:]
     notes.append('Profile: tab bar replaced')
     t = rep(t, "      { k: L('Rule', 'Regla'), v: L('The account’s email: view, add, change.",
-            "      { k: L('Draft', 'Borrador'), v: L('POST-KYC DRAFT (post-KYC build %d): only the tab bar is new here, the floating pill of Home, and the white panel ends above it. The rows of the app’s Profile (Change Photo, ATM, Top Up, Automatic Conversion, Settings, More Information, Support) come with the next build', "
-            "'BORRADOR POST-KYC (compilación post-KYC %d): aquí solo es nueva la barra de pestañas, la píldora flotante de Inicio, y el panel blanco termina sobre ella. Las filas del Perfil de la app (Cambiar foto, Cajero, Recargar, Conversión automática, Configuración, Más información, Soporte) llegan con la siguiente compilación') },\n"
+            "      { k: L('Draft', 'Borrador'), v: L('POST-KYC DRAFT (post-KYC build %d): the tab bar is new here, the floating pill of Home, and the white panel ends above it; the email field takes the cursor when its card opens. The rows of the app’s Profile (Change Photo, ATM, Top Up, Automatic Conversion, Settings, More Information, Support) come with the next build', "
+            "'BORRADOR POST-KYC (compilación post-KYC %d): aquí es nueva la barra de pestañas, la píldora flotante de Inicio, y el panel blanco termina sobre ella; el campo del correo recibe el cursor cuando se abre su tarjeta. Las filas del Perfil de la app (Cambiar foto, Cajero, Recargar, Conversión automática, Configuración, Más información, Soporte) llegan con la siguiente compilación') },\n"
             "      { k: L('Rule', 'Regla'), v: L('The account’s email: view, add, change." % (PK_BUILD, PK_BUILD), 'Profile: DEV draft row')
     return t
 
 # ---- Main: opens on Home, the row of five at the top on Home, the standalone's label and change log ---------------------
 # The standalone's own change-log entries, newest first; the master's log follows them.
 PK_LOG = [
-    ('POST-KYC 6 · ' + PK_STAMP + ' · Home, the tray “Turn On Notifications” (the panel that slides up at the first tap on Receive or Send): the handle at its top edge is gone, because a handle says the tray can be dragged and no tray can (Jeff: “the line or grip was wrong because it means that the user can drag which you cant”). The title stays 35px under the tray’s top edge, and Not Now or a tap outside still closes it. Only this tray changed here; the master draws the same handle on 19 trays, and those wait for a master build.',
-     'POST-KYC 6 · ' + PK_STAMP + ' · Inicio, la bandeja “Activa las notificaciones” (el panel que sube al primer toque en Recibir o Enviar): el tirador de su borde superior desaparece, porque un tirador dice que la bandeja se puede arrastrar y ninguna se puede (Jeff: “the line or grip was wrong because it means that the user can drag which you cant”). El título sigue a 35 px del borde superior de la bandeja, y Ahora no o un toque fuera la cierran como antes. Aquí solo cambió esta bandeja; el máster dibuja el mismo tirador en 19 bandejas, que esperan una compilación del máster.'),
+    ('POST-KYC 7 · ' + PK_STAMP + ' · Home and Profile, from Jeff’s review. The tab bar’s track is slightly darker, so the white pill of the current tab stands out (Jeff: “lets darken the track slighly”). The close button of the Confirm Your Email reminder sits in its top right corner. With no transactions, the line “No transactions.” sits under the heading and the Centro Histórico drawing fills the card (Jeff: “lets move up the text and add in the illutration of centro historico”). Outside El Salvador the message ends “For more information, contact Chivo Support:” with the three Support numbers, in place of the gold button to ChivoWallet.com/abroad (Jeff: “For more information contact Chivo Support and then insert the standard chivo support button desing pattern”); Receive and Send are not drawn there, which makes the room. On Profile the email field takes the cursor when its card opens, with the gold ring of every active field, and shows the example address of the registration when it is empty (Jeff: “this field does not look active”).',
+     'POST-KYC 7 · ' + PK_STAMP + ' · Inicio y Perfil, de la revisión de Jeff. El carril de la barra de pestañas es un poco más oscuro, para que destaque la píldora blanca de la pestaña actual (Jeff: “lets darken the track slighly”). El botón de cerrar del aviso Confirma tu correo va en su esquina superior derecha. Sin transacciones, la línea “Sin transacciones.” va bajo el título y el dibujo del Centro Histórico llena la tarjeta (Jeff: “lets move up the text and add in the illutration of centro historico”). Fuera de El Salvador el mensaje termina “Para más información, contacta a Soporte Chivo:” con los tres números de Soporte, en lugar del botón dorado a ChivoWallet.com/abroad (Jeff: “For more information contact Chivo Support and then insert the standard chivo support button desing pattern”); Recibir y Enviar no se dibujan ahí, lo que da el espacio. En Perfil el campo del correo recibe el cursor cuando se abre su tarjeta, con el anillo dorado de todo campo activo, y muestra el correo de ejemplo del registro cuando está vacío (Jeff: “this field does not look active”).'),
+    ('POST-KYC 6 · Dec 29, 2026 · 6:15 PM PT · 02:15 GMT · Home, the tray “Turn On Notifications” (the panel that slides up at the first tap on Receive or Send): the handle at its top edge is gone, because a handle says the tray can be dragged and no tray can (Jeff: “the line or grip was wrong because it means that the user can drag which you cant”). The title stays 35px under the tray’s top edge, and Not Now or a tap outside still closes it. Only this tray changed here; the master draws the same handle on 19 trays, and those wait for a master build.',
+     'POST-KYC 6 · Dec 29, 2026 · 6:15 PM PT · 02:15 GMT · Inicio, la bandeja “Activa las notificaciones” (el panel que sube al primer toque en Recibir o Enviar): el tirador de su borde superior desaparece, porque un tirador dice que la bandeja se puede arrastrar y ninguna se puede (Jeff: “the line or grip was wrong because it means that the user can drag which you cant”). El título sigue a 35 px del borde superior de la bandeja, y Ahora no o un toque fuera la cierran como antes. Aquí solo cambió esta bandeja; el máster dibuja el mismo tirador en 19 bandejas, que esperan una compilación del máster.'),
     ('POST-KYC 5 · Dec 29, 2026 · 6:04 PM PT · 02:04 GMT · Home. The Confirm Your Email reminder sits at the top, under the bar and above the balances, and pushes the rest down while it shows (Jeff: “at the top below the header and before the balances”); it was inside the Transactions card. The test pills of this screen are one group: the pill STATES, under the scan button, opens REGION, EMAIL, PUSH, OS, ROWS and BACK as one column, and they are closed when the screen opens (Jeff: “all of the pills all over the place are very confusing lets group them all toghere”).',
      'POST-KYC 5 · Dec 29, 2026 · 6:04 PM PT · 02:04 GMT · Inicio. El aviso Confirma tu correo va arriba, bajo la barra y sobre los saldos, y empuja el resto hacia abajo mientras se muestra (Jeff: “at the top below the header and before the balances”); estaba dentro de la tarjeta de Transacciones. Las píldoras de prueba de esta pantalla son un solo grupo: la píldora ESTADOS, bajo el botón de escanear, abre REGIÓN, CORREO, PUSH, SO, FILAS y ATRÁS como una columna, y están cerradas cuando abre la pantalla (Jeff: “all of the pills all over the place are very confusing lets group them all toghere”).'),
     ('POST-KYC 4 · Dec 29, 2026 · 5:59 PM PT · 01:59 GMT · Tab bar, on Home and Profile: the current tab is a white pill with its icon and label in navy (Jeff, of the three versions shown: “i think 3 is the right direction”). It was navy in build 3 and gold in the Figma frame.',

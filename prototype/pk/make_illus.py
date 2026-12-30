@@ -1,0 +1,17 @@
+"""The post-KYC standalone's own placed illustrations, made from the masters in illustrations/.
+Run from prototype/:  python3 -I pk/make_illus.py
+Each is the master cropped to its drawing's bounds and exported at 3x its slot, transparent (the master's way since build 814)."""
+import hashlib, os
+from PIL import Image
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+# name of the placed file, the master, the slot in px (width, height at 1x)
+SET = [('centro_historico_illus_alpha_tight@3x.png', 'illustrations/sun-series/CENTRO_HISTORICO_up_alpha.png', (300, 273))]
+for out, src, (w, h) in SET:
+    im = Image.open(os.path.join(REPO, src)).convert('RGBA')
+    im = im.crop(im.getbbox())
+    k = min(3 * w / im.width, 3 * h / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    p = os.path.join(HERE, 'illus', out)
+    im.save(p, optimize=True)
+    print(out, im.size, os.path.getsize(p), 'bytes', 'md5', hashlib.md5(open(p, 'rb').read()).hexdigest())
