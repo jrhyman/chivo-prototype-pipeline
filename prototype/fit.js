@@ -1,6 +1,10 @@
 // Fit check: every screen state laid out at other frame sizes than the prototype's 390 x 844, and measured.
 // Written Dec 30, 2026 (animation chat) for Jeff's screen-size data (claude/chivo-screen-size-analysis-2026-12-30.md in the Project).
-// It builds each state as render.js does, replaces the fixed frame (width: 390px; height: 844px) by two CSS variables,
+// It builds each state as render.js does and sets the frame through two CSS variables, --fw and --fh. Since build 873 the
+// boards read them themselves (width: var(--fw, 390px); height: var(--fh, 844px)); what is left to replace is Main's own box
+// and the phone's, which are 390 x 844 at the design size, and on boards older than 873 every fixed frame. Welcome's dots and
+// its opening animation keep 390 x 844 (data-wclip) and are left alone. --sh, the screen height that Welcome is measured from,
+// is set to the frame's height, so Welcome is held to the bottom edge as in the app (before 873 that was the option RULE8=1),
 // and at every size records: text and controls outside a scrolling area that are cut off (cut), covered by something
 // that is not theirs (covered), overlapping a control (overlap) or clipped sideways (clipx); how far each scrolling
 // area scrolls (scroll) and whether its last control is clear at its end (ends); the box of every drawing (illus);
@@ -11,7 +15,7 @@
 //   SIZES="$(cat fit_sizes.json)" NODE_PATH=$(npm root -g) node fit.js out2.json shots_survey.json      (the two runs side by side take about ten minutes)
 //   python3 fit_report.py out.json out2.json
 // Options (environment): CHIVO_SRC=<boards> (default: out/), ONLY=<regex on shot names>, SHOTDIR=<folder> with PICS="360x780,384x810" for pictures at those sizes,
-// DPR=2 for sharp pictures, RULE8=1 to hold Welcome's tray, buttons and footer line to the bottom edge and centre the logo, as the app does (the prototype draws Welcome from the top).
+// DPR=2 for sharp pictures, RULE8=1 (boards older than 873 only) to hold Welcome's tray, buttons and footer line to the bottom edge and centre the logo, as the app does; since build 873 the boards do that themselves.
 // A frame height is not a screen height: with the header's top padding as the status bar (S) and the button bar max(20, bottom inset + 8) above the edge,
 // a phone of height H behaves like a frame of H + 51 - S - (max(20, inset + 8) - 20). Android with the three-button bar (inset 48): H + 15 - S, with S between 24 and about 40.
 const fs = require('fs'); const path = require('path'); const { chromium } = require('playwright');
@@ -175,8 +179,10 @@ function measure(W, H) {
       if (s.state) for (const bn in s.state) { const inst = [...w.instances].find(i => i.__board && i.__board.name === bn); if (!inst) continue; inst.setState(s.state[bn]); w.advance(50); }
     } catch (e) { console.log('SKIP', s.name, String(e).slice(0, 120)); continue; }
     let html = w.tree.map(v => ser(v, false)).join(''); const board = s.board || boardOf(w);
-    const n0 = (html.match(/width: 390px; height: 844px/g) || []).length;
-    html = html.replace(/width: 390px; height: 844px/g, 'width: var(--fw); height: var(--fh)');
+    const KEEP = '\u0001keep\u0001';   // Welcome's dots and canvas: 390 x 844 about the centre of the screen, not the frame
+    html = html.replace(/<(?:img|canvas)\b[^>]*data-wclip="1"[^>]*>/g, m => m.replace('width: 390px; height: 844px', KEEP));
+    const n0 = (html.match(/width: 390px; height: 844px/g) || []).length + (html.match(/width: var\(--fw, 390px\); height: var\(--fh, 844px\)/g) || []).length;
+    html = html.replace(/width: 390px; height: 844px/g, 'width: var(--fw); height: var(--fh)').split(KEEP).join('width: 390px; height: 844px');
     if (RULE8 && /data-splash="tray"/.test(html)) {
       // rule 8: the tray, its two buttons and the footer line hold their distance from the bottom edge; the logo keeps its place between the top and the tray and is centred
       html = html.replace(/top: 620px; height: 224px/g, 'top: calc(var(--fh) - 224px); height: 224px').replace(/top: 645px/g, 'top: calc(var(--fh) - 199px)').replace(/top: 718px/g, 'top: calc(var(--fh) - 126px)').replace(/top: 786px/g, 'top: calc(var(--fh) - 58px)')
@@ -184,11 +190,11 @@ function measure(W, H) {
     }
     const boards = board === 'Main' ? ['Main'] : ['Main', board];
     await p.setViewportSize({ width: 390, height: 844 });
-    await p.setContent(page_html('<style>:root{--fw:390px;--fh:844px}html,body{margin:0;padding:0}</style>' + html, boards), { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+    await p.setContent(page_html('<style>:root{--fw:390px;--fh:844px;--sh:844px}html,body{margin:0;padding:0}</style>' + html, boards), { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
     const rec = { name: s.name, list: s.list, id: s.id || null, board, lang: s.lang || 'en', where: w.where(), frames: n0, sizes: [] };
     for (const [W, H] of SIZES) {
       await p.setViewportSize({ width: W, height: H });
-      await p.evaluate(([W, H]) => { document.documentElement.style.setProperty('--fw', W + 'px'); document.documentElement.style.setProperty('--fh', H + 'px'); }, [W, H]);
+      await p.evaluate(([W, H]) => { document.documentElement.style.setProperty('--fw', W + 'px'); document.documentElement.style.setProperty('--fh', H + 'px'); document.documentElement.style.setProperty('--sh', H + 'px'); }, [W, H]);
       await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
       rec.sizes.push(await p.evaluate(`(${measure.toString()})(${W}, ${H})`));
       if (SHOTDIR && PICS.has(W + 'x' + H)) { fs.mkdirSync(path.join(SHOTDIR, W + 'x' + H), { recursive: true }); await p.screenshot({ path: path.join(SHOTDIR, W + 'x' + H, s.name + '.png') }); }
