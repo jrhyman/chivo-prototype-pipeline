@@ -20,6 +20,15 @@ What it does:
 - The SMS code screen, from R2: types a number, taps Next, waits for the SMS banner (sms_ios_en.png), then switches the
   OS pill to Android and waits for that banner (sms_android_en.png). For each it says what is topmost at the centre of
   the JUMP pill and of the DEV pill: the banner must be, while it shows.
+- The ID scan, from R11 (build 867, which put the row at the top on the screens of the app that the scan board shows):
+  the capture as it opens (row at the bottom), the outage screen after the SDK pill is set to CAN'T START
+  (scan_out_start_en.png; row at the top, Exit free), the capture again after Try Again (bottom); then the SDK pill on
+  CAN'T SEND and the capture played through by tapping Continue until the second outage screen shows
+  (scan_out_send_en.png; top); then, on a fresh load, SKIP: TEST ONLY to the verifying screen (scan_verifying_en.png;
+  top, with Not Now of the notifications tray free), the NETKI pill to EXPIRED (scan_expired_en.png; top, Exit for Now
+  free) and BACK: TEST ONLY into the capture (bottom).
+- The CHANGE LOG panel, from R9 (build 868, which took its NEW COPY tab out): what the pill reads, then the open panel
+  (panel_log_en.png): its label, its buttons and how its text starts. It must have GUIDE and the close button and no tab.
 look.json holds all of it. Compare two runs with look_compare.py; the pills are meant to differ, so read the boxes.
 
 Things to know (see look_pin.py for more): every click is made by script; pictures are the viewer's whole window,
@@ -72,7 +81,7 @@ SNAP = r"""() => {
 
 serve = subprocess.Popen([COMMAND, "serve", os.path.abspath(TYPE_FILES), "--shell-dir", SHELL_DIR,
                           "--runtime-dir", RUNTIME_DIR, *EXTRA], stdout=subprocess.PIPE, text=True)
-res = {"errors": [], "rows": {}, "sms": {}}
+res = {"errors": [], "rows": {}, "sms": {}, "scan": {}, "panel": {}}
 try:
     line = serve.stdout.readline()
     if not line:
@@ -208,9 +217,87 @@ try:
             raise
         except Exception as e:
             res["sms"]["failed"] = str(e)[:300]
+        # the ID scan (build 867): Netki's capture keeps the row at the bottom; the screens of the app that the scan board
+        # shows itself, its two outage screens and the verifying screens, have it at the top
+        BYTEXT = r"""p => { const L = window.__look, re = new RegExp(p);
+            const b = [...document.querySelectorAll('button')].filter(L.vis).find(x => re.test(L.txt(x)));
+            return b ? { text: L.txt(b), box: L.rel(b), top: L.top(b) } : null; }"""
+        try:
+            f = fresh()
+            sc = res["scan"]
+            sc["jump"] = jump(f, "R11")
+            sc["capture"] = f.evaluate(SNAP)
+            sc["sdk_1"] = click_text(f, "^SDK: OK$")
+            page.wait_for_timeout(800)
+            sc["out_start"] = f.evaluate(SNAP)
+            page.screenshot(path=OUT + "/scan_out_start_en.png")
+            sc["try_again"] = click_text(f, "^Try Again$")
+            page.wait_for_timeout(800)
+            sc["capture_again"] = f.evaluate(SNAP)
+            # the capture that cannot be sent: the SDK pill to CAN'T SEND, then the capture is played through
+            sc["sdk_2"] = [click_text(f, "^SDK: OK$")]
+            page.wait_for_timeout(500)
+            sc["sdk_2"].append(click_text(f, "^SDK: CAN.T START$"))
+            page.wait_for_timeout(600)
+            sc["capture_send"] = f.evaluate(SNAP)
+            taps = 0
+            for _ in range(80):
+                if f.evaluate("() => [...document.querySelectorAll('h1, h2')].filter(window.__look.vis).some(h => /Unavailable/.test(h.textContent))"):
+                    break
+                if click_text(f, "^Continue$"):
+                    taps += 1
+                page.wait_for_timeout(500)
+            sc["send_taps"] = taps
+            page.wait_for_timeout(600)
+            sc["out_send"] = f.evaluate(SNAP)
+            page.screenshot(path=OUT + "/scan_out_send_en.png")
+            # the verifying screens reached through the scan
+            f = fresh()
+            sc["jump_2"] = jump(f, "R11")
+            sc["skip"] = click_text(f, "^SKIP: TEST ONLY$")
+            page.wait_for_timeout(1500)
+            f.evaluate(settle)
+            page.wait_for_timeout(400)
+            sc["verifying"] = f.evaluate(SNAP)
+            sc["verifying"]["not_now"] = f.evaluate(BYTEXT, "^Not Now$")
+            page.screenshot(path=OUT + "/scan_verifying_en.png")
+            sc["not_now"] = click_text(f, "^Not Now$")
+            page.wait_for_timeout(600)
+            sc["netki"] = [click_text(f, "^NETKI: "), None]
+            page.wait_for_timeout(300)
+            sc["netki"][1] = click_text(f, "^NETKI: ")
+            page.wait_for_timeout(8500)
+            f.evaluate(settle)
+            page.wait_for_timeout(400)
+            sc["expired"] = f.evaluate(SNAP)
+            page.screenshot(path=OUT + "/scan_expired_en.png")
+            sc["back"] = click_text(f, "BACK: TEST ONLY")
+            page.wait_for_timeout(900)
+            sc["capture_back"] = f.evaluate(SNAP)
+        except SystemExit:
+            raise
+        except Exception as e:
+            res["scan"]["failed"] = str(e)[:300]
+        # the CHANGE LOG panel (build 868 took its NEW COPY tab out): opened from R9, what its pill reads and what the panel holds
+        try:
+            f = fresh()
+            pn = res["panel"]
+            pn["jump"] = jump(f, "R9")
+            pn["pill"] = f.evaluate("() => { const p = window.__look.pill('log'); return p ? window.__look.txt(p) : null; }")
+            f.evaluate("() => { const p = window.__look.pill('log'); if (p) p.click(); }")
+            page.wait_for_timeout(700)
+            pn["open"] = f.evaluate(r"""() => { const L = window.__look;
+                const r = [...document.querySelectorAll('[role="region"]')].filter(L.vis).find(x => /change log/i.test(x.getAttribute('aria-label') || ''));
+                if (!r) return null;
+                return { aria: r.getAttribute('aria-label'), box: L.rel(r), buttons: [...r.querySelectorAll('button')].filter(L.vis).map(L.txt).slice(0, 12), text: L.txt(r).slice(0, 170) }; }""")
+            page.screenshot(path=OUT + "/panel_log_en.png")
+        except SystemExit:
+            raise
+        except Exception as e:
+            res["panel"]["failed"] = str(e)[:300]
         with open(OUT + "/look.json", "w") as fh:
             json.dump(res, fh, indent=1, ensure_ascii=False)
-        print(json.dumps({"errors": len(res["errors"]), "rows": list(res["rows"]), "sms": list(res["sms"])}, ensure_ascii=False))
+        print(json.dumps({"errors": len(res["errors"]), "rows": list(res["rows"]), "sms": list(res["sms"]), "scan": list(res["scan"]), "panel": list(res["panel"])}, ensure_ascii=False))
 except SystemExit as e:
     print("STOPPED", e)
 except Exception:

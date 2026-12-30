@@ -334,6 +334,7 @@ Contact              859 Residence note (EN)                                    
 Contact              859 Residence note (ES)                                      1
 Contact              859 country field drawn like a dropdown                      1
 Contact              859 country field chevron                                    1
+Contact              869 tray without its handle                                  1
 Declaration          Google Fonts link removed                                    1
 Declaration          font faces + theme css                                       1
 Declaration          font family                                                  2
@@ -400,6 +401,7 @@ Declaration          850 bar note                                               
 Declaration          850 the second action of the bar is a link                   1
 Declaration          854 one gold                                                 15
 Declaration          854 disabled button, tint of the one gold                    1
+Declaration          869 tray without its handle                                  1
 Document             Google Fonts link removed                                    1
 Document             font faces + theme css                                       1
 Document             font family                                                  2
@@ -554,6 +556,7 @@ Document             865 a title into the STR table, for the NEW COPY list      
 Document             866 an inline sentence into the STR table, for the NEW COPY list 1
 Document             866 an inline sentence into the STR table, for the NEW COPY list 1
 Document             866 an inline sentence into the STR table, for the NEW COPY list 1
+Document             869 tray without its handle                                  5
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -706,6 +709,7 @@ DocumentBusiness     865 a title into the STR table, for the NEW COPY list      
 DocumentBusiness     866 an inline sentence into the STR table, for the NEW COPY list 1
 DocumentBusiness     866 an inline sentence into the STR table, for the NEW COPY list 1
 DocumentBusiness     866 an inline sentence into the STR table, for the NEW COPY list 1
+DocumentBusiness     869 tray without its handle                                  6
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -790,6 +794,7 @@ FundsBusiness        859 list field bindings                                    
 FundsBusiness        859 list sheet bindings                                      1
 FundsBusiness        859 Screen note                                              1
 FundsBusiness        859 Long answers note                                        1
+FundsBusiness        869 tray without its handle                                  1
 FundsPersonal        Google Fonts link removed                                    1
 FundsPersonal        font faces + theme css                                       1
 FundsPersonal        font family                                                  2
@@ -871,6 +876,7 @@ FundsPersonal        859 list field bindings                                    
 FundsPersonal        859 list sheet bindings                                      1
 FundsPersonal        859 Screen note                                              1
 FundsPersonal        859 Long answers note                                        1
+FundsPersonal        869 tray without its handle                                  1
 Home                 Google Fonts link removed                                    1
 Home                 font faces + theme css                                       1
 Home                 font family                                                  2
@@ -904,6 +910,7 @@ Home                 854 one gold                                               
 Home                 854 disabled button, tint of the one gold                    1
 Home                 854 inactive tab label                                       2
 Home                 854 inactive tab icon                                        2
+Home                 869 tray without its handle                                  1
 Main                 Google Fonts link removed                                    1
 Main                 font faces + theme css                                       1
 Main                 font family                                                  4
@@ -1025,6 +1032,11 @@ Main                 866 pcFailBody as an L pair                                
 Main                 866 pcFailBody as an L pair                                  1
 Main                 866 pcFailBody as an L pair                                  1
 Main                 866 pcFailBody as an L pair                                  1
+Main                 867 the scan keeps the row at the bottom only during the capture 1
+Main                 867 netkiAppScreen: what the scan board reports              1
+Main                 867 the scan board gets onAppScreen                          1
+Main                 867 Build ### on the footer line of Welcome                  1
+Main                 867 DEV row App version: the build number                    1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
@@ -1063,6 +1075,10 @@ Netki                845 larger umbrella drawing                                
 Netki                854 one gold                                                 12
 Netki                854 disabled button, tint of the one gold                    1
 Netki                854 Exit is a link                                           1
+Netki                867 the prop onAppScreen is declared                         1
+Netki                867 lastOwn                                                  1
+Netki                867 the board tells the frame after it mounts and after every update 1
+Netki                867 tellFrame                                                1
 Otp                  Google Fonts link removed                                    1
 Otp                  font faces + theme css                                       1
 Otp                  font family                                                  2
@@ -1220,6 +1236,7 @@ Outcome              854 one gold                                               
 Outcome              854 disabled button, tint of the one gold                    1
 Outcome              857 submitting                                               1
 Outcome              859 We’ll                                                    2
+Outcome              869 tray without its handle                                  1
 Pep                  Google Fonts link removed                                    1
 Pep                  font faces + theme css                                       1
 Pep                  font family                                                  2
@@ -1318,6 +1335,7 @@ Pep                  859 country field drawn like a dropdown                    
 Pep                  859 country field chevron                                    1
 Pep                  862 drawing comment                                          1
 Pep                  862 the drawing stays while the answers are No               1
+Pep                  869 tray without its handle                                  1
 Phone                Google Fonts link removed                                    1
 Phone                font faces + theme css                                       1
 Phone                font family                                                  2
@@ -2186,19 +2204,10 @@ Verifying            866 an inline sentence into the STR table, for the NEW COPY
 Verifying            866 an inline sentence into the STR table, for the NEW COPY list 1
 Verifying            866 an inline sentence into the STR table, for the NEW COPY list 1
 Verifying            866 an inline sentence into the STR table, for the NEW COPY list 1
+Verifying            869 tray without its handle                                  1
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1
-Main                 copy data                                                    1
-Main                 copy state                                                   1
-Main                 copy pill dot                                                1
-Main                 copy pill tooltip                                            1
-Main                 copy bindings                                                1
-Main                 copy panel aria                                              1
-Main                 copy panel header                                            1
-Main                 copy panel body                                              1
-Main                 guide card 6 EN                                              1
-Main                 guide card 6 ES                                              1
 Main (eng)           eng build line                                               1
 Main (eng)           eng change log entry                                         1
 Main (eng)           eng build lines                                              1
