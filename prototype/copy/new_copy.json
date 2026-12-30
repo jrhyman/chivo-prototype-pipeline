@@ -1,7 +1,15 @@
 {
- "build": 871,
+ "build": 872,
  "base": 812,
  "entries": [
+  {
+   "k": "Main.L:footerLine:CHIVO, S.A. de C.V. · v4.00 Build ###",
+   "b": "Main",
+   "st": "new",
+   "build": 872,
+   "en": "CHIVO, S.A. de C.V. · v4.00 Build ###",
+   "es": "CHIVO, S.A. de C.V. · v4.00 Compilación ###"
+  },
   {
    "k": "Home.notifBody",
    "b": "Home",
@@ -33,13 +41,6 @@
    "build": 870,
    "en": " When your phone asks, tap Allow.",
    "es": " Cuando tu teléfono pregunte, toca Permitir."
-  },
-  {
-   "k": "Main.text:CHIVO, S.A. de C.V. · v4.00 Build ###",
-   "b": "Main",
-   "st": "new",
-   "build": 867,
-   "xx": "CHIVO, S.A. de C.V. · v4.00 Build ###"
   },
   {
    "k": "Document.exitBody",
