@@ -28,7 +28,7 @@ used=[
 ready=[
 (S+'IZALCO_up_alpha.png','Izalco volcano','Finished December 29'),(S+'CENTRO_HISTORICO_up_alpha.png','National Palace, San Salvador','Finished December 29'),
 (S+'SURFER_up_alpha.png','Surfer','Finished December 28'),
-(S+'MAQUILISHUAT_up_alpha.png','Maquilishuat, the national tree','Finished December 29',117),   # Jeff, Dec 29, 7:50 PM ET: "add this to the illustration artifcact"
+(S+'MAQUILISHUAT_up_alpha.png','Maquilishuat, the national tree','Finished December 30',117),   # Jeff, Dec 29, 7:50 PM ET: "add this to the illustration artifcact"; Dec 30, 4:34 PM ET, on the pink blossom: "i think this is good. lets update it everywhere" (same code: the same drawing, redrawn blossom; the white one is MAQUILISHUAT_white_up_alpha.png)
 (P+'F4_1024.png','Older man','Approved figure'),(P+'C1_1024.png','Businessman','Approved figure'),(P+'C2_1024.png','Shop owner','Approved figure'),
 (P+'C3_1024.png','Factory worker','Approved figure'),(P+'C4_1024.png','Mother and child','Approved figure'),(P+'C5_1024.png','Young woman','Approved figure'),(P+'P1_1024.png','Padlock and key','Approved object')]
 before=[
