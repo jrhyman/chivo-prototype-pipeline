@@ -9,8 +9,8 @@ AbroadWeb            weight 700 -> 600                                          
 AbroadWeb            weight 900 -> 700                                            1
 AbroadWeb            radio off look                                               1
 AbroadWeb            radio dot                                                    1
-AbroadWeb            gold ring: ticked box and chosen circle                      2
-AbroadWeb            gold ring: none on an unticked box                           1
+AbroadWeb            gold ring: ticked box and chosen circle               master + eng written; log lines 2204
+ng: none on an unticked box                           1
 AbroadWeb            headline: To Use This Website You Must Be on a Mobile        1
 AbroadWeb            headline: Para usar este sitio web debes estar en un d       1
 AbroadWeb            825 title: Open Chivo on Your Phone                          1
@@ -2198,16 +2198,6 @@ Verifying            866 an inline sentence into the STR table, for the NEW COPY
 Main                 build line                                                   1
 Main                 change log entries                                           1
 Main                 CHANGED_IN                                                   1
-Main                 copy data                                                    1
-Main                 copy state                                                   1
-Main                 copy pill dot                                                1
-Main                 copy pill tooltip                                            1
-Main                 copy bindings                                                1
-Main                 copy panel aria                                              1
-Main                 copy panel header                                            1
-Main                 copy panel body                                              1
-Main                 guide card 6 EN                                              1
-Main                 guide card 6 ES                                              1
 Main (eng)           eng build line                                               1
 Main (eng)           eng change log entry                                         1
 Main (eng)           eng build lines                                              1

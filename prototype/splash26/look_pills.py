@@ -27,6 +27,8 @@ What it does:
   (scan_out_send_en.png; top); then, on a fresh load, SKIP: TEST ONLY to the verifying screen (scan_verifying_en.png;
   top, with Not Now of the notifications tray free), the NETKI pill to EXPIRED (scan_expired_en.png; top, Exit for Now
   free) and BACK: TEST ONLY into the capture (bottom).
+- The CHANGE LOG panel, from R9 (build 868, which took its NEW COPY tab out): what the pill reads, then the open panel
+  (panel_log_en.png): its label, its buttons and how its text starts. It must have GUIDE and the close button and no tab.
 look.json holds all of it. Compare two runs with look_compare.py; the pills are meant to differ, so read the boxes.
 
 Things to know (see look_pin.py for more): every click is made by script; pictures are the viewer's whole window,
@@ -79,7 +81,7 @@ SNAP = r"""() => {
 
 serve = subprocess.Popen([COMMAND, "serve", os.path.abspath(TYPE_FILES), "--shell-dir", SHELL_DIR,
                           "--runtime-dir", RUNTIME_DIR, *EXTRA], stdout=subprocess.PIPE, text=True)
-res = {"errors": [], "rows": {}, "sms": {}, "scan": {}}
+res = {"errors": [], "rows": {}, "sms": {}, "scan": {}, "panel": {}}
 try:
     line = serve.stdout.readline()
     if not line:
@@ -276,9 +278,26 @@ try:
             raise
         except Exception as e:
             res["scan"]["failed"] = str(e)[:300]
+        # the CHANGE LOG panel (build 868 took its NEW COPY tab out): opened from R9, what its pill reads and what the panel holds
+        try:
+            f = fresh()
+            pn = res["panel"]
+            pn["jump"] = jump(f, "R9")
+            pn["pill"] = f.evaluate("() => { const p = window.__look.pill('log'); return p ? window.__look.txt(p) : null; }")
+            f.evaluate("() => { const p = window.__look.pill('log'); if (p) p.click(); }")
+            page.wait_for_timeout(700)
+            pn["open"] = f.evaluate(r"""() => { const L = window.__look;
+                const r = [...document.querySelectorAll('[role="region"]')].filter(L.vis).find(x => /change log/i.test(x.getAttribute('aria-label') || ''));
+                if (!r) return null;
+                return { aria: r.getAttribute('aria-label'), box: L.rel(r), buttons: [...r.querySelectorAll('button')].filter(L.vis).map(L.txt).slice(0, 12), text: L.txt(r).slice(0, 170) }; }""")
+            page.screenshot(path=OUT + "/panel_log_en.png")
+        except SystemExit:
+            raise
+        except Exception as e:
+            res["panel"]["failed"] = str(e)[:300]
         with open(OUT + "/look.json", "w") as fh:
             json.dump(res, fh, indent=1, ensure_ascii=False)
-        print(json.dumps({"errors": len(res["errors"]), "rows": list(res["rows"]), "sms": list(res["sms"]), "scan": list(res["scan"])}, ensure_ascii=False))
+        print(json.dumps({"errors": len(res["errors"]), "rows": list(res["rows"]), "sms": list(res["sms"]), "scan": list(res["scan"]), "panel": list(res["panel"])}, ensure_ascii=False))
 except SystemExit as e:
     print("STOPPED", e)
 except Exception:
