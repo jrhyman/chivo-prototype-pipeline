@@ -14,7 +14,11 @@
 #                           Other people write in that sheet: keep the file in a folder of its own and run this with -I.
 #   the opening texts       cd suite && CHIVO_SRC=../prototype/outpk_rig node opening_texts.js > <opening.json>
 #
-# Usage:  python3 -I sheet_rows.py <registry.json> <master build> <export.xlsx> <opening.json> <post-KYC build> <out.json>
+# Usage:  python3 -I sheet_rows.py <registry.json> <master build> <export.xlsx> <opening.json> <post-KYC build> <out.json> [<the rows of the last build .json>]
+#   With the rows of the last build (prototype/pk/sheet/postkyc_<n>.json, the rows that are on the sheet), every row keeps the number it has on
+#   the sheet, whatever changed on its screen: the reviewers may have noted a number. A row that is new takes the next number after the last one
+#   ever used, and a text that left the standalone is listed under "retired" with its number, which is never given to another row. Use it
+#   from post-KYC build 21 on (that build reworded rows in the middle of the tab and took one text off a screen).
 # Output: out.json = {"build", "master", "header", "rows", "keys", "left_out", "report"} and the rows as <out>.csv beside it, which is
 #   the file the Sheet imports as a new tab. The columns are those of "New since sign-off", so the two tabs are reviewed the same way.
 #
@@ -57,8 +61,8 @@ ELSEWHERE = {
     'Profile.close': ('A1, A5', 'the name of a close button for a screen reader'),
     'Profile.emailPh': ('A10', 'the example in the empty email field'),
     'Profile.done': ('A3, A5', None),
-    'Profile.autoInfoUsd': ('A3', 'after choosing Convert to dollars'),
-    'Profile.autoInfoBtc': ('A3', 'after choosing Convert to Bitcoin'),
+    # Until post-KYC build 20 autoInfoUsd and autoInfoBtc stood here ('after choosing Convert to ...'): the one sentence of the box under the choices.
+    # Since build 21 each choice of Automatic Conversion carries its own line, in view as the row opens, so they need no entry.
     'Profile.autoSaved': ('A3', 'after Done'),
     'Profile.atmTrayTitle': ('A5', 'the tray that Top Up at an ATM opens'),
     'Profile.tu1': ('A5', 'the tray that Top Up at an ATM opens'),
@@ -96,6 +100,7 @@ def kind(en, es, en0, es0):
 
 def main():
     regp, master, xlsx, openp, pkbuild, outp = sys.argv[1:7]
+    prevp = sys.argv[7] if len(sys.argv) > 7 else None
     pk = json.load(open(regp, encoding='utf-8'))
     ms = json.load(open(HERE + '/../copy/registry_%d.json' % int(master), encoding='utf-8'))
     opening = json.load(open(openp, encoding='utf-8'))
@@ -179,13 +184,37 @@ def main():
         rows.append({'screens': ', '.join(codes), 'what': what, 'en': en, 'es': es, 'before': '\n'.join('%s: %s' % b for b in before),
                      'state': state, 'keys': [x['k'] for x in g], 'pos': min(x['pos'] for x in g)})
     rows.sort(key=lambda r: r['pos'])
+    # The number of a row. Without the rows of the last build: its place in the order above. With them: the number it has on the sheet.
+    retired = []
+    if prevp:
+        prev = json.load(open(prevp, encoding='utf-8'))
+        num_of = {k: row[0] for row, keys in zip(prev['rows'], prev['keys']) for k in keys}
+        used, fresh = set(), []
+        for r in rows:
+            n = min([num_of[k] for k in r['keys'] if k in num_of] or [0])
+            if n and n not in used: r['num'] = n; used.add(n)
+            else: fresh.append(r)
+        top = max([row[0] for row in prev['rows']] + [x['num'] for x in prev.get('retired', [])] + [0])
+        for i, r in enumerate(fresh): r['num'] = top + 1 + i
+        retired = prev.get('retired', []) + [{'num': row[0], 'screens': row[1], 'en': row[3], 'es': row[4], 'keys': keys, 'left_at': int(pkbuild)}
+                                             for row, keys in zip(prev['rows'], prev['keys']) if row[0] not in used]
+        rows.sort(key=lambda r: r['num'])
+        was = {row[0]: row for row in prev['rows']}
+        for r in rows:
+            o = was.get(r['num'])
+            if o is None: report.append('new row #%d: %s | %s' % (r['num'], r['screens'], r['en'][:70]))
+            elif (o[1], o[3], o[4], o[9] or '', o[10]) != (r['screens'], r['en'], r['es'], r['before'], r['state']):
+                report.append('row #%d changed: %s' % (r['num'], '; '.join('%s: %s -> %s' % (h, str(a)[:60], str(b)[:60]) for h, a, b in (('Screens', o[1], r['screens']), ('English', o[3], r['en']), ('Spanish', o[4], r['es']), ('Before', o[9] or '', r['before']), ('State', o[10], r['state'])) if a != b)))
+        for x in retired: report.append('retired #%d (no longer in the standalone since post-KYC %d): %s | %s' % (x['num'], x['left_at'], x['screens'], x['en'][:70]))
+    else:
+        for i, r in enumerate(rows): r['num'] = i + 1
     typed = re.compile(r"^(?:[=+\-@'].*|[$€]?\d[\d.,:/ ]*%?|\d{1,4}[-/]\d{1,2}(?:[-/]\d{1,4})?|true|false|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* \d{1,4}(?:, \d{4})?)$", re.I)
     build = 'post-KYC %d' % int(pkbuild)
     for r in rows:
         for f in ('screens', 'what', 'en', 'es', 'before', 'state'):
             if r[f] and typed.match(r[f]): raise SystemExit('this cell would not stay text in the sheet: %r' % r[f])
-    table = [[i + 1, r['screens'], r['what'], r['en'], r['es'], None, None, None, None, r['before'] or None, r['state'], build] for i, r in enumerate(rows)]
-    json.dump({'build': int(pkbuild), 'master': int(master), 'header': HEADER, 'rows': table, 'keys': [r['keys'] for r in rows], 'left_out': left_out, 'report': report},
+    table = [[r['num'], r['screens'], r['what'], r['en'], r['es'], None, None, None, None, r['before'] or None, r['state'], build] for r in rows]
+    json.dump({'build': int(pkbuild), 'master': int(master), 'header': HEADER, 'rows': table, 'keys': [r['keys'] for r in rows], 'left_out': left_out, 'retired': retired, 'report': report},
               open(outp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     with open(os.path.splitext(outp)[0] + '.csv', 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f); w.writerow(HEADER); w.writerows([['' if c is None else c for c in r] for r in table])
