@@ -293,6 +293,16 @@ what Home does not simulate, and the Project doc `claude/chivo-postkyc-inventory
 standalone does not simulate, with the items Jeff raises. A row that joins the sheet's tab after the tab went up stands last
 (`ADDED` in `sheet_rows.py`), so the rows already there keep their numbers.
 
+Post-KYC build 19 (Dec 30, 2026; Jeff, on build 18): in a numbered list of steps the number's circle is centred on its
+step's text, however many lines the text takes (`steps` in `pk/profile_pages.py`: Withdraw Cash at an ATM and the tray Top
+Up at an ATM); the page ATMs has its two rows and no link More Information.
+
+Post-KYC build 20 (Dec 30, 2026; Jeff, on build 19): on More Information the rows Privacy Policy and Terms & Conditions
+open the pages the master links to (`PRIVACY_URL`, `TERMS_URL` in `pk/profile_pages.py`; the build stops if the master's
+boards PrivacyRegister, PrivacyLogin and AbroadWeb no longer link to exactly those two addresses), and Support carries the
+surfer under its three numbers (`pk/illus/surfer_illus_alpha_tight@3x.png`, made by `pk/make_illus.py`, its asset id in
+`pk/ids.json`, its picture for the renderer in `render.js`).
+
 The standalone's new copy is on the copy review sheet as a tab of its own, "Post-KYC (new)", since Dec 30, 2026 (Jeff:
 "add all new spanish to the review sheet"). `prototype/pk/sheet_rows.py` makes its rows: every English/Spanish pair
 that the standalone's boards hold and the master's do not, with the columns of the tab "New since sign-off"; how to
@@ -302,15 +312,17 @@ and the PIN step for biometrics. The standalone has build numbers of its own (`P
 never takes a number from the master's sequence.
 
 - Build: `cd prototype && python3 postkyc.py`.
-- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 18 on
-  master build 872: journeys 117 / 2,337 checks / 3 with failures, all three by design (the journeys of builds 866 and
+- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 20 on
+  master build 872: journeys 119 / 2,398 checks / 3 with failures, all three by design (the journeys of builds 866 and
   867 expect the row of five test pills at the bottom on L7 and L8, and here it is at the top, since Home has a title
   bar; the first change-log entry is the standalone's own); JUMP 61 rows in 2 languages, 2,509 checks / 0, English on
-  Spanish 0; 748 suite 54 / 0; static 404 distinct, every one a button with no handler (the master's, Home's, since
+  Spanish 0; 748 suite 54 / 0; static 396 distinct, every one a button with no handler (the master's, Home's, since
   build 10 the rows and buttons of the Profile section whose destination the app's captures do not show, and since build
-  17 the two halves of Dollars / Bitcoin, Receive With Lightning and Request Amount on Receive Bitcoin, 16 of the 404; since
-  build 18 Refresh on Home has a handler and Profile has no Terms link, 84 fewer) or
-  one of the master's two duplicate DEV row names on Document; fuzz 300 runs / 0. (Build 17 on 872: journeys 116 / 2,278 / 3,
+  17 the two halves of Dollars / Bitcoin, Receive With Lightning and Request Amount on Receive Bitcoin, 16 of them; since
+  build 18 Refresh on Home has a handler and Profile has no Terms link, 84 fewer; since build 20 the two legal rows of More
+  Information are links, 8 fewer) or
+  one of the master's two duplicate DEV row names on Document; fuzz 300 runs / 0. (Build 19 on 872: journeys 118 / 2,365 / 3, static 404. Build 18 on 872: journeys 117 / 2,337 / 3, JUMP 2,509,
+  static 404. Build 17 on 872: journeys 116 / 2,278 / 3,
   JUMP 2,505, static 488. Build 16 on 872: journeys 115 / 2,181 / 3,
   JUMP 59 rows, 2,437, static 472. Build 15 on 872: journeys 114 / 2,156 / 3, JUMP 2,433. Build 14 on 872: journeys 113 / 2,145 / 3. Build 13 on 872: journeys 112 / 2,132 / 3. Build 12 on 872: journeys 111 / 2,114 / 3.
   Build 11 on 871: journeys 109 / 2,072 / 3.
@@ -330,12 +342,12 @@ never takes a number from the master's sequence.
   (`(?:stroke|fill)="#5C6279"`), which the master passes unchanged; and since post-KYC build 10 three counts are the
   standalone's (58 JUMP rows after Welcome in the build 852 journey since build 11, 57 at build 10; 41 fields in rule 35
   of the build 854 journey; and Profile's three trays in the table of the build 869 journey), with a journey of its
-  own, "Post-KYC 10 and 11: the Profile section", and since builds 12 to 18 seven more, "Post-KYC 12" to
-  "Post-KYC 18". Since build 18 the journey of master build 870 expects the second sentence of the tray Turn On
+  own, "Post-KYC 10 and 11: the Profile section", and since builds 12 to 20 nine more, "Post-KYC 12" to
+  "Post-KYC 20". Since build 18 the journey of master build 870 expects the second sentence of the tray Turn On
   Notifications as the standalone words it (`tray_pk` in `postkyc.py` changes it in Home, Verifying and Outcome).
-  Those three counts, that journey and the eight journeys fail on the master's `out/` until the section is merged, by design. Since build 12 the journey of
+  Those three counts, that journey and the ten journeys fail on the master's `out/` until the section is merged, by design. Since build 12 the journey of
   master build 872 lets one more board hold the words "Build ###" and "Compilación ###": the standalone's Profile,
-  known by `data-pk-main`, for its version line; on the master's boards that check is as strict as before. In `render.js`: the picture of the Centro Histórico drawing and the option
+  known by `data-pk-main`, for its version line; on the master's boards that check is as strict as before. In `render.js`: the pictures of the Centro Histórico and surfer drawings and the option
   `scrollPk`. A note for any pass that adds a control: since master build 871 a click that is not on a `button`, `a`,
   `input`, `select`, `textarea`, `label`, a `contenteditable` element or an element with role button, radio, option,
   checkbox or switch counts as a tap on empty space (it brings hidden test pills back), so a control is never a bare `div` with a handler.
