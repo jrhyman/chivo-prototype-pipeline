@@ -460,7 +460,7 @@ j('Build 873: SIZE shows the app on the phones the accounts have (six sizes, one
   // Welcome is held to the bottom edge of the screen
   ok(cnt(tpl, 'top: calc(var(--sh, 844px) - 224px - var(--tb, 0px)); height: calc(224px + var(--tb, 0px));') === 1 && cnt(tpl, 'top: calc(var(--sh, 844px) - 199px - var(--tb, 0px));') === 2 && cnt(tpl, 'top: calc(var(--sh, 844px) - 126px - var(--tb, 0px));') === 2, 'Welcome: the tray, Register and Log In are measured from the bottom edge of the screen');
   ok(cnt(M, "root = (cv.closest && cv.closest('[data-lang]')) || cv.parentNode,") === 1, 'Welcome: the opening animation looks for the test pills on the whole board, not in the phone alone');
-  ok(/welcome: 873[,} ]/.test((/var CHANGED_IN = \{[^\n]*\}/.exec(M) || [''])[0]), 'the JUMP row of Welcome is marked as changed in build 873');
+  ok(+((/welcome: (\d+)[,} ]/.exec((/var CHANGED_IN = \{[^\n]*\}/.exec(M) || [''])[0]) || [0, 0])[1]) >= 873, 'the JUMP row of Welcome is marked as changed in build 873 or later');
   // live: the pill, the phone, the bars
   const btn = X => X.all(x => x.tag === 'button' && x.attrs['aria-label'] === 'Demo: the size of the phone'), phone = X => X.all(x => x.attrs['data-phone'] === '1')[0], bar = (X, k) => X.all(x => x.attrs['data-os-bar'] === k).length;
   const pst = X => String(phone(X).attrs.style), bst = X => String(btn(X)[0].attrs.style), rootSt = X => String(X.all(x => x.attrs['data-lang'] != null)[0].attrs.style);
@@ -497,7 +497,83 @@ j('Build 873: SIZE shows the app on the phones the accounts have (six sizes, one
   ok(W.root.__vals.footerTop === 'calc(var(--sh, 844px) - 58px - var(--tb, 0px))', 'Welcome’s footer line: 58px above the bottom edge with the pills on, got ' + W.root.__vals.footerTop);
   const tip = String(btn(W)[0].attrs['data-tip'] || ''), tipEs = String(btn(W)[0].attrs['data-tip-es'] || '');
   ok(/^Prototype only\. SIZE shows every screen on the phones Chivo’s accounts have/.test(tip) && SZ.every(z => tip.indexOf(z[1]) >= 0) && /^Solo en el prototipo\. TAMAÑO /.test(tipEs) && SZ.every(z => tipEs.indexOf(z[1]) >= 0), 'the tooltip names the six sizes in both languages');
-  go(W, [['c', 'CHANGE LOG*']]); const rows = (W.root.__vals.logRows || []).map(r => JSON.stringify(r)), row = rows.find(r => /b\d{3} · /.test(r)) || ''; ok(/b873 · A SIZE pill, at the left under the title bar/.test(row), 'the change log’s newest build line is build 873, the SIZE pill: ' + row.slice(0, 90));
+  go(W, [['c', 'CHANGE LOG*']]); const rows = (W.root.__vals.logRows || []).map(r => JSON.stringify(r)), row = rows.find(r => /b873 · /.test(r)) || ''; ok(/b873 · A SIZE pill, at the left under the title bar/.test(row), 'the change log has the line of build 873, the SIZE pill: ' + row.slice(0, 90));
+});
+j('Build 874: no widowed words where the browser does not know text-wrap: pretty: Main joins the last two words of a text whose last line holds one word, measures first, takes the join back when the two do not fit, and runs nothing in a browser that knows the rule; Welcome states the rule for the app in the DEV row Text wrapping', W => {
+  const fs = require('fs'), SRC = require('./rt.js').SRC, M = fs.readFileSync(SRC + '/Main.dc.html', 'utf8'), cnt = s => M.split(s).length - 1, NB = '\u00a0';
+  ok(cnt('/* widows:start */') === 1 && cnt('/* widows:end */') === 1, 'Main holds the helper once, between its two markers');
+  const code = (/\/\* widows:start \*\/([\s\S]*?)\/\* widows:end \*\//.exec(M) || ['', ''])[1];
+  ok(M.indexOf('/* widows:start */') > M.indexOf("document.addEventListener('focusin', tipCol, true);") && M.indexOf('/* widows:end */') < M.indexOf("// lang: 'en' | 'es', from the switch on Welcome"), 'it is installed in Main’s constructor, after the tooltip helper and before the first state');
+  const others = fs.readdirSync(SRC).filter(f => f.endsWith('.dc.html') && f !== 'Main.dc.html').filter(f => /widows:start|__chivoWidows/.test(fs.readFileSync(SRC + '/' + f, 'utf8')));
+  ok(others.length === 0, 'no other board holds it, found ' + others.join(', '));
+  const without = fs.readdirSync(SRC).filter(f => f.endsWith('.dc.html') && f !== 'AbroadWeb.dc.html').filter(f => fs.readFileSync(SRC + '/' + f, 'utf8').indexOf('*{text-wrap:pretty}h1,h2,h3{text-wrap:balance}') < 0);
+  ok(without.length === 0, 'the rule of build 802 is still on every board that draws a screen of the app: the helper stands in for it, it does not replace it; missing on ' + without.join(', '));
+  // a made-up page: one paragraph of one text node in a box 100 wide. While an ordinary space stands before the last word, that word is on a line of its own if `lone`;
+  // once a no-break space joins the two, they are side by side, inside the box if `fits` and 40 past its edge if not.
+  const page = o => {
+    const P = { nodeType: 1, tagName: o.tag || 'P', parentNode: null, nextSibling: null, getBoundingClientRect: () => ({ left: 0, right: 100, top: 0, bottom: 60 }) };
+    const tn = { nodeType: 3, data: o.text, nextSibling: o.next || null, parentNode: P }, obs = [], asked = [];
+    const style = { display: 'block', whiteSpace: o.ws || 'normal', paddingLeft: '0px', paddingRight: '0px', borderLeftWidth: '0px', borderRightWidth: '0px' };
+    const rects = (a, b) => { const s = tn.data, end = s.replace(/\s+$/, '').length, part = s.slice(a, b); asked.push(part);
+      if (part.indexOf(NB) >= 0) return [{ top: 40, height: 18, left: 0, right: o.fits === false ? 140 : 65 }];
+      if (b === end) return [o.lone === false ? { top: 20, height: 18, left: 70, right: 100 } : { top: 40, height: 18, left: 0, right: 30 }];
+      return [{ top: 20, height: 18, left: 35, right: 65 }]; };
+    const win = { getComputedStyle: e => (e === P ? style : { display: 'inline', whiteSpace: 'normal' }), MutationObserver: true, CSS: { supports: (p, v) => p === 'text-wrap' && v === 'pretty' && !!o.pretty } };
+    if (o.force) win.__chivoWidowsForce = true; if (o.installed) win.__chivoWidows = 'off';
+    const root = { nodeType: 1 }, doc = { documentElement: { nodeType: 1 }, createRange: () => ({ setStart(n, i) { this.a = i; }, setEnd(n, i) { this.b = i; }, getClientRects() { return rects(this.a, this.b); } }),
+      createTreeWalker: () => { let done = false; return { nextNode: () => (done ? null : (done = true, tn)) }; }, querySelectorAll: q => (q === '[data-lang]' ? [root] : []) };
+    class MO { constructor(cb) { this.cb = cb; obs.push(this); } observe(t, opts) { this.target = t; this.opts = opts; } takeRecords() { return []; } }
+    new Function('window', 'document', 'CSS', 'MutationObserver', code)(win, doc, win.CSS, MO);
+    return { win, doc, tn, P, obs, asked };
+  };
+  const T = 'Face ID stays on your device and is never shared with Chivo.', J = 'Face ID stays on your device and is never shared with' + NB + 'Chivo.';
+  let p = page({ text: T, pretty: true });
+  ok(p.win.__chivoWidows === 'off' && p.obs.length === 0 && p.tn.data === T && p.asked.length === 0, 'a browser that knows text-wrap: pretty: the helper is off, watches nothing, measures nothing and leaves the text alone');
+  p = page({ text: T });
+  ok(p.win.__chivoWidows === 'on' && p.obs.length === 1 && p.obs[0].target === p.doc.documentElement && p.obs[0].opts.childList === true && p.obs[0].opts.subtree === true && p.obs[0].opts.characterData === true && p.obs[0].opts.attributes === true && String(p.obs[0].opts.attributeFilter) === 'data-size', 'a browser that does not: it is on and watches the page for new and changed text and for the size of the phone (data-size, the SIZE pill of build 873), and for no other attribute');
+  ok(p.tn.data === J && p.win.__chivoWidowsCount.joined === 1 && p.win.__chivoWidowsCount.left === 0, 'a last line of one word: the last two words are joined by a no-break space, and every other character stays as it was');
+  p.obs[0].cb(); ok(p.tn.data === J && p.win.__chivoWidowsCount.joined === 1, 'a second pass over a joined text changes nothing');
+  p.tn.data = 'We sent a notification of this change to your old phone number.'; p.obs[0].cb();
+  ok(p.tn.data === 'We sent a notification of this change to your old phone' + NB + 'number.' && p.win.__chivoWidowsCount.joined === 2, 'after the page gives the node another text (another language, another state) the next pass joins that one');
+  p = page({ text: T, lone: false });
+  ok(p.tn.data === T && !p.win.__chivoWidowsCount, 'a text whose last line holds two words or more is not touched: the helper measures before it joins');
+  p = page({ text: T, fits: false });
+  ok(p.tn.data === T && p.win.__chivoWidowsCount.left === 1 && p.win.__chivoWidowsCount.joined === 0 && p.tn.__chivoNoJoin === T, 'the two words together do not fit the box: the join is taken back, and the text is remembered as one to leave alone');
+  p.obs[0].cb(); ok(p.tn.data === T && p.win.__chivoWidowsCount.left === 1, 'and the next pass does not try it again');
+  p = page({ text: T, pretty: true, force: true });
+  ok(p.win.__chivoWidows === 'on' && p.tn.data === J, 'window.__chivoWidowsForce makes it run in a browser that knows the rule, which is how the real viewer and render.js test it');
+  p = page({ text: T, installed: true });
+  ok(p.obs.length === 0 && p.tn.data === T, 'it installs once per page: a second Main on the same page adds no second helper');
+  p = page({ text: 'Log In' }); ok(p.tn.data === 'Log In', 'a text of two words is never joined: a label may still wrap between its two words');
+  p = page({ text: 'Not you? Log' + NB + 'Out' }); ok(p.tn.data === 'Not you? Log' + NB + 'Out' && !p.win.__chivoWidowsCount, 'a text whose last two words are joined already is left as it is');
+  p = page({ text: T, next: { nodeType: 3, data: ' Learn more', nextSibling: null } }); ok(p.tn.data === T, 'a text that goes on in the next node is not at its end: nothing is joined in the middle of a sentence');
+  p = page({ text: T, next: { nodeType: 1, tagName: 'A', nextSibling: null } }); ok(p.tn.data === T, 'nor before a link or another inline element');
+  p = page({ text: T, next: { nodeType: 1, tagName: 'BR', nextSibling: null } }); ok(p.tn.data === J, 'a text that a line break follows ends its line there, and is joined');
+  p = page({ text: T, ws: 'nowrap' }); ok(p.tn.data === T, 'a text that cannot wrap is left alone');
+  p = page({ text: 'Tap Allow.\nThen come back here and try\nagain.', ws: 'pre-line' }); ok(p.tn.data.indexOf(NB) < 0, 'where line ends are kept as written (DEV notes, lists), a last word that the text itself puts on a new line stays there');
+  p = page({ text: T, tag: 'TEXTAREA' }); ok(p.tn.data === T, 'what a person typed into a field is never changed');
+  // the SIZE pill (build 873) gives the phone another width, by the attribute data-size: every join is taken back and decided again there
+  const sized = [{ type: 'attributes', attributeName: 'data-size' }], o = { text: T }; p = page(o);
+  o.fits = false; p.obs[0].cb(sized); ok(p.tn.data === T, 'the phone gets narrower and the joined pair no longer fits its box: the join is taken back');
+  o.fits = true; p.obs[0].cb(sized); ok(p.tn.data === J, 'the phone gets wider again: the pair is joined again; a refusal at one size is not remembered at the next');
+  o.lone = false; p.obs[0].cb(sized); ok(p.tn.data === T, 'at a size where the last word does not stand alone the text is as the board holds it: no join is left behind');
+  o.lone = true; p.obs[0].cb(); ok(p.tn.data === J, 'and an ordinary change of the page joins a lone last word as before');
+  // the rig has no page: none of this runs here, and no text of a screen changes
+  ok(typeof W.root.state === 'object' && !/\u00a0/.test(W.pageText()), 'in the rig, which has no page to measure, Welcome holds no no-break space: the copy is what the boards hold');
+  const regA = SRC + '/../copy/registry_873.json', regB = SRC + '/../copy/registry_' + BUILD_N + '.json';
+  if (BUILD_N === 874 && fs.existsSync(regA) && fs.existsSync(regB)) ok(fs.readFileSync(regA, 'utf8') === fs.readFileSync(regB, 'utf8'), 'copy registry: build 874 changed no text of any board (the registry equals the one of build 873)');
+  ok(+((/welcome: (\d+)[,} ]/.exec((/var CHANGED_IN = \{[^\n]*\}/.exec(M) || [''])[0]) || [0, 0])[1]) >= 874, 'the JUMP row of Welcome is marked as changed in build 874 or later');
+  at(W, 'welcome'); go(W, ['DEV']); const rows = W.root.__vals.devRows || [], i = rows.findIndex(r => r.k === 'Text wrapping'), row = rows[i];
+  ok(!!row && rows[i + 1] && rows[i + 1].k === 'App version', 'Welcome, DEV: the row Text wrapping stands with the rules for every screen, in front of App version');
+  ok(!!row && row.v.split('\n').length === 5 && /^No text ends on a line that holds a single word/.test(row.v) && /two lines or more/.test(row.v) && /no-break space/.test(row.v) && /no line break is written into a string/.test(row.v) && /wider than the text’s box/.test(row.v) && /In this prototype/.test(row.v), 'it states the rule, what it applies to, how the app keeps to it, the exception and what the prototype does: five cases, one a line');
+  const E = ex.start(); go(E, ['ES']); at(E, 'welcome'); go(E, ['DEV']); const rowE = (E.root.__vals.devRows || []).find(r => r.k === 'Ajuste de texto');
+  ok(!!rowE && rowE.v.split('\n').length === 5 && /^Ningún texto termina en una línea con una sola palabra/.test(rowE.v) && /espacio de no separación/.test(rowE.v) && /En este prototipo/.test(rowE.v), 'Welcome in Spanish, DEV row Ajuste de texto: the same five cases');
+  // Jeff, Dec 30: "engineering doesnt need to know the back and forth other than all spanish is approved."
+  const lang = rows.find(r => r.k === 'Language'), langE = (E.root.__vals.devRows || []).find(r => r.k === 'Idioma');
+  ok(!!lang && /applied to every screen\. The Spanish is approved$/.test(lang.v) && !/draft|placeholder|review|sign/i.test(lang.v), 'Welcome, DEV row Language: engineering is told one thing about the Spanish, that it is approved; nothing about drafts, reviews or sign-off');
+  ok(!!langE && /aplicada a todas las pantallas\. El español está aprobado$/.test(langE.v) && !/borrador|provisional|revis/i.test(langE.v), 'Welcome in Spanish, DEV row Idioma: the same');
+  const calledDraft = fs.readdirSync(SRC).filter(f => /\.dc\.html$/.test(f) && /Spanish is a draft/.test(fs.readFileSync(SRC + '/' + f, 'utf8')));
+  ok(calledDraft.length === 0, 'no board’s note above its copy table calls the Spanish a draft, the PEP screen’s included (Jeff, Dec 30: “Pep text is approved”): ' + (calledDraft.join(', ') || 'none does'));
 });
 j('Build line and change log name the current build', W => { sees(W, BUILD_LINE); go(W, [['c', 'CHANGE LOG*']]); const rows = W.root.__vals.logRows || []; ok(rows.length > 5, 'change log rows: ' + rows.length); ok(new RegExp('b' + BUILD_N + ' ').test(JSON.stringify(rows[0])), 'first change-log entry should be the current build: ' + JSON.stringify(rows[0]).slice(0, 120)); for (let b = 739; b <= BUILD_N; b++) ok(JSON.stringify(rows).indexOf('b' + b + ' ') >= 0, 'change log has b' + b); });
 j('Testing guide: 8 cards forward and back, then closes', W => { for (let i = 1; i <= 8; i++) { sees(W, i + ' of 8'); if (i < 8) W.click('Next'); } const acts = W.clickables().map(W.label); const done = acts.find(l => /^(Done|Finish|Start|Close|Got it|Let’s go)/.test(l)) || 'Next'; W.click(done); ok(!W.root.state.tourOpen, 'tour closes at the end (clicked ' + done + ')'); }, { tour: true });

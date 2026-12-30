@@ -613,12 +613,14 @@ function buildLineEs(b) {
     .replace(/ AM PT/, ' a. m. PT').replace(/ PM PT/, ' p. m. PT')
     .replace(/\(([A-Z][a-z]{2}) (\d{1,2})\)/, function (m, mo, d) { return '(' + d + ' ' + (MES[mo] || mo) + ')'; });
 }
-var BUILD_LINE = 'build 873 ENG COPY · Dec 30, 2026 · 9:46 AM PT · 17:46 GMT';
+var BUILD_LINE = 'build 874 ENG COPY · Dec 30, 2026 · 10:02 AM PT · 18:02 GMT';
 
 // Change log for the CHANGE LOG pill: one line per build, newest first; prepend a line on every publish. Builds 512 to 697 are in the project doc claude/chivo-prototype-changelog-512-697.md.
 var CHANGELOG = [
-  { en: 'ENG COPY · This is the engineering team’s admin-access copy of the onboarding prototype. Last synced with the master at build 873 (Dec 30, 2026): everything below is the master’s own change log. It is not updated automatically. The live master prototype is Product’s; questions and comments go there.',
-    es: 'COPIA ING · Esta es la copia del prototipo de onboarding con acceso de administrador del equipo de ingeniería. Última sincronización con el maestro: compilación 873 (30 dic 2026); todo lo que sigue es la lista de cambios del maestro. No se actualiza automáticamente. El prototipo maestro vigente es de Producto; las preguntas y los comentarios van ahí.' },
+  { en: 'ENG COPY · This is the engineering team’s admin-access copy of the onboarding prototype. Last synced with the master at build 874 (Dec 30, 2026): everything below is the master’s own change log. It is not updated automatically. The live master prototype is Product’s; questions and comments go there.',
+    es: 'COPIA ING · Esta es la copia del prototipo de onboarding con acceso de administrador del equipo de ingeniería. Última sincronización con el maestro: compilación 874 (30 dic 2026); todo lo que sigue es la lista de cambios del maestro. No se actualiza automáticamente. El prototipo maestro vigente es de Producto; las preguntas y los comentarios van ahí.' },
+  { en: 'b874 · Every screen: no text ends on a line that holds one word, in every browser. Chrome, and Safari on iOS 26 or later, already kept to that rule and show no change. On an older iPhone the last two words of such a text now stay together; before, 57 of the 254 screens and states ended a text on a single word there (Jeff, Dec 30). Welcome: the DEV row Text wrapping states the rule for the app, and the DEV row Language says that the Spanish is approved.',
+    es: 'b874 · Todas las pantallas: ningún texto termina en una línea con una sola palabra, en cualquier navegador. Chrome, y Safari en iOS 26 o posterior, ya cumplían esa regla y no cambian. En un iPhone más antiguo las dos últimas palabras de un texto así ahora quedan juntas; antes, 57 de las 254 pantallas y estados terminaban un texto en una sola palabra (Jeff, 30 dic). Bienvenida: la fila DEV Ajuste de texto establece la regla para la app, y la fila DEV Idioma dice que el español está aprobado.' },
   { en: 'b873 · A SIZE pill, at the left under the title bar, shows every screen on the phones Chivo’s accounts have: Galaxy A16 (384 × 832, the most common phone), 360 × 800, 360 × 780, iPhone SE and 320 × 569, each in its own outline with the phone’s button bar. One tap goes to the next size; 390 × 844 is the design size, and nothing changes there. On the other sizes the row of test pills stands on the phone’s clock, so the clock shows with PILLS: OFF. Welcome is held to the bottom edge at every size, as in the app. A screen that does not fit a small phone yet shows it there; the fixes come as builds of their own. Prototype only.',
     es: 'b873 · Una píldora TAMAÑO, a la izquierda bajo la barra de título, muestra cada pantalla en los teléfonos que tienen las cuentas de Chivo: Galaxy A16 (384 × 832, el teléfono más común), 360 × 800, 360 × 780, iPhone SE y 320 × 569, cada uno en su propio contorno con la barra de botones del teléfono. Un toque pasa al siguiente tamaño; 390 × 844 es el tamaño de diseño, y ahí nada cambia. En los otros tamaños la fila de píldoras de prueba queda sobre el reloj del teléfono, así que el reloj se ve con PÍLDORAS: NO. Bienvenida queda sujeta al borde inferior en todos los tamaños, como en la app. Una pantalla que todavía no cabe en un teléfono pequeño lo muestra ahí; los arreglos llegan en compilaciones aparte. Solo en el prototipo.' },
   { en: 'b872 · Welcome: with Spanish selected the footer line reads “CHIVO, S.A. de C.V. · v4.00 Compilación ###”; in English it stays “CHIVO, S.A. de C.V. · v4.00 Build ###”. Only the word before the build number follows the language (Jeff, Dec 30). The DEV row App version says so. Nothing else changed.',
@@ -974,7 +976,7 @@ var CHANGELOG = [
 ];
 
 // NEW tags in the JUMP menu: CHANGED_IN maps a jump key to the build that last changed that screen; bump the entry with every publish that touches the screen.
-var CHANGED_IN = { rekycPick: 854, rekycPin: 864, pinKycIntro: 854, pinKycDoc: 869, pinKycVerifying: 870, pinNew: 864, document: 869, welcome: 873, unlock: 865, accounts: 854, profile: 864, home: 870, contact: 869, account: 854, phone: 865, verifying: 870, loginPhone: 865, pinDone: 859, pcResult: 854, fundsPersonal: 869, fundsBusiness: 869, address: 854, pinPhone: 865, pcPhone: 865, netkiDui: 854, netkiPassport: 854, netkiBusiness: 854, verifyingBiz: 870, pcIntro: 859, pcDoc: 869, loginPin: 864, bioOffer: 854, pinCreate: 864, idDetails: 869, documentBusiness: 869, pcVerifying: 870, rekycLogin: 854, rekycResume: 865, rekycRescan: 869, acctMixed: 854, idDetailsBusiness: 869, pep: 869, declaration: 869, outcome: 870, reviewStatus: 859, pinLimit: 854, pcLimit: 854, docsUpdate: 859, register: 854, homeAbroad: 854 };
+var CHANGED_IN = { rekycPick: 854, rekycPin: 864, pinKycIntro: 854, pinKycDoc: 869, pinKycVerifying: 870, pinNew: 864, document: 869, welcome: 874, unlock: 865, accounts: 854, profile: 864, home: 870, contact: 869, account: 854, phone: 865, verifying: 870, loginPhone: 865, pinDone: 859, pcResult: 854, fundsPersonal: 869, fundsBusiness: 869, address: 854, pinPhone: 865, pcPhone: 865, netkiDui: 854, netkiPassport: 854, netkiBusiness: 854, verifyingBiz: 870, pcIntro: 859, pcDoc: 869, loginPin: 864, bioOffer: 854, pinCreate: 864, idDetails: 869, documentBusiness: 869, pcVerifying: 870, rekycLogin: 854, rekycResume: 865, rekycRescan: 869, acctMixed: 854, idDetailsBusiness: 869, pep: 869, declaration: 869, outcome: 870, reviewStatus: 859, pinLimit: 854, pcLimit: 854, docsUpdate: 859, register: 854, homeAbroad: 854 };
 // Per-viewer seen state: this browser's localStorage, with an in-memory fallback. Prototype only.
 var SEEN_MEM = {};
 function seenMap() {
@@ -1184,6 +1186,69 @@ class Component extends DCLogic {
       };
       document.addEventListener('mouseover', tipCol, true); document.addEventListener('focusin', tipCol, true);
     }
+    // No widowed words (build 802) where the browser cannot do it by itself (build 874). A browser that knows text-wrap: pretty keeps a lone word off a last line, and nothing here runs. In one that does not (Safari before 26, so every browser on an iPhone before iOS 26) this joins the last two words of a text with a no-break space when its last line holds one word: after a screen is drawn and whenever its texts change. It measures first, so a text without a lone last word is never touched, and it takes the join back when the two words together do not fit their box. Installed once per page; boards mounted here are covered too. window.__chivoWidowsForce = true, set before this runs, makes it run in any browser (for tests).
+    /* widows:start */
+    (function () {
+      if (typeof window === 'undefined' || typeof document === 'undefined' || !window.MutationObserver || !window.getComputedStyle || !document.createRange || !document.createTreeWalker || window.__chivoWidows) return;
+      window.__chivoWidows = 'off';
+      var knows = false; try { knows = !!(window.CSS && CSS.supports && CSS.supports('text-wrap', 'pretty')); } catch (x) {}
+      if (knows && !window.__chivoWidowsForce) return;
+      window.__chivoWidows = 'on';
+      var NB = '\u00a0', SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, SELECT: 1, OPTION: 1 }, busy = false, obs = null;
+      var rects = function (tn, a, b) { var r = document.createRange(); r.setStart(tn, a); r.setEnd(tn, b); return r.getClientRects(); };
+      // The element in which this node's text ends a line: nothing follows it there but white space, a line break or a block, in its parent and in every inline parent above. null when more of the sentence follows on the same line, so a word in the middle of a sentence is never joined.
+      var block = function (n) {
+        for (var ended = false; ;) {
+          for (var x = n.nextSibling; x && !ended; x = x.nextSibling) {
+            if (x.nodeType === 3) { if (/\S/.test(x.data)) return null; continue; }
+            if (x.nodeType !== 1) continue;
+            var d = x.tagName === 'BR' ? 'block' : window.getComputedStyle(x).display;
+            if (d === 'none') continue;
+            if (d.indexOf('inline') === 0 || d === 'contents') return null;
+            ended = true;
+          }
+          var p = n.parentNode; if (!p || p.nodeType !== 1 || SKIP[p.tagName]) return null;
+          var cs = window.getComputedStyle(p); if (cs.display !== 'inline' && cs.display !== 'contents') return { el: p, cs: cs };
+          n = p;
+        }
+      };
+      var one = function (tn) {
+        var s = tn.data; if (tn.__chivoNoJoin === s) return;
+        // three words or more, and an ordinary space before the last one (a no-break space there means it is joined already)
+        var m = /\S\s+(\S+)([ \t\n\r\f]+)(\S+)\s*$/.exec(s); if (!m) return;
+        var b = block(tn); if (!b) return;
+        var ws = b.cs.whiteSpace || ''; if (/nowrap/.test(ws) || ws === 'pre' || (/pre|break-spaces/.test(ws) && /[\n\r]/.test(m[2]))) return;
+        var e3 = s.replace(/\s+$/, '').length, b3 = e3 - m[3].length, e2 = b3 - m[2].length, b2 = e2 - m[1].length;
+        var A = rects(tn, b3, e3), B = rects(tn, b2, e2); if (!A.length || !B.length) return;
+        var a = A[0], p = B[B.length - 1]; if (!(a.height > 0) || a.top - p.top <= Math.max(2, a.height * 0.5)) return;
+        // the last word stands alone on its line: join it to the word before, then see that the two fit
+        tn.data = s.slice(0, e2) + NB + s.slice(b3);
+        var J = rects(tn, b2, e2 + 1 + m[3].length), box = b.el.getBoundingClientRect(), ok = J.length > 0;
+        var left = box.left + (parseFloat(b.cs.borderLeftWidth) || 0) + (parseFloat(b.cs.paddingLeft) || 0), right = box.right - (parseFloat(b.cs.borderRightWidth) || 0) - (parseFloat(b.cs.paddingRight) || 0);
+        for (var i = 0; ok && i < J.length; i++) if (Math.abs(J[i].top - J[0].top) > 1 || J[i].right > right + 1 || J[i].left < left - 1) ok = false;
+        if (!ok) { tn.data = s; tn.__chivoNoJoin = s; } else tn.__chivoJoin = { was: s, is: tn.data };
+        window.__chivoWidowsCount = window.__chivoWidowsCount || { joined: 0, left: 0 }; window.__chivoWidowsCount[ok ? 'joined' : 'left']++;
+      };
+      var each = function (fn) {
+        var roots = document.querySelectorAll('[data-lang]');
+        for (var i = 0; i < roots.length; i++) { var w = document.createTreeWalker(roots[i], 4, null, false), n, list = []; while ((n = w.nextNode())) list.push(n); for (var j = 0; j < list.length; j++) fn(list[j]); }
+      };
+      // resized: the phone took another size (the SIZE pill of build 873 sets data-size on it). Texts wrap anew there, so every join is taken back first and decided again at the new width.
+      var run = function (resized) {
+        if (busy) return; busy = true;
+        try {
+          if (resized === true) each(function (tn) { var k = tn.__chivoJoin; if (k && tn.data === k.is) tn.data = k.was; tn.__chivoJoin = null; tn.__chivoNoJoin = null; });
+          each(one);
+        } catch (x) {}
+        if (obs) obs.takeRecords(); busy = false;
+      };
+      obs = new MutationObserver(function (list) { var resized = false; for (var i = 0; list && i < list.length; i++) if (list[i].type === 'attributes') resized = true; run(resized); });
+      obs.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['data-size'] });
+      if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function () { run(); });
+      if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { run(); });
+      run();
+    })();
+    /* widows:end */
     // lang: 'en' | 'es', from the switch on Welcome or on the testing guide.
     // path: the branch the user took (register or login). screen: the mounted screen ('welcome' is this board's own markup).
     // kyc: 'pre' | 'post': a stand-in for whether this user is re-verified in 4.0. Starts at 'pre' (RE-KYC’D: FALSE): most users at launch will not have re-verified yet. The pill flips it; reaching Home sets 'post'.
@@ -1258,10 +1323,11 @@ class Component extends DCLogic {
       { k: L('Screen', 'Pantalla'), v: L('Welcome', 'Bienvenida') + ' · Main.dc.html' },
       { k: L('Log in', 'Inicio de sesión'), v: L('New device or after log out: privacy notice → phone number → SMS code → PIN\nKnown device: PIN or biometrics, then the updated-terms screen (L15) when a new version of the Privacy Policy or the Terms & Conditions must be accepted again\nAssumes whether the account is re-verified is known only after the SMS code', 'Dispositivo nuevo o después de cerrar sesión: aviso de privacidad → número de celular → código SMS → PIN\nDispositivo conocido: PIN o biometría, y luego la pantalla de términos actualizados (L15) cuando una versión nueva de la Política de Privacidad o de los Términos y Condiciones debe aceptarse otra vez\nSe asume que solo después del código SMS se sabe si la cuenta está reverificada') },
       { k: L('Test pills', 'Píldoras de prueba'), v: L('RE-KYC’D: ', 'RE-KYC: ') + (s.kyc === 'post' ? L('TRUE', 'SÍ') : L('FALSE', 'NO')) + ' · ' + L('DEVICE: ', 'DISPOSITIVO: ') + (s.device === 'known' ? L('KNOWN', 'CONOCIDO') : L('NEW', 'NUEVO')) + ' · ' + (s.kyc === 'post' ? L('ACCOUNTS: ', 'CUENTAS: ') + (verOld(s).length ? oldIds(s).length : (s.acctCount || 1)) : L('ID SCAN DONE: ', 'ESCANEO DE ID: ') + idScanV) + L('. Tooltips say what each one simulates. RE-KYC’D → FALSE also resets DEVICE to NEW and ID SCAN DONE to NO', '. Las descripciones emergentes dicen qué simula cada una. RE-KYC → NO también vuelve DISPOSITIVO a NUEVO y ESCANEO DE ID a NO') },
-      { k: L('Language', 'Idioma'), v: L('English. ES / EN toggle: the product’s language choice, applied to every screen. Spanish is a draft; Netki’s Spanish is a placeholder', 'Español. Selector ES / EN: la elección de idioma del producto, aplicada a todas las pantallas. El español es un borrador; el de Netki es provisional') },
+      { k: L('Language', 'Idioma'), v: L('English. ES / EN toggle: the product’s language choice, applied to every screen. The Spanish is approved', 'Español. Selector ES / EN: la elección de idioma del producto, aplicada a todas las pantallas. El español está aprobado') },
       { k: L('Copy', 'Textos'), v: L('Every text the user sees, EN and ES, must be served or remotely configurable, so copy can change without an app release\nThe full list, screen by screen, is the spreadsheet “Chivo text inventory”. It is generated from these files, where most texts sit in a table named STR', 'Cada texto que ve el usuario, en EN y ES, debe servirse o ser configurable de forma remota, para que los textos cambien sin publicar la app\nLa lista completa, pantalla por pantalla, es la hoja de cálculo “Chivo text inventory”. Se genera a partir de estos archivos, donde la mayoría de los textos están en una tabla llamada STR') },
       { k: L('Server errors', 'Errores del servidor'), v: L('Any server call can fail. Show “Something went wrong. Please check your connection and try again.” in place, with a retry; keep what the user entered', 'Cualquier llamada al servidor puede fallar. Mostrar “Algo salió mal. Por favor, revisa tu conexión e inténtalo de nuevo.” en el mismo lugar, con reintento; conservar lo que la persona ingresó') },
       { k: L('Values', 'Valores'), v: L('The time limits, attempt limits and lockouts in these notes are decided. Engineering checks each against the AlphaPoint back end, which may already set some\nSMS code: expires after 5 minutes; stops after 5 wrong entries; 60 s before a resend; at most 5 codes an hour per number and per device\nSession: 30 minutes without activity\nPIN: 5 wrong PINs lock it; the lock does not expire; only a PIN reset lifts it\nSMS code reused for a PIN reset: 10 minutes from verification, fixed\nUnused device: forgotten after 90 days\nFailed ID checks: at most 3 per account in 24 hours in PIN reset, and 3 in Change phone, counted separately; then no new check in that flow for 24 hours\nDocument lookups in those two flows: at most 5 an hour per device\nEmail confirmation link: 72 hours\nRegistration in progress: 30 days from PIN creation\nNetki: unlimited user retakes. ID check result: no callback 30 s after submission → poll every 30 s for 5 minutes, then every 15 minutes for 24 hours; then “no result”', 'Los límites de tiempo, los límites de intentos y los bloqueos de estas notas están decididos. Ingeniería verifica cada uno contra el back end de AlphaPoint, que puede fijar algunos\nCódigo SMS: vence a los 5 minutos; deja de funcionar tras 5 intentos fallidos; 60 s antes de reenviar; máximo 5 códigos por hora por número y por dispositivo\nSesión: 30 minutos de inactividad\nPIN: 5 PIN incorrectos lo bloquean; el bloqueo no vence; solo un restablecimiento de PIN lo quita\nCódigo SMS reutilizado para restablecer el PIN: 10 minutos desde la verificación, fijos\nDispositivo sin uso: se olvida a los 90 días\nVerificaciones de ID fallidas: máximo 3 por cuenta en 24 horas en Restablecer PIN, y 3 en Cambio de número, contadas por separado; luego ninguna verificación nueva en ese flujo por 24 horas\nBúsquedas de documento en esos dos flujos: máximo 5 por hora por dispositivo\nEnlace de confirmación de correo: 72 horas\nRegistro en curso: 30 días desde la creación del PIN\nNetki: repeticiones de la persona sin límite. Resultado de la verificación de ID: sin callback a los 30 s del envío → consultar cada 30 s durante 5 minutos, luego cada 15 minutos durante 24 horas; luego “sin resultado”') },
+      { k: L('Text wrapping', 'Ajuste de texto'), v: L('No text ends on a line that holds a single word: on every screen and in every tray, in English and in Spanish\nApplies to every text that takes two lines or more: titles, body copy, helper and error text, and the text of cards, checkboxes and list rows\nHow: the app keeps the last two words of such a text together when it draws the text, with a no-break space between them or with the platform’s own control for short last lines. Phones differ in width and text size, so no line break is written into a string\nException: when the two words together are wider than the text’s box, they wrap as usual\nIn this prototype: a browser that knows “text-wrap: pretty” does this by itself; in any other the last two words are joined after a screen is drawn', 'Ningún texto termina en una línea con una sola palabra: en todas las pantallas y en todas las bandejas, en inglés y en español\nSe aplica a todo texto que ocupa dos líneas o más: títulos, texto de cuerpo, textos de ayuda y de error, y el texto de tarjetas, casillas y filas de lista\nCómo: la app mantiene juntas las dos últimas palabras de un texto así al dibujarlo, con un espacio de no separación entre ellas o con el control propio de la plataforma para últimas líneas cortas. Los teléfonos varían en ancho y en tamaño de texto, así que no se escribe ningún salto de línea en un texto\nExcepción: cuando las dos palabras juntas son más anchas que la caja del texto, se ajustan como siempre\nEn este prototipo: un navegador que conoce “text-wrap: pretty” lo hace solo; en cualquier otro, las dos últimas palabras se unen después de dibujar la pantalla') },
       { k: L('App version', 'Versión de la app'), v: L('The footer line ends with the version and the build number of the installed app: “v” and the version number, a space, the word for build and the build number\nVersion number: iOS CFBundleShortVersionString, Android versionName, read from the installed build, never typed in\nBuild number: supplied by engineering, read from the installed build (normally iOS CFBundleVersion, Android versionCode), never typed in\nThe word for build follows the app’s language: “Build” in English, “Compilación” in Spanish. The company name, the version and the build number are the same in both\nDemo values: v4.00 and ###. ### stands for the build number; it is not the prototype’s own build number, which the test pills show under the logo', 'La línea al pie termina con la versión y el número de compilación de la app instalada: “v” y el número de versión, un espacio, la palabra para compilación y el número de compilación\nNúmero de versión: iOS CFBundleShortVersionString, Android versionName, leído de la compilación instalada, nunca escrito a mano\nNúmero de compilación: lo proporciona ingeniería, leído de la compilación instalada (normalmente iOS CFBundleVersion, Android versionCode), nunca escrito a mano\nLa palabra para compilación sigue el idioma de la app: “Build” en inglés, “Compilación” en español. El nombre de la empresa, la versión y el número de compilación son iguales en ambos\nValores de demostración: v4.00 y ###. ### representa el número de compilación; no es el número de compilación del prototipo, que las píldoras de prueba muestran bajo el logo') },
       { k: L('Not built', 'No construido'), v: L('Point of Sale', 'Punto de venta') },
       { k: L('Next', 'Siguiente'), v: L('Register → Privacy notice · PrivacyRegister.dc.html\nLog in, new device → Privacy notice · PrivacyLogin.dc.html\nLog in, known device → PIN or biometrics · Unlock.dc.html (the app opens there, never on Welcome)', 'Registrarse → Aviso de privacidad · PrivacyRegisterEs.dc.html\nIniciar sesión, dispositivo nuevo → Aviso de privacidad · PrivacyLoginEs.dc.html\nIniciar sesión, dispositivo conocido → PIN o biometría · Unlock.dc.html (la app abre ahí, nunca en Bienvenida)') },
@@ -1343,7 +1409,7 @@ class Component extends DCLogic {
       closeJump: function () { self.setState({ jumpOpen: false }); },
       jumpNow: jLabel(jw, en),
       jumpRows: jumpRows,
-      buildLine: en ? 'Last Synced: ' + BUILD_LINE.split(' · ').slice(1).join(' · ') : 'Última sincronización: ' + buildLineEs(BUILD_LINE.split(' · ').slice(1).join(' · ')), engLabel: L('ENG COPY: BUILD 873', 'COPIA ING: COMPILACIÓN 873'), buildFont: L('12px', '11px'),
+      buildLine: en ? 'Last Synced: ' + BUILD_LINE.split(' · ').slice(1).join(' · ') : 'Última sincronización: ' + buildLineEs(BUILD_LINE.split(' · ').slice(1).join(' · ')), engLabel: L('ENG COPY: BUILD 874', 'COPIA ING: COMPILACIÓN 874'), buildFont: L('12px', '11px'),
       // SCREEN NAME pill: copies the current screen reference so a review comment can say which screen it is about.
       copyScreenTag: function () { var tag = (JNUM[jw] ? JNUM[jw] + ' · ' : '') + jLabel(jw, en) + ' · ' + (en ? BUILD_LINE : buildLineEs(BUILD_LINE)).split(' · ')[0]; copyText(tag); if (self.tagTimer) clearTimeout(self.tagTimer); self.tagTimer = setTimeout(function () { self.setState({ tagCopied: false }); }, 1400); self.setState({ tagCopied: true }); },
       screenPillLabel: s.tagCopied ? L('COPIED', 'COPIADO') : L('SCREEN NAME', 'PANTALLA'),
