@@ -263,7 +263,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #F9AE00;outline-offset:2p
 </sc-if>
 <sc-if value="{{screenHome}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
-<dc-import name="Home" lang="{{lang}}" langPill="{{noLangPill}}" navy="{{navy}}" region="{{homeRegion}}" email="{{homeEmailState}}" emailAddr="{{homeEmailAddr}}" account="{{homeAccount}}" displayName="{{homeName}}" usd="{{homeUsd}}" profile="{{homeProfile}}" editEmail="{{homeEditEmail}}" exit="{{homeExit}}" back="{{homeBack}}" notifications="{{push}}" onNotifications="{{setPush}}" asked="{{homeAsked}}" onAsked="{{setHomeAsked}}" report="{{devReport}}" hint-size="390px,844px"></dc-import>
+<dc-import name="Home" lang="{{lang}}" langPill="{{noLangPill}}" navy="{{navy}}" region="{{homeRegion}}" email="{{homeEmailState}}" emailAddr="{{homeEmailAddr}}" account="{{homeAccount}}" displayName="{{homeName}}" usd="{{homeUsd}}" photo="{{profilePhoto}}" profile="{{homeProfile}}" editEmail="{{homeEditEmail}}" exit="{{homeExit}}" back="{{homeBack}}" notifications="{{push}}" onNotifications="{{setPush}}" asked="{{homeAsked}}" onAsked="{{setHomeAsked}}" report="{{devReport}}" hint-size="390px,844px"></dc-import>
 </div>
 </sc-if>
 <!-- Known device: Log in with DEVICE: KNOWN opens here: the PIN or biometrics, no phone number and no SMS code. -->
@@ -324,7 +324,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #F9AE00;outline-offset:2p
 <!-- Profile: the email on the account (edit, resend, status) and Log out. Opened from the Profile tab on Home and from Change email on the nudge. -->
 <sc-if value="{{screenProfile}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
-<dc-import name="Profile" lang="{{lang}}" langPill="{{noLangPill}}" navy="{{navy}}" account="{{homeAccount}}" email="{{homeEmailState}}" emailAddr="{{homeEmailAddr}}" startEdit="{{profileEdit}}" name="{{profileName}}" save="{{profileSave}}" logout="{{doLogout}}" back="{{profileBack}}" page="{{profilePage}}" onPage="{{profileSetPage}}" changePin="{{profileChangePin}}" changePhone="{{profileChangePhone}}" onLang="{{profileSetLang}}" bio="{{profileBio}}" onBio="{{profileSetBio}}" report="{{devReport}}" hint-size="390px,844px"></dc-import>
+<dc-import name="Profile" lang="{{lang}}" langPill="{{noLangPill}}" navy="{{navy}}" account="{{homeAccount}}" email="{{homeEmailState}}" emailAddr="{{homeEmailAddr}}" startEdit="{{profileEdit}}" name="{{profileName}}" save="{{profileSave}}" logout="{{doLogout}}" back="{{profileBack}}" page="{{profilePage}}" onPage="{{profileSetPage}}" changePin="{{profileChangePin}}" changePhone="{{profileChangePhone}}" onLang="{{profileSetLang}}" bio="{{profileBio}}" onBio="{{profileSetBio}}" photo="{{profilePhoto}}" onPhoto="{{profileSetPhoto}}" report="{{devReport}}" hint-size="390px,844px"></dc-import>
 </div>
 </sc-if>
 
@@ -621,6 +621,8 @@ var BUILD_LINE = 'build 872 · Dec 30, 2026 · 7:12 AM PT · 15:12 GMT';
 
 // Change log for the CHANGE LOG pill: one line per build, newest first; prepend a line on every publish. Builds 512 to 697 are in the project doc claude/chivo-prototype-changelog-512-697.md.
 var CHANGELOG = [
+  { en: 'POST-KYC 16 · Dec 30, 2026 · 9:01 AM PT · 17:01 GMT · HOME: THE SEVEN OPEN POINTS, DECIDED (Jeff, Dec 30, line by line). The profile circle stays and shows the profile photo once one is set on Profile. The total stays exact, with cents (“it must show the exact balance inclusive of cents”). No USD tag on the screen: “$” means dollars, “BTC” marks Bitcoin. Refresh stays an icon. The greeting keeps the first name. In the list a Bitcoin row leads with the Bitcoin amount, with its dollar value under it, as the balance card does (“agreed make the change”). The scan icon is Google’s Material icon for scanning a QR code (“whatever is the most commonly understood icon”); it was the icon of his Figma frame.',
+    es: 'POST-KYC 16 · Dec 30, 2026 · 9:01 AM PT · 17:01 GMT · INICIO: LOS SIETE PUNTOS ABIERTOS, DECIDIDOS (Jeff, 30 dic, línea por línea). El círculo de perfil se queda y muestra la foto de perfil cuando se ha elegido una en Perfil. El total sigue exacto, con centavos (“it must show the exact balance inclusive of cents”). Ninguna etiqueta USD en la pantalla: “$” significa dólares, “BTC” marca Bitcoin. Actualizar sigue como ícono. El saludo conserva el nombre de pila. En la lista, una fila de Bitcoin empieza con la cantidad de Bitcoin, con su valor en dólares debajo, como la tarjeta de saldos (“agreed make the change”). El ícono de escanear es el de Material de Google para escanear un código QR (“whatever is the most commonly understood icon”); era el ícono de su marco de Figma.' },
   { en: 'POST-KYC 15 · Dec 30, 2026 · 8:45 AM PT · 16:45 GMT · SETTINGS: THE ROW READS “CHANGE NUMBER” (Jeff, Dec 30: “yes”). In Settings the row that opens the Change Number flow reads “Change Number” in English. It read “Change Phone”, while its Spanish already read “Cambiar número” and the flow it opens is the one called Change Number. Copy only, English only.',
     es: 'POST-KYC 15 · Dec 30, 2026 · 8:45 AM PT · 16:45 GMT · CONFIGURACIÓN: LA FILA DICE “CHANGE NUMBER” EN INGLÉS (Jeff, 30 dic: “yes”). En Configuración, la fila que abre el flujo para cambiar el número dice “Change Number” en inglés. Decía “Change Phone”; el español ya decía “Cambiar número”, y el flujo que abre se llama Change Number en inglés. Solo textos, solo en inglés.' },
   { en: 'POST-KYC 14 · Dec 30, 2026 · 7:55 AM PT · 15:55 GMT · TWO NAMES AS THE REVIEWED SCREENS HAVE THEM. Profile’s link and the row of More Information read “Terms & Conditions” / “Términos y Condiciones”, and the row Privacy Policy reads “Política de Privacidad” in Spanish: the wording of the registration screens, which the reviewers signed off. They read “Terms and Conditions” / “Términos y condiciones” and “Política de privacidad”. Found while the standalone’s new Spanish was listed for the copy review sheet (Jeff: “add all new spanish to the review sheet”). Copy only.',
@@ -1370,7 +1372,7 @@ class Component extends DCLogic {
       closeJump: function () { self.setState({ jumpOpen: false }); },
       jumpNow: jLabel(jw, en),
       jumpRows: jumpRows,
-      buildLine: en ? 'On master ' + BUILD_LINE : 'Sobre el maestro: ' + buildLineEs(BUILD_LINE), pkLabel: L('POST-KYC STANDALONE: BUILD 15', 'POST-KYC INDEPENDIENTE: COMPILACIÓN 15'), buildFont: L('12px', '11px'),
+      buildLine: en ? 'On master ' + BUILD_LINE : 'Sobre el maestro: ' + buildLineEs(BUILD_LINE), pkLabel: L('POST-KYC STANDALONE: BUILD 16', 'POST-KYC INDEPENDIENTE: COMPILACIÓN 16'), buildFont: L('12px', '11px'),
       // SCREEN NAME pill: copies the current screen reference so a review comment can say which screen it is about.
       copyScreenTag: function () { var tag = (JNUM[jw] ? JNUM[jw] + ' · ' : '') + jLabel(jw, en) + ' · ' + (en ? BUILD_LINE : buildLineEs(BUILD_LINE)).split(' · ')[0]; copyText(tag); if (self.tagTimer) clearTimeout(self.tagTimer); self.tagTimer = setTimeout(function () { self.setState({ tagCopied: false }); }, 1400); self.setState({ tagCopied: true }); },
       screenPillLabel: s.tagCopied ? L('COPIED', 'COPIADO') : L('SCREEN NAME', 'PANTALLA'),
@@ -1544,6 +1546,8 @@ class Component extends DCLogic {
       profileSetLang: function (l) { self.setState({ lang: l === 'es' ? 'es' : 'en' }); },
       // The biometric switch of Settings is the same setting the offer (L5) sets and the unlock screen (L6) reads.
       profileBio: s.bioOn ? 'on' : '', profileSetBio: function (on) { self.setState({ bioOn: !!on }); },
+      // The profile photo: set on Profile, shown there and in the profile circle of Home.
+      profilePhoto: s.photoSet ? 'on' : '', profileSetPhoto: function (on) { self.setState({ photoSet: !!on }); },
       profileSave: function (p) { self.setState({ emailOver: (p && p.state) || 'unconfirmed', emailAddrOver: (p && p.email) || '', profileEdit: false }); },
       // Change phone number: the abridged KYC flow; state.pc marks it so the shared Netki and Verifying boards swap their copy and destinations.
       screenPcIntro: scr === 'pcIntro',

@@ -19,8 +19,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pk'
 import profile_pages as PP   # the Profile section: Profile's rows and every page under them
 
 PK, OUTPK, OUTPK_RIG = HERE + '/pk', HERE + '/outpk', HERE + '/outpk_rig'
-PK_BUILD = 15
-PK_STAMP = 'Dec 30, 2026 · 8:45 AM PT · 16:45 GMT'
+PK_BUILD = 16
+PK_STAMP = 'Dec 30, 2026 · 9:01 AM PT · 17:01 GMT'
 PK_DATE_EN, PK_DATE_ES = 'Dec 30, 2026', '30 dic 2026'
 PK_ARTIFACT = '50e41bd1-59eb-460f-98d7-05296156c9c5'   # the standalone: https://claude.ai/artifact/AzMEDNFMZrva7yXk97MBcp (a Design artifact, created Dec 29, 2026; its assets are copies of the master's, ids in pk/ids.json)
 PK_TITLE = 'Chivo 4.0 – Post-KYC prototype (standalone)'   # the artifact's title; canvas.json carries the same
@@ -50,6 +50,18 @@ def svg(name, uid, style=''):
     return re.sub(r'>\s*\n\s*<', '><', s)
 
 def icon_scan():
+    """The scan icon: Google's Material icon "QR code scanner", four corner marks around a QR code, the most commonly understood
+    one (Jeff, Dec 30, 2026: "I think we should use whatever is the most commonly understood icon"). The drawing is the one on
+    Jeff's Figma page beside the Home frame, labelled "Google Materials Icons" (file Chivo Visual Design, node 933:23). Its export,
+    pk/icons/scan_material.svg, also holds the button's own tile; only the icon's path is used, in white, 26px wide.
+    icon_scan_frame() below is the icon of his frame, which builds 1 to 15 had: to go back, call it in home_pk."""
+    s = open(PK + '/icons/scan_material.svg', encoding='utf-8').read()
+    d = re.search(r'<path id="Vector" d="([^"]+)" fill="#121A3A"', s).group(1)
+    assert re.fullmatch(r'[MLHVZ0-9. ]+', d), 'scan_material.svg: unexpected path data'
+    return ('<svg aria-hidden="true" width="26" height="26" viewBox="10 9 28.8 28.8" fill="none" style="display: block; flex: none">'
+            '<path d="%s" fill="#FFFFFF"></path></svg>' % d)
+
+def icon_scan_frame():
     """The scan icon as the frame builds it: the four corners (a 20px drawing at 3.5, 3.5 of a 27px box), three small
     squares and two dots."""
     d = re.search(r' d="([^"]+)"', open(PK + '/icons/scan_corners.svg', encoding='utf-8').read()).group(1)
@@ -103,17 +115,32 @@ def move_pill(t, handler, pos, tip_at=None):
 
 # ---- Home ------------------------------------------------------------------------------------------------------
 # The DEV row Draft: what on Home comes from where, and what still waits for Jeff. One case per line (\n inside the note).
-DRAFT_EN = ('POST-KYC DRAFT, not approved. From Jeff’s Figma frame 05_Hola-Juan: the navy bar, scan, the total with USD, Receive and Send side by side, the white Transactions card and its rows, the floating tab bar'
+# The DEV row Amounts and name: what engineering builds on Home (Jeff's decisions of Dec 30 on the seven points that were Claude's).
+AMOUNTS_EN = ('The total is the exact balance, with cents: the dollars plus the dollar value of the Bitcoin. It is never rounded to whole dollars'
+              '\\n“$” means US dollars and “BTC” marks Bitcoin. No “USD” tag on this screen'
+              '\\nBitcoin: the Bitcoin amount leads and its dollar value sits under it, in the balance card and in the rows of the list. A dollar row shows the amount alone'
+              '\\nGreeting: the first name the app greets with on Home today (Personal) or the business name (Business). The prototype takes the first word of its sample name, which is a stand-in and not a rule for a person with two given names'
+              '\\nThe profile circle shows the profile photo once one is set on Profile and the initials until then; it opens Profile'
+              '\\nScan: Google’s Material icon “QR code scanner”'
+              '\\nDemo: $10.35, 0.00032170 BTC worth $32.17, four sample rows; the photo is a drawn figure')
+AMOUNTS_ES = ('El total es el saldo exacto, con centavos: los dólares más el valor en dólares del Bitcoin. Nunca se redondea a dólares enteros'
+              '\\n“$” significa dólares de EE. UU. y “BTC” marca Bitcoin. Ninguna etiqueta “USD” en esta pantalla'
+              '\\nBitcoin: la cantidad de Bitcoin va primero y su valor en dólares debajo, en la tarjeta de saldos y en las filas de la lista. Una fila en dólares muestra solo el monto'
+              '\\nSaludo: el nombre con el que la app saluda hoy en Inicio (Personal) o el nombre del negocio (Negocio). El prototipo toma la primera palabra de su nombre de ejemplo, que es un sustituto y no una regla para una persona con dos nombres'
+              '\\nEl círculo de perfil muestra la foto de perfil cuando se ha elegido una en Perfil y las iniciales hasta entonces; abre Perfil'
+              '\\nEscanear: el ícono “QR code scanner” de Material, de Google'
+              '\\nDemo: $10.35, 0.00032170 BTC que valen $32.17, cuatro filas de ejemplo; la foto es una figura dibujada')
+DRAFT_EN = ('POST-KYC DRAFT, not approved. From Jeff’s Figma frame 05_Hola-Juan: the navy bar, the scan button, the total, Receive and Send side by side, the white Transactions card and its rows, the floating tab bar'
             '\\nJeff, Dec 29, on post-KYC builds 2 and 3: Receive and Send are not gold; they are the app’s white button with the outline, because Home has no single main action. The current tab is a white pill with a navy icon and label, not the frame’s gold. The Confirm Your Email reminder sits under the bar, above the balances, and pushes the rest down while it shows. The test pills of this screen are one group behind one pill'
             '\\nJeff, Dec 29, on post-KYC build 1: the greeting is quieter, one line at the size of every bar title; the total and the pills are smaller; the Bitcoin pill shows the Bitcoin amount, with its dollar value under it, because a dollar figure beside the Bitcoin coin read as Bitcoin'
-            '\\nClaude’s pass, each point waiting for Jeff: the profile circle in place of the frame’s back arrow (it opens Profile); the account line under the greeting, where the master has it; cents in the total; Refresh as an icon beside View All'
+            '\\nJeff, Dec 30, on the seven points that were Claude’s: the profile circle stays in place of the frame’s back arrow and shows the photo once one is set; the total keeps its cents (“it must show the exact balance inclusive of cents”); no USD on the screen; Refresh stays an icon beside View All; the greeting keeps the first name; the Bitcoin rows of the list lead with the Bitcoin amount; the scan icon is the most commonly understood one, Google’s Material icon. The account line under the greeting is where the master has it'
             '\\nJeff, Dec 29, on post-KYC build 6: the track of the tab bar is slightly darker; the reminder’s close button is in its top right corner; with no transactions the line sits under the heading and the Centro Histórico drawing fills the card (ROWS pill); outside El Salvador the message ends with Chivo Support and the Support numbers, not a link to ChivoWallet.com/abroad. Receive and Send are not drawn outside El Salvador, which makes the room for the three numbers (Jeff: “7 is perfect”)'
             '\\nJeff, Dec 29, on post-KYC build 7: the balances are two rows in one card, the amount of each currency right-aligned with its unit and the dollar value of the Bitcoin under its amount (“agree lets go with 2 rows”); the pills are gone. The tray Turn On Notifications has the text he approved. The group of test pills is named TEST STATES'
             '\\nBy the master’s rules where the frame differs: Receive and Send 60px tall; View All as a semibold underlined link; the two tabs that are not current in the muted grey, Regular. The current tab’s label is Bold (the frame asks for Extra Bold, which the prototype does not load), and the three tabs are evenly spaced')
-DRAFT_ES = ('BORRADOR POST-KYC, sin aprobar. Del marco de Figma de Jeff 05_Hola-Juan: la barra azul marino, escanear, el total con USD, Recibir y Enviar lado a lado, la tarjeta blanca de Transacciones con sus filas, la barra de pestañas flotante'
+DRAFT_ES = ('BORRADOR POST-KYC, sin aprobar. Del marco de Figma de Jeff 05_Hola-Juan: la barra azul marino, el botón de escanear, el total, Recibir y Enviar lado a lado, la tarjeta blanca de Transacciones con sus filas, la barra de pestañas flotante'
             '\\nJeff, 29 dic, sobre las compilaciones post-KYC 2 y 3: Recibir y Enviar no son dorados; son el botón blanco con contorno de la app, porque Inicio no tiene una única acción principal. La pestaña actual es una píldora blanca con ícono y etiqueta en azul marino, no el dorado del marco. El aviso Confirma tu correo va bajo la barra, sobre los saldos, y empuja el resto hacia abajo mientras se muestra. Las píldoras de prueba de esta pantalla son un grupo tras una píldora'
             '\\nJeff, 29 dic, sobre la compilación post-KYC 1: el saludo es más discreto, una línea al tamaño de todos los títulos de barra; el total y las píldoras son más pequeños; la píldora de Bitcoin muestra la cantidad de Bitcoin, con su valor en dólares debajo, porque una cifra en dólares junto a la moneda de Bitcoin se leía como Bitcoin'
-            '\\nAporte de Claude, cada punto a la espera de Jeff: el círculo de perfil en lugar de la flecha de regreso del marco (abre Perfil); la línea de cuenta bajo el saludo, donde la tiene el maestro; centavos en el total; Actualizar como ícono junto a Ver todas'
+            '\\nJeff, 30 dic, sobre los siete puntos que eran de Claude: el círculo de perfil se queda en lugar de la flecha de regreso del marco y muestra la foto cuando hay una; el total conserva sus centavos (“it must show the exact balance inclusive of cents”); sin USD en la pantalla; Actualizar sigue como ícono junto a Ver todas; el saludo conserva el nombre de pila; las filas de Bitcoin de la lista empiezan con la cantidad de Bitcoin; el ícono de escanear es el más conocido, el de Material de Google. La línea de cuenta bajo el saludo va donde la tiene el maestro'
             '\\nJeff, 29 dic, sobre la compilación post-KYC 6: el carril de la barra de pestañas es un poco más oscuro; el botón de cerrar del aviso va en su esquina superior derecha; sin transacciones la línea va bajo el título y el dibujo del Centro Histórico llena la tarjeta (píldora FILAS); fuera de El Salvador el mensaje termina con Soporte Chivo y los números de Soporte, no con un enlace a ChivoWallet.com/abroad. Recibir y Enviar no se dibujan fuera de El Salvador, lo que da el espacio para los tres números (Jeff: “7 is perfect”)'
             '\\nJeff, 29 dic, sobre la compilación post-KYC 7: los saldos son dos filas en una tarjeta, la cantidad de cada moneda alineada a la derecha con su unidad y el valor en dólares del Bitcoin bajo su cantidad (“agree lets go with 2 rows”); las píldoras desaparecen. La bandeja Activa las notificaciones tiene el texto que aprobó. El grupo de píldoras de prueba se llama ESTADOS DE PRUEBA'
             '\\nSegún las reglas del maestro donde el marco difiere: Recibir y Enviar de 60px de alto; Ver todas como enlace seminegrita subrayado; las dos pestañas que no son la actual en gris atenuado, Regular. La etiqueta de la pestaña actual va en Bold (el marco pide Extra Bold, que el prototipo no carga), y las tres pestañas tienen el mismo espacio entre sí')
@@ -151,7 +178,7 @@ def home_pk(t):
         nudge = nudge.replace(a, b_)
     assert 'position: relative; padding: 8px 14px 4px 14px' in nudge
     body = open(PK + '/home_body.html', encoding='utf-8').read()
-    parts = {'ICON_SCAN': icon_scan(), 'COIN_USD': svg('coin_usd', 'cu', '; width: 28px; height: 28.7px'), 'COIN_BTC': svg('coin_btc', 'cb', '; width: 28px; height: 28.7px'),
+    parts = {'ICON_SCAN': icon_scan(), 'PHOTO': PP.PHOTO, 'COIN_USD': svg('coin_usd', 'cu', '; width: 28px; height: 28.7px'), 'COIN_BTC': svg('coin_btc', 'cb', '; width: 28px; height: 28.7px'),
              'ICON_RECEIVE': svg('btn_receive', 'br'), 'ICON_SEND': svg('btn_send', 'bs'), 'ICON_REFRESH': ICON_REFRESH,
              'ICON_TX': svg('tx_arrow', 'tx'), 'NUDGE': nudge, 'TABBAR': tabbar('home', None, 'openProfile', '{{dim}}'),
              'SUPPORT': support_rows(), 'ILLUS_CENTRO': ILLUS_CENTRO}
@@ -219,14 +246,20 @@ def home_pk(t):
             "      // ROWS pill: the sample transactions, or an account with none yet.\n"
             "      hasTx: !pkNoTx, noTx: pkNoTx,\n"
             "      txLabel: (lang === 'es' ? 'FILAS: ' : 'ROWS: ') + (pkNoTx ? '0' : '4'),\n"
-            "      toggleTx: function () { self.setState({ noTx: !pkNoTx }); },\n", 'Home: values')
-    # A Bitcoin row shows the dollar value with the Bitcoin amount under it, as the frame does (the master had them the other way round).
-    t = rep(t, "['received', 'bitcoin', '+0.00006260 BTC', '+$5.00 USD'], ['sent', 'bitcoin', '-0.00006263 BTC', '-$5.00 USD']]",
-            "['received', 'bitcoin', '+$5.00 USD', '0.00006260 BTC'], ['sent', 'bitcoin', '-$5.00 USD', '0.00006263 BTC']]", 'Home: sample rows')
+            "      toggleTx: function () { self.setState({ noTx: !pkNoTx }); },\n"
+            "      // The profile circle: the profile photo once one is set on Profile (the flow player holds it), the initials until then.\n"
+            "      hasPhoto: this.props.photo === 'on', noPhoto: this.props.photo !== 'on',\n", 'Home: values')
+    t = rep(t, '"displayName":{"editor":null},"profile":{"editor":null},', '"displayName":{"editor":null},"photo":{"editor":null},"profile":{"editor":null},', 'Home: photo prop')
+    # The list (Jeff, Dec 30): a Bitcoin row leads with the Bitcoin amount and carries its dollar value under it, as the balance card does
+    # ("agreed make the change"; builds 1 to 15 had the frame's order, dollars first), and no figure carries a USD tag: "$" means dollars and
+    # "BTC" marks Bitcoin ("Agreed"). The sign is on the amount that moved.
+    t = rep(t, "[['sent', 'dollars', '-$1.00 USD', ''], ['sent', 'dollars', '-$5.00 USD', ''], ['received', 'bitcoin', '+0.00006260 BTC', '+$5.00 USD'], ['sent', 'bitcoin', '-0.00006263 BTC', '-$5.00 USD']]",
+            "[['sent', 'dollars', '-$1.00', ''], ['sent', 'dollars', '-$5.00', ''], ['received', 'bitcoin', '+0.00006260 BTC', '$5.00'], ['sent', 'bitcoin', '-0.00006263 BTC', '$5.00']]", 'Home: sample rows')
 
     # DEV notes.
     t = rep(t, "      { k: L('Rule', 'Regla'), v: L('Placeholder of the app’s home screen.",
             "      { k: L('Draft', 'Borrador'), v: L('" + DRAFT_EN + "', '" + DRAFT_ES + "') },\n"
+            "      { k: L('Amounts and name', 'Montos y nombre'), v: L('" + AMOUNTS_EN + "', '" + AMOUNTS_ES + "') },\n"
             "      { k: L('Rule', 'Regla'), v: L('Placeholder of the app’s home screen.", 'Home: DEV draft row')
     t = rep(t, "The label under the greeting names the open account; no switching inside the app. Greeting: the person’s name (Personal) or the company name (Business)",
             "The line under the greeting names the open account; no switching inside the app. Greeting: one line, the first name (Personal) or the company name on up to two lines (Business)", 'Home: DEV account en')
@@ -285,8 +318,10 @@ def profile_pk(t):
 # ---- Main: opens on Home, the row of five at the top on Home, the standalone's label and change log ---------------------
 # The standalone's own change-log entries, newest first; the master's log follows them.
 PK_LOG = [
-    ('POST-KYC 15 · ' + PK_STAMP + ' · SETTINGS: THE ROW READS “CHANGE NUMBER” (Jeff, Dec 30: “yes”). In Settings the row that opens the Change Number flow reads “Change Number” in English. It read “Change Phone”, while its Spanish already read “Cambiar número” and the flow it opens is the one called Change Number. Copy only, English only.',
-     'POST-KYC 15 · ' + PK_STAMP + ' · CONFIGURACIÓN: LA FILA DICE “CHANGE NUMBER” EN INGLÉS (Jeff, 30 dic: “yes”). En Configuración, la fila que abre el flujo para cambiar el número dice “Change Number” en inglés. Decía “Change Phone”; el español ya decía “Cambiar número”, y el flujo que abre se llama Change Number en inglés. Solo textos, solo en inglés.'),
+    ('POST-KYC 16 · ' + PK_STAMP + ' · HOME: THE SEVEN OPEN POINTS, DECIDED (Jeff, Dec 30, line by line). The profile circle stays and shows the profile photo once one is set on Profile. The total stays exact, with cents (“it must show the exact balance inclusive of cents”). No USD tag on the screen: “$” means dollars, “BTC” marks Bitcoin. Refresh stays an icon. The greeting keeps the first name. In the list a Bitcoin row leads with the Bitcoin amount, with its dollar value under it, as the balance card does (“agreed make the change”). The scan icon is Google’s Material icon for scanning a QR code (“whatever is the most commonly understood icon”); it was the icon of his Figma frame.',
+     'POST-KYC 16 · ' + PK_STAMP + ' · INICIO: LOS SIETE PUNTOS ABIERTOS, DECIDIDOS (Jeff, 30 dic, línea por línea). El círculo de perfil se queda y muestra la foto de perfil cuando se ha elegido una en Perfil. El total sigue exacto, con centavos (“it must show the exact balance inclusive of cents”). Ninguna etiqueta USD en la pantalla: “$” significa dólares, “BTC” marca Bitcoin. Actualizar sigue como ícono. El saludo conserva el nombre de pila. En la lista, una fila de Bitcoin empieza con la cantidad de Bitcoin, con su valor en dólares debajo, como la tarjeta de saldos (“agreed make the change”). El ícono de escanear es el de Material de Google para escanear un código QR (“whatever is the most commonly understood icon”); era el ícono de su marco de Figma.'),
+    ('POST-KYC 15 · Dec 30, 2026 · 8:45 AM PT · 16:45 GMT · SETTINGS: THE ROW READS “CHANGE NUMBER” (Jeff, Dec 30: “yes”). In Settings the row that opens the Change Number flow reads “Change Number” in English. It read “Change Phone”, while its Spanish already read “Cambiar número” and the flow it opens is the one called Change Number. Copy only, English only.',
+     'POST-KYC 15 · Dec 30, 2026 · 8:45 AM PT · 16:45 GMT · CONFIGURACIÓN: LA FILA DICE “CHANGE NUMBER” EN INGLÉS (Jeff, 30 dic: “yes”). En Configuración, la fila que abre el flujo para cambiar el número dice “Change Number” en inglés. Decía “Change Phone”; el español ya decía “Cambiar número”, y el flujo que abre se llama Change Number en inglés. Solo textos, solo en inglés.'),
     ('POST-KYC 14 · Dec 30, 2026 · 7:55 AM PT · 15:55 GMT · TWO NAMES AS THE REVIEWED SCREENS HAVE THEM. Profile’s link and the row of More Information read “Terms & Conditions” / “Términos y Condiciones”, and the row Privacy Policy reads “Política de Privacidad” in Spanish: the wording of the registration screens, which the reviewers signed off. They read “Terms and Conditions” / “Términos y condiciones” and “Política de privacidad”. Found while the standalone’s new Spanish was listed for the copy review sheet (Jeff: “add all new spanish to the review sheet”). Copy only.',
      'POST-KYC 14 · Dec 30, 2026 · 7:55 AM PT · 15:55 GMT · DOS NOMBRES COMO LOS TIENEN LAS PANTALLAS REVISADAS. El enlace de Perfil y la fila de Más información dicen “Terms & Conditions” / “Términos y Condiciones”, y la fila de la política de privacidad dice “Política de Privacidad”: la redacción de las pantallas de registro, que el equipo revisor aprobó. Decían “Terms and Conditions” / “Términos y condiciones” y “Política de privacidad”. Se encontró al listar el español nuevo del prototipo independiente para la hoja de revisión de textos (Jeff: “add all new spanish to the review sheet”). Solo textos.'),
     ('POST-KYC 13 · Dec 30, 2026 · 7:48 AM PT · 15:48 GMT · SETTINGS: THE CHOSEN LANGUAGE IN NAVY (Jeff, on the walk-through of the open points of build 10: “agreed”). In Settings the ES / EN switch shows the chosen language in navy with white letters, the fill of a ticked box and of the switch above it. It was gold, the loudest thing on a screen that has no main action. Welcome keeps its gold, where the switch sits on navy. Decided the same morning, with nothing to build: Support is the three Chivo Support numbers (“its these numbers. done for now.”); on ATMs the link More Information opens the page More Information (“good for now”); the Face ID / fingerprint switch stays navy with the gold ring, and engineering may use the phone’s own switch tinted navy, without the ring. The DEV rows say so.',

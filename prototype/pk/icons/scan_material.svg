@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Escanear c&#195;&#179;digo" filter="url(#filter0_d_0_4)">
+<path d="M1 12C1 5.37258 6.37258 0 13 0H35C41.6274 0 47 5.37258 47 12V34C47 40.6274 41.6274 46 35 46H13C6.37258 46 1 40.6274 1 34V12Z" fill="white" fill-opacity="0.5" shape-rendering="crispEdges"/>
+<path id="Vector" d="M10 15.464V9H16.464V10.6H11.6V15.464H10ZM10 37.8V31.336H11.6V36.2H16.464V37.8H10ZM32.336 37.8V36.2H37.2V31.336H38.8V37.8H32.336ZM37.2 15.464V10.6H32.336V9H38.8V15.464H37.2ZM32.304 31.304H34.24V33.24H32.304V31.304ZM32.304 27.432H34.24V29.368H32.304V27.432ZM30.368 29.368H32.304V31.304H30.368V29.368ZM28.432 31.304H30.368V33.24H28.432V31.304ZM26.496 29.368H28.432V31.304H26.496V29.368ZM30.368 25.496H32.304V27.432H30.368V25.496ZM28.432 27.432H30.368V29.368H28.432V27.432ZM26.496 25.496H28.432V27.432H26.496V25.496ZM34.256 13.56V21.32H26.496V13.56H34.256ZM22.32 25.496V33.256H14.56V25.496H22.32ZM22.32 13.56V21.32H14.56V13.56H22.32ZM20.896 31.832V26.904H15.968V31.832H20.896ZM20.896 19.896V14.968H15.968V19.896H20.896ZM32.832 19.896V14.968H27.904V19.896H32.832Z" fill="#121A3A"/>
+</g>
+<defs>
+<filter id="filter0_d_0_4" x="0" y="0" width="48" height="48" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="0.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.105882 0 0 0 0 0.152941 0 0 0 0 0.341176 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_4"/>
+<feBlend mode="normal" in="BackgroundImageFix" in2="effect1_dropShadow_0_4" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+</filter>
+</defs>
+</svg>
