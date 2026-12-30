@@ -201,8 +201,10 @@ Dec 30, 2026: "i think card short is the right way since eveyrthing else is a ta
 cards as on Home (the account: photo, name, phone number and the email row; ATM, Top Up Your Chivo, Automatic
 Conversion; Settings, More Information, Support) with Log Out, Terms and Conditions and the version under them; the
 master's email card is a page of its own (Email Address, JUMP row A10, appended so that A2 to A9 keep their numbers);
-and every menu under Profile is a plain row with hairlines (`lrow`, `lrows`). The grey gradient row stays only where
-the master uses it, a choice between a few things: the three Support numbers. Ten pages: JUMP rows A2 to A10 and the
+and every menu under Profile is a plain row with hairlines (`lrow`, `lrows`). The grey gradient row with the icon in
+a circle stays only where the master uses it, a choice between a few things: the three Support numbers. The three
+options of Automatic Conversion are the master's own radio rows, grey too, and were not changed. Record:
+`claude/chivo-postkyc-changes-2026-12-30.md` in the Project. Ten pages: JUMP rows A2 to A10 and the
 PIN step for biometrics. The standalone has build numbers of its own (`PK_BUILD` in `postkyc.py`), so it
 never takes a number from the master's sequence.
 
