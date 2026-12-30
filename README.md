@@ -303,6 +303,18 @@ boards PrivacyRegister, PrivacyLogin and AbroadWeb no longer link to exactly tho
 surfer under its three numbers (`pk/illus/surfer_illus_alpha_tight@3x.png`, made by `pk/make_illus.py`, its asset id in
 `pk/ids.json`, its picture for the renderer in `render.js`).
 
+Post-KYC build 21 (Dec 30, 2026; Jeff, on four pictures of options): a row that opens a website shows the arrow leaving a box
+in place of the chevron and a second line, Opens chivowallet.com (`lrow` with an address: Top Up Your Chivo, Privacy Policy,
+Terms & Conditions; `lrow` refuses an address on another site, which would need a line of its own). Automatic Conversion has one
+line on top and a line under each choice (`radio2`), and no box under the choices. Withdraw Cash at an ATM sets its five steps out
+as rows under two headings, At the ATM and On your phone (`steps_places`), in shorter words; the tray Top Up at an ATM has its
+three steps as rows of the same kind (`steps`). One drawing to a page and none twice after log in (`illus`, `ILLUS`): the
+Maquilishuat on Settings, the Izalco volcano on ATMs, the palm on Email Address while the address is shown; none on Automatic
+Conversion; More Information has none yet. To place another drawing: add it to `SET` in `pk/make_illus.py` and run it, upload the
+file to the standalone and put its md5 and asset id into `pk/ids.json`, add its line to `BLOBS` in `render.js`, and its md5 and
+slot to `ILLUS`. The sheet's rows keep their numbers from this build on: `sheet_rows.py` takes the rows of the last build
+(`pk/sheet/postkyc_<n>.json`) as its seventh argument.
+
 The standalone's new copy is on the copy review sheet as a tab of its own, "Post-KYC (new)", since Dec 30, 2026 (Jeff:
 "add all new spanish to the review sheet"). `prototype/pk/sheet_rows.py` makes its rows: every English/Spanish pair
 that the standalone's boards hold and the master's do not, with the columns of the tab "New since sign-off"; how to
@@ -312,8 +324,8 @@ and the PIN step for biometrics. The standalone has build numbers of its own (`P
 never takes a number from the master's sequence.
 
 - Build: `cd prototype && python3 postkyc.py`.
-- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 20 on
-  master build 872: journeys 119 / 2,398 checks / 3 with failures, all three by design (the journeys of builds 866 and
+- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 21 on
+  master build 872: journeys 120 / 2,463 checks / 3 with failures, all three by design (the journeys of builds 866 and
   867 expect the row of five test pills at the bottom on L7 and L8, and here it is at the top, since Home has a title
   bar; the first change-log entry is the standalone's own); JUMP 61 rows in 2 languages, 2,509 checks / 0, English on
   Spanish 0; 748 suite 54 / 0; static 396 distinct, every one a button with no handler (the master's, Home's, since
@@ -321,7 +333,7 @@ never takes a number from the master's sequence.
   17 the two halves of Dollars / Bitcoin, Receive With Lightning and Request Amount on Receive Bitcoin, 16 of them; since
   build 18 Refresh on Home has a handler and Profile has no Terms link, 84 fewer; since build 20 the two legal rows of More
   Information are links, 8 fewer) or
-  one of the master's two duplicate DEV row names on Document; fuzz 300 runs / 0. (Build 19 on 872: journeys 118 / 2,365 / 3, static 404. Build 18 on 872: journeys 117 / 2,337 / 3, JUMP 2,509,
+  one of the master's two duplicate DEV row names on Document; fuzz 300 runs / 0. (Build 20 on 872: journeys 119 / 2,398 / 3, static 396. Build 19 on 872: journeys 118 / 2,365 / 3, static 404. Build 18 on 872: journeys 117 / 2,337 / 3, JUMP 2,509,
   static 404. Build 17 on 872: journeys 116 / 2,278 / 3,
   JUMP 2,505, static 488. Build 16 on 872: journeys 115 / 2,181 / 3,
   JUMP 59 rows, 2,437, static 472. Build 15 on 872: journeys 114 / 2,156 / 3, JUMP 2,433. Build 14 on 872: journeys 113 / 2,145 / 3. Build 13 on 872: journeys 112 / 2,132 / 3. Build 12 on 872: journeys 111 / 2,114 / 3.
@@ -342,12 +354,12 @@ never takes a number from the master's sequence.
   (`(?:stroke|fill)="#5C6279"`), which the master passes unchanged; and since post-KYC build 10 three counts are the
   standalone's (58 JUMP rows after Welcome in the build 852 journey since build 11, 57 at build 10; 41 fields in rule 35
   of the build 854 journey; and Profile's three trays in the table of the build 869 journey), with a journey of its
-  own, "Post-KYC 10 and 11: the Profile section", and since builds 12 to 20 nine more, "Post-KYC 12" to
-  "Post-KYC 20". Since build 18 the journey of master build 870 expects the second sentence of the tray Turn On
+  own, "Post-KYC 10 and 11: the Profile section", and since builds 12 to 21 ten more, "Post-KYC 12" to
+  "Post-KYC 21". Since build 18 the journey of master build 870 expects the second sentence of the tray Turn On
   Notifications as the standalone words it (`tray_pk` in `postkyc.py` changes it in Home, Verifying and Outcome).
-  Those three counts, that journey and the ten journeys fail on the master's `out/` until the section is merged, by design. Since build 12 the journey of
+  Those three counts, that journey and the eleven journeys fail on the master's `out/` until the section is merged, by design. Since build 12 the journey of
   master build 872 lets one more board hold the words "Build ###" and "Compilación ###": the standalone's Profile,
-  known by `data-pk-main`, for its version line; on the master's boards that check is as strict as before. In `render.js`: the pictures of the Centro Histórico and surfer drawings and the option
+  known by `data-pk-main`, for its version line; on the master's boards that check is as strict as before. In `render.js`: the pictures of the standalone's five placed drawings (Centro Histórico, surfer, Maquilishuat, Izalco, palm) and the option
   `scrollPk`. A note for any pass that adds a control: since master build 871 a click that is not on a `button`, `a`,
   `input`, `select`, `textarea`, `label`, a `contenteditable` element or an element with role button, radio, option,
   checkbox or switch counts as a tap on empty space (it brings hidden test pills back), so a control is never a bare `div` with a handler.
