@@ -17,7 +17,7 @@
 # To see the screens as a Safari that does not know text-wrap: pretty draws them (iOS 18 and earlier), render with
 #   CHIVO_CSS='*:not(h1):not(h2):not(h3):not([style*="text-wrap"]){text-wrap:wrap !important}'
 import sys, os, re, json, collections
-mask = lambda s: re.sub(r'\d', '#', s or '')   # a random SMS code differs between two runs of one engine too
+mask = lambda s: re.sub(r'\d', '#', (s or '').replace('\u00a0', ' '))   # a random SMS code differs between two runs of one engine too, and the no-widows helper of build 873 puts a no-break space between two words
 A, B = sys.argv[1], sys.argv[2]
 folders = sys.argv[3].split(',') if len(sys.argv) > 3 else sorted(d for d in os.listdir(A) if os.path.isdir(os.path.join(A, d)))
 TOL = 1.0      # px: a box that moves or grows by more than this is reported

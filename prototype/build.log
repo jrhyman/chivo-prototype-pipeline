@@ -1060,6 +1060,8 @@ Main                 872 DEV row App version, English, the first case           
 Main                 872 DEV row App version, English, the case of the language   1
 Main                 872 DEV row App version, Spanish, the first case             1
 Main                 872 DEV row App version, Spanish, the case of the language   1
+Main                 873 no widowed words where the browser does not know text-wrap: pretty 1
+Main                 873 DEV row on Welcome: Text wrapping                        1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3

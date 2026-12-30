@@ -7,6 +7,10 @@
 //   last line holds: what `engines.py` compares between two engines.
 //   CHIVO_CSS='<rules>' adds style rules after the page's own, to try a screen under another rule (for example without
 //   text-wrap: pretty, as a browser that does not know it draws the page).
+//   CHIVO_WIDOWS=1 runs Main's no-widows helper (build 873) in the page before the picture: the very block of Main.dc.html
+//   between its markers /* widows:start */ and /* widows:end */, forced on as window.__chivoWidowsForce does. The pictures
+//   are made from the rig's tree, where no board code runs, so without this they never show what the helper does.
+//   index.json then holds `widows`: how many texts it joined and how many it left because the two words did not fit.
 //   shots.json: [{id:'W', lang:'en', pills:['RESULT: SUCCESS'], wait:7000, name:'W_en', keepChrome:false, steps:[...]}]
 const fs = require('fs'); const path = require('path'); const { chromium, webkit } = require('playwright');
 const ENGINE = process.env.CHIVO_ENGINE === 'webkit' ? webkit : chromium; // build 872: Safari's engine on request
@@ -86,9 +90,14 @@ const open = (id, es) => { const w = ex.start(); if (es) w.click('ES'); if (id =
     // build 803: the emulator drops <style> nodes, so the Welcome splash styles (inside sc-if blocks in the real viewer) are re-added here from the board source according to the emulated state.
     { const inst = [...w.instances][0]; const st = inst && inst.state; if (st && board === 'Main' && st.screen === 'welcome' && st.splashOn && (st.splash === 'armed' || st.splash === 'playing')) { const src = fs.readFileSync(SRC + '/Main.dc.html', 'utf8'); const m = src.match(new RegExp('<sc-if value="\\{\\{' + (st.splash === 'armed' ? 'splashArmed' : 'splashPlaying') + '\\}\\}"[^>]*>\\s*<style>([\\s\\S]*?)</style>')); if (m) html = '<style>' + m[1] + '</style>' + html; } }
     const boards = board === 'Main' ? ['Main'] : ['Main', board];
+    if (process.env.CHIVO_WIDOWS) await p.goto('about:blank'); // a fresh window for every shot: the helper of the shot before must not do this shot's work
     await p.setContent(page_html(html, boards) + (process.env.CHIVO_CSS ? '<style>' + process.env.CHIVO_CSS + '</style>' : ''), { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
     // build 872: Safari's engine decodes a large picture after the load event, and a screenshot taken at once leaves the illustrations out: wait until every picture is decoded and a frame has been drawn
     await p.evaluate(() => Promise.all([...document.images].map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}))).then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))));
+    // build 873: with CHIVO_WIDOWS=1, Main's own no-widows helper, cut out of the board between its two markers and forced on
+    let widows; if (process.env.CHIVO_WIDOWS) { const src = fs.readFileSync(SRC + '/Main.dc.html', 'utf8'), m = /\/\* widows:start \*\/([\s\S]*?)\/\* widows:end \*\//.exec(src); if (!m) throw new Error('no widows helper in ' + SRC + '/Main.dc.html');
+      widows = await p.evaluate(code => { window.__chivoWidows = undefined; window.__chivoWidowsCount = { joined: 0, left: 0 }; window.__chivoWidowsForce = true; (0, eval)(code);
+        return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(Object.assign({ state: window.__chivoWidows }, window.__chivoWidowsCount))))); }, m[1]); }
     const fonts = await p.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family + ' ' + f.weight));
     if (s.anim != null) await p.evaluate(t => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; }); }, s.anim); // build 803: freeze the CSS animations at t ms
     // build 840: optional s.scroll = px; scrolls the screen's own scrolling area (the form above the buttons) before the picture, to see what is below the fold
@@ -109,16 +118,22 @@ const open = (id, es) => { const w = ex.start(); if (es) w.click('ES'); if (id =
       for (const e of document.body.querySelectorAll('*')) { const g = e.tagName.toLowerCase(); if (e.closest('svg') && g !== 'svg') continue;
         const own = [...e.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()); const k = own.length ? 't' : (['img', 'svg', 'button', 'input', 'select', 'textarea', 'canvas'].includes(g) ? 'b' : null); if (!k) continue;
         const r = e.getBoundingClientRect(); const s = own.map(n => n.textContent.trim()).join(' ').slice(0, 28); if (!r.width && !r.height) { out.push({ k, g, z: 1, s }); continue; }
-        let n = 0, br, l; if (own.length) { const fs = parseFloat(getComputedStyle(e).fontSize) || 14, tops = []; for (const tn of own) { const rg = document.createRange(); rg.selectNodeContents(tn); for (const c of rg.getClientRects()) if (c.width > 0.5) tops.push(c.top); }
+        let n = 0, br, l, mx; if (own.length) { const fs = parseFloat(getComputedStyle(e).fontSize) || 14, tops = []; for (const tn of own) { const rg = document.createRange(); rg.selectNodeContents(tn); for (const c of rg.getClientRects()) if (c.width > 0.5) tops.push(c.top); }
           tops.sort((a, b) => a - b); let last = -1e9; for (const y of tops) if (y > last + fs * 0.5) { n++; last = y; }
           // more than one line and one text node of its own: the word that starts each line (b), and how many words the last line holds (l)
           if (n > 1 && own.length === 1 && e.children.length === 0) { const tn = own[0], re = /\S+/g; let m, y0 = -1e9, cnt = 0; br = [];
             while ((m = re.exec(tn.textContent))) { const rg = document.createRange(); rg.setStart(tn, m.index); rg.setEnd(tn, m.index + m[0].length); const c = rg.getClientRects()[0]; if (!c) continue;
               if (c.top > y0 + fs * 0.5) { br.push(m[0].slice(0, 14)); cnt = 0; y0 = c.top; } cnt++; }
-            l = cnt; } }
-        out.push({ k, g, x: f(r.left), y: f(r.top), w: f(r.width), h: f(r.height), n, s, br, l }); }
+            l = cnt; }
+          // a text with other elements inside (a link, a spacer, a bold word): each part of its own that ends a line, because nothing, a line break or a block follows it,
+          // and whether that part ends on a line with one word (mx: how many such parts; l: 1 when one of them ends on a lone word)
+          else if (n > 1) { mx = 0; l = 0; br = []; for (const tn of own) { let x = tn.nextSibling, ends = true; for (; x; x = x.nextSibling) { if (x.nodeType === 3) { if (/\S/.test(x.data)) { ends = false; break; } continue; } if (x.nodeType !== 1) continue;
+                const d = x.tagName === 'BR' ? 'block' : getComputedStyle(x).display; if (d === 'none') continue; if (/^inline|contents/.test(d)) ends = false; break; }
+              if (!ends) continue; const re = /\S+/g; let m, tops = [], words = []; while ((m = re.exec(tn.textContent))) { const rg = document.createRange(); rg.setStart(tn, m.index); rg.setEnd(tn, m.index + m[0].length); const c = rg.getClientRects()[0]; if (c) { tops.push(c.top); words.push(m[0]); } }
+              if (tops.length < 3) continue; mx++; if (tops[tops.length - 1] > tops[tops.length - 2] + fs * 0.5) { l = 1; br.push(words[words.length - 1].slice(0, 14)); } } } }
+        out.push({ k, g, x: f(r.left), y: f(r.top), w: f(r.width), h: f(r.height), n, s, br, l, mx }); }
       return out; }) : undefined;
-    index.push({ name: s.name, board, where: w.where(), fonts: fonts.length, errors: w.errors.slice(0, 3), illus, meas, scrollers, rects });
+    index.push({ name: s.name, board, where: w.where(), fonts: fonts.length, errors: w.errors.slice(0, 3), illus, meas, scrollers, rects, widows });
     if (w.errors.length) console.log('errors on', s.name, w.errors.slice(0, 3));
   }
   fs.writeFileSync(path.join(outdir, 'index.json'), JSON.stringify(index, null, 1));
