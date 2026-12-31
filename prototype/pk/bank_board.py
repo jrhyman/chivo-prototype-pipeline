@@ -494,19 +494,20 @@ def pinenter(t, rep):
 # ---- Profile: the row Bank Withdrawal of More Information opens the board ---------------------------------------------------------------------
 def profile(t, rep):
     """Profile's board, after the Profile section's pass (pk/profile_pages.py: apply) and Convert's (pk/convert_board.py: profile): the row Bank Withdrawal of More
-    Information gets a handler (prop bank), and the two DEV rows that said the row does nothing say where it leads."""
+    Information gets a handler (prop bank), and the two DEV rows that said the row does nothing say where it leads. Since post-KYC build 30 the
+    other two rows of More Information that did nothing open the website (pk/profile_pages.py), so no row of that page is left without an action."""
     t = rep(t, '<button type="button" data-pk-row="moreBank"', '<button type="button" onClick="{{openBank}}" data-pk-row="moreBank"', 'Profile: the row Bank Withdrawal')
     t = rep(t, "      openConvert: function () { if (typeof self.props.convert === 'function') self.props.convert(); }\n",
             "      openConvert: function () { if (typeof self.props.convert === 'function') self.props.convert(); },\n"
             "      // Post-KYC build 29: the row Bank Withdrawal of More Information opens Bank Withdrawal (prop bank; the board Bank).\n"
             "      openBank: function () { if (typeof self.props.bank === 'function') self.props.bank(); }\n", 'Profile: openBank')
     t = rep(t, '"send":{"editor":null},"convert":{"editor":null},', '"send":{"editor":null},"convert":{"editor":null},"bank":{"editor":null},', 'Profile: bank prop')
-    t = rep(t, "the pages the registration’s privacy notice links to; its other three rows were not captured",
-            "the pages the registration’s privacy notice links to; Bank Withdrawal opens the board of that name · Bank.dc.html (a first draft); its other two rows were not captured", 'Profile: DEV section en, Bank Withdrawal')
-    t = rep(t, "las páginas a las que enlaza el aviso de privacidad del registro; sus otras tres filas no tienen capturas",
-            "las páginas a las que enlaza el aviso de privacidad del registro; Retiro bancario abre el tablero de ese nombre · Bank.dc.html (un primer borrador); sus otras dos filas no tienen capturas", 'Profile: DEV section es, Bank Withdrawal')
-    t = rep(t, "three rows of More Information (Bank Withdrawal, Frequently Asked Questions, Other Ways to Top Up Chivo)", "two rows of More Information (Frequently Asked Questions, Other Ways to Top Up Chivo)", 'Profile: DEV not captured en, Bank Withdrawal')
-    t = rep(t, "tres filas de Más información (Retiro bancario, Preguntas frecuentes, Otras formas de recargar Chivo)", "dos filas de Más información (Preguntas frecuentes, Otras formas de recargar Chivo)", 'Profile: DEV not captured es, Bank Withdrawal')
+    t = rep(t, "the pages the registration’s privacy notice links to; its other row, Bank Withdrawal, was not captured",
+            "the pages the registration’s privacy notice links to; Bank Withdrawal opens the board of that name · Bank.dc.html (a first draft)", 'Profile: DEV section en, Bank Withdrawal')
+    t = rep(t, "las páginas a las que enlaza el aviso de privacidad del registro; su otra fila, Retiro bancario, no tiene capturas",
+            "las páginas a las que enlaza el aviso de privacidad del registro; Retiro bancario abre el tablero de ese nombre · Bank.dc.html (un primer borrador)", 'Profile: DEV section es, Bank Withdrawal')
+    t = rep(t, "so these do nothing here: one row of More Information (Bank Withdrawal); Add a Contact;", "so these do nothing here: Add a Contact;", 'Profile: DEV not captured en, Bank Withdrawal')
+    t = rep(t, "así que aquí no hacen nada: una fila de Más información (Retiro bancario); Agregar un contacto;", "así que aquí no hacen nada: Agregar un contacto;", 'Profile: DEV not captured es, Bank Withdrawal')
     return t
 
 

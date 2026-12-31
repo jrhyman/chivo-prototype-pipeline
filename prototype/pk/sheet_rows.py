@@ -65,7 +65,8 @@ ELSEWHERE = {
     'Profile.done': ('A3, A5', None),
     # Until post-KYC build 20 autoInfoUsd and autoInfoBtc stood here ('after choosing Convert to ...'): the one sentence of the box under the choices.
     # Since build 21 each choice of Automatic Conversion carries its own line, in view as the row opens, so they need no entry.
-    'Profile.autoSaved': ('A3', 'after Done'),
+    # Since post-KYC build 30 Done returns to Profile and the line shows there, under the row Automatic Conversion (Jeff, Dec 31).
+    'Profile.autoSaved': ('A3', 'after Done, on Profile'),
     'Profile.atmTrayTitle': ('A5', 'the tray that Top Up at an ATM opens'),
     'Profile.tu1': ('A5', 'the tray that Top Up at an ATM opens'),
     'Profile.tu2': ('A5', 'the tray that Top Up at an ATM opens'),

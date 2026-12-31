@@ -500,25 +500,49 @@ PIN creation and reset process."), and the wording of History's filter, All / Do
 History names that wording as his decision since this build. With this build every flow that the board of Dec 30 holds is drawn. Record:
 `claude/chivo-postkyc-changes-2026-12-31.md` in the Project.
 
+Post-KYC build 30 (Dec 31, 2026; made in the UI chat) comes from the board's captures of Dec 31 (33 new pictures in seven rows: Frequently asked
+questions, Other ways to top up, Privacy policy, Terms and conditions, Support, Log out, and the Terms link of Profile) and from two remarks of
+Jeff's on build 29. On More Information the rows Frequently Asked Questions and Other Ways to Top Up Chivo are links (`FAQ_URL`, `TOPUP_WAYS_URL`
+in `pk/profile_pages.py`), drawn by `lrow` as the rows of build 21, so every row of that page leads somewhere. The two addresses are the ones the
+app's in-app browser shows in the captures; neither could be opened from this workspace (the first has a stored copy on the web, the second none),
+so Jeff was asked to tap both once. On Automatic Conversion, Done stores the choice and returns to Profile, where "Preference saved." shows under
+the row Automatic Conversion (`AUTO_SAVED`, in the money card), as "Profile photo updated." shows under the photo; only the newer of the two lines
+shows, and the back arrow leaves without storing (Jeff, Dec 31: "I think tapping done should take you back to home.", then "agreed" to Profile).
+The stored choice is the flow player's since this build (`autoConv` in Main's state; props `auto` and `onAuto` of the Profile board, on the model
+of the photo), so it is still there after a visit to Home or to another board; before, the Profile board kept it and lost it when it was
+unmounted. The captures confirm what was built before: Log Out logs out at once, and Privacy Policy and Terms & Conditions open the website.
+Support keeps its three numbers by Jeff's decision of Dec 30, although today's app opens the website's contact page there; the DEV row Section
+rules says so. No text was added, so the review sheet needs nothing; in `pk/sheet_rows.py` the note of `Profile.autoSaved` says where the line
+shows now. Jeff also decided that day that Email Address gets no drawing while the address is edited ("agreed": the keyboard takes that room),
+which is what the board did already. `bank_board.py`'s `profile` searches the new wording of the DEV rows it rewrites. The journeys of builds 10
+and 11, 20 and 21 were updated in place (Done returns to Profile; five rows leave the app; the DEV text), and "Post-KYC 30" is new, 61 checks. The
+static list lost the four lines "has no handler" of the two rows (8 distinct fewer). The real viewer was looked at on the built files, with
+scripted taps: Profile, More Information (the four links, their addresses, the gold ring on focus), Automatic Conversion, Done, Profile with the
+line, the page opened again, the back arrow, Done with no change, a new photo and then Done (one line at a time), Settings and back, Home and
+back, Bank Withdrawal and back (the choice is kept), Log Out, the JUMP rows A1, A3 and A4, a DEV panel, the Spanish screens and the change log.
+The 118 shots of `prototype/pk/cmp_shots.json` were rendered from build 29 and from build 30: 116 are the same pixel for pixel and the two of
+More Information differ, as they should; the list has two more shots since this build, Profile after Done in both languages. Record:
+`claude/chivo-postkyc-changes-2026-12-31b.md` in the Project.
+
 The standalone's new copy is on the copy review sheet as a tab of its own, "Post-KYC (new)", since Dec 30, 2026 (Jeff:
 "add all new spanish to the review sheet"). `prototype/pk/sheet_rows.py` makes its rows: every English/Spanish pair
 that the standalone's boards hold and the master's do not, with the columns of the tab "New since sign-off"; how to
 run it is at the top of the file, and the rows that went onto the sheet are in `prototype/pk/sheet/`. The master's tab
 is still made by `prototype/copy/sheet_tab.py` and is not touched by this. Twelve pages went onto it then: JUMP rows A2 to A10, M1 and what was M2
-(Send Dollars, the amount), and the PIN step for biometrics. The copy of builds 25 to 29 (History, Send, Convert, Bank Withdrawal) is not on the sheet: that waits for Jeff's word. The standalone has build numbers of its own (`PK_BUILD` in `postkyc.py`), so it
+(Send Dollars, the amount), and the PIN step for biometrics. The copy of builds 25 to 29 (History, Send, Convert, Bank Withdrawal) is not on the sheet: that waits for Jeff's word. Build 30 adds no text. The standalone has build numbers of its own (`PK_BUILD` in `postkyc.py`), so it
 never takes a number from the master's sequence.
 
 - Build: `cd prototype && python3 postkyc.py`.
-- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 29 on
-  master build 872: journeys 128 / 3,193 checks / 3 with failures, all three by design (the journeys of builds 866 and
+- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 30 on
+  master build 872: journeys 129 / 3,259 checks / 3 with failures, all three by design (the journeys of builds 866 and
   867 expect the row of five test pills at the bottom on L7 and L8, and here it is at the top, since Home has a title
   bar; the first change-log entry is the standalone's own); JUMP 83 rows in 2 languages, 3,249 checks / 0, English on
-  Spanish 0; 748 suite 54 / 0; static 35 boards, 320 distinct, every one a button with no handler (the master's, Home's, since
+  Spanish 0; 748 suite 54 / 0; static 35 boards, 312 distinct, every one a button with no handler (the master's, Home's, since
   build 10 the rows and buttons of the Profile section whose destination the app's captures do not show, and since build
   17 the two halves of Dollars / Bitcoin, Receive With Lightning and Request Amount on Receive Bitcoin, 16 of them; since
   build 18 Refresh on Home has a handler and Profile has no Terms link, 84 fewer; since build 20 the two legal rows of More
-  Information are links, 8 fewer; since build 25 View All on Home has a handler, 48 fewer; since build 26 the scan button of Send, 4 more; since build 28 the Convert tab of Home and Profile has a handler, 88 fewer, and the current tab of the Convert board has none, 8 more; since build 29 the row Bank Withdrawal of More Information has a handler, 4 fewer, and Add Account, My Bank Accounts and View All of the Bank board have none, 52 more) or
-  one of the master's two duplicate DEV row names on Document; fuzz 300 runs / 0, 43 screens reached. (Build 28 on 872: journeys 127 / 3,024 / 3, JUMP 75 rows, 2,973, static 34 boards, 272, fuzz 41 screens. Build 27 on 872: journeys 126 / 2,905 / 3, JUMP 71 rows, 2,839, static 33 boards, 352, fuzz 40 screens. Build 26 on 872: journeys 125 / 2,813 / 3, JUMP 69 rows, 2,775, static 33 boards, 352, fuzz 41 screens. Build 25 on 872: journeys 124 / 2,619 / 3, JUMP 63 rows, 2,577, static 32 boards, 348, fuzz 40 screens. Build 24 on 872: journeys 123 / 2,528 / 3, JUMP 61 rows, 2,509, static 31 boards, 396. Build 23 on 872: journeys 122 / 2,501 / 3, static 396. Build 22 on 872: journeys 121 / 2,479 / 3, static 396. Build 21 on 872: journeys 120 / 2,463 / 3, static 396. Build 20 on 872: journeys 119 / 2,398 / 3, static 396. Build 19 on 872: journeys 118 / 2,365 / 3, static 404. Build 18 on 872: journeys 117 / 2,337 / 3, JUMP 2,509,
+  Information are links, 8 fewer; since build 25 View All on Home has a handler, 48 fewer; since build 26 the scan button of Send, 4 more; since build 28 the Convert tab of Home and Profile has a handler, 88 fewer, and the current tab of the Convert board has none, 8 more; since build 29 the row Bank Withdrawal of More Information has a handler, 4 fewer, and Add Account, My Bank Accounts and View All of the Bank board have none, 52 more; since build 30 Frequently Asked Questions and Other Ways to Top Up Chivo of More Information are links, 8 fewer) or
+  one of the master's two duplicate DEV row names on Document; fuzz 300 runs / 0, 43 screens reached. (Build 29 on 872: journeys 128 / 3,193 / 3, JUMP 83 rows, 3,249, static 35 boards, 320, fuzz 43 screens. Build 28 on 872: journeys 127 / 3,024 / 3, JUMP 75 rows, 2,973, static 34 boards, 272, fuzz 41 screens. Build 27 on 872: journeys 126 / 2,905 / 3, JUMP 71 rows, 2,839, static 33 boards, 352, fuzz 40 screens. Build 26 on 872: journeys 125 / 2,813 / 3, JUMP 69 rows, 2,775, static 33 boards, 352, fuzz 41 screens. Build 25 on 872: journeys 124 / 2,619 / 3, JUMP 63 rows, 2,577, static 32 boards, 348, fuzz 40 screens. Build 24 on 872: journeys 123 / 2,528 / 3, JUMP 61 rows, 2,509, static 31 boards, 396. Build 23 on 872: journeys 122 / 2,501 / 3, static 396. Build 22 on 872: journeys 121 / 2,479 / 3, static 396. Build 21 on 872: journeys 120 / 2,463 / 3, static 396. Build 20 on 872: journeys 119 / 2,398 / 3, static 396. Build 19 on 872: journeys 118 / 2,365 / 3, static 404. Build 18 on 872: journeys 117 / 2,337 / 3, JUMP 2,509,
   static 404. Build 17 on 872: journeys 116 / 2,278 / 3,
   JUMP 2,505, static 488. Build 16 on 872: journeys 115 / 2,181 / 3,
   JUMP 59 rows, 2,437, static 472. Build 15 on 872: journeys 114 / 2,156 / 3, JUMP 2,433. Build 14 on 872: journeys 113 / 2,145 / 3. Build 13 on 872: journeys 112 / 2,132 / 3. Build 12 on 872: journeys 111 / 2,114 / 3.
@@ -540,10 +564,10 @@ never takes a number from the master's sequence.
   (`(?:stroke|fill)="#5C6279"`), which the master passes unchanged; and since post-KYC build 10 three counts are the
   standalone's (58 JUMP rows after Welcome in the build 852 journey since build 11, 57 at build 10; 41 fields in rule 35
   of the build 854 journey; and Profile's three trays in the table of the build 869 journey), with a journey of its
-  own, "Post-KYC 10 and 11: the Profile section", and since builds 12 to 29 eighteen more, "Post-KYC 12" to
-  "Post-KYC 29". Since build 29 the JUMP rows after Welcome are 82 (74 at build 28, 70 at build 27, 68 at build 26, 62 at build 25) and the journey of master build 864 counts 35 boards (34 at build 28, 33 at builds 26 and 27, 32 at build 25). Since build 18 the journey of master build 870 expects the second sentence of the tray Turn On
+  own, "Post-KYC 10 and 11: the Profile section", and since builds 12 to 30 nineteen more, "Post-KYC 12" to
+  "Post-KYC 30". Since build 29 the JUMP rows after Welcome are 82 (74 at build 28, 70 at build 27, 68 at build 26, 62 at build 25) and the journey of master build 864 counts 35 boards (34 at build 28, 33 at builds 26 and 27, 32 at build 25). Since build 18 the journey of master build 870 expects the second sentence of the tray Turn On
   Notifications as the standalone words it (`tray_pk` in `postkyc.py` changes it in Home, Verifying and Outcome).
-  Those counts, that journey and the nineteen journeys fail on the master's `out/` until the section is merged, by design. Since build 12 the journey of
+  Those counts, that journey and the twenty journeys fail on the master's `out/` until the section is merged, by design. Since build 12 the journey of
   master build 872 lets one more board hold the words "Build ###" and "Compilación ###": the standalone's Profile,
   known by `data-pk-main`, for its version line; on the master's boards that check is as strict as before. In `render.js`: the pictures of the standalone's five placed drawings (Centro Histórico, surfer, Maquilishuat, Izalco, palm) and the option
   `scrollPk`, which since build 25 also scrolls the list and the opened transaction of the board History. A note for any pass that adds a control: since master build 871 a click that is not on a `button`, `a`,
