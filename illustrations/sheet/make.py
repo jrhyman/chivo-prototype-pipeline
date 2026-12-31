@@ -7,7 +7,10 @@ before sending anything, and send only what differs (Dec 29, 2026: the whole she
 Codes: U1.. and N1.. follow the order of the lists below, so an entry added in the middle would shift every later code. Never do that.
 A new drawing carries its own code as a fourth value, e.g. (file, title, note, 117): it can then stand anywhere, takes no number from the others,
 and its picture is img/<11 + code>.webp. Codes 1 to 116 came from the lists; the next free code is N118. A code is never used twice,
-also not after its drawing is taken off the sheet (GONE)."""
+also not after its drawing is taken off the sheet (GONE).
+A code is a drawing's name for good: the records and the other chats use it. So a drawing with an N code that gets placed on a screen stays
+where it is in the lists below, with its code and its picture, and is named in PLACED with its screen: its card then stands in "Used",
+after U1 to U11, and not in its old group. Nothing else changes, so the pictures come out byte for byte as before."""
 import os,html,glob
 from PIL import Image,ImageOps
 HERE=os.path.dirname(os.path.abspath(__file__));I=os.path.dirname(HERE)+'/';M=I+'masters/';P=I+'production-1024/';S=I+'sun-series/';PH=I+'phone-explorations/'
@@ -17,14 +20,19 @@ used=[
 (M+'accounts_illus_alpha_tight@3x.png','Shop and home','Choose an Account Type (R3) and the account lists (L3, L9, L13)'),
 (M+'idcheck_illus_alpha_tight@3x.png','ID card and magnifying glass','Hello (R1), Welcome Back (L1), and the identity check intro (P2, C1)'),
 (M+'verified_pocket_illus_alpha_tight@3x.png','Businessman putting his ID away','Your Identity Is Verified (P4, C3, R14, R15)'),
-(M+'error_illus_cloud_behind_alpha@3x.png','Waiting out the rain','Identity Check Unavailable (R11, R12, R13) and expired ID (P4, C3, R14, R15)'),
+(M+'error_illus_cloud_behind_alpha@3x.png','Waiting out the rain','Identity Check Unavailable (R11, R12, R13) and expired ID (R14, R15)'),   # since build 862 PIN reset and Change Number (P4, C3) show no expired-ID screen of their own
 (M+'izote_mirror_illus_alpha_tight@3x.png','Izote, the national flower','Politically Exposed Person (R18) and We’ve Updated Our Terms (L15)'),
-(M+'submitting_mirror_illus_alpha_tight@3x.png','Torogoz across the sun','Submitting Your Registration (R20)'),
+(M+'submitting_mirror_illus_alpha_tight@3x.png','Torogoz across the sun','Submitting Your Registration (R20), and Email Address (A10) in the post-KYC prototype'),
 (M+'ready_illus_alpha_tight@3x.png','The toast','Your Account Is Ready (R20)'),
 (M+'biometric_illus_alpha_tight@3x.png','One glance','Log In Faster Next Time (L5)'),
 (M+'pinreset_illus_alpha_tight@3x.png','Student and the gold key','Your PIN Has Been Reset (P6)'),
 (M+'newnumber_illus_alpha_tight@3x.png','Man on the phone','Your Phone Number Has Been Updated (C5)'),
 ]
+# N drawings that are on a screen: code -> where. Their cards stand in "Used" after U1 to U11, in this order (the order of the screens in the app).
+# Jeff, Dec 30, 2026, 11:19 PM ET, told that the sheet still listed the palace and the surfer as not on a screen: "update the sheret please".
+# By then the post-KYC standalone (its build 23) also showed the tree, the palm and Izalco; the screens were read from its live boards.
+PLACED={2:'Post-KYC prototype: Home, while there are no transactions (L7)',117:'Post-KYC prototype: Settings (A2)',19:'Post-KYC prototype: More Information (A4)',
+        1:'Post-KYC prototype: ATMs (A5)',3:'Post-KYC prototype: Support (A9)'}
 ready=[
 (S+'IZALCO_up_alpha.png','Izalco volcano','Finished December 29'),(S+'CENTRO_HISTORICO_up_alpha.png','National Palace, San Salvador','Finished December 29'),
 (S+'SURFER_up_alpha.png','Surfer','Finished December 28'),
@@ -62,22 +70,27 @@ def pic(p,num=None):
     i=Image.open(p).convert('RGBA');b=Image.new('RGBA',i.size,'white');b.alpha_composite(i);b=b.convert('RGB')
     g=ImageOps.invert(b.convert('L')).point(lambda v:255 if v>40 else 0);x0,y0,x1,y1=g.getbbox();m=8;b=b.crop((max(0,x0-m),max(0,y0-m),min(b.width,x1+m),min(b.height,y1+m)))
     b.thumbnail((1000,1000),Image.LANCZOS);os.makedirs('img',exist_ok=True);f=f'img/{num:03d}.webp';b.save(f,quality=84,method=6);return f,b.size
-cnt={'U':0,'N':0}
+cnt={'U':0,'N':0};placed={}
 def cards(L,k):
     o=[]
     for p,t,s,*own in L:
         if own:   # a drawing with its own code (117 and up): no number is taken from the lists
             if own[0] in GONE: continue
-            c=f'{k}{own[0]}';f,(w,h)=pic(p,len(used)+own[0]);lazy=True
+            c=f'{k}{own[0]}';code=own[0];f,(w,h)=pic(p,len(used)+own[0]);lazy=True
         else:
             cnt[k]+=1
             if k=='N' and cnt[k] in GONE:
                 global n;n+=1;continue   # taken off the sheet by Jeff; its code is not reused
-            c=f'{k}{cnt[k]}';f,(w,h)=pic(p);lazy=not(k=='U' and cnt[k]<7)
+            c=f'{k}{cnt[k]}';code=cnt[k];f,(w,h)=pic(p);lazy=not(k=='U' and cnt[k]<7)
+        if k=='N' and code in PLACED:   # on a screen: same code, same picture, but the card goes to "Used" with its screen as the note
+            placed[code]=f'<li><button type="button" id="{c}" data-src="{f}"><span class="pic"><img src="{f}" width="{w}" height="{h}" alt="" loading="lazy"></span><b>{html.escape(t)}</b><span class="s"><i>{c}</i>{html.escape(PLACED[code])}</span></button></li>';continue
         o.append(f'<li><button type="button" id="{c}" data-src="{f}"><span class="pic"><img src="{f}" width="{w}" height="{h}" alt="" loading="{"lazy" if lazy else "eager"}"></span><b>{html.escape(t)}</b><span class="s"><i>{c}</i>{html.escape(s)}</span></button></li>')
     return '<ul>'+''.join(o)+'</ul>'
 U=cards(used,'U');R=cards(ready,'N');B=cards(before,'N');G=''.join(f'<h3>{t}</h3>'+h.replace('<ul>','<ul class="sm">') for t,h in [(t,cards(L,'N')) for t,L in groups] if '<li>' in h)
-import re;C=lambda h:len(re.findall('<li>',h));nr,nb,ne=C(R),C(B),C(G);cnt['N']=nr+nb+ne;print(cnt,nr,nb,ne)
+assert set(placed)==set(PLACED),('PLACED names a code that has no card',set(PLACED)-set(placed))
+assert U.endswith('</ul>');U=U[:-5]+''.join(placed[c] for c in PLACED)+'</ul>'
+import re;C=lambda h:len(re.findall('<li>',h));nu,nr,nb,ne=C(U),C(R),C(B),C(G);cnt['N']=nr+nb+ne;print(cnt,nu,nr,nb,ne)
 t=open(HERE+'/t.html').read()
-for k,v in dict(USED=U,READY=R,BEFORE=B,REST=G,NU=cnt['U'],NN=cnt['N'],NR=nr,NB=nb,NE=ne).items(): t=t.replace('%'+k+'%',str(v))
+for k,v in dict(USED=U,READY=R,BEFORE=B,REST=G,NU=nu,NUP=len(placed),NN=cnt['N'],NR=nr,NB=nb,NE=ne).items(): t=t.replace('%'+k+'%',str(v))
+assert '%' not in re.sub(r'<style.*?</style>|<script.*?</script>','',t,flags=re.S).replace('100%',''),'a placeholder was left in the page'
 open('index.html','w').write(t)
