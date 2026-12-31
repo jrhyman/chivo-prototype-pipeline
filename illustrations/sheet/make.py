@@ -7,10 +7,12 @@ before sending anything, and send only what differs (Dec 29, 2026: the whole she
 Codes: U1.. and N1.. follow the order of the lists below, so an entry added in the middle would shift every later code. Never do that.
 A new drawing carries its own code as a fourth value, e.g. (file, title, note, 117): it can then stand anywhere, takes no number from the others,
 and its picture is img/<11 + code>.webp. Codes 1 to 116 came from the lists; the next free code is N118. A code is never used twice,
-also not after its drawing is taken off the sheet (GONE).
-A code is a drawing's name for good: the records and the other chats use it. So a drawing with an N code that gets placed on a screen stays
-where it is in the lists below, with its code and its picture, and is named in PLACED with its screen: its card then stands in "Used",
-after U1 to U11, and not in its old group. Nothing else changes, so the pictures come out byte for byte as before."""
+also not after its drawing is taken off the sheet (GONE) or got a U number (UCODE).
+A drawing with an N code that gets placed on a screen stays where it is in the lists below, with its picture, and is named in PLACED with
+its screen and in UCODE with the next U number: its card then stands in "Used", after U1 to U11, under that U code, and not in its old group.
+Its N code is retired. That is Jeff's decision of Dec 31, 2026, 2:57 PM ET ("we should re number"); from Dec 30 until then such a drawing
+kept its N code, so the records of those two days name the palace N2, the Maquilishuat N117, the palm N19, the Izalco volcano N1 and the
+surfer N3. Only the code on the card changes: the picture keeps its file name, so the pictures come out byte for byte as before."""
 import os,html,glob
 from PIL import Image,ImageOps
 HERE=os.path.dirname(os.path.abspath(__file__));I=os.path.dirname(HERE)+'/';M=I+'masters/';P=I+'production-1024/';S=I+'sun-series/';PH=I+'phone-explorations/'
@@ -75,6 +77,10 @@ def pic(p,num=None):
     i=Image.open(p).convert('RGBA');b=Image.new('RGBA',i.size,'white');b.alpha_composite(i);b=b.convert('RGB')
     g=ImageOps.invert(b.convert('L')).point(lambda v:255 if v>40 else 0);x0,y0,x1,y1=g.getbbox();m=8;b=b.crop((max(0,x0-m),max(0,y0-m),min(b.width,x1+m),min(b.height,y1+m)))
     b.thumbnail((1000,1000),Image.LANCZOS);os.makedirs('img',exist_ok=True);f=f'img/{num:03d}.webp';b.save(f,quality=84,method=6);return f,b.size
+# The U number of each drawing in PLACED, by its old N code, in the order the cards stand in (Jeff, Dec 31, 2026, 2:57 PM ET, asked whether the
+# placed drawings get renumbered U12 to U16: "we should re number"). A drawing that is placed later gets the next number here and in PLACED.
+UCODE={2:12,117:13,19:14,1:15,3:16}
+assert list(UCODE)==list(PLACED) and list(UCODE.values())==list(range(len(used)+1,len(used)+1+len(PLACED))),'UCODE and PLACED name the same drawings in the same order, and the U numbers follow the last of the list used without a gap'
 cnt={'U':0,'N':0};placed={}
 def cards(L,k):
     o=[]
@@ -87,7 +93,8 @@ def cards(L,k):
             if k=='N' and cnt[k] in GONE:
                 global n;n+=1;continue   # taken off the sheet by Jeff; its code is not reused
             c=f'{k}{cnt[k]}';code=cnt[k];f,(w,h)=pic(p);lazy=not(k=='U' and cnt[k]<7)
-        if k=='N' and code in PLACED:   # on a screen: same code, same picture, but the card goes to "Used" with its screen as the note
+        if k=='N' and code in PLACED:   # on a screen: same picture, but the card goes to "Used" under its U code, with its screen as the note
+            c=f'U{UCODE[code]}'
             placed[code]=f'<li><button type="button" id="{c}" data-src="{f}"><span class="pic"><img src="{f}" width="{w}" height="{h}" alt="" loading="lazy"></span><b>{html.escape(t)}</b><span class="s"><i>{c}</i>{html.escape(PLACED[code])}</span></button></li>';continue
         o.append(f'<li><button type="button" id="{c}" data-src="{f}"><span class="pic"><img src="{f}" width="{w}" height="{h}" alt="" loading="{"lazy" if lazy else "eager"}"></span><b>{html.escape(t)}</b><span class="s"><i>{c}</i>{html.escape(s)}</span></button></li>')
     return '<ul>'+''.join(o)+'</ul>'
@@ -96,6 +103,7 @@ assert set(placed)==set(PLACED),('PLACED names a code that has no card',set(PLAC
 assert U.endswith('</ul>');U=U[:-5]+''.join(placed[c] for c in PLACED)+'</ul>'
 import re;C=lambda h:len(re.findall('<li>',h));nu,nr,nb,ne=C(U),C(R),C(B),C(G);cnt['N']=nr+nb+ne;print(cnt,nu,nr,nb,ne)
 t=open(HERE+'/t.html').read()
-for k,v in dict(USED=U,READY=R,BEFORE=B,REST=G,NU=nu,NUP=len(placed),NN=cnt['N'],NR=nr,NB=nb,NE=ne).items(): t=t.replace('%'+k+'%',str(v))
+was=[f'U{u} was N{c}' for c,u in UCODE.items()]   # the sentence under "Used in the prototypes" that says which codes the later ones had
+for k,v in dict(USED=U,READY=R,BEFORE=B,REST=G,NU=nu,NN=cnt['N'],NR=nr,NB=nb,NE=ne,UNEW=f'U{min(UCODE.values())} to U{max(UCODE.values())}',UWAS=', '.join(was[:-1])+' and '+was[-1]).items(): t=t.replace('%'+k+'%',str(v))
 assert '%' not in re.sub(r'<style.*?</style>|<script.*?</script>','',t,flags=re.S).replace('100%',''),'a placeholder was left in the page'
 open('index.html','w').write(t)
