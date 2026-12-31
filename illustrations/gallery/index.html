@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo illustrated screens</title>
+<meta name="claude:search" content="A gallery of the Chivo app’s illustrations in two groups, the pre-KYC prototype and the post-KYC prototype: the opening animation plus one screen for each illustration. People switch every screen between English and Spanish, jump to either group, play the opening animation, and open any screen large to page through them. Navy and gold phone screens on white. Also known as a screen gallery or illustration review.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1027);--ink:light-dark(#121a3a,#f3f4fb);--soft:light-dark(#4c5574,#b3bad6);--line:light-dark(#d9dded,#2c365f);--navy:#121a3a;--gold:#F9AE00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.in{max-width:1360px;margin:auto;padding-inline:max(16px,4vw)}
+.lang{display:flex;gap:2px;padding:3px;border-radius:12px;background:#24305c;flex:none}
+.lang button{min-width:48px;height:44px;border-radius:9px;color:#fff;font-weight:600}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--navy);color:#fff;padding-block:clamp(28px,5vw,56px) 28px}
+h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:700;text-wrap:balance}
+header p{margin:12px 0 0;max-width:60ch;color:#ccd2ea}
+nav{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;border-top:1px solid #2c365f}
+nav .in{display:flex;align-items:center;gap:16px;padding-block:8px}
+#jump{flex:1;display:flex;gap:6px}
+#jump button{height:44px;padding-inline:clamp(8px,2.4vw,14px);border-radius:11px;background:#24305c;color:#fff;font-size:15px;font-weight:600;white-space:nowrap}
+#jump i{margin-inline-start:6px;font-style:normal;font-weight:500;color:#ccd2ea;font-variant-numeric:tabular-nums}
+@media (max-width:429px){nav .in{gap:8px}#jump i{display:none}}
+</style>
+<header><div class="in">
+<h1 data-t="title">Chivo screens with illustrations</h1>
+<p data-t="intro">The opening animation and one screen for each illustration in the pre-&#8288;KYC and post-&#8288;KYC prototypes, 19 screens in all. Press play on the first screen to watch the opening. Select any screen to see it larger.</p>
+</div></header>
+<nav><div class="in"><div id="jump"><button data-go="0"><span></span><i></i></button><button data-go="1"><span></span><i></i></button></div>
+<div class="lang" role="group" aria-label="Language / Idioma"><button id="lang-es" data-lang="es" lang="es" aria-label="Español">ES</button><button id="lang-en" data-lang="en" lang="en" aria-label="English">EN</button></div>
+</div></nav>
+<style>
+section{padding-block:36px 12px}
+section+section{margin-top:28px;border-top:1px solid var(--line)}
+h2{margin:0;font-size:clamp(24px,3.2vw,30px);line-height:1.15;font-weight:700;text-wrap:balance}
+.sub{margin:4px 0 22px;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px clamp(16px,2.6vw,36px)}
+@media (max-width:699px){.grid{grid-template-columns:repeat(2,1fr);gap:32px 14px}}
+.card{display:block;width:100%;text-align:start;align-self:start}
+.card img{display:block;width:100%;height:auto;aspect-ratio:390/844;border:clamp(3px,.5vw,5px) solid var(--navy);border-radius:clamp(18px,2.6vw,30px);background:#fff;outline:1px solid var(--line);transition:transform .18s}
+.grid>.card:hover img{transform:translateY(-4px)}
+.card b{display:block;margin-top:12px;font-weight:600;line-height:1.3}
+.card span{display:block;color:var(--soft);font-size:14px}
+/* the home page plays its opening: a video over the still, a play button on it, and a bar with a playhead */
+.film{position:absolute;inset:0 0 auto;aspect-ratio:390/844;pointer-events:none;border:clamp(3px,.5vw,5px) solid transparent;border-radius:clamp(18px,2.6vw,30px);overflow:hidden}
+.film video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;opacity:0}
+.film.on video{opacity:1}
+.play{position:absolute;left:50%;top:62%;translate:-50% -50%;width:clamp(56px,28%,76px);aspect-ratio:1;border-radius:50%;background:var(--gold);pointer-events:auto;display:grid;place-items:center;box-shadow:0 0 0 7px #F9AE0047}
+.play svg{width:42%;fill:var(--navy)}
+.film.on .play{display:none}
+.bar{display:flex;align-items:center;gap:8px}
+.bar button{width:44px;height:44px;border-radius:11px;background:var(--navy);display:grid;place-items:center;flex:none}
+.bar svg{width:18px;height:18px;fill:#fff}
+.bar .b,.bar.go .a{display:none}.bar.go .b{display:block}
+.bar input{appearance:none;-webkit-appearance:none;flex:1;height:44px;margin:0;background:none;cursor:pointer;--p:0%}
+.bar input::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--p),var(--track,var(--line)) var(--p))}
+.bar input::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--p),var(--track,var(--line)) var(--p))}
+.bar input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;border-radius:50%;background:var(--gold);border:3px solid var(--navy)}
+.bar input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid var(--navy)}
+.cell{position:relative}.cell .bar{margin-top:10px}
+footer{padding-block:28px 48px;color:var(--soft);font-size:14px}
+</style>
+<main class="in" id="main"></main>
+<footer class="in" data-t="foot"></footer>
+<style>
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#34417a;color:#fff}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+#stage .film{inset:auto;left:50%;top:50%;translate:-50% -50%;border:0;border-radius:26px}
+#vbar{width:min(420px,100%);margin:auto;padding:8px 16px 0;--track:#5b689f}#vbar[hidden],#stage .film[hidden]{display:none}
+.top,.bot{display:flex;align-items:center;gap:12px;padding:10px max(16px,3vw)}
+.top{justify-content:space-between}
+.bot{justify-content:center;padding-bottom:16px}
+.round{width:48px;height:48px;border-radius:12px;background:#1b2550;display:grid;place-items:center;flex:none}
+.round svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#stage{position:relative;display:grid;place-items:center;padding-inline:16px;min-height:0}
+#big{display:block;height:100%;max-width:100%;object-fit:contain;border-radius:26px;min-height:0}
+#cap{width:min(420px,100%);text-align:center;line-height:1.3;text-wrap:balance}
+#cap b{display:block;font-weight:600}#cap span{color:#dde1f3;font-size:14px}
+</style>
+<dialog id="view" aria-labelledby="capname">
+<div class="top"><div class="lang" role="group" aria-label="Language / Idioma"><button id="ves" data-lang="es" lang="es" aria-label="Español">ES</button><button id="ven" data-lang="en" lang="en" aria-label="English">EN</button></div>
+<button class="round" id="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div id="stage"><img id="big" alt=""><div class="film" id="vfilm" hidden><video muted playsinline preload="none"></video><button class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></button></div></div>
+<div class="bar" id="vbar" hidden><button data-pp><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5v15l13-7.5z"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><input id="vseek" type="range" min="0" max="1000" value="0"></div>
+<div class="bot"><button class="round" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div id="cap" aria-live="polite"><b id="capname"></b><span id="capnote"></span></div>
+<button class="round" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</dialog>
+<script>
+{
+const T={
+ title:['Chivo screens with illustrations','Pantallas de Chivo con ilustraciones'],
+ intro:['The opening animation and one screen for each illustration in the pre-\u2060KYC and post-\u2060KYC prototypes, 19 screens in all. Press play on the first screen to watch the opening. Select any screen to see it larger.','La animación de apertura y una pantalla por cada ilustración de los prototipos pre-\u2060KYC y post-\u2060KYC, 19 pantallas en total. Pulsa reproducir en la primera pantalla para ver la apertura. Selecciona cualquier pantalla para verla más grande.'],
+ sub:[(n,b)=>`${n} screens · build ${b}`,(n,b)=>`${n} pantallas · compilación ${b}`],
+ foot:['These are pictures and one video, made on December 31, 2026, so the buttons in them don’t work.','Son imágenes y un video, hechos el 31 de diciembre de 2026, por lo que sus botones no funcionan.'],
+ close:['Close','Cerrar'],play:['Play the opening','Reproducir la apertura'],pause:['Pause','Pausar'],seek:['Position in the opening','Posición en la apertura'],
+ prev:['Previous screen','Pantalla anterior'],next:['Next screen','Pantalla siguiente']};
+// a group: [English heading, Spanish heading, its screens, the build they were made from, its name on the bar]
+// a screen: [file, code, English name, Spanish name, English note, Spanish note]
+const F=[['Pre-\u2060KYC prototype','Prototipo pre-\u2060KYC',[
+  ['welcome','','Home Page Animation','Animación de la página de inicio'],
+  ['r1','R1','Hello','Hola'],
+  ['r2','R2','Your Phone Number','Tu número de celular'],
+  ['r3','R3','Choose an Account Type','Elige un tipo de cuenta'],
+  ['r11-unavailable','R11','Identity Check Unavailable','Verificación de identidad no disponible'],
+  ['r14-verified','R14','Your Identity Is Verified','Tu identidad está verificada'],
+  ['r18','R18','Politically Exposed Person','Persona expuesta políticamente'],
+  ['r20-submitting','R20','Submitting Your Registration','Enviando tu registro'],
+  ['r20-ready','R20','Your Account Is Ready','Tu cuenta está lista'],
+  ['l5','L5','Log In Faster Next Time','Inicia sesión más rápido la próxima vez'],
+  ['l15','L15','We’ve Updated Our Terms','Actualizamos nuestros términos'],
+  ['p6','P6','Your PIN Has Been Reset','Tu PIN se restableció'],
+  ['c5','C5','Your Phone Number Has Been Updated','Tu número de celular se actualizó']],877,'Pre-KYC'],
+ ['Post-\u2060KYC prototype','Prototipo post-\u2060KYC',[
+  ['pk-l7','L7','Home','Inicio','No transactions','Sin transacciones'],
+  ['pk-a2','A2','Settings','Configuración'],
+  ['pk-a4','A4','More Information','Más información'],
+  ['pk-a5','A5','ATMs','Cajeros'],
+  ['pk-a9','A9','Support','Soporte'],
+  ['pk-a10','A10','Email Address','Correo electrónico']],24,'Post-KYC']];
+const $=i=>document.getElementById(i),all=F.flatMap(f=>f[2].map(s=>({f,s}))),view=$('view');
+let L='en',at=-1;
+const k=()=>L==='es'?1:0,src=s=>`img/${s[0]}_${L}.webp`,name=s=>s[2+k()];
+const note=s=>[k()?s[1].replace(' to ',' a '):s[1],s[4+k()]].filter(Boolean).join('\u00a0· ');
+let n=0;
+const card=i=>`<button class="card" data-i="${i}"><img width="390" height="844" ${i>5?'loading="lazy"':''} alt=""><b></b><span></span></button>`;
+$('main').innerHTML=F.map((f,i)=>`<section id="g${i}" aria-labelledby="h${i}"><h2 id="h${i}"></h2><p class="sub"></p><div class="grid">${f[2].map(()=>n?card(n++):`<div class="cell">${card(n++)}<div class="film" id="cfilm"><video muted playsinline preload="none"></video><button class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></button></div><div class="bar" id="cbar"><button data-pp><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5v15l13-7.5z"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><input id="cseek" type="range" min="0" max="1000" value="0"></div></div>`).join('')}</div></section>`).join('');
+// The opening of the home page. The clip is fetched whole, so the playhead can be dragged to any point.
+const clips={},clip=l=>clips[l]??=fetch(`video/welcome_${l}.mp4`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>`video/welcome_${l}.mp4`);
+const player=(film,bar)=>{const v=film.querySelector('video'),big=film.querySelector('.play'),pp=bar.querySelector('button'),s=bar.querySelector('input');let had='',raf=0,drag=false;
+ const pos=()=>{const p=v.duration?v.currentTime/v.duration:0;if(!drag)s.value=p*1000;s.style.setProperty('--p',s.value/10+'%');s.setAttribute('aria-valuetext',v.currentTime.toFixed(1)+' s')};
+ const tick=()=>{pos();raf=v.paused?0:requestAnimationFrame(tick)};
+ const load=async()=>{const l=L;if(had===l)return true;const u=await clip(l);if(l!==L)return false;if(had!==l){had=l;v.src=u;await new Promise(r=>{v.onloadeddata=v.onerror=r;v.load()})}return true};
+ const label=()=>{const on=!v.paused&&!v.ended;bar.classList.toggle('go',on);pp.setAttribute('aria-label',T[on?'pause':'play'][k()]);big.setAttribute('aria-label',T.play[k()]);s.setAttribute('aria-label',T.seek[k()])};
+ const go=async()=>{if(!v.paused){v.pause();return}if(!await load())return;if(v.ended||v.currentTime>=v.duration-.05)v.currentTime=0;film.classList.add('on');try{await v.play()}catch(e){film.classList.remove('on')}};
+ const reset=()=>{v.pause();film.classList.remove('on');if(v.duration)v.currentTime=0;s.value=0;pos();label()};
+ v.addEventListener('play',()=>{label();if(!raf)tick()});v.addEventListener('pause',()=>{label();pos()});v.addEventListener('seeked',pos);
+ v.addEventListener('ended',()=>{label();pos();film.classList.remove('on')});
+ big.onclick=pp.onclick=go;
+ s.oninput=async()=>{drag=true;s.style.setProperty('--p',s.value/10+'%');if(!await load())return;v.pause();film.classList.add('on');v.currentTime=Math.min(s.value/1000*v.duration,v.duration-.02)};
+ s.onchange=()=>{drag=false};
+ return{reset,label,go}};
+const inCard=player($('cfilm'),$('cbar')),inView=player($('vfilm'),$('vbar'));
+const fit=()=>{const b=$('big').getBoundingClientRect(),h=Math.min(b.height,b.width*844/390);$('vfilm').style.cssText=`width:${h*390/844}px;height:${h}px`};
+new ResizeObserver(fit).observe($('stage'));$('big').addEventListener('load',fit);
+const show=()=>{const home=all[at].s[0]==='welcome';inView.reset();$('vfilm').hidden=$('vbar').hidden=!home;const {s,f}=all[at];$('big').src=src(s);$('big').alt=name(s);$('capname').textContent=name(s);$('capnote').textContent=[f[k()],note(s)].filter(Boolean).join('\u00a0· ');
+ for(const d of[1,-1]){const p=new Image();p.src=src(all[(at+d+all.length)%all.length].s)}};
+const paint=()=>{document.documentElement.lang=L;
+ for(const e of document.querySelectorAll('[data-t]'))e.textContent=T[e.dataset.t][k()];
+ for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===L);
+ for(const id of['close','prev','next'])$(id).setAttribute('aria-label',T[id][k()]);
+ F.forEach((f,i)=>{const h=$('h'+i),b=document.querySelector(`[data-go="${i}"]`),n=f[2].length;h.textContent=f[k()];h.nextElementSibling.textContent=T.sub[k()](n,f[3]);
+  b.firstChild.textContent=f[4];b.lastChild.textContent=n;b.setAttribute('aria-label',(f[k()]+', '+T.sub[k()](n,f[3])).replace(/\u2060/g,''))});
+ for(const c of document.querySelectorAll('.card')){const {s}=all[c.dataset.i],[im,b,sp]=c.children;im.src=src(s);im.alt='';b.textContent=name(s);sp.textContent=note(s)}
+ inCard.reset();if(at>=0)show()};
+const link=()=>{const h='#'+L+(at>=0?'-'+all[at].s[0]:'');if(location.hash!==h)history.replaceState(null,'',h)};
+const setLang=l=>{L=l;try{localStorage.setItem('chivo-lang',l)}catch(e){}paint();link()};
+const open=i=>{inCard.reset();at=(i+all.length)%all.length;show();if(!view.open)view.showModal();link()};
+const route=()=>{const m=location.hash.match(/^#(es|en)(?:-(.+))?$/);if(m){L=m[1];const i=m[2]?all.findIndex(a=>a.s[0]===m[2]):-1;paint();if(i>=0)open(i);else if(view.open)view.close()}else paint()};
+try{L=localStorage.getItem('chivo-lang')==='es'?'es':'en'}catch(e){}
+document.addEventListener('click',e=>{const l=e.target.closest('[data-lang]'),c=e.target.closest('.card'),g=e.target.closest('[data-go]');
+ if(l)setLang(l.dataset.lang);else if(c)open(+c.dataset.i);else if(g)$('g'+g.dataset.go).scrollIntoView({block:'start'});});
+view.addEventListener('close',()=>inView.reset());$('close').onclick=()=>view.close();$('prev').onclick=()=>open(at-1);$('next').onclick=()=>open(at+1);
+view.addEventListener('close',()=>{const c=document.querySelector(`.card[data-i="${at}"]`);at=-1;link();c?.focus({preventScroll:false})});
+view.addEventListener('keydown',e=>{if(e.target.type==='range')return;if(e.key==='ArrowRight')open(at+1);if(e.key==='ArrowLeft')open(at-1)});
+let x0=null;$('stage').addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+$('stage').addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)open(at+(d<0?1:-1));x0=null});
+addEventListener('hashchange',route);route();
+addEventListener('load',()=>clip(L));
+}
+</script>
+</body>
+</html>
