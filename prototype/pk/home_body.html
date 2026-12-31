@@ -41,25 +41,22 @@
 
 <!-- Transactions card: it takes the room that is left. In El Salvador: the heading with Refresh and View All, then the rows or the empty state. Outside El Salvador: the restriction message instead.
      Refresh (post-KYC build 18; Jeff, Dec 30: "on the transaction refresh tap we should have that animation spin as a loader"): its icon is the loader and turns while the list reloads; the card is marked busy meanwhile.
-     View All and the rows do nothing: the full list and an opened transaction were not captured, so a row is not a button here. -->
+     Since post-KYC build 25 View All opens History and a row opens its transaction (the board History, pk/history_board.py); builds 1 to 24 had neither, because the app's History and
+     an opened transaction were not captured until Dec 30. -->
 <div aria-busy="{{refreshing}}" style="position: relative; flex: 1; min-height: 0; margin-top: 16px; background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 1px rgba(27,39,87,0.25); overflow: hidden; display: flex; flex-direction: column">
 <sc-if value="{{here}}" hint-placeholder-val="{{ true }}">
 <div style="flex: none; margin: 24px 20px 0; height: 32px; display: flex; align-items: center; gap: 4px">
 <h2 style="flex: 1; min-width: 0; margin: 0; font-size: 27px; line-height: 32px; font-weight: 400; white-space: nowrap">{{t.transactions}}</h2>
 <button type="button" aria-label="{{t.refresh}}" onClick="{{tapRefresh}}" data-pk-refresh="1" style="flex: none; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><span aria-hidden="true" data-pk-spin="1" style="display: block; flex: none; width: 24px; height: 24px; animation: {{refreshAnim}}">@@ICON_REFRESH@@</span></button>
-<button type="button" style="flex: none; height: 44px; padding: 0; border: 0; background: transparent; color: {{navy}}; font-size: 16px; line-height: 22px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; cursor: pointer">{{t.viewAll}}</button>
+<button type="button" onClick="{{viewAll}}" data-pk-viewall="1" style="flex: none; height: 44px; padding: 0; border: 0; background: transparent; color: {{navy}}; font-size: 16px; line-height: 22px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; cursor: pointer">{{t.viewAll}}</button>
 </div>
 <sc-if value="{{hasTx}}" hint-placeholder-val="{{ true }}">
 <p style="flex: none; margin: 1px 20px 0; font-size: 14px; line-height: 18px; font-weight: 400">{{t.txDate}}</p>
 <div aria-hidden="true" style="flex: none; margin: 16px 20px 0; height: 2px; background: #EAECF5"></div>
-<!-- Sample transactions: one date, four rows, sent and received, dollars and Bitcoin; the amounts are made up. Sent = the arrow up and right with a minus; received = the same arrow turned round with a plus. A Bitcoin row leads with the Bitcoin amount and carries its dollar value under it, as the balance card does; a dollar row shows the amount alone; no row carries a USD tag (Jeff, Dec 30). The list scrolls inside the card. -->
+<!-- Sample transactions: one date, four rows, sent and received, dollars and Bitcoin; the amounts are made up. Sent = the arrow up and right with a minus; received = the same arrow turned round with a plus. A Bitcoin row leads with the Bitcoin amount and carries its dollar value under it, as the balance card does; a dollar row shows the amount alone; no row carries a USD tag (Jeff, Dec 30). The list scrolls inside the card. The rows are the newest four of the sample transactions of History; a row is one button (pk/history_board.py: row). -->
 <ul aria-label="{{t.transactions}}" data-pk-scroll="1" style="flex: 1; min-height: 0; margin: 0 20px; padding: 2px 18px 24px 0; list-style: none; overflow-y: auto; scrollbar-gutter: stable">
 <sc-for list="{{txs}}" as="x" hint-placeholder-count="4">
-<li style="box-sizing: border-box; height: 60px; padding: 10px 0 9px; border-bottom: 1px solid #EAECF5; display: flex; align-items: center">
-<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 100px; background: linear-gradient(178.74deg, rgb(242,243,247) 1.19%, rgb(211,214,227) 239.82%); box-shadow: 0 1px 0.5px rgba(16,39,95,0.25); display: flex; align-items: center; justify-content: center"><span style="display: block; width: 21px; height: 21px; transform: rotate({{x.rot}})">@@ICON_TX@@</span></span>
-<span style="flex: 1; min-width: 0; padding-left: 12px; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px; line-height: 16px; font-weight: 500">{{x.kind}}</span><span style="font-size: 16px; line-height: 19px; font-weight: 700">{{x.asset}}</span></span>
-<span style="flex: none; display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 17px; line-height: 20px; font-weight: 700">{{x.amount}}</span><span style="font-size: 13px; line-height: 16px; font-weight: 500">{{x.sub}}</span></span>
-</li>
+@@TX_ROW@@
 </sc-for>
 </ul>
 <div aria-hidden="true" style="position: absolute; left: 20px; right: 20px; bottom: 0; height: 40px; background: linear-gradient(to bottom, rgba(255,255,255,0), #FFFFFF); pointer-events: none"></div>

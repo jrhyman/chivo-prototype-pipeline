@@ -100,8 +100,9 @@ const open = (id, es) => { const w = ex.start(); if (es) w.click('ES'); if (id =
     // build 840: optional s.scroll = px; scrolls the screen's own scrolling area (the form above the buttons) before the picture, to see what is below the fold
     if (s.scroll != null) await p.evaluate(y => { const el = [...document.querySelectorAll('div')].find(d => /scroll-timeline-name: --body/.test(d.getAttribute('style') || '')); if (el) el.scrollTop = y;
       return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }, s.scroll); // build 872: two frames, so that what follows the scroll (the edge of the button bar) is drawn before the picture
-    // post-KYC 10: optional s.scrollPk = px; scrolls the panels of the Profile section (they scroll on their own, [data-pk-profile]) before the picture
-    if (s.scrollPk != null) await p.evaluate(y => { for (const el of document.querySelectorAll('[data-pk-profile]')) el.scrollTop = y; }, s.scrollPk);
+    // post-KYC 10: optional s.scrollPk = px; scrolls the panels of the Profile section (they scroll on their own, [data-pk-profile]) before the picture.
+    // post-KYC 25: and the two scrolling areas of the board History, the list ([data-pk-scroll]) and the opened transaction ([data-pk-panel]).
+    if (s.scrollPk != null) await p.evaluate(y => { for (const el of document.querySelectorAll('[data-pk-profile],[data-pk-panel],[data-pk-scroll]')) el.scrollTop = y; return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }, s.scrollPk);
     // build 864: optional s.devRow = 'Keypad'; with keepChrome and a step that opens the DEV panel, scrolls the panel so that the row with that name is at its top (the panel scrolls, and a new row is often below what a picture shows)
     if (s.devRow) await p.evaluate(k => { const sp = [...document.querySelectorAll('[role=region] span')].find(e => e.textContent.trim() === k); if (sp) sp.parentElement.scrollIntoView({ block: 'start' }); }, s.devRow);
     const file = path.join(outdir, s.name + '.png'); await p.screenshot({ path: file });

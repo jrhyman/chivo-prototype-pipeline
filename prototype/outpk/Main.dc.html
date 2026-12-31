@@ -263,7 +263,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #F9AE00;outline-offset:2p
 </sc-if>
 <sc-if value="{{screenHome}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
-<dc-import name="Home" lang="{{lang}}" langPill="{{noLangPill}}" navy="{{navy}}" region="{{homeRegion}}" email="{{homeEmailState}}" emailAddr="{{homeEmailAddr}}" account="{{homeAccount}}" displayName="{{homeName}}" usd="{{homeUsd}}" photo="{{profilePhoto}}" profile="{{homeProfile}}" receive="{{homeReceive}}" editEmail="{{homeEditEmail}}" exit="{{homeExit}}" back="{{homeBack}}" notifications="{{push}}" onNotifications="{{setPush}}" asked="{{homeAsked}}" onAsked="{{setHomeAsked}}" report="{{devReport}}" hint-size="390px,844px"></dc-import>
+<dc-import name="Home" lang="{{lang}}" langPill="{{noLangPill}}" navy="{{navy}}" region="{{homeRegion}}" email="{{homeEmailState}}" emailAddr="{{homeEmailAddr}}" account="{{homeAccount}}" displayName="{{homeName}}" usd="{{homeUsd}}" photo="{{profilePhoto}}" profile="{{homeProfile}}" receive="{{homeReceive}}" history="{{homeHistory}}" openTx="{{homeOpenTx}}" editEmail="{{homeEditEmail}}" exit="{{homeExit}}" back="{{homeBack}}" notifications="{{push}}" onNotifications="{{setPush}}" asked="{{homeAsked}}" onAsked="{{setHomeAsked}}" report="{{devReport}}" hint-size="390px,844px"></dc-import>
 </div>
 </sc-if>
 <!-- Known device: Log in with DEVICE: KNOWN opens here: the PIN or biometrics, no phone number and no SMS code. -->
@@ -319,6 +319,12 @@ button:focus-visible,a:focus-visible{outline:2px solid #F9AE00;outline-offset:2p
 <sc-if value="{{screenAccounts}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
 <dc-import name="Accounts" lang="{{lang}}" langPill="{{noLangPill}}" navy="{{navy}}" mode="{{acctMode}}" count="{{acctCountStr}}" ids="{{acctIdsStr}}" verified="{{acctVerStr}}" pick="{{accountsPick}}" back="{{accountsBack}}" report="{{devReport}}" hint-size="390px,844px"></dc-import>
+</div>
+</sc-if>
+<!-- Post-KYC build 25: History, the list behind View All on Home, and an opened transaction (the board History; pk/history_board.py). -->
+<sc-if value="{{screenHistory}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; width: var(--fw, 390px); height: var(--fh, 844px)">
+<dc-import name="History" lang="{{lang}}" langPill="{{noLangPill}}" navy="{{navy}}" account="{{homeAccount}}" displayName="{{homeName}}" page="{{historyPage}}" tx="{{historyTx}}" from="{{historyFrom}}" empty="{{historyEmpty}}" onPage="{{historySetPage}}" onOpen="{{historyOpen}}" onTx="{{historyShow}}" back="{{historyBack}}" report="{{devReport}}" hint-size="390px,844px"></dc-import>
 </div>
 </sc-if>
 <!-- Profile: the email on the account (edit, resend, status) and Log out. Opened from the Profile tab on Home and from Change email on the nudge. -->
@@ -528,6 +534,8 @@ var JUMPS = {
   profEmail: { label: 'Profile: Email Address (edit, resend)', row: 'Email Address', st: { screen: 'profile', kyc: 'post', profilePage: 'email' } },
   moneyReceive: { label: 'Receive Bitcoin (first draft)', row: 'Receive Bitcoin', st: { screen: 'profile', kyc: 'post', profilePage: 'receive' } },
   moneySend: { label: 'Send Dollars (first draft)', row: 'Send Dollars', st: { screen: 'profile', kyc: 'post', profilePage: 'send' } },
+  history: { label: 'History (first draft)', row: 'History', st: { screen: 'history', kyc: 'post', historyPage: '', historyTx: null, historyFrom: 'home', historyEmpty: false } },
+  historyTx: { label: 'Transaction (first draft)', row: 'Transaction', st: { screen: 'history', kyc: 'post', historyPage: 'tx', historyTx: 'k1', historyFrom: 'list', historyEmpty: false } },
   pinPhone: { label: 'PIN reset: phone → SMS code', row: 'Phone number → SMS code', st: { screen: 'authPhone', auth: 'reset', path: 'login', kyc: 'post', device: 'known', resetFrom: 'unlock' } },
   // PIN reset identity check: the same abridged KYC as Change phone (intro → document → Netki capture and selfie), then the new PIN. state.pcGoal ('pin' | 'phone') tells the shared screens which flow they are in.
   pinKycIntro: { label: 'PIN reset: identity check intro', row: 'Identity check: intro', st: { screen: 'pcIntro', pc: true, pcGoal: 'pin', auth: 'reset', kyc: 'post' } },
@@ -595,6 +603,8 @@ var JUMPS_ES = {
   profEmail: ['Perfil: Correo electrónico (editar, reenviar)', 'Correo electrónico'],
   moneyReceive: ['Recibir Bitcoin (primer borrador)', 'Recibir Bitcoin'],
   moneySend: ['Enviar dólares (primer borrador)', 'Enviar dólares'],
+  history: ['Historial (primer borrador)', 'Historial'],
+  historyTx: ['Transacción (primer borrador)', 'Transacción'],
   pinPhone: ['Restablecer PIN: celular → código SMS', 'Número de celular → código SMS'],
   pinKycIntro: ['Restablecer PIN: introducción de la verificación de identidad', 'Verificación de identidad: introducción'],
   pinKycDoc: ['Restablecer PIN: verificación de documento', 'Verificación de identidad: documento'],
@@ -625,6 +635,8 @@ var BUILD_LINE = 'build 872 · Dec 30, 2026 · 7:12 AM PT · 15:12 GMT';
 
 // Change log for the CHANGE LOG pill: one line per build, newest first; prepend a line on every publish. Builds 512 to 697 are in the project doc claude/chivo-prototype-changelog-512-697.md.
 var CHANGELOG = [
+  { en: 'POST-KYC 25 · Dec 31, 2026 · 8:53 AM PT · 16:53 GMT · HISTORY AND AN OPENED TRANSACTION, FIRST DRAFTS (Jeff, Dec 31: “We now have many more screen shots for the post KYC flows. Can you please carefully analyze them and then begins to add them into our post KYC prorotype?”). The first two screens drawn from the app’s captures of Dec 30. On Home, View All opens History: the transactions under the date of their day, a filter (All, Dollars, Bitcoin), a line that says the list is being refreshed when the screen opens, and Load More at the end. A row, on Home and in History, opens its transaction: who or which account the money left and which it reached, then the details as the app lists them; a bank withdrawal ends with Refresh Withdrawal Details. The two screens are a board of their own, History, and the JUMP rows M3 and M4. They are drawn in the 4.0 patterns, with Home’s row and Home’s rule for amounts; the transactions are made up. What is Claude’s call and what was not captured is named in the DEV rows of the two screens. Send, Convert and Bank Withdrawal follow.',
+    es: 'POST-KYC 25 · Dec 31, 2026 · 8:53 AM PT · 16:53 GMT · HISTORIAL Y UNA TRANSACCIÓN ABIERTA, PRIMEROS BORRADORES (Jeff, 31 dic: “We now have many more screen shots for the post KYC flows. Can you please carefully analyze them and then begins to add them into our post KYC prorotype?”). Las dos primeras pantallas dibujadas a partir de las capturas de la app del 30 de diciembre. En Inicio, Ver todas abre Historial: las transacciones bajo la fecha de su día, un filtro (Todas, Dólares, Bitcoin), una línea que dice que la lista se está actualizando al abrirse la pantalla, y Cargar más al final. Una fila, en Inicio y en Historial, abre su transacción: quién o qué cuenta entregó el dinero y quién o cuál lo recibió, y luego los detalles como los lista la app; un retiro bancario termina con Actualizar detalles del retiro. Las dos pantallas son un tablero propio, History, y las filas M3 y M4 de IR A. Están dibujadas en los patrones 4.0, con la fila de Inicio y la regla de Inicio para los montos; las transacciones son inventadas. Lo que es decisión de Claude y lo que no se capturó se nombra en las filas DEV de las dos pantallas. Siguen Enviar, Convertir y Retiro bancario.' },
   { en: 'POST-KYC 24 · Dec 31, 2026 · 7:50 AM PT · 15:50 GMT · HOME WITH NO TRANSACTIONS HAS THE MAQUILISHUAT, SETTINGS THE NATIONAL PALACE (Jeff, Dec 31). The two drawings changed places. On Home, while the account has no transactions, the drawing is the Maquilishuat, the national tree with its pink blossom (“for no transactions lets swap out the tree”); the National Palace, which stood there, is on Settings, under its five rows. The reason is master build 876, which put the National Palace on Politically Exposed Person: a new user would have seen it there and again on Home minutes later. After log in no drawing shows twice. Nothing else changes.',
     es: 'POST-KYC 24 · Dec 31, 2026 · 7:50 AM PT · 15:50 GMT · INICIO SIN TRANSACCIONES TIENE EL MAQUILISHUAT, CONFIGURACIÓN EL PALACIO NACIONAL (Jeff, 31 dic). Las dos ilustraciones cambiaron de lugar. En Inicio, mientras la cuenta no tiene transacciones, la ilustración es el maquilishuat, el árbol nacional con su flor rosada (“for no transactions lets swap out the tree”); el Palacio Nacional, que estaba ahí, queda en Configuración, bajo sus cinco filas. El motivo es la compilación 876 del maestro, que puso el Palacio Nacional en Persona expuesta políticamente: un usuario nuevo lo habría visto ahí y otra vez en Inicio minutos después. Después de iniciar sesión ninguna ilustración se repite. Nada más cambia.' },
   { en: 'POST-KYC 23 · Dec 30, 2026 · 2:21 PM PT · 22:21 GMT · EMAIL ADDRESS HAS THE TOROGOZ, MORE INFORMATION THE PALM (Jeff, Dec 30). The two drawings are where the first proposal had them: the torogoz on Email Address, while the address is shown and not while it is edited, and the palm on More Information, under its five rows (“Ok leave the bird”). Builds 21 and 22 had the palm on Email Address and no drawing on More Information. The torogoz is also the drawing of Submitting Your Registration (R20); after log in no drawing shows twice. Nothing else changes.',
@@ -1026,7 +1038,7 @@ var CHANGELOG = [
 ];
 
 // NEW tags in the JUMP menu: CHANGED_IN maps a jump key to the build that last changed that screen; bump the entry with every publish that touches the screen.
-var CHANGED_IN = { rekycPick: 854, rekycPin: 864, pinKycIntro: 854, pinKycDoc: 869, pinKycVerifying: 870, pinNew: 864, document: 869, welcome: 872, unlock: 865, accounts: 854, profSettings: 872, profAuto: 872, profMore: 872, profAtm: 872, profAtmWd: 872, profAtmScan: 872, profContacts: 872, profSupport: 872, profEmail: 872, moneyReceive: 872, moneySend: 872, profile: 872, home: 870, contact: 869, account: 854, phone: 865, verifying: 870, loginPhone: 865, pinDone: 859, pcResult: 854, fundsPersonal: 869, fundsBusiness: 869, address: 854, pinPhone: 865, pcPhone: 865, netkiDui: 854, netkiPassport: 854, netkiBusiness: 854, verifyingBiz: 870, pcIntro: 859, pcDoc: 869, loginPin: 864, bioOffer: 854, pinCreate: 864, idDetails: 869, documentBusiness: 869, pcVerifying: 870, rekycLogin: 854, rekycResume: 865, rekycRescan: 869, acctMixed: 854, idDetailsBusiness: 869, pep: 869, declaration: 869, outcome: 870, reviewStatus: 859, pinLimit: 854, pcLimit: 854, docsUpdate: 859, register: 854, homeAbroad: 854 };
+var CHANGED_IN = { rekycPick: 854, rekycPin: 864, pinKycIntro: 854, pinKycDoc: 869, pinKycVerifying: 870, pinNew: 864, document: 869, welcome: 872, unlock: 865, accounts: 854, profSettings: 872, profAuto: 872, profMore: 872, profAtm: 872, profAtmWd: 872, profAtmScan: 872, profContacts: 872, profSupport: 872, profEmail: 872, moneyReceive: 872, moneySend: 872, history: 872, historyTx: 872, profile: 872, home: 870, contact: 869, account: 854, phone: 865, verifying: 870, loginPhone: 865, pinDone: 859, pcResult: 854, fundsPersonal: 869, fundsBusiness: 869, address: 854, pinPhone: 865, pcPhone: 865, netkiDui: 854, netkiPassport: 854, netkiBusiness: 854, verifyingBiz: 870, pcIntro: 859, pcDoc: 869, loginPin: 864, bioOffer: 854, pinCreate: 864, idDetails: 869, documentBusiness: 869, pcVerifying: 870, rekycLogin: 854, rekycResume: 865, rekycRescan: 869, acctMixed: 854, idDetailsBusiness: 869, pep: 869, declaration: 869, outcome: 870, reviewStatus: 859, pinLimit: 854, pcLimit: 854, docsUpdate: 859, register: 854, homeAbroad: 854 };
 // Per-viewer seen state: this browser's localStorage, with an in-memory fallback. Prototype only.
 var SEEN_MEM = {};
 function seenMap() {
@@ -1047,7 +1059,7 @@ var JMENU = [
   { ids: ['welcome'], solo: 'W' },
   { key: 'reg', head: 'REGISTER', headEs: 'REGISTRO', letter: 'R', ids: ['register','phone','account','idDetails','idDetailsBusiness','pinCreate','contact','address','document','documentBusiness','netkiDui','netkiPassport','netkiBusiness','verifying','verifyingBiz','fundsPersonal','fundsBusiness','pep','declaration','outcome'] },
   { key: 'log', head: 'LOG IN', headEs: 'INICIO DE SESIÓN', letter: 'L', ids: ['rekycLogin','loginPhone','accounts','loginPin','bioOffer','unlock','home','homeAbroad','rekycPick','rekycPin','rekycResume','rekycRescan','acctMixed','reviewStatus','docsUpdate'] },
-  { key: 'money', head: 'MONEY', headEs: 'DINERO', letter: 'M', ids: ['moneyReceive','moneySend'] },
+  { key: 'money', head: 'MONEY', headEs: 'DINERO', letter: 'M', ids: ['moneyReceive','moneySend','history','historyTx'] },
   { key: 'acct', head: 'ACCOUNT', headEs: 'CUENTA', letter: 'A', ids: ['profile','profSettings','profAuto','profMore','profAtm','profAtmWd','profAtmScan','profContacts','profSupport','profEmail'] },
   { key: 'pin', head: 'PIN RESET', headEs: 'RESTABLECER PIN', letter: 'P', ids: ['pinPhone','pinKycIntro','pinKycDoc','pinKycVerifying','pinNew','pinDone','pinLimit'] },
   { key: 'pc', head: 'CHANGE PHONE', headEs: 'CAMBIO DE NÚMERO', letter: 'C', ids: ['pcIntro','pcDoc','pcVerifying','pcPhone','pcResult','pcLimit'] }
@@ -1154,6 +1166,7 @@ function jumpWhere(s) {
   if (s.screen === 'home') return s.region === 'abroad' ? 'homeAbroad' : 'home';
   if (s.screen === 'login') return 'rekycLogin';
   if (s.screen === 'phone' && s.path === 'login') return 'loginPhone';
+  if (s.screen === 'history') return s.historyPage === 'tx' ? 'historyTx' : 'history';
   if (s.screen === 'profile') { for (var pk in JUMPS) if (JUMPS[pk].st.screen === 'profile' && (JUMPS[pk].st.profilePage || '') === (s.profilePage || '')) return pk; return 'profile'; }
   for (var k in JUMPS) if (JUMPS[k].st.screen === s.screen) return k;
   return s.screen;
@@ -1393,7 +1406,7 @@ class Component extends DCLogic {
       closeJump: function () { self.setState({ jumpOpen: false }); },
       jumpNow: jLabel(jw, en),
       jumpRows: jumpRows,
-      buildLine: en ? 'On master ' + BUILD_LINE : 'Sobre el maestro: ' + buildLineEs(BUILD_LINE), pkLabel: L('POST-KYC STANDALONE: BUILD 24', 'POST-KYC INDEPENDIENTE: COMPILACIÓN 24'), buildFont: L('12px', '11px'),
+      buildLine: en ? 'On master ' + BUILD_LINE : 'Sobre el maestro: ' + buildLineEs(BUILD_LINE), pkLabel: L('POST-KYC STANDALONE: BUILD 25', 'POST-KYC INDEPENDIENTE: COMPILACIÓN 25'), buildFont: L('12px', '11px'),
       // SCREEN NAME pill: copies the current screen reference so a review comment can say which screen it is about.
       copyScreenTag: function () { var tag = (JNUM[jw] ? JNUM[jw] + ' · ' : '') + jLabel(jw, en) + ' · ' + (en ? BUILD_LINE : buildLineEs(BUILD_LINE)).split(' · ')[0]; copyText(tag); if (self.tagTimer) clearTimeout(self.tagTimer); self.tagTimer = setTimeout(function () { self.setState({ tagCopied: false }); }, 1400); self.setState({ tagCopied: true }); },
       screenPillLabel: s.tagCopied ? L('COPIED', 'COPIADO') : L('SCREEN NAME', 'PANTALLA'),
@@ -1558,6 +1571,16 @@ class Component extends DCLogic {
       homeEditEmail: function () { self.setState({ screen: 'profile', profileEdit: true, profilePage: 'email', childRows: null }); },
       // Profile: a save is stored at once, for Personal and Business alike: unconfirmed until the link in the email is opened, or none when a Personal account removes its address.
       screenProfile: scr === 'profile',
+      // Post-KYC build 25: History and an opened transaction. The flow player holds the page ('' the list, 'tx' one transaction), the transaction and the way in
+      // ('home': a row of Home, so the back arrow returns to Home; 'list': a row of History), so that JUMP, SCREEN NAME and the back arrow agree.
+      screenHistory: scr === 'history',
+      historyPage: s.historyPage || '', historyTx: s.historyTx || 'k1', historyFrom: s.historyFrom || 'home', historyEmpty: !!s.historyEmpty,
+      homeHistory: function (empty) { self.setState({ screen: 'history', historyPage: '', historyTx: null, historyFrom: 'home', historyEmpty: !!empty, childRows: null }); },
+      homeOpenTx: function (id) { self.setState({ screen: 'history', historyPage: 'tx', historyTx: id, historyFrom: 'home', historyEmpty: false, childRows: null }); },
+      historySetPage: function (p) { self.setState({ historyPage: p || '', childRows: null }); },
+      historyOpen: function (id) { self.setState({ historyPage: 'tx', historyTx: id, historyFrom: 'list', childRows: null }); },
+      historyShow: function (id) { self.setState({ historyTx: id, childRows: null }); },
+      historyBack: function () { self.setState({ screen: 'home', historyPage: '', historyTx: null, childRows: null }); },
       profileEdit: !!s.profileEdit,
       profileName: (s.acctCur && s.acctCur.name) || '',
       profileBack: function () { self.setState({ screen: 'home', profileEdit: false, profilePage: '', childRows: null }); },
