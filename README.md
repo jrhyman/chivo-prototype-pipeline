@@ -421,25 +421,61 @@ Contacts, Profile, Settings, the log in PIN and every page of Send as build 26 h
 render does not draw what a `<textarea>` holds (it shows the placeholder), so a filled field is checked in the real viewer. Record:
 `claude/chivo-postkyc-changes-2026-12-31.md` in the Project.
 
+Post-KYC build 28 (Dec 31, 2026; made in the UI chat, the fourth batch from the same board) is Convert, the tab between Home and Profile, from the
+board's two Convert rows (17 captures: dollars to Bitcoin and Bitcoin to dollars). It is a board of the standalone's own, `Convert.dc.html`, made by
+`prototype/pk/convert_board.py` on the model of `send_board.py`, with four pages that the flow player holds (`convertPage`: `''` the amount, `confirm`,
+`pin`, `done`). The first page is the screen of a tab: a title bar with no back arrow, as Profile has none (the app draws one), a white card on the
+light page, and the tab bar with Convert as the current tab; `tabbar()` in `postkyc.py` takes a handler for the Convert tab now, and Home and Profile
+pass one (`openConvert`, prop `convert`), so the tab opens the board from both. The amount is typed into the master's field (`#pkConvAmt`, with the sign
+of its currency inside the pill and the gold ring around the pill while it is typed in); under "I want to receive" the screen says what it buys at
+the sample price (`RATE`, 1 BTC = $100,000, the price behind Home's Bitcoin balance); the round button turns the two currencies round and makes the
+amount that was shown the one that is typed, as in the app. Continue is off for zero and above the balance (above the balance was not captured).
+Confirm Conversion shows the two amounts and the app's sentence about the quote; Confirm opens the master's PIN screen with one more purpose
+(`PinEnter`, purpose `convert`; `CB.pinenter` runs after `SB.pinenter`), and the conversion goes on at the sixth digit, as on every PIN screen of 4.0
+(the app's own screen has a Confirm button under its keypad: Claude's call, named in the DEV row); then Request Received, as after a send. A
+conversion is kept in the session's list beside the sends (`pkSent`, through `sendDone`) and changes both balances: `after` is the balance of the
+currency its row names and `also` holds the balance of the other one, which `pkAfter` in Main reads since this build. History and Home list it as the
+app lists a conversion today, in one row named by the currency that was given: dollars converted to Bitcoin read "Conversion, Dollars" with a plus,
+although the dollars left; Bitcoin converted to dollars reads "Conversion, Bitcoin" with a minus (`out: true`; `pkTxRow`). That is finding 1 of the
+board (High) and is Jeff's to decide: it is drawn as the app has it and named in the DEV rows of Request Received and of History. The row "Withdrawal,
+Dollars, Pending" that the board ties to the conversion belongs, by the captures' clocks and amounts, to the bank withdrawal made half an hour
+earlier: a conversion adds one row. The notice on History names a conversion ("Conversion · $2.00", as the app's "Conversion · 2.00 USD"), and
+`pkNoticeDemo` can now hold the id of the sample it stands for (`k6`, after View History on a Request Received that JUMP opened). The opened
+conversion of dollars to Bitcoin is the captured one (a trade from Chivo to the dollar account); the other way was not captured opened and is drawn
+as its mirror, from the Bitcoin account to Chivo. Not drawn: the orange line "Automatic conversion", which the app shows under every conversion in
+the captures, also under the ones made by hand. Not captured: a conversion asked for sooner than 3 minutes after the one before (here nothing stops
+it), a quote that expired, any error. Nothing from the captures is in the files: no name, balance, amount or transaction number of the testers.
+JUMP has four more rows, M13 to M16. The canvas has the board beside Send (x of Home + 940, y 964). Journeys changed in place: the count of JUMP rows
+(74) in the journey of build 852, the count of boards (34) in the journey of build 864, Post-KYC 17 (the rows of section M, the dollar balance for
+three boards), 18 and 25 (Home's DEV rows, the canvas) and 26 (the purposes of the PIN screen, the canvas); "Post-KYC 28" is new, 118 checks. The
+static list lost the four lines "Convert has no handler" of Home and Profile (88 distinct fewer) and has two for the Convert board's own current tab
+(8 more), which does nothing, as Home's and Profile's current tabs do nothing. The real viewer was looked at before the save, on the built files,
+with scripted taps: the tab from Home, typing, the gold ring, an amount above the balance, the swap both ways, Confirm Conversion and Back to Amount,
+the PIN, Request Received, History with the notice, the opened conversion, Home's balances; then the same from the Profile tab for Bitcoin to
+dollars, the tabs of Convert, the four JUMP rows, a DEV panel and the Spanish screens. 77 screens that should not have changed (the 58 of build 27's
+comparison and 19 more: the pages of build 27, the eleventh sample, a Lightning send to its end, Home after a send, six pages of the Profile
+section, two PIN screens) were rendered from build 27 and from build 28: all 77 are the same pixel for pixel. Record:
+`claude/chivo-postkyc-changes-2026-12-31.md` in the Project.
+
 The standalone's new copy is on the copy review sheet as a tab of its own, "Post-KYC (new)", since Dec 30, 2026 (Jeff:
 "add all new spanish to the review sheet"). `prototype/pk/sheet_rows.py` makes its rows: every English/Spanish pair
 that the standalone's boards hold and the master's do not, with the columns of the tab "New since sign-off"; how to
 run it is at the top of the file, and the rows that went onto the sheet are in `prototype/pk/sheet/`. The master's tab
 is still made by `prototype/copy/sheet_tab.py` and is not touched by this. Twelve pages went onto it then: JUMP rows A2 to A10, M1 and what was M2
-(Send Dollars, the amount), and the PIN step for biometrics. The copy of builds 25 to 27 (History, Send) is not on the sheet: that waits for Jeff's word. The standalone has build numbers of its own (`PK_BUILD` in `postkyc.py`), so it
+(Send Dollars, the amount), and the PIN step for biometrics. The copy of builds 25 to 28 (History, Send, Convert) is not on the sheet: that waits for Jeff's word. The standalone has build numbers of its own (`PK_BUILD` in `postkyc.py`), so it
 never takes a number from the master's sequence.
 
 - Build: `cd prototype && python3 postkyc.py`.
-- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 27 on
-  master build 872: journeys 126 / 2,905 checks / 3 with failures, all three by design (the journeys of builds 866 and
+- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 28 on
+  master build 872: journeys 127 / 3,024 checks / 3 with failures, all three by design (the journeys of builds 866 and
   867 expect the row of five test pills at the bottom on L7 and L8, and here it is at the top, since Home has a title
-  bar; the first change-log entry is the standalone's own); JUMP 71 rows in 2 languages, 2,839 checks / 0, English on
-  Spanish 0; 748 suite 54 / 0; static 33 boards, 352 distinct, every one a button with no handler (the master's, Home's, since
+  bar; the first change-log entry is the standalone's own); JUMP 75 rows in 2 languages, 2,973 checks / 0, English on
+  Spanish 0; 748 suite 54 / 0; static 34 boards, 272 distinct, every one a button with no handler (the master's, Home's, since
   build 10 the rows and buttons of the Profile section whose destination the app's captures do not show, and since build
   17 the two halves of Dollars / Bitcoin, Receive With Lightning and Request Amount on Receive Bitcoin, 16 of them; since
   build 18 Refresh on Home has a handler and Profile has no Terms link, 84 fewer; since build 20 the two legal rows of More
-  Information are links, 8 fewer; since build 25 View All on Home has a handler, 48 fewer; since build 26 the scan button of Send, 4 more) or
-  one of the master's two duplicate DEV row names on Document; fuzz 300 runs / 0, 40 screens reached. (Build 26 on 872: journeys 125 / 2,813 / 3, JUMP 69 rows, 2,775, static 33 boards, 352, fuzz 41 screens. Build 25 on 872: journeys 124 / 2,619 / 3, JUMP 63 rows, 2,577, static 32 boards, 348, fuzz 40 screens. Build 24 on 872: journeys 123 / 2,528 / 3, JUMP 61 rows, 2,509, static 31 boards, 396. Build 23 on 872: journeys 122 / 2,501 / 3, static 396. Build 22 on 872: journeys 121 / 2,479 / 3, static 396. Build 21 on 872: journeys 120 / 2,463 / 3, static 396. Build 20 on 872: journeys 119 / 2,398 / 3, static 396. Build 19 on 872: journeys 118 / 2,365 / 3, static 404. Build 18 on 872: journeys 117 / 2,337 / 3, JUMP 2,509,
+  Information are links, 8 fewer; since build 25 View All on Home has a handler, 48 fewer; since build 26 the scan button of Send, 4 more; since build 28 the Convert tab of Home and Profile has a handler, 88 fewer, and the current tab of the Convert board has none, 8 more) or
+  one of the master's two duplicate DEV row names on Document; fuzz 300 runs / 0, 41 screens reached. (Build 27 on 872: journeys 126 / 2,905 / 3, JUMP 71 rows, 2,839, static 33 boards, 352, fuzz 40 screens. Build 26 on 872: journeys 125 / 2,813 / 3, JUMP 69 rows, 2,775, static 33 boards, 352, fuzz 41 screens. Build 25 on 872: journeys 124 / 2,619 / 3, JUMP 63 rows, 2,577, static 32 boards, 348, fuzz 40 screens. Build 24 on 872: journeys 123 / 2,528 / 3, JUMP 61 rows, 2,509, static 31 boards, 396. Build 23 on 872: journeys 122 / 2,501 / 3, static 396. Build 22 on 872: journeys 121 / 2,479 / 3, static 396. Build 21 on 872: journeys 120 / 2,463 / 3, static 396. Build 20 on 872: journeys 119 / 2,398 / 3, static 396. Build 19 on 872: journeys 118 / 2,365 / 3, static 404. Build 18 on 872: journeys 117 / 2,337 / 3, JUMP 2,509,
   static 404. Build 17 on 872: journeys 116 / 2,278 / 3,
   JUMP 2,505, static 488. Build 16 on 872: journeys 115 / 2,181 / 3,
   JUMP 59 rows, 2,437, static 472. Build 15 on 872: journeys 114 / 2,156 / 3, JUMP 2,433. Build 14 on 872: journeys 113 / 2,145 / 3. Build 13 on 872: journeys 112 / 2,132 / 3. Build 12 on 872: journeys 111 / 2,114 / 3.
@@ -460,10 +496,10 @@ never takes a number from the master's sequence.
   (`(?:stroke|fill)="#5C6279"`), which the master passes unchanged; and since post-KYC build 10 three counts are the
   standalone's (58 JUMP rows after Welcome in the build 852 journey since build 11, 57 at build 10; 41 fields in rule 35
   of the build 854 journey; and Profile's three trays in the table of the build 869 journey), with a journey of its
-  own, "Post-KYC 10 and 11: the Profile section", and since builds 12 to 27 sixteen more, "Post-KYC 12" to
-  "Post-KYC 27". Since build 27 the JUMP rows after Welcome are 70 (68 at build 26, 62 at build 25) and since build 26 the journey of master build 864 counts 33 boards (32 at build 25). Since build 18 the journey of master build 870 expects the second sentence of the tray Turn On
+  own, "Post-KYC 10 and 11: the Profile section", and since builds 12 to 28 seventeen more, "Post-KYC 12" to
+  "Post-KYC 28". Since build 28 the JUMP rows after Welcome are 74 (70 at build 27, 68 at build 26, 62 at build 25) and the journey of master build 864 counts 34 boards (33 at builds 26 and 27, 32 at build 25). Since build 18 the journey of master build 870 expects the second sentence of the tray Turn On
   Notifications as the standalone words it (`tray_pk` in `postkyc.py` changes it in Home, Verifying and Outcome).
-  Those counts, that journey and the seventeen journeys fail on the master's `out/` until the section is merged, by design. Since build 12 the journey of
+  Those counts, that journey and the eighteen journeys fail on the master's `out/` until the section is merged, by design. Since build 12 the journey of
   master build 872 lets one more board hold the words "Build ###" and "Compilación ###": the standalone's Profile,
   known by `data-pk-main`, for its version line; on the master's boards that check is as strict as before. In `render.js`: the pictures of the standalone's five placed drawings (Centro Histórico, surfer, Maquilishuat, Izalco, palm) and the option
   `scrollPk`, which since build 25 also scrolls the list and the opened transaction of the board History. A note for any pass that adds a control: since master build 871 a click that is not on a `button`, `a`,

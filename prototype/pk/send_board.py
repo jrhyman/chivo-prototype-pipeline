@@ -657,8 +657,10 @@ JROWS = [('moneySend', "sendPage: '', sendFrom: 'home', sendTo: '', sendVia: ''"
          ('sendLn', "sendPage: 'confirm', sendFrom: 'home', sendTo: '', sendVia: 'lightning'", 'Send Bitcoin by Lightning: Confirm Send (first draft)', 'Send: Lightning', 'Enviar Bitcoin por Lightning: Confirmar envío (primer borrador)', 'Enviar: Lightning')]
 HELPERS = ("// ---- Post-KYC build 26: what Send adds in this session. pkSent holds the transactions that were sent, newest first, in the shape of the sample transactions\n"
            "// (pk/history_board.py); Home and History list them before the sample, and a balance is what the newest one of its currency left. Nothing is stored: a reload starts again.\n"
+           "// Since post-KYC build 28 the list also holds the conversions (pk/convert_board.py). A conversion changes both balances: after is the balance of the currency its row names,\n"
+           "// and also holds the balance of the other one.\n"
            "var PK_NO_SENT = [];\n"
-           "function pkAfter(sent, cur) { for (var i = 0; i < sent.length; i++) if (sent[i].cur === cur) return sent[i].after; return ''; }\n")
+           "function pkAfter(sent, cur) { for (var i = 0; i < sent.length; i++) { if (sent[i].cur === cur) return sent[i].after; if (sent[i].also && sent[i].also.cur === cur) return sent[i].also.after; } return ''; }\n")
 
 
 def main(t, rep, build, jumps):

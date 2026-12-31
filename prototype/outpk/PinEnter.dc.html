@@ -99,7 +99,7 @@ button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"next":{"editor":null},"back":{"editor":null},"forgot":{"editor":null},"account":{"editor":"text","default":"","section":"Flow"},"bar":{"editor":"text","default":"","section":"Flow"},"summary":{"editor":"text","default":"","section":"Flow"},"purpose":{"editor":"enum","options":["login","rekyc","add","bio","send"],"default":"login","section":"Flow"},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"next":{"editor":null},"back":{"editor":null},"forgot":{"editor":null},"account":{"editor":"text","default":"","section":"Flow"},"bar":{"editor":"text","default":"","section":"Flow"},"summary":{"editor":"text","default":"","section":"Flow"},"purpose":{"editor":"enum","options":["login","rekyc","add","bio","send","convert"],"default":"login","section":"Flow"},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
 var PIN_LEN = 6;
 var CHECK_MS = 800;     // stand-in for the server's PIN check
 var MAX_TRIES = 5;      // after this many wrong PINs the keypad locks and the user is sent to the reset. The same in the real app (Jeff, Dec 2 and Dec 7, 2026): no expiry, per account, biometric failures not counted
@@ -224,18 +224,18 @@ class Component extends DCLogic {
       boxes.push({ border: border, dot: filled ? (s.msg === 'ok' ? GREEN : navy) : 'transparent' });
     }
     var left = MAX_TRIES - s.tries;
-    var msgText = s.msg === 'bad' ? (left === 1 ? T.badLeft : T.bad) : (s.msg === 'locked' ? T.locked : (s.msg === 'checking' ? T.checking : (s.msg === 'ok' ? ((this.rekyc() || this.add() || this.props.purpose === 'send' || this.props.purpose === 'bio') ? T.okLegacy : T.ok) : '')));
+    var msgText = s.msg === 'bad' ? (left === 1 ? T.badLeft : T.bad) : (s.msg === 'locked' ? T.locked : (s.msg === 'checking' ? T.checking : (s.msg === 'ok' ? ((this.rekyc() || this.add() || this.props.purpose === 'send' || this.props.purpose === 'convert' || this.props.purpose === 'bio') ? T.okLegacy : T.ok) : '')));
     var vals = {
       navy: navy,
       showStrip: this.rekyc(),
       // Bar: on purpose rekyc the user is still logging in, so the bar reads Log In; the section strip stays because the verification follows.
-      barTitle: this.props.purpose === 'send' ? (this.props.bar || T.barSend) : this.props.purpose === 'bio' ? T.barBio : this.rekyc() ? (lang === 'es' ? 'Iniciar sesión' : 'Log In') : (this.add() ? T.barAdd : T.bar),
+      barTitle: (this.props.purpose === 'send' || this.props.purpose === 'convert') ? (this.props.bar || T.barSend) : this.props.purpose === 'bio' ? T.barBio : this.rekyc() ? (lang === 'es' ? 'Iniciar sesión' : 'Log In') : (this.add() ? T.barAdd : T.bar),
       titlePad: '57px',
       t: T, lang: lang, langPill: this.props.langPill !== false, langLabel: (lang === 'es' ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
       toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
       h2: T.h2,
       // account: set when the person picked one of several accounts on the number; the screen names whose PIN this is.
-      intro: this.props.purpose === 'send' ? (this.props.summary || '') : this.props.purpose === 'bio' ? T.introBio : (this.rekyc() ? (this.props.account ? T.introRekycFor.replace('{a}', this.props.account) : T.introRekyc) : this.add() ? (this.props.account ? T.introAddFor.replace('{a}', this.props.account) : T.introAdd) : (this.props.account ? T.introFor.replace('{a}', this.props.account).replace(/\.\.$/, '.') : T.intro)),
+      intro: (this.props.purpose === 'send' || this.props.purpose === 'convert') ? (this.props.summary || '') : this.props.purpose === 'bio' ? T.introBio : (this.rekyc() ? (this.props.account ? T.introRekycFor.replace('{a}', this.props.account) : T.introRekyc) : this.add() ? (this.props.account ? T.introAddFor.replace('{a}', this.props.account) : T.introAdd) : (this.props.account ? T.introFor.replace('{a}', this.props.account).replace(/\.\.$/, '.') : T.intro)),
       boxes: boxes,
       digits: s.digits,
       onType: function (e) { self.setDigits(e.target.value); },
