@@ -514,8 +514,10 @@ unmounted. The captures confirm what was built before: Log Out logs out at once,
 Support keeps its three numbers by Jeff's decision of Dec 30, although today's app opens the website's contact page there; the DEV row Section
 rules says so. No text was added, so the review sheet needs nothing; in `pk/sheet_rows.py` the note of `Profile.autoSaved` says where the line
 shows now. Jeff also decided that day that Email Address gets no drawing while the address is edited ("agreed": the keyboard takes that room),
-which is what the board did already. `bank_board.py`'s `profile` searches the new wording of the DEV rows it rewrites. The journeys of builds 10
-and 11, 20 and 21 were updated in place (Done returns to Profile; five rows leave the app; the DEV text), and "Post-KYC 30" is new, 61 checks. The
+which is what the board did already. Home's DEV row Draft (`DRAFT_EN`, `DRAFT_ES` in `postkyc.py`) names Settings keeping the National Palace as
+Jeff's decision of Dec 31 ("correct", in the illustrations chat), as the handbook asked of the next build on this branch; it had read
+"Claude's, unreviewed". `bank_board.py`'s `profile` searches the new wording of the DEV rows it rewrites. The journeys of builds 10
+and 11, 20, 21 and 24 were updated in place (Done returns to Profile; five rows leave the app; the DEV texts), and "Post-KYC 30" is new, 63 checks. The
 static list lost the four lines "has no handler" of the two rows (8 distinct fewer). The real viewer was looked at on the built files, with
 scripted taps: Profile, More Information (the four links, their addresses, the gold ring on focus), Automatic Conversion, Done, Profile with the
 line, the page opened again, the back arrow, Done with no change, a new photo and then Done (one line at a time), Settings and back, Home and
@@ -534,7 +536,7 @@ never takes a number from the master's sequence.
 
 - Build: `cd prototype && python3 postkyc.py`.
 - Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 30 on
-  master build 872: journeys 129 / 3,259 checks / 3 with failures, all three by design (the journeys of builds 866 and
+  master build 872: journeys 129 / 3,261 checks / 3 with failures, all three by design (the journeys of builds 866 and
   867 expect the row of five test pills at the bottom on L7 and L8, and here it is at the top, since Home has a title
   bar; the first change-log entry is the standalone's own); JUMP 83 rows in 2 languages, 3,249 checks / 0, English on
   Spanish 0; 748 suite 54 / 0; static 35 boards, 312 distinct, every one a button with no handler (the master's, Home's, since

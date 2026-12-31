@@ -153,7 +153,8 @@ ILLUS_SURFER = '80c3305803061d11c083ad14fa53d371'
 # Since post-KYC build 24 the National Palace (N2, the Centro Histórico drawing) is on Settings and the Maquilishuat on Home, while there are no
 # transactions: the two changed places (Jeff, Dec 31, 10:17 AM ET, in the illustrations chat, told that the palace, which master build 876 had
 # just put on Politically Exposed Person, would show there and again on Home minutes later: "for no transactions lets swap out the tree"). That
-# Settings takes the palace in return is that chat's reading, so that no drawing shows twice after log in. The palace's key is the md5 of
+# Settings takes the palace in return was that chat's reading, so that no drawing shows twice after log in, and is Jeff's decision since
+# Dec 31, 4:15 PM ET (asked whether Settings keeps it: "correct"); Home's DEV row Draft says so since post-KYC build 30. The palace's key is the md5 of
 # pk/illus/centro_historico_illus_alpha_tight@3x.png, the file Home placed from build 6 to build 23; the tree's entry stays here because
 # postkyc.py reads it for Home. After log in each of the six drawings shows once; the torogoz and the palace also show before it.
 ILLUS = {'surfer': (ILLUS_SURFER, 300, 267), 'maquilishuat': ('969683725b36056c410293bd7ed1f9dd', 300, 263),
