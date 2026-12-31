@@ -118,5 +118,6 @@
  {"id": "M21", "lang": "es", "name": "c10_es_pin"},
  {"id": "M22", "lang": "es", "name": "c11_es_done"},
  {"id": "A3", "lang": "en", "name": "x_auto_done_en", "steps": ["Convert to Bitcoin*", 200, "Done", 300]},
- {"id": "A3", "lang": "es", "name": "x_auto_done_es", "steps": ["Convertir a Bitcoin*", 200, "Listo", 300]}
+ {"id": "A3", "lang": "es", "name": "x_auto_done_es", "steps": ["Convertir a Bitcoin*", 200, "Listo", 300]},
+ {"id": "A6", "lang": "es", "name": "a6_es"}
 ]
