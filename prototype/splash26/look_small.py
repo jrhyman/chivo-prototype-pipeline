@@ -10,7 +10,8 @@ What it does: opens the prototype, closes the testing guide, lets the opening an
 - R6 and L6, at each of the six sizes: the height of every key of the keypad (60px; 48px on a phone under 820 high),
   the keypad's box, the box of the scrolling area above it and whether it scrolls, the phone's button bar. On every
   Android size the keypad's last row must end above the bar.
-- R2, at each size: is the drawing shown (display of img[data-illus]: block; none on a phone under 800 high)?
+- R2, at each size: is the drawing shown (display of img[data-illus]: block; none on a phone under 820 high, one
+  cut-off with the keys since build 877; it was 800 at build 875)?
 - R4, at each size: chooses a date of birth (the 5th, May, the 30th year in the list) and reads the three fields: their
   padding, the gap between them, and whether the chosen text fits the room the field leaves it (the text's width is
   measured with the field's own font). Under 384 wide the padding is 10px and 22px and the gap 8px; elsewhere 14px, 26px
@@ -156,7 +157,7 @@ try:
         keypad("L6")
 
         def illus(r, name, w, h, st, nb):
-            want = "none" if h < 800 else "block"
+            want = "none" if h < 820 else "block"  # build 877: one cut-off, with the keys
             if not r["illus"]:
                 bad("R2, %s: no drawing on the screen" % name)
             for i in r["illus"]:

@@ -579,6 +579,8 @@ Document             875 date of birth: the three arrows read --dc              
 Document             875 DEV row Date fields                                      1
 Document             875 DEV row Date fields after Validation                     2
 Document             875 DEV row Date fields after Prefill                        1
+Document             877 DEV row Date fields: narrower phones get no extra work   1
+Document             877 DEV row Date fields: narrower phones get no extra work   1
 DocumentBusiness     Google Fonts link removed                                    1
 DocumentBusiness     font faces + theme css                                       1
 DocumentBusiness     font family                                                  2
@@ -740,6 +742,8 @@ DocumentBusiness     875 date of birth: the three arrows read --dc              
 DocumentBusiness     875 DEV row Date fields                                      1
 DocumentBusiness     875 DEV row Date fields after Validation                     2
 DocumentBusiness     875 DEV row Date fields after Prefill                        1
+DocumentBusiness     877 DEV row Date fields: narrower phones get no extra work   1
+DocumentBusiness     877 DEV row Date fields: narrower phones get no extra work   1
 FundsBusiness        Google Fonts link removed                                    1
 FundsBusiness        font faces + theme css                                       1
 FundsBusiness        font family                                                  2
@@ -1126,6 +1130,29 @@ Main                 875 DEV rows on Welcome: Sizes, eight rows                 
 Main                 875 the SIZE pill’s tooltip names the two cut-offs           1
 Main                 875 the SIZE pill’s tooltip names the two cut-offs           1
 Main                 875 an illustration shows unless the phone is under 800 high (--il) 1
+Main                 877 one cut-off: under 820 high the keys are 48px and no illustration shows (--il with --kh) 1
+Main                 877 Sizes: small phones, one cut-off (EN)                    1
+Main                 877 Sizes: small phones, no second cut-off (EN)              1
+Main                 877 Sizes: small phones, larger text (EN)                    1
+Main                 877 Sizes: small phones, what SIZE shows (EN)                1
+Main                 877 Sizes: small phones, one cut-off (ES)                    1
+Main                 877 Sizes: small phones, no second cut-off (ES)              1
+Main                 877 Sizes: small phones, larger text (ES)                    1
+Main                 877 Sizes: small phones, what SIZE shows (ES)                1
+Main                 877 Sizes: keyboard, no bar (EN)                             1
+Main                 877 Sizes: keyboard, no bar (ES)                             1
+Main                 877 Sizes: text size, no lower limit (EN)                    1
+Main                 877 Sizes: text size, larger text (EN)                       1
+Main                 877 Sizes: text size, no lower limit (ES)                    1
+Main                 877 Sizes: text size, larger text (ES)                       1
+Main                 877 Sizes: devices, what must fit (EN)                       1
+Main                 877 Sizes: devices, two sizes to test at (EN)                1
+Main                 877 Sizes: devices, the two smallest sizes (EN)              1
+Main                 877 Sizes: devices, what must fit (ES)                       1
+Main                 877 Sizes: devices, two sizes to test at (ES)                1
+Main                 877 Sizes: devices, the two smallest sizes (ES)              1
+Main                 877 the SIZE pill’s tooltip, one cut-off (EN)                1
+Main                 877 the SIZE pill’s tooltip, one cut-off (ES)                1
 Netki                font faces + theme css                                       1
 Netki                font family                                                  2
 Netki                navy                                                         3
