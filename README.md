@@ -279,7 +279,8 @@ Jeff's decisions of Dec 30, 2026, from his data of active accounts by screen siz
 `claude/chivo-screen-size-analysis-2026-12-30.md` and `claude/chivo-prototype-changes-2026-12-30d.md` in the Project):
 the layout changes by the phone's screen size at fixed numbers, not by the room a screen happens to have. Build 875 had two
 heights; **since build 877 it is one height and one width** (Jeff, Dec 31, 2026, in the functional changes chat, on two
-cut-offs or one: "lets just keep one rule"; record `claude/chivo-prototype-changes-2026-12-31b.md`).
+cut-offs or one: "lets just keep one rule"; record `claude/chivo-prototype-changes-2026-12-31c.md`; 2026-12-31b is the
+record of build 876).
 
 | Rule | Phones | Share of accounts | SIZE that shows it |
 | --- | --- | --- | --- |
@@ -330,7 +331,11 @@ Checks for a build that touches any of this, beside the rig and the fit gate:
   the height of every key, the keypad, the area above it and the phone's bar at each of the six sizes; on R2 whether the
   drawing shows; on R4 a chosen date of birth in each field, its padding, and whether the text fits the room, measured
   with the field's own font. `problems` must be empty. Its first run is why the cut-off for the date fields is 384: with
-  375 the iPhone SE's fields were too narrow for "05 May".
+  375 the iPhone SE's fields were too narrow for "05 May". The measure needs the brand font: fetch the uploads first (the
+  skill's Uploads step, `EMU_UPLOADS`). Without them the viewer draws a fallback font and the look reports R4 on the
+  Galaxy A16 as a problem ("05 May" 66.4px for 66px of room; in Articulat CF it is 62.2px), on every build alike: seen at
+  877, where the look was run on 876 and 877 after the release and differed in one state, R2 at 360 × 800 (the drawing
+  `display: block` on 876, `none` on 877).
 - The keypad, date and illustrated screens at the six sizes in both engines: a shot list with
   `"state": {"Main": {"size": n}}` and `measure` on `[data-keypad]`, `[data-keypad-top]`, `[data-keypad] button`,
   `[aria-labelledby=dobLabel] select` and `img[data-illus]`, rendered with and without `CHIVO_ENGINE=webkit`. At 875 the
