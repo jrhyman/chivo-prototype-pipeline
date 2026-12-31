@@ -6,6 +6,8 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 # name of the placed file, the master, the slot in px (width, height at 1x)
+# Since post-KYC build 24 (Jeff, Dec 31: "for no transactions lets swap out the tree") the Maquilishuat is on Home, while there are no transactions,
+# and the Centro Histórico drawing, the National Palace, on Settings: the two changed places. The files and their slots are the same as before.
 SET = [('centro_historico_illus_alpha_tight@3x.png', 'illustrations/sun-series/CENTRO_HISTORICO_up_alpha.png', (300, 273)),
        # The surfer (N3 on the illustration sheet, finished Dec 28), on Support since post-KYC build 20 (Jeff, Dec 30: "Lets' go ahed and add the surfing illustration here.").
        ('surfer_illus_alpha_tight@3x.png', 'illustrations/sun-series/SURFER_up_alpha.png', (300, 267)),
