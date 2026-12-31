@@ -370,25 +370,50 @@ its mouse clicks did not reach the board): Home, History with its refresh line, 
 and the canvas with 32 boards. Send, Convert and Bank Withdrawal are captured too and come next, each as a board of its own. Record:
 `claude/chivo-postkyc-changes-2026-12-31.md` in the Project.
 
+Post-KYC build 26 (Dec 31, 2026; made in the UI chat, the second batch from the same board) is Send, from Home to Request Received, as the second
+board of the standalone's own, `Send.dc.html`, built by `prototype/pk/send_board.py`: Choose an Option (dollars or Bitcoin); who gets it (a DUI or a
+phone number that is typed, or a saved contact from a tray); the amount; Confirm Send, with a note; the PIN; Request Received. The PIN step is the
+master's board `PinEnter` inside the board, with one more purpose, `send` (`send_board.py: pinenter`, which runs after the Profile section's own pass
+over that board; props `bar` and `summary`). A send that goes out is kept by the flow player (`pkSent`, newest first, in the shape of the sample
+transactions) and nowhere else, so a reload starts again: Home and History list it in front of the sample (prop `extra`; `pkAll` and `pkFind` in the
+text the two boards share), and the balances are what the newest send of each currency left (`pkAfter` in Main; the sample price is 1 BTC = $100,000,
+the price behind Home's Bitcoin balance). After a send History carries the app's notice, Review Previous Operation, on top until it is dismissed
+(props `notice` and `onNotice`; `pkNotice` in Main, `pkNoticeDemo` for JUMP M10). Send Dollars, the amount page that build 17 drew as a page of the
+Profile board, is the amount page of the new board: `money_pages.py` holds Receive Bitcoin only, and a saved contact of Chivo Contacts opens the amount
+through the flow player (prop `send` of the Profile board; the way back is Chivo Contacts). Home's Send has its own handler (`tapSend`), and the
+master's shared `tapMoney` is gone from the standalone's Home. The JUMP rows of the standalone's own boards are added by one helper,
+`prototype/pk/jumps.py`, and the order of the section M · MONEY is set in one place, `M_ORDER` in `postkyc.py`, so a row keeps its number: M2 is where
+Send starts, M3 and M4 are History's as before, M5 to M9 are the other pages of Send, M10 is History with the notice. The board is written for the
+frame-size variables and the key-height variable of master build 873 on (`--fw`, `--fh`, `--kh`), like History, and the branch was again not merged
+with `main` for it (the same reason as at build 25). It stands in the canvas beside History (x of Home + 470, y 964). Not drawn yet, though captured:
+Bitcoin sent to an address or by Lightning; the list of kinds has them and Next stays off. Not captured, so they do nothing: the scan button, send by
+NIT and by passport, every error. Journeys changed in place: the counts of JUMP rows (68) and of boards (33), the table of trays in the journey of
+build 869 (Send has one list tray), Post-KYC 10 and 11 (Profile has eleven pages), 16 (Home's rows), 17 (Send Dollars moved; Home's Send has a handler)
+and 25 (History's handlers, its props in Main, the canvas, its DEV rows); "Post-KYC 26" is new. The real viewer was looked at before the save, on the
+built files, with scripted taps: a send of dollars to a contact from Home to History and back, a send of Bitcoin by DUI with the amount typed in
+Bitcoin, the list of kinds, the tray and its search, the notice and its check box, the Spanish screens and a DEV panel. Fifteen screens that should
+not have changed (Home, History, a transaction, Receive Bitcoin, Chivo Contacts, Profile, Settings, the log in PIN) were rendered from build 25 and
+from build 26: no pixel differs. Record: `claude/chivo-postkyc-changes-2026-12-31.md` in the Project.
+
 The standalone's new copy is on the copy review sheet as a tab of its own, "Post-KYC (new)", since Dec 30, 2026 (Jeff:
 "add all new spanish to the review sheet"). `prototype/pk/sheet_rows.py` makes its rows: every English/Spanish pair
 that the standalone's boards hold and the master's do not, with the columns of the tab "New since sign-off"; how to
 run it is at the top of the file, and the rows that went onto the sheet are in `prototype/pk/sheet/`. The master's tab
-is still made by `prototype/copy/sheet_tab.py` and is not touched by this. Twelve pages: JUMP rows A2 to A10, M1 and M2,
-and the PIN step for biometrics. The standalone has build numbers of its own (`PK_BUILD` in `postkyc.py`), so it
+is still made by `prototype/copy/sheet_tab.py` and is not touched by this. Twelve pages went onto it then: JUMP rows A2 to A10, M1 and what was M2
+(Send Dollars, the amount), and the PIN step for biometrics. The copy of builds 25 and 26 (History, Send) is not on the sheet: that waits for Jeff's word. The standalone has build numbers of its own (`PK_BUILD` in `postkyc.py`), so it
 never takes a number from the master's sequence.
 
 - Build: `cd prototype && python3 postkyc.py`.
-- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 25 on
-  master build 872: journeys 124 / 2,619 checks / 3 with failures, all three by design (the journeys of builds 866 and
+- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 26 on
+  master build 872: journeys 125 / 2,813 checks / 3 with failures, all three by design (the journeys of builds 866 and
   867 expect the row of five test pills at the bottom on L7 and L8, and here it is at the top, since Home has a title
-  bar; the first change-log entry is the standalone's own); JUMP 63 rows in 2 languages, 2,577 checks / 0, English on
-  Spanish 0; 748 suite 54 / 0; static 32 boards, 348 distinct, every one a button with no handler (the master's, Home's, since
+  bar; the first change-log entry is the standalone's own); JUMP 69 rows in 2 languages, 2,775 checks / 0, English on
+  Spanish 0; 748 suite 54 / 0; static 33 boards, 352 distinct, every one a button with no handler (the master's, Home's, since
   build 10 the rows and buttons of the Profile section whose destination the app's captures do not show, and since build
   17 the two halves of Dollars / Bitcoin, Receive With Lightning and Request Amount on Receive Bitcoin, 16 of them; since
   build 18 Refresh on Home has a handler and Profile has no Terms link, 84 fewer; since build 20 the two legal rows of More
-  Information are links, 8 fewer; since build 25 View All on Home has a handler, 48 fewer) or
-  one of the master's two duplicate DEV row names on Document; fuzz 300 runs / 0, 40 screens reached. (Build 24 on 872: journeys 123 / 2,528 / 3, JUMP 61 rows, 2,509, static 31 boards, 396. Build 23 on 872: journeys 122 / 2,501 / 3, static 396. Build 22 on 872: journeys 121 / 2,479 / 3, static 396. Build 21 on 872: journeys 120 / 2,463 / 3, static 396. Build 20 on 872: journeys 119 / 2,398 / 3, static 396. Build 19 on 872: journeys 118 / 2,365 / 3, static 404. Build 18 on 872: journeys 117 / 2,337 / 3, JUMP 2,509,
+  Information are links, 8 fewer; since build 25 View All on Home has a handler, 48 fewer; since build 26 the scan button of Send, 4 more) or
+  one of the master's two duplicate DEV row names on Document; fuzz 300 runs / 0, 41 screens reached. (Build 25 on 872: journeys 124 / 2,619 / 3, JUMP 63 rows, 2,577, static 32 boards, 348, fuzz 40 screens. Build 24 on 872: journeys 123 / 2,528 / 3, JUMP 61 rows, 2,509, static 31 boards, 396. Build 23 on 872: journeys 122 / 2,501 / 3, static 396. Build 22 on 872: journeys 121 / 2,479 / 3, static 396. Build 21 on 872: journeys 120 / 2,463 / 3, static 396. Build 20 on 872: journeys 119 / 2,398 / 3, static 396. Build 19 on 872: journeys 118 / 2,365 / 3, static 404. Build 18 on 872: journeys 117 / 2,337 / 3, JUMP 2,509,
   static 404. Build 17 on 872: journeys 116 / 2,278 / 3,
   JUMP 2,505, static 488. Build 16 on 872: journeys 115 / 2,181 / 3,
   JUMP 59 rows, 2,437, static 472. Build 15 on 872: journeys 114 / 2,156 / 3, JUMP 2,433. Build 14 on 872: journeys 113 / 2,145 / 3. Build 13 on 872: journeys 112 / 2,132 / 3. Build 12 on 872: journeys 111 / 2,114 / 3.
@@ -409,10 +434,10 @@ never takes a number from the master's sequence.
   (`(?:stroke|fill)="#5C6279"`), which the master passes unchanged; and since post-KYC build 10 three counts are the
   standalone's (58 JUMP rows after Welcome in the build 852 journey since build 11, 57 at build 10; 41 fields in rule 35
   of the build 854 journey; and Profile's three trays in the table of the build 869 journey), with a journey of its
-  own, "Post-KYC 10 and 11: the Profile section", and since builds 12 to 25 fourteen more, "Post-KYC 12" to
-  "Post-KYC 25". Since build 25 the JUMP rows after Welcome are 62 and the journey of master build 864 counts 32 boards. Since build 18 the journey of master build 870 expects the second sentence of the tray Turn On
+  own, "Post-KYC 10 and 11: the Profile section", and since builds 12 to 26 fifteen more, "Post-KYC 12" to
+  "Post-KYC 26". Since build 26 the JUMP rows after Welcome are 68 and the journey of master build 864 counts 33 boards (62 and 32 at build 25). Since build 18 the journey of master build 870 expects the second sentence of the tray Turn On
   Notifications as the standalone words it (`tray_pk` in `postkyc.py` changes it in Home, Verifying and Outcome).
-  Those counts, that journey and the fifteen journeys fail on the master's `out/` until the section is merged, by design. Since build 12 the journey of
+  Those counts, that journey and the sixteen journeys fail on the master's `out/` until the section is merged, by design. Since build 12 the journey of
   master build 872 lets one more board hold the words "Build ###" and "Compilación ###": the standalone's Profile,
   known by `data-pk-main`, for its version line; on the master's boards that check is as strict as before. In `render.js`: the pictures of the standalone's five placed drawings (Centro Histórico, surfer, Maquilishuat, Izalco, palm) and the option
   `scrollPk`, which since build 25 also scrolls the list and the opened transaction of the board History. A note for any pass that adds a control: since master build 871 a click that is not on a `button`, `a`,

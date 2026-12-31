@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chivo – Send (post-KYC draft)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}@font-face{font-family:'Articulat CF';font-weight:400;font-style:normal;font-display:swap;src:url(/_blob/24fc0c5fc4d2c3ba9dac46d0c2550f67) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:500;font-style:normal;font-display:swap;src:url(/_blob/2591837f31c0c260d9e07c0c236aafd9) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:600;font-style:normal;font-display:swap;src:url(/_blob/9341e13c13976d4c0252af369b2385e9) format('woff2')}@font-face{font-family:'Articulat CF';font-weight:700;font-style:normal;font-display:swap;src:url(/_blob/2c2a29b71fb90f439b50c3176dd3ee9b) format('woff2')}[data-btn="primary"]:disabled{opacity:1 !important;background:#FDE3A6 !important;color:#717689 !important;box-shadow:none !important;text-shadow:none !important;cursor:default}input::placeholder,textarea::placeholder{color:#5C6279;opacity:1}input:focus::placeholder,textarea:focus::placeholder{color:transparent}select option{color:#121A3A}*{text-wrap:pretty}h1,h2,h3{text-wrap:balance}input[type=checkbox]:not([style*='3B6CF6']){appearance:none !important;-webkit-appearance:none !important;width:24px !important;height:24px !important;border-radius:7px !important;border:0 !important;background:rgba(255,255,255,0.92) !important;box-shadow:inset 0 1px 1px rgba(16,40,95,0.28), 0 1px 1px rgba(255,255,255,0.8) !important;cursor:pointer}input[type=checkbox]:not([style*='3B6CF6']):not(:checked):focus:not(:focus-visible){outline:none !important}input[type=checkbox]:not([style*='3B6CF6']):checked{background:#243374 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17' fill='none'><path d='M2.38 8.585L6.46 12.665L14.62 3.485' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>") center/15px 15px no-repeat !important;box-shadow:inset 0 1px 1px #121A3A, 0 1px 0.5px #FFFFFF !important;outline:2px solid #F9AE00 !important;outline-offset:1px !important}[data-check-card]{background:linear-gradient(180deg,#F2F3F7 0%,#DCDFEA 100%);box-shadow:0 1px 1px rgba(16,39,95,0.25)}button[role=radio]{border-radius:12px !important;border:0 !important;background:linear-gradient(180deg,#F2F3F7 0%,#DCDFEA 100%) !important;box-shadow:0 1px 1px rgba(16,39,95,0.25) !important}button[role=radio] > span[aria-hidden]{width:29px !important;height:29px !important;border:0 !important;background:rgba(255,255,255,0.92) !important;box-shadow:inset 0 1px 1px rgba(16,40,95,0.28), 0 1px 1px rgba(255,255,255,0.8) !important}button[role=radio][aria-checked="true"] > span[aria-hidden]{background:radial-gradient(circle at center, #FFFFFF 0 5.75px, rgba(0,0,0,0) 6.4px), #243374 !important;box-shadow:inset 0 1px 1px #121A3A, 0 1px 0.5px #FFFFFF !important;outline:2px solid #F9AE00 !important;outline-offset:1px !important}
+button{font-family:inherit}
+button:focus-visible{outline:2px solid #F9AE00;outline-offset:2px}
+/* Test-control tooltips: CSS, from data-tip / data-tip-es; data-tip-at sets where they open. */
+@keyframes chivoTip{from{opacity:0}to{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{position:absolute;top:calc(100% + 6px);right:0;bottom:auto;left:auto;z-index:1;box-sizing:border-box;width:max-content;max-width:230px;padding:7px 10px;border-radius:8px;border:1px solid #F9AE00;background:#080628;color:#FFFFFF;font:400 11px/1.4 'Articulat CF',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;visibility:visible;transition:visibility 0s 99999s;animation:chivoTip .08s ease .1s both}
+[data-tip-at~="left"]::after{left:0;right:auto}
+[data-tip-at~="center"]::after{left:50%;right:auto;transform:translateX(-50%)}
+[data-tip-at~="above"]::after{top:auto;bottom:calc(100% + 6px)}
+[data-tip-at~="side"]::after{top:0;margin-top:clamp(0px,calc((100% - 236px) * 9999),34px);right:min(calc(max(100%,var(--tip-col,0px)) + 6px),max(0px,calc((236px - 100%) * 9999)));max-width:max(min(240px,calc(366px - max(100%,var(--tip-col,0px)))),min(240px,calc((100% - 236px) * 9999)))}
+[data-tip-at~="r118"]::after{margin-top:0;right:calc(100% + 6px);max-width:min(240px,max(110px,calc(260px - 100%)))}
+[data-tip-at~="drop"]::after{margin-top:34px}
+[data-tip]:active::after{visibility:hidden;transition:visibility 0s}
+[data-tip]:focus-visible{z-index:90 !important}
+[data-tip]:focus-visible::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:focus-visible::after{content:attr(data-tip-es)}
+@media (hover:hover){
+[data-tip]:hover{z-index:90 !important}
+[data-tip]:hover::after{content:attr(data-tip)}
+[data-lang="es"] [data-tip-es]:hover::after{content:attr(data-tip-es)}
+}
+/* Send (post-KYC build 26). A field that is being typed in has the gold ring of the Profile section; the list of the tray has the thin scrollbar of Home's list. */
+input:focus,select:focus{outline:2px solid #F9AE00;outline-offset:1px}
+@supports not selector(::-webkit-scrollbar){[data-pk-scroll]{scrollbar-width:thin;scrollbar-color:#D3D6E3 transparent}}
+[data-pk-scroll]::-webkit-scrollbar{width:4px}[data-pk-scroll]::-webkit-scrollbar-button{display:none}[data-pk-scroll]::-webkit-scrollbar-track{background:transparent}[data-pk-scroll]::-webkit-scrollbar-thumb{background:#D3D6E3;border-radius:2px}
+</style>
+</helmet>
+<!-- POST-KYC DRAFT (post-KYC build 26, Dec 31, 2026): Send, from Send on Home to Request Received. Drawn in the 4.0 patterns from the app's captures of Dec 30 (Miro board
+     "SCREENSHOTS - POST KYC - IN APP FLOWS", section SEND: Choose an option, Send dollars and Send Bitcoin, to a contact, via DUI and via phone). First drafts: Jeff has not reviewed them.
+     Built by pk/send_board.py. The page pin is the master's PIN screen (PinEnter, purpose send). -->
+<div data-lang="{{lang}}" style="width: var(--fw, 390px); height: var(--fh, 844px); position: relative; overflow: hidden; font-family: 'Articulat CF', system-ui, sans-serif; background: #EAECF5; color: {{navy}}">
+
+<!-- The bar: the name of the flow. Request Received has no way back, so no arrow. Not drawn under the PIN screen, which has its own bar. -->
+<sc-if value="{{hasBar}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 125px; background: {{navy}}">
+<div style="position: relative; display: flex; align-items: center; gap: 12px; padding: 51px 20px 0">
+<sc-if value="{{hasBack}}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-label="{{t.back}}" onClick="{{goBack}}" style="width: 45px; height: 45px; flex: none; border-radius: 12px; border: 0; background: rgba(255,255,255,0.12); box-shadow: 0 1px 1px rgba(27,39,87,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 27 27" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3125 7.3125L10.125 13.5L16.3125 19.6875"></path></svg></button>
+</sc-if>
+<h1 style="flex: 1; margin: 0; padding-right: {{titlePad}}; text-align: center; color: #FFFFFF; font-size: 20px; line-height: 44px; font-weight: 400; letter-spacing: 0.01em; white-space: nowrap">{{barTitle}}</h1>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== Choose an Option: dollars or Bitcoin. One is always chosen, Dollars when the screen opens; Continue goes on. ===== -->
+<sc-if value="{{pgChoose}}" hint-placeholder-val="{{ true }}">
+<div data-pk-page="choose" style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; box-sizing: border-box; padding: 35px 20px 20px; display: flex; flex-direction: column">
+<h2 id="pkChooseTitle" style="margin: 0 0 20px; font-size: 24px; line-height: 28px; font-weight: 600">{{t.chooseTitle}}</h2>
+<div role="radiogroup" aria-labelledby="pkChooseTitle" style="flex: none; display: flex; flex-direction: column; gap: 16px">
+<button type="button" role="radio" aria-checked="{{usdOn}}" onClick="{{pickUsd}}" data-pk-cur="usd" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; box-sizing: border-box; height: 72px; padding: 0 18px 0 16px; font-family: inherit; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; color: {{navy}}; text-align: left; cursor: pointer"><span style="display: flex; align-items: center; gap: 14px"><svg aria-hidden="true" style="display: block; flex: none; overflow: visible; width: 36px; height: 36.9px" width="40.8" height="41.8" viewBox="0 0 40.8 41.8" fill="none"><g><g filter="url(#pkscu_filter0_di_0_15)"><circle cx="20.4" cy="20.4" r="20.4" fill="#243374"></circle></g><g filter="url(#pkscu_filter1_d_0_15)"><path d="M18.48 32.4998V29.4898C17.2387 29.2098 16.17 28.6731 15.274 27.8798C14.378 27.0865 13.72 25.9665 13.3 24.5198L15.89 23.4698C16.2447 24.5898 16.7627 25.4438 17.444 26.0318C18.1254 26.6198 19.0307 26.9091 20.16 26.8998C21.112 26.8998 21.924 26.6851 22.596 26.2558C23.268 25.8265 23.5994 25.1545 23.59 24.2398C23.59 23.4185 23.3334 22.7698 22.82 22.2938C22.3067 21.8178 21.1167 21.2765 19.25 20.6698C17.2434 20.0445 15.8667 19.2931 15.12 18.4158C14.3734 17.5385 14 16.4698 14 15.2098C14 13.6885 14.49 12.5125 15.47 11.6818C16.45 10.8418 17.4534 10.3611 18.48 10.2398V7.2998H21.28V10.2398C22.4467 10.4265 23.408 10.8511 24.164 11.5138C24.92 12.1765 25.4754 12.9885 25.83 13.9498L23.24 15.0698C22.96 14.3231 22.5634 13.7631 22.05 13.3898C21.5367 13.0165 20.8367 12.8298 19.95 12.8298C18.9234 12.8298 18.1394 13.0585 17.598 13.5158C17.066 13.9731 16.8 14.5378 16.8 15.2098C16.8 15.9845 17.15 16.5911 17.85 17.0298C18.55 17.4685 19.7634 17.9351 21.49 18.4298C23.0954 18.8965 24.3134 19.6385 25.144 20.6558C25.9747 21.6731 26.39 22.8445 26.39 24.1698C26.39 25.8311 25.9 27.0911 24.92 27.9498C23.94 28.8085 22.7267 29.3451 21.28 29.5598V32.4998H18.48Z" fill="white"></path></g></g><defs><filter id="pkscu_filter0_di_0_15" x="0" y="0" width="40.8" height="41.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix><feOffset dy="1"></feOffset><feComposite in2="hardAlpha" operator="out"></feComposite><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0"></feColorMatrix><feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_15"></feBlend><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix><feOffset dy="1"></feOffset><feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"></feComposite><feColorMatrix type="matrix" values="0 0 0 0 0.0705882 0 0 0 0 0.101961 0 0 0 0 0.227451 0 0 0 1 0"></feColorMatrix><feBlend mode="normal" in2="shape" result="effect2_innerShadow_0_15"></feBlend><feBlend mode="normal" in="effect2_innerShadow_0_15" in2="effect1_dropShadow_0_15" result="effect2_innerShadow_0_15"></feBlend></filter><filter id="pkscu_filter1_d_0_15" x="13.3" y="7.2998" width="13.09" height="26.2" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix><feOffset dy="1"></feOffset><feComposite in2="hardAlpha" operator="out"></feComposite><feColorMatrix type="matrix" values="0 0 0 0 0.0705882 0 0 0 0 0.101961 0 0 0 0 0.227451 0 0 0 1 0"></feColorMatrix><feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_15"></feBlend><feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_15" result="shape"></feBlend></filter></defs></svg><span>{{t.dollars}}</span></span><span aria-hidden="true" style="flex: none; border-radius: 999px"></span></button>
+<button type="button" role="radio" aria-checked="{{btcOn}}" onClick="{{pickBtc}}" data-pk-cur="btc" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; box-sizing: border-box; height: 72px; padding: 0 18px 0 16px; font-family: inherit; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; color: {{navy}}; text-align: left; cursor: pointer"><span style="display: flex; align-items: center; gap: 14px"><svg aria-hidden="true" style="display: block; flex: none; overflow: visible; width: 36px; height: 36.9px" width="40.8" height="41.8" viewBox="0 0 40.8 41.8" fill="none"><g><g filter="url(#pkscb_filter0_di_0_11)"><circle cx="20.4" cy="20.4" r="20.4" fill="#243374"></circle></g><g><g filter="url(#pkscb_filter1_d_0_11)"><path d="M16 32.5V29.7H11.8V26.9H14.6V12.9H11.8V10.1H16V7.3H18.8V10.1H21.6V7.3H24.4V10.282C25.6134 10.6087 26.6167 11.2667 27.41 12.256C28.2034 13.2453 28.6 14.3933 28.6 15.7C28.6 16.372 28.4834 17.0207 28.25 17.646C28.0167 18.2713 27.69 18.8267 27.27 19.312C28.0914 19.7973 28.7494 20.46 29.244 21.3C29.7387 22.14 29.9907 23.0733 30 24.1C30 25.64 29.4494 26.956 28.348 28.048C27.2467 29.14 25.9307 29.6907 24.4 29.7V32.5H21.6V29.7H18.8V32.5H16ZM17.4 18.5H23C23.7747 18.5 24.4327 18.2247 24.974 17.674C25.5154 17.1233 25.7907 16.4653 25.8 15.7C25.8 14.9253 25.5247 14.2673 24.974 13.726C24.4234 13.1847 23.7654 12.9093 23 12.9H17.4V18.5ZM17.4 26.9H24.4C25.1747 26.9 25.8327 26.6247 26.374 26.074C26.9154 25.5233 27.1907 24.8653 27.2001 24.1C27.2094 23.3347 26.934 22.6767 26.374 22.126C25.814 21.5753 25.156 21.3 24.4 21.3H17.4V26.9Z" fill="white"></path></g></g></g><defs><filter id="pkscb_filter0_di_0_11" x="0" y="0" width="40.8" height="41.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix><feOffset dy="1"></feOffset><feComposite in2="hardAlpha" operator="out"></feComposite><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0"></feColorMatrix><feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_11"></feBlend><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix><feOffset dy="1"></feOffset><feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"></feComposite><feColorMatrix type="matrix" values="0 0 0 0 0.0705882 0 0 0 0 0.101961 0 0 0 0 0.227451 0 0 0 1 0"></feColorMatrix><feBlend mode="normal" in2="shape" result="effect2_innerShadow_0_11"></feBlend><feBlend mode="normal" in="effect2_innerShadow_0_11" in2="effect1_dropShadow_0_11" result="effect2_innerShadow_0_11"></feBlend></filter><filter id="pkscb_filter1_d_0_11" x="11.8" y="7.3" width="18.2" height="26.2" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix><feOffset dy="1"></feOffset><feComposite in2="hardAlpha" operator="out"></feComposite><feColorMatrix type="matrix" values="0 0 0 0 0.0705882 0 0 0 0 0.101961 0 0 0 0 0.227451 0 0 0 1 0"></feColorMatrix><feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_11"></feBlend><feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_11" result="shape"></feBlend></filter></defs></svg><span>{{t.bitcoin}}</span></span><span aria-hidden="true" style="flex: none; border-radius: 999px"></span></button>
+</div>
+<div style="flex: 1; min-height: 20px"></div>
+<button type="button" onClick="{{chooseNext}}" data-btn="primary" style="flex: none; height: 60px; padding: 0; border-radius: 12px; border: 0; background: #F9AE00; color: #121A3A; font-family: inherit; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.cont}}</button>
+</div>
+</sc-if>
+
+<!-- ===== Who gets it: scan their code, type an ID of theirs, or choose a saved contact. ===== -->
+<sc-if value="{{pgWho}}" hint-placeholder-val="{{ false }}">
+<div data-pk-page="who" style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; box-sizing: border-box; padding: 35px 20px 20px; display: flex; flex-direction: column">
+<!-- Scan: what it opens was not captured, so it does nothing here. The white button with the scan icon of Home. -->
+<button type="button" data-pk-scan="1" style="flex: none; height: 60px; padding: 0; box-sizing: border-box; border-radius: 12px; border: 1.5px solid rgba(18,26,58,0.5); background: #FFFFFF; color: #121A3A; font-family: inherit; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.16); display: flex; align-items: center; justify-content: center; gap: 9px"><svg aria-hidden="true" width="24" height="24" viewBox="10 9 28.8 28.8" fill="none" style="display: block; flex: none"><path d="M10 15.464V9H16.464V10.6H11.6V15.464H10ZM10 37.8V31.336H11.6V36.2H16.464V37.8H10ZM32.336 37.8V36.2H37.2V31.336H38.8V37.8H32.336ZM37.2 15.464V10.6H32.336V9H38.8V15.464H37.2ZM32.304 31.304H34.24V33.24H32.304V31.304ZM32.304 27.432H34.24V29.368H32.304V27.432ZM30.368 29.368H32.304V31.304H30.368V29.368ZM28.432 31.304H30.368V33.24H28.432V31.304ZM26.496 29.368H28.432V31.304H26.496V29.368ZM30.368 25.496H32.304V27.432H30.368V25.496ZM28.432 27.432H30.368V29.368H28.432V27.432ZM26.496 25.496H28.432V27.432H26.496V25.496ZM34.256 13.56V21.32H26.496V13.56H34.256ZM22.32 25.496V33.256H14.56V25.496H22.32ZM22.32 13.56V21.32H14.56V13.56H22.32ZM20.896 31.832V26.904H15.968V31.832H20.896ZM20.896 19.896V14.968H15.968V19.896H20.896ZM32.832 19.896V14.968H27.904V19.896H32.832Z" fill="#121A3A"></path></svg>{{scanLabel}}</button>
+<!-- The kind of ID: the labelled list of Document Verification (Document type). In the app the word DUI opens a tray, Send to, with a radio card per kind. -->
+<label for="{{kindFor}}" style="flex: none; margin-top: 24px; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em">{{t.sendTo}}</label>
+<sc-if value="{{isUsd}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; flex: none; margin-top: 8px">
+<select id="pkKindUsd" value="{{kind}}" onChange="{{onKind}}" data-pk-kind="1" style="width: 100%; height: 56px; box-sizing: border-box; appearance: none; -webkit-appearance: none; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: linear-gradient(180deg, #F3F4F8 0%, #DCDFEA 100%); padding: 0 44px 0 20px; font-family: inherit; font-size: 18px; font-weight: 500; letter-spacing: 0.02em; color: {{navy}}; cursor: pointer; box-shadow: 0 1px 0.5px rgba(16,39,95,0.25)">
+<option value="dui">{{t.kDui}}</option>
+<option value="phone">{{t.kPhone}}</option>
+<option value="nit">{{t.kNit}}</option>
+<option value="passport">{{t.kPassport}}</option>
+</select>
+<svg aria-hidden="true" width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="#1B2757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 20px; top: 24px; pointer-events: none"><path d="M1 1l5.68 6.19L12.35 1"></path></svg>
+</div>
+</sc-if>
+<sc-if value="{{isBtc}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; flex: none; margin-top: 8px">
+<select id="pkKindBtc" value="{{kind}}" onChange="{{onKind}}" data-pk-kind="1" style="width: 100%; height: 56px; box-sizing: border-box; appearance: none; -webkit-appearance: none; border-radius: 12px; border: 1px solid rgba(18,26,58,0.10); background: linear-gradient(180deg, #F3F4F8 0%, #DCDFEA 100%); padding: 0 44px 0 20px; font-family: inherit; font-size: 18px; font-weight: 500; letter-spacing: 0.02em; color: {{navy}}; cursor: pointer; box-shadow: 0 1px 0.5px rgba(16,39,95,0.25)">
+<option value="dui">{{t.kDui}}</option>
+<option value="phone">{{t.kPhone}}</option>
+<option value="nit">{{t.kNit}}</option>
+<option value="passport">{{t.kPassport}}</option>
+<option value="btcaddr">{{t.kBtc}}</option>
+<option value="lightning">{{t.kLightning}}</option>
+</select>
+<svg aria-hidden="true" width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="#1B2757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 20px; top: 24px; pointer-events: none"><path d="M1 1l5.68 6.19L12.35 1"></path></svg>
+</div>
+</sc-if>
+<!-- The ID itself. A DUI is written 00000000-0, as the master writes it; a NIT 0000-000000-000-0. -->
+<sc-if value="{{kindDoc}}" hint-placeholder-val="{{ true }}">
+<input id="pkDoc" type="text" inputMode="{{docMode}}" autoCapitalize="characters" autoComplete="off" aria-label="{{docAria}}" placeholder="{{docPh}}" value="{{docShown}}" onChange="{{onDoc}}" data-pk-field="doc" style="flex: none; height: 56px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(18,26,58,0.12); background: #EDEEF4; padding: 0 24px; font-family: inherit; font-size: 18px; color: #121A3A; box-shadow: inset 0 1px 1px rgba(16,40,95,0.22), 0 1px 1px #FFFFFF; margin-top: 12px">
+</sc-if>
+<!-- A phone number: the two fields of Your Phone Number, the country code (typed) and the number. In the app: a flag with +503 that opens a tray, Select your country. -->
+<sc-if value="{{kindPhone}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; margin-top: 12px; display: flex; gap: 10px">
+<label for="pkCode" style="flex: none; width: 104px; height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 0 12px 0 18px; border-radius: 999px; background: #EDEEF4; border: 1px solid rgba(18,26,58,0.12); box-shadow: inset 0 1px 1px rgba(16,40,95,0.22), 0 1px 1px #FFFFFF; cursor: text">
+<sc-if value="{{flagSv}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="21" height="14" viewBox="0 0 21 14" style="flex: none; border-radius: 2px"><rect width="21" height="14" fill="#0F47AF"></rect><rect y="4.67" width="21" height="4.66" fill="#FFFFFF"></rect><path d="M10.5 5.1 12.7 8.9H8.3z" fill="#E3B23C"></path></svg></sc-if>
+<sc-if value="{{flagEmojiOn}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; font-size: 17px; line-height: 1">{{flagEmoji}}</span></sc-if>
+<sc-if value="{{flagGlobe}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="1.8" stroke-linecap="round" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c3.2 3 3.2 15 0 18"></path><path d="M12 3c-3.2 3-3.2 15 0 18"></path></svg></sc-if>
+<span style="display: flex; align-items: center"><span aria-hidden="true" style="font-size: 18px; color: {{navy}}">+</span><input id="pkCode" type="tel" autoComplete="off" aria-label="{{t.codeAria}}" value="{{code}}" onChange="{{onCode}}" data-pk-field="code" style="width: {{codeWidth}}; min-width: 12px; height: 24px; box-sizing: border-box; border: 0; padding: 0; margin: 0; background: transparent; font-family: inherit; font-size: 18px; color: {{navy}}"></span>
+</label>
+<input id="pkPhone" type="tel" autoComplete="off" aria-label="{{t.phoneField}}" placeholder="{{t.phoneField}}" value="{{phoneShown}}" onChange="{{onPhone}}" data-pk-field="phone" style="height: 56px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(18,26,58,0.12); background: #EDEEF4; padding: 0 24px; font-family: inherit; font-size: 18px; color: #121A3A; box-shadow: inset 0 1px 1px rgba(16,40,95,0.22), 0 1px 1px #FFFFFF; flex: 1; min-width: 0; padding: 0 22px">
+</div>
+</sc-if>
+<div style="flex: 1; min-height: 20px"></div>
+<!-- Next is off until the ID is complete. The saved contacts are the other way: a link, under the main button. -->
+<button type="button" disabled="{{nextOff}}" onClick="{{whoNext}}" data-btn="primary" style="flex: none; height: 60px; padding: 0; border-radius: 12px; border: 0; background: #F9AE00; color: #121A3A; font-family: inherit; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.next}}</button>
+<button type="button" onClick="{{trayOpenTap}}" data-pk-choose-contact="1" style="align-self: center; height: 44px; margin: 8px 0 -8px; padding: 0 14px; border: 0; background: transparent; font-family: inherit; font-size: 15px; font-weight: 600; color: #121A3A; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer">{{t.chooseContact}}</button>
+</div>
+</sc-if>
+<!-- The tray Choose a Contact: the master's list tray (Select Your Country on Contact Details): the title beside the round close button, the search, the list; no handle.
+     The saved contacts show at once and the search narrows them. Manage Contacts, at the foot, opens Chivo Contacts. A tap outside closes the tray too. The tray is as tall as that one
+     (720px of 844), whatever the list holds, so it does not jump while a search is typed. -->
+<sc-if value="{{trayOpen}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.close}}" onClick="{{trayClose}}" data-pk-backdrop="1" style="position: absolute; left: 0; top: 0; width: var(--fw, 390px); height: var(--fh, 844px); z-index: 20; border: 0; padding: 0; background: rgba(12, 11, 48, 0.5); cursor: default"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="pkTrayTitle" data-pk-tray="contacts" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 21; height: calc(var(--fh, 844px) - 124px); background: #FFFFFF; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; padding: 27px 20px 0; box-sizing: border-box">
+<div style="flex: none; display: flex; align-items: center; gap: 12px; margin-bottom: 16px">
+<h2 id="pkTrayTitle" style="flex: 1; margin: 0; font-size: 24px; line-height: 28px; font-weight: 600">{{t.chooseContact}}</h2>
+<button type="button" aria-label="{{t.close}}" onClick="{{trayClose}}" data-pk-tray-close="1" style="flex: none; width: 44px; height: 44px; border-radius: 999px; border: 0; background: #EAECF5; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
+</div>
+<div style="position: relative; flex: none; margin-bottom: 8px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5C6279" stroke-width="2.2" stroke-linecap="round" style="position: absolute; left: 16px; top: 16px; pointer-events: none"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input id="pkSearch" type="search" aria-label="{{t.search}}" placeholder="{{t.search}}" autoComplete="off" value="{{query}}" onChange="{{onQuery}}" data-pk-field="search" style="width: 100%; height: 52px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(18,26,58,0.10); background: #EDEEF4; box-shadow: inset 0 1px 1px rgba(16,40,95,0.22), 0 1px 1px #FFFFFF; padding: 0 48px 0 46px; font-family: inherit; font-size: 18px; color: {{navy}}; -webkit-appearance: none; appearance: none">
+<sc-if value="{{hasQuery}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{t.clearSearch}}" onClick="{{clearQuery}}" style="position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5C6279" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
+</sc-if>
+</div>
+<div role="listbox" aria-label="{{t.chooseContact}}" data-pk-scroll="1" style="flex: 1 1 0; min-height: 0; overflow-y: auto; margin: 0 -20px; padding: 0 20px">
+<sc-for list="{{contactList}}" as="c" hint-placeholder-count="5">
+<button type="button" role="option" aria-selected="false" onClick="{{c.pick}}" data-pk-contact="1" style="width: 100%; min-height: 56px; display: flex; align-items: center; gap: 14px; border: 0; border-bottom: 1px solid #DFE2EC; background: transparent; padding: 0 4px; font-family: inherit; color: {{navy}}; text-align: left; cursor: pointer"><span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 999px; background: #EAECF5; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">{{c.initials}}</span><span style="flex: 1; min-width: 0; font-size: 16px; line-height: 20px; font-weight: 500">{{c.name}}</span></button>
+</sc-for>
+<sc-if value="{{noContacts}}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 24px 4px 0; font-size: 15px; line-height: 1.45; color: #5C6279">{{t.noContacts}}</p>
+</sc-if>
+</div>
+<div style="flex: none; display: flex; flex-direction: column; padding: 0 0 20px">
+<button type="button" onClick="{{manage}}" data-pk-manage="1" style="align-self: center; height: 44px; margin: 8px 0 -8px; padding: 0 14px; border: 0; background: transparent; font-family: inherit; font-size: 15px; font-weight: 600; color: #121A3A; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer">{{t.manage}}</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== The amount: the balance that can be sent, the amount as typed, the recipient; the keypad of the PIN screen with a decimal point; Continue; Change Recipient.
+     When Bitcoin is sent the amount is typed in dollars with the Bitcoin amount under it; the link under the recipient turns the two round. ===== -->
+<sc-if value="{{pgAmount}}" hint-placeholder-val="{{ false }}">
+<div data-pk-page="amount" style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; box-sizing: border-box; padding: 35px 20px 20px; display: flex; flex-direction: column">
+<div style="flex: 1 1 0; min-height: 0"></div>
+<p data-pk-avail="1" style="flex: none; margin: 0; text-align: center; font-size: 14px; line-height: 18px">{{t.avail}}<span style="margin-left: 5px; font-weight: 600">{{availText}}</span></p>
+<!-- The amount, as typed. The real field is visually hidden and takes a keyboard; the keypad writes to the same value. -->
+<input id="pkAmount" type="text" inputMode="none" autoComplete="off" aria-label="{{amtAria}}" value="{{amt}}" onChange="{{onAmt}}" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">
+<label for="pkAmount" style="flex: none; display: flex; justify-content: center; align-items: center; height: 58px; margin-top: 4px; cursor: text"><span aria-hidden="true" data-pk-amount="1" style="font-size: {{amtSize}}; line-height: 58px; font-weight: 400; letter-spacing: -0.01em; color: {{amtInk}}; white-space: nowrap">{{amtText}}</span></label>
+<sc-if value="{{isBtc}}" hint-placeholder-val="{{ false }}">
+<p data-pk-other="1" style="flex: none; margin: 0 0 4px; text-align: center; font-size: 14px; line-height: 18px; color: #5C6279">{{otherText}}</p>
+</sc-if>
+<p data-pk-to="1" style="flex: none; margin: 4px 0 0; text-align: center; font-size: 14px; line-height: 18px">{{t.sendingTo}}<span style="margin-left: 5px; font-weight: 600; overflow-wrap: anywhere">{{whoText}}</span></p>
+<sc-if value="{{isBtc}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleUnit}}" data-pk-unit="1" style="align-self: center; height: 44px; margin: 2px 0 -8px; padding: 0 14px; border: 0; background: transparent; font-family: inherit; font-size: 15px; font-weight: 600; color: #121A3A; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer">{{unitLabel}}</button>
+</sc-if>
+<div style="flex: 1 1 0; min-height: 16px"></div>
+<div data-keypad data-pk-keypad="amount" style="flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px">
+<button type="button" onClick="{{ak1}}" style="height: var(--kh, 60px); padding: 0; box-sizing: border-box; border: 1.5px solid rgba(18,26,58,0.5); border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 1px rgba(0,0,0,0.16); color: {{navy}}; font-family: inherit; font-size: 24px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer">1</button>
+<button type="button" onClick="{{ak2}}" style="height: var(--kh, 60px); padding: 0; box-sizing: border-box; border: 1.5px solid rgba(18,26,58,0.5); border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 1px rgba(0,0,0,0.16); color: {{navy}}; font-family: inherit; font-size: 24px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer">2</button>
+<button type="button" onClick="{{ak3}}" style="height: var(--kh, 60px); padding: 0; box-sizing: border-box; border: 1.5px solid rgba(18,26,58,0.5); border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 1px rgba(0,0,0,0.16); color: {{navy}}; font-family: inherit; font-size: 24px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer">3</button>
+<button type="button" onClick="{{ak4}}" style="height: var(--kh, 60px); padding: 0; box-sizing: border-box; border: 1.5px solid rgba(18,26,58,0.5); border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 1px rgba(0,0,0,0.16); color: {{navy}}; font-family: inherit; font-size: 24px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer">4</button>
+<button type="button" onClick="{{ak5}}" style="height: var(--kh, 60px); padding: 0; box-sizing: border-box; border: 1.5px solid rgba(18,26,58,0.5); border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 1px rgba(0,0,0,0.16); color: {{navy}}; font-family: inherit; font-size: 24px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer">5</button>
+<button type="button" onClick="{{ak6}}" style="height: var(--kh, 60px); padding: 0; box-sizing: border-box; border: 1.5px solid rgba(18,26,58,0.5); border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 1px rgba(0,0,0,0.16); color: {{navy}}; font-family: inherit; font-size: 24px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer">6</button>
+<button type="button" onClick="{{ak7}}" style="height: var(--kh, 60px); padding: 0; box-sizing: border-box; border: 1.5px solid rgba(18,26,58,0.5); border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 1px rgba(0,0,0,0.16); color: {{navy}}; font-family: inherit; font-size: 24px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer">7</button>
+<button type="button" onClick="{{ak8}}" style="height: var(--kh, 60px); padding: 0; box-sizing: border-box; border: 1.5px solid rgba(18,26,58,0.5); border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 1px rgba(0,0,0,0.16); color: {{navy}}; font-family: inherit; font-size: 24px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer">8</button>
+<button type="button" onClick="{{ak9}}" style="height: var(--kh, 60px); padding: 0; box-sizing: border-box; border: 1.5px solid rgba(18,26,58,0.5); border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 1px rgba(0,0,0,0.16); color: {{navy}}; font-family: inherit; font-size: 24px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer">9</button>
+<button type="button" onClick="{{akPoint}}" aria-label="{{t.keyPoint}}" data-pk-key="point" style="height: var(--kh, 60px); padding: 0; box-sizing: border-box; border: 1.5px solid rgba(18,26,58,0.5); border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 1px rgba(0,0,0,0.16); color: {{navy}}; font-family: inherit; font-size: 24px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer"><span aria-hidden="true" style="display: block; width: 6px; height: 6px; margin: 16px auto 0; border-radius: 999px; background: {{navy}}"></span></button>
+<button type="button" onClick="{{ak0}}" style="height: var(--kh, 60px); padding: 0; box-sizing: border-box; border: 1.5px solid rgba(18,26,58,0.5); border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 1px rgba(0,0,0,0.16); color: {{navy}}; font-family: inherit; font-size: 24px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer">0</button>
+<button type="button" onClick="{{akDel}}" aria-label="{{t.keyDel}}" data-pk-key="del" style="height: var(--kh, 60px); padding: 0; border: 0; border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{navy}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><path d="M18 9l-6 6"></path><path d="M12 9l6 6"></path></svg></button>
+</div>
+<!-- Continue is off while the amount is zero. Not captured: an amount above the balance; here Continue stays off for it. -->
+<button type="button" disabled="{{amtOff}}" onClick="{{amtNext}}" data-btn="primary" style="flex: none; height: 60px; padding: 0; border-radius: 12px; border: 0; background: #F9AE00; color: #121A3A; font-family: inherit; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5); margin-top: 20px">{{t.cont}}</button>
+<!-- Change Recipient leads back, so it is a link (a second button in the app). -->
+<button type="button" onClick="{{changeWho}}" style="align-self: center; height: 44px; margin: 8px 0 -8px; padding: 0 14px; border: 0; background: transparent; font-family: inherit; font-size: 15px; font-weight: 600; color: #121A3A; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer">{{t.change}}</button>
+</div>
+</sc-if>
+
+<!-- ===== Confirm Send: who gets it, how much, and a note that is optional. For a DUI or a phone number the app shows what was typed and no name. ===== -->
+<sc-if value="{{pgConfirm}}" hint-placeholder-val="{{ false }}">
+<div data-pk-page="confirm" style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; box-sizing: border-box; padding: 35px 20px 20px; display: flex; flex-direction: column">
+<p style="flex: none; margin: 0; text-align: center; font-size: 14px; line-height: 18px">{{t.confirmLead}}</p>
+<p data-pk-who="1" style="flex: none; margin: 6px 0 0; text-align: center; font-size: 22px; line-height: 28px; font-weight: 600; overflow-wrap: anywhere">{{whoText}}</p>
+<p data-pk-sum="1" style="flex: none; margin: 10px 0 0; text-align: center; font-size: {{sumSize}}; line-height: 58px; font-weight: 400; letter-spacing: -0.01em; white-space: nowrap">{{sumText}}</p>
+<sc-if value="{{isBtc}}" hint-placeholder-val="{{ false }}">
+<p data-pk-other="1" style="flex: none; margin: 0; text-align: center; font-size: 14px; line-height: 18px; color: #5C6279">{{sumOther}}</p>
+</sc-if>
+<input id="pkNote" type="text" autoComplete="off" aria-label="{{t.note}}" placeholder="{{t.note}}" value="{{note}}" onChange="{{onNote}}" data-pk-field="note" style="flex: none; height: 56px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(18,26,58,0.12); background: #EDEEF4; padding: 0 24px; font-family: inherit; font-size: 18px; color: #121A3A; box-shadow: inset 0 1px 1px rgba(16,40,95,0.22), 0 1px 1px #FFFFFF; margin-top: 24px">
+<div style="flex: 1; min-height: 20px"></div>
+<!-- Confirm goes on to the PIN: nothing is sent before it. Cancel ends the send, so it is a link (a second button in the app). -->
+<button type="button" onClick="{{confirmNext}}" data-btn="primary" style="flex: none; height: 60px; padding: 0; border-radius: 12px; border: 0; background: #F9AE00; color: #121A3A; font-family: inherit; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5)">{{t.confirm}}</button>
+<button type="button" onClick="{{cancel}}" data-pk-cancel="1" style="align-self: center; height: 44px; margin: 8px 0 -8px; padding: 0 14px; border: 0; background: transparent; font-family: inherit; font-size: 15px; font-weight: 600; color: #121A3A; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer">{{t.cancel}}</button>
+</div>
+</sc-if>
+
+<!-- ===== The PIN: the master's PIN screen with one more purpose (PinEnter, purpose send; pk/send_board.py: pinenter). The send goes out at the sixth digit, as in the app. ===== -->
+<sc-if value="{{pgPin}}" hint-placeholder-val="{{ false }}">
+<div data-pk-page="pin" style="position: absolute; left: 0; top: 0; width: var(--fw, 390px); height: var(--fh, 844px); z-index: 6">
+<dc-import name="PinEnter" lang="{{lang}}" langPill="{{noPill}}" navy="{{navy}}" purpose="send" bar="{{barTitle}}" summary="{{pinSummary}}" next="{{pinNext}}" back="{{pinBack}}" forgot="{{pinForgot}}" hint-size="390px,844px">
+</dc-import>
+</div>
+</sc-if>
+
+<!-- ===== Request Received: the master's check mark, the heading and the sentence, as PIN reset done; then what was sent, in the light box of things that are not tappable.
+     The screen says that the request was received, not that the money arrived: the sentence sends the person to History. ===== -->
+<sc-if value="{{pgDone}}" hint-placeholder-val="{{ false }}">
+<div data-pk-page="done" style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; box-sizing: border-box; padding: 35px 20px 20px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<div aria-hidden="true" style="width: 84px; height: 84px; flex: none"><svg width="84" height="84" viewBox="0 0 100 100" fill="none" aria-hidden="true" data-icon="success" style="display: block; flex: none"><circle cx="50" cy="50" r="50" fill="#D5F3E4"></circle><circle cx="50" cy="51.6" r="35" fill="#FFFFFF" fill-opacity="0.9"></circle><circle cx="50" cy="50" r="35" fill="#0B8F54"></circle><circle cx="50" cy="51" r="34.2" fill="#11BB6F"></circle><path d="M36 51.5L46 61.5L65 40" stroke="#FFFFFF" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+<h2 style="flex: none; margin: 24px 0 0; font-size: 24px; line-height: 28px; font-weight: 600">{{t.doneTitle}}</h2>
+<p style="flex: none; margin: 14px 0 0; font-size: 14px; line-height: 18px; letter-spacing: 0.02em">{{t.doneBody}}</p>
+<div data-pk-receipt="1" style="flex: none; align-self: stretch; margin-top: 24px; border-radius: 12px; background: #EAECF5; padding: 18px 16px; display: flex; flex-direction: column; align-items: center">
+<span data-pk-sum="1" style="font-size: 28px; line-height: 34px; font-weight: 600; white-space: nowrap">{{sumText}}</span>
+<sc-if value="{{isBtc}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; line-height: 18px; color: #5C6279">{{sumOther}}</span></sc-if>
+<span data-pk-who="1" style="margin-top: 10px; font-size: 16px; line-height: 20px; font-weight: 600; overflow-wrap: anywhere">{{whoText}}</span>
+<sc-if value="{{hasNote}}" hint-placeholder-val="{{ false }}"><span data-pk-note="1" style="margin-top: 4px; font-size: 14px; line-height: 18px; color: #5C6279; overflow-wrap: anywhere">{{noteShown}}</span></sc-if>
+</div>
+<div style="flex: 1; min-height: 20px"></div>
+<button type="button" onClick="{{viewHistory}}" data-btn="primary" style="flex: none; height: 60px; padding: 0; border-radius: 12px; border: 0; background: #F9AE00; color: #121A3A; font-family: inherit; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.25), inset 0.5px 1px 0 rgba(255,255,255,0.75); text-shadow: 0 1px 0 rgba(255,255,255,0.5); align-self: stretch">{{t.viewHistory}}</button>
+<button type="button" onClick="{{backHome}}" style="align-self: center; height: 44px; margin: 8px 0 -8px; padding: 0 14px; border: 0; background: transparent; font-family: inherit; font-size: 15px; font-weight: 600; color: #121A3A; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer">{{t.backHome}}</button>
+</div>
+</sc-if>
+
+<!-- Prototype only: language pill for a board opened on its own; hidden in the flow. -->
+<sc-if value="{{langPill}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{toggleLang}}" aria-label="Prototype only: switch language" data-tip="Switches this screen between English and Spanish." data-tip-es="Cambia esta pantalla entre inglés y español." data-tip-at="above left" style="position: absolute; left: 12px; bottom: 12px; z-index: 30; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #F9AE00; background: rgba(8, 6, 40, 0.9); color: #F9AE00; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer">{{langLabel}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},"page":{"editor":"enum","options":["","who","amount","confirm","pin","done"],"default":"","section":"Flow"},"from":{"editor":"enum","options":["home","contacts"],"default":"home","section":"Flow"},"to":{"editor":"text","default":"","section":"Flow"},"usd":{"editor":"text","default":"$10.35","section":"Sample data"},"btc":{"editor":"text","default":"0.00032170","section":"Sample data"},"sent":{"editor":null},"onPage":{"editor":null},"onSent":{"editor":null},"history":{"editor":null},"home":{"editor":null},"manage":{"editor":null},"changePin":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'>
+// Copy, both languages (the Spanish is a draft: the app's own Spanish was not captured).
+var STR = {
+  en: { back: 'Back', close: 'Close', barSend: 'Send', barUsd: 'Send Dollars', barBtc: 'Send Bitcoin', barConfirm: 'Confirm Send',
+    chooseTitle: 'Choose an Option', dollars: 'Dollars', bitcoin: 'Bitcoin', cont: 'Continue',
+    scanUsd: 'Scan Dollar QR', scanBtc: 'Scan Bitcoin QR', sendTo: 'Send to', kDui: 'DUI', kPhone: 'Phone', kNit: 'NIT', kPassport: 'Passport', kBtc: 'Bitcoin', kLightning: 'Lightning',
+    docDui: 'DUI number', docNit: 'NIT number', docPassport: 'Passport number', docBtc: 'Bitcoin address', docLightning: 'Lightning invoice', codeAria: 'Country code', phoneField: 'Phone number',
+    next: 'Next', chooseContact: 'Choose a Contact', manage: 'Manage Contacts', search: 'Search saved contacts', clearSearch: 'Clear search', noContacts: 'No saved contact matches.',
+    avail: 'Available:', sendingTo: 'Sending to:', change: 'Change Recipient', keyPoint: 'Decimal point', keyDel: 'Delete last digit', amtUsd: 'Amount in dollars', amtBtc: 'Amount in Bitcoin',
+    unitBtc: 'Enter Amount in Bitcoin', unitUsd: 'Enter Amount in Dollars',
+    confirmLead: 'Confirm you want to send to:', note: 'Add a note (optional)', confirm: 'Confirm', cancel: 'Cancel', pinIntro: 'Enter your PIN to send {a} to {w}.',
+    doneTitle: 'Request Received', doneBody: 'The service received the request. Check your history for its final status.', viewHistory: 'View History', backHome: 'Back to Home' },
+  es: { back: 'Atrás', close: 'Cerrar', barSend: 'Enviar', barUsd: 'Enviar dólares', barBtc: 'Enviar Bitcoin', barConfirm: 'Confirmar envío',
+    chooseTitle: 'Elige una opción', dollars: 'Dólares', bitcoin: 'Bitcoin', cont: 'Continuar',
+    scanUsd: 'Escanear QR de dólares', scanBtc: 'Escanear QR de Bitcoin', sendTo: 'Enviar a', kDui: 'DUI', kPhone: 'Celular', kNit: 'NIT', kPassport: 'Pasaporte', kBtc: 'Bitcoin', kLightning: 'Lightning',
+    docDui: 'Número de DUI', docNit: 'Número de NIT', docPassport: 'Número de pasaporte', docBtc: 'Dirección de Bitcoin', docLightning: 'Factura Lightning', codeAria: 'Código de país', phoneField: 'Número de celular',
+    next: 'Siguiente', chooseContact: 'Elegir un contacto', manage: 'Administrar contactos', search: 'Buscar contactos guardados', clearSearch: 'Borrar búsqueda', noContacts: 'Ningún contacto guardado coincide.',
+    avail: 'Disponible:', sendingTo: 'Enviar a:', change: 'Cambiar destinatario', keyPoint: 'Punto decimal', keyDel: 'Borrar el último dígito', amtUsd: 'Monto en dólares', amtBtc: 'Monto en Bitcoin',
+    unitBtc: 'Ingresar el monto en Bitcoin', unitUsd: 'Ingresar el monto en dólares',
+    confirmLead: 'Confirma que quieres enviar a:', note: 'Agrega una nota (opcional)', confirm: 'Confirmar', cancel: 'Cancelar', pinIntro: 'Ingresa tu PIN para enviar {a} a {w}.',
+    doneTitle: 'Solicitud recibida', doneBody: 'El servicio recibió la solicitud. Revisa tu historial para ver su estado final.', viewHistory: 'Ver historial', backHome: 'Volver a Inicio' }
+};
+var PAGES = ["", "who", "amount", "confirm", "pin", "done"];
+// The sample contacts of Chivo Contacts (Profile board), and the sample price: Home's Bitcoin balance, 0.00032170 BTC, is $32.17.
+var CONTACTS = ["Ana Sofía Rivas", "Carlos Menjívar", "Elena Portillo", "Jorge Alvarenga", "Rosa Campos"];
+var RATE = 100000;
+function initials(name) { return (name || '').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join(''); }
+function pkNum(v) { return parseFloat(String(v == null ? '' : v).replace(/[^0-9.]/g, '')) || 0; }
+function usdText(cents) { var p = (cents / 100).toFixed(2).split('.'); return '$' + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + p[1]; }
+function btcText(sats) { return (sats / 1e8).toFixed(8) + ' BTC'; }
+// The amount as typed: digits and one decimal point, two decimals at most for dollars and eight for Bitcoin, six digits before the point. Every input (keypad, keyboard, paste) goes through this.
+function amtClean(v, dec) { v = String(v == null ? '' : v).replace(/[^0-9.]/g, ''); var i = v.indexOf('.'); if (i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, '').slice(0, dec); var p = v.split('.'); p[0] = p[0].replace(/^0+(?=\d)/, '').slice(0, 6); if (p.length > 1 && p[0] === '') p[0] = '0'; return p.length > 1 ? p[0] + '.' + p[1] : p[0]; }
+// A DUI and a NIT as the master writes them (Document Verification): 00000000-0 and 0000-000000-000-0. Digits only are stored.
+function fmtDui(d) { return d.length > 8 ? d.slice(0, 8) + '-' + d.slice(8) : d; }
+function fmtNit(d) { return [d.slice(0, 4), d.slice(4, 10), d.slice(10, 13), d.slice(13, 14)].filter(function (x) { return x; }).join('-'); }
+// A phone number: the country code is typed, as on Your Phone Number. That screen knows every country (the real app should use libphonenumber for all of it);
+// here the three codes of the app's own list are enough: [country, fewest digits, most digits]. Any other code takes 6 to 12 digits, as there.
+var PHONES = { '503': ['SV', 8, 8], '1': ['US', 10, 10], '52': ['MX', 10, 10] };
+function phoneLimits(code) { var p = PHONES[code]; return p ? [p[1], p[2]] : [6, 12]; }
+function phoneFmt(code, d) {
+  if (!d) return '';
+  if (code === '1') { if (d.length <= 3) return '(' + d; if (d.length <= 6) return '(' + d.slice(0, 3) + ') ' + d.slice(3); return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6); }
+  if (code === '52') { if (d.length <= 2) return d; if (d.length <= 6) return d.slice(0, 2) + ' ' + d.slice(2); return d.slice(0, 2) + ' ' + d.slice(2, 6) + ' ' + d.slice(6); }
+  if (code === '503') return d.length <= 4 ? d : d.slice(0, 4) + '-' + d.slice(4);
+  return d.replace(/(\d{3})(?=\d)/g, '$1 ');
+}
+function flagOf(iso) { return iso ? String.fromCodePoint(127397 + iso.charCodeAt(0), 127397 + iso.charCodeAt(1)) : ''; }
+class Component extends DCLogic {
+  // Send (post-KYC build 26). In the flow the flow player holds the page (props page, onPage), so that JUMP, SCREEN NAME and the back arrow agree; opened on its own, the board
+  // holds it. What belongs to one send is the board's own: cur usd | btc; kind, doc, code, number: the ID being typed; who: the recipient once it is set ({ type: contact | dui | phone });
+  // amt: the amount as typed, in unit usd | btc; note; tray: Choose a Contact is open; query: its search; sent: the transaction this send made.
+  constructor(props) { super(props); this.state = { cur: 'usd', kind: 'dui', doc: '', code: '503', number: '', who: null, amt: '', unit: 'usd', note: '', tray: false, query: '', sent: null }; this.lastReport = ''; }
+  held() { return typeof this.props.onPage === 'function'; }
+  pg() { var s = this.state || {}; var p = this.held() ? (this.props.page || '') : (s.pg != null ? s.pg : (this.props.page || '')); return PAGES.indexOf(p) >= 0 ? p : ''; }
+  go(p) { if (this.held()) this.props.onPage(p); else this.setState({ pg: p }); }
+  // Opened from Chivo Contacts (a tap on a saved contact, as in the app): the amount for that contact, in dollars; the way back is Chivo Contacts.
+  viaContacts() { return (this.props.from || 'home') === 'contacts'; }
+  cur() { var s = this.state || {}; return !this.viaContacts() && s.cur === 'btc' ? 'btc' : 'usd'; }
+  // The recipient. A page opened without one (JUMP, or the board on its own) names the first sample contact.
+  who() { var s = this.state || {}; return s.who || { type: 'contact', name: this.props.to || CONTACTS[0] }; }
+  whoText() { var w = this.who(); return w.type === 'dui' ? 'DUI ' + fmtDui(w.value) : (w.type === 'phone' ? '+' + w.code + ' ' + phoneFmt(w.code, w.number) : w.name); }
+  // The amount in cents and, for Bitcoin, in satoshis (hundred-millionths), with the balance it comes out of. A page after the amount that is opened without one (JUMP) shows $1.00.
+  sums() {
+    var s = this.state || {}, btc = this.cur() === 'btc', p = this.pg(), raw = s.amt || ((p === 'confirm' || p === 'pin' || p === 'done') ? '1' : ''), n = parseFloat(raw) || 0, cents, sats = 0;
+    if (!btc) cents = Math.round(n * 100);
+    else if (s.unit === 'btc' && s.amt) { sats = Math.round(n * 1e8); cents = Math.round(sats * RATE / 1e6); }
+    else { cents = Math.round(n * 100); sats = Math.round(cents * 1e6 / RATE); }
+    var availC = Math.round(pkNum(this.props.usd || '$10.35') * 100), availS = Math.round(pkNum(this.props.btc || '0.00032170') * 1e8);
+    return { btc: btc, cents: cents, sats: sats, availC: availC, availS: availS, ok: btc ? (sats > 0 && sats <= availS) : (cents > 0 && cents <= availC) };
+  }
+  // The transaction this send makes, in the shape of the sample transactions (pk/history_board.py): the flow player keeps it for Home and History. Sent by DUI or by phone number,
+  // it names a sample person, as the app names the Chivo user once the money has gone. It is dated the sample's day, a minute after the one before.
+  make() {
+    var s = this.state || {}, m = this.sums(), w = this.who(), n = ((this.props.sent && this.props.sent.length) || 0) + 1, min = 4 + n, note = String(s.note || '').trim();
+    var tx = { id: 's' + n, day: [2026, 10, 26], t: [16 + Math.floor(min / 60), min % 60], kind: 'sent', cur: m.btc ? 'btc' : 'usd', amt: m.btc ? (m.sats / 1e8).toFixed(8) : (m.cents / 100).toFixed(2), st: 'approved',
+      who: w.type === 'contact' ? w.name : (w.type === 'dui' ? CONTACTS[3] : CONTACTS[4]), via: w.type,
+      after: m.btc ? (Math.max(0, m.availS - m.sats) / 1e8).toFixed(8) : (Math.max(0, m.availC - m.cents) / 100).toFixed(2), note: [note, note], txid: String(700000110 + n), ref: String(9000110 + n) };
+    if (m.btc) tx.usd = (m.cents / 100).toFixed(2);
+    return tx;
+  }
+  sendNow() { var tx = this.make(); this.setState({ sent: tx }); if (typeof this.props.onSent === 'function') this.props.onSent(tx); this.go('done'); }
+  back() {
+    var p = this.pg();
+    if (p === 'who') return this.go('');
+    if (p === 'amount' && !this.viaContacts()) return this.go('who');
+    if (p === 'confirm') return this.go('amount');
+    if (p === 'pin') return this.go('confirm');
+    if (typeof this.props.back === 'function') this.props.back(); else if (p === 'amount') this.go('who');
+  }
+  componentDidMount() { this.report(); }
+  componentDidUpdate() { this.report(); }
+  report() {
+    if (typeof this.props.report !== 'function') return;
+    var es = ((this.state && this.state.langOverride) || this.props.lang || 'en') === 'es';
+    var L = function (a, b) { return es ? b : a; };
+    var T = STR[es ? 'es' : 'en'], p = this.pg(), btc = this.cur() === 'btc', flow = btc ? T.barBtc : T.barUsd, via = this.viaContacts(), rows;
+    var draft = L('POST-KYC DRAFT (post-KYC build 26): a first draft that Jeff has not reviewed. Drawn in the 4.0 patterns from the app’s captures of Dec 30 (the Miro board “SCREENSHOTS - POST KYC - IN APP FLOWS”, section SEND)', 'BORRADOR POST-KYC (compilación post-KYC 26): un primer borrador que Jeff no ha revisado. Dibujado en los patrones 4.0 a partir de las capturas de la app del 30 de diciembre (el tablero de Miro “SCREENSHOTS - POST KYC - IN APP FLOWS”, sección SEND)');
+    if (p === '') rows = [
+      { k: L('Screen', 'Pantalla'), v: L('Send: Choose an Option', 'Enviar: Elige una opción') + ' · Send.dc.html' },
+      { k: L('Draft', 'Borrador'), v: draft + L(': Choose an option, Dollars and Bitcoin\nClaude’s calls, not decided: the two choices are the master’s radio rows, with Home’s coins (the app: two cards with a check mark); the bar reads Send and the heading Choose an Option, as in the app', ': Choose an option, Dollars y Bitcoin\nDecisiones de Claude, sin decidir: las dos opciones son las filas de opción del maestro, con las monedas de Inicio (la app: dos tarjetas con una marca de verificación); la barra dice Enviar y el encabezado Elige una opción, como en la app') },
+      { k: L('Rule', 'Regla'), v: L('Send on Home opens this screen\nDollars or Bitcoin: one is always chosen, Dollars when the screen opens\nContinue goes on with the chosen currency. The bar names it from there on: Send Dollars or Send Bitcoin', 'Enviar en Inicio abre esta pantalla\nDólares o Bitcoin: siempre hay una elegida, Dólares al abrirse la pantalla\nContinuar sigue con la moneda elegida. La barra la nombra desde ahí: Enviar dólares o Enviar Bitcoin') },
+      { k: L('Opens from', 'Se abre desde'), v: L('Home → Send, after the notification step when that is due (Home, row Notifications)', 'Inicio → Enviar, después del paso de notificaciones cuando corresponde (Inicio, fila Notificaciones)') },
+      { k: L('Back', 'Atrás'), v: L('Back → Home · Home.dc.html', 'Atrás → Inicio · Home.dc.html') },
+      { k: L('Next', 'Siguiente'), v: L('Continue → who gets it (page who)', 'Continuar → quién lo recibe (página who)') }
+    ];
+    else if (p === 'who') rows = [
+      { k: L('Screen', 'Pantalla'), v: flow + L(': who gets it', ': quién lo recibe') + ' · Send.dc.html (' + L('page who', 'página who') + ')' + ((this.state || {}).tray ? L(' (the tray Choose a Contact is open)', ' (con la bandeja Elegir un contacto abierta)') : '') },
+      { k: L('Draft', 'Borrador'), v: draft + L(': Send dollars and Send Bitcoin (3 ways to send), Send to (the kinds of ID), Choose a contact, Search results, and the phone number steps\nClaude’s calls, not decided: the kind of ID is the labelled list of Document Verification (Document type), the 4.0 pattern for a short list in a form; in the app the word DUI opens a tray, Send to, with a radio card per kind and Close\nA phone number is the two fields of Your Phone Number, the country code (typed) and the number; in the app a flag with +503 opens a tray, Select your country, with a search\nA DUI is written 00000000-0, with the hyphen put in, as Document Verification writes it; the app’s field has no format\nNext is the gold button and Choose a Contact the link under it; the scan button is white, with Home’s scan icon (the app: Scan and Next filled, Choose a contact outlined)\nThe tray is the master’s list tray, as Select Your Country: the title beside the close button, the search, the list. The saved contacts show at once. The app’s tray also has a link, Manage, and two buttons above the list, Find / refresh phone contacts and Refresh saved contacts; here Manage Contacts stands under the list and opens Chivo Contacts, where those two are, one tap away',
+        ': Send dollars y Send Bitcoin (3 formas de enviar), Send to (los tipos de ID), Choose a contact, Search results, y los pasos del número de celular\nDecisiones de Claude, sin decidir: el tipo de ID es la lista con etiqueta de Verificación de documento (Tipo de documento), el patrón 4.0 para una lista corta en un formulario; en la app la palabra DUI abre una bandeja, Send to, con una tarjeta de opción por tipo y Close\nUn número de celular son los dos campos de Tu número de celular, el código de país (escrito) y el número; en la app una bandera con +503 abre una bandeja, Select your country, con una búsqueda\nUn DUI se escribe 00000000-0, con el guion puesto, como lo escribe Verificación de documento; el campo de la app no tiene formato\nSiguiente es el botón dorado y Elegir un contacto el enlace debajo; el botón de escanear es blanco, con el ícono de escanear de Inicio (la app: Scan y Next rellenos, Choose a contact con contorno)\nLa bandeja es la bandeja de lista del maestro, como Selecciona tu país: el título junto al botón de cerrar, la búsqueda, la lista. Los contactos guardados se muestran de inmediato. La bandeja de la app también tiene un enlace, Manage, y dos botones sobre la lista, Find / refresh phone contacts y Refresh saved contacts; aquí Administrar contactos está bajo la lista y abre Contactos Chivo, donde están esos dos, a un toque') },
+      { k: L('Rule', 'Regla'), v: L('Three ways to say who gets the money: scan their QR code, type an ID of theirs, or choose a saved contact\nSend to: DUI, Phone, NIT or Passport; when Bitcoin is sent, also Bitcoin (an address) and Lightning (an invoice). DUI when the screen opens\nDUI: nine digits. Phone: the country code, 503 when the screen opens, and the number, 8 digits for El Salvador\nNext is off until the ID is complete\nChoose a Contact opens the tray: the saved contacts, a search that narrows the list as it is typed, Manage Contacts. A tap on a contact goes on to the amount; the close button, or a tap outside the tray, closes it\nThe app does not say whose DUI or number it is before the money is sent: the name first shows in History',
+        'Tres formas de decir quién recibe el dinero: escanear su código QR, escribir un ID suyo o elegir un contacto guardado\nEnviar a: DUI, Celular, NIT o Pasaporte; cuando se envía Bitcoin, también Bitcoin (una dirección) y Lightning (una factura). DUI al abrirse la pantalla\nDUI: nueve dígitos. Celular: el código de país, 503 al abrirse la pantalla, y el número, 8 dígitos para El Salvador\nSiguiente está apagado hasta que el ID está completo\nElegir un contacto abre la bandeja: los contactos guardados, una búsqueda que reduce la lista mientras se escribe, Administrar contactos. Un toque en un contacto sigue al monto; el botón de cerrar, o un toque fuera de la bandeja, la cierra\nLa app no dice de quién es el DUI o el número antes de enviar el dinero: el nombre aparece por primera vez en Historial') },
+      { k: L('Not captured', 'Sin capturas'), v: L('What the scan button opens (the board lists it for Jan 4), so it does nothing here\nSend by NIT and by passport (also for Jan 4): the list has them and the field takes them, and Next stays off\nWhat the app says about a DUI or a number that no Chivo user has, and every error\nWhere the way back from Manage leads: here Chivo Contacts returns to Settings, where that page lives\nNot drawn yet: Bitcoin sent to an address or by Lightning. Both are captured and come with the next build; until then Next stays off for them',
+        'Qué abre el botón de escanear (el tablero lo anota para el 4 de enero), así que aquí no hace nada\nEnviar por NIT y por pasaporte (también para el 4 de enero): la lista los tiene y el campo los acepta, y Siguiente sigue apagado\nQué dice la app de un DUI o un número que ningún usuario Chivo tiene, y todo error\nAdónde lleva el regreso desde Manage: aquí Contactos Chivo vuelve a Configuración, donde vive esa página\nTodavía sin dibujar: Bitcoin enviado a una dirección o por Lightning. Los dos están capturados y llegan con la próxima compilación; hasta entonces Siguiente sigue apagado para ellos') },
+      { k: 'Demo', v: L('Any complete DUI or phone number is taken as a Chivo user’s. The contacts are the sample names of Chivo Contacts. What is typed stays in this browser', 'Cualquier DUI o número de celular completo se toma como el de un usuario Chivo. Los contactos son los nombres de ejemplo de Contactos Chivo. Lo que se escribe se queda en este navegador') },
+      { k: L('Back', 'Atrás'), v: L('Back → Choose an Option', 'Atrás → Elige una opción') },
+      { k: L('Next', 'Siguiente'), v: L('Next, or a contact of the tray → the amount (page amount)\nManage Contacts → Chivo Contacts · Profile.dc.html (page contacts)', 'Siguiente, o un contacto de la bandeja → el monto (página amount)\nAdministrar contactos → Contactos Chivo · Profile.dc.html (página contacts)') }
+    ];
+    else if (p === 'amount') rows = [
+      { k: L('Screen', 'Pantalla'), v: flow + L(': the amount', ': el monto') + ' · Send.dc.html (' + L('page amount', 'página amount') + ')' },
+      { k: L('Draft', 'Borrador'), v: L('POST-KYC DRAFT (post-KYC build 26): a first draft that Jeff has not reviewed. First drawn in post-KYC build 17, as a page of the Profile board, from the first board’s one capture (“Send dollars”); on this board since build 26, with what the captures of Dec 30 add: Continue goes on, and Bitcoin has its own amount\nClaude’s calls, not decided: the balance as a plain line over the amount, as “Your total balance:” on Home (a pill in the app), and written “$10.35”, not “10.35 USD”, by Home’s rule; the amount on the white panel (in the app it sits in the header); Change Recipient as a link, because it leads back (a second button in the app)\nBitcoin: the amount is typed in dollars with the Bitcoin amount under it, as in the app; the link Enter Amount in Bitcoin turns the two round (the app: a button, “Enter BTC”)',
+        'BORRADOR POST-KYC (compilación post-KYC 26): un primer borrador que Jeff no ha revisado. Dibujado por primera vez en la compilación post-KYC 17, como página del tablero Profile, a partir de la única captura del primer tablero (“Send dollars”); en este tablero desde la compilación 26, con lo que agregan las capturas del 30 de diciembre: Continuar sigue, y Bitcoin tiene su propio monto\nDecisiones de Claude, sin decidir: el saldo como una línea simple sobre el monto, como “Tu saldo total:” en Inicio (una píldora en la app), y escrito “$10.35”, no “10.35 USD”, por la regla de Inicio; el monto sobre el panel blanco (en la app está en el encabezado); Cambiar destinatario como un enlace, porque lleva atrás (un segundo botón en la app)\nBitcoin: el monto se escribe en dólares con la cantidad de Bitcoin debajo, como en la app; el enlace Ingresar el monto en Bitcoin los invierte (la app: un botón, “Enter BTC”)') },
+      { k: L('Rule', 'Regla'), v: L('Amount: typed on the in-app keypad, the keys of the PIN screen plus a decimal point. The system keyboard does not open\nIt shows as it is typed, with “$” in front: digits, one decimal point, two decimals at most; “$0.00” in grey until something is typed\nAvailable is the balance of the currency that is sent, exact, as on Home; a Bitcoin balance carries its dollar value\nBitcoin: the amount is typed in dollars and the Bitcoin amount shows under it, at the price of the moment. Enter Amount in Bitcoin lets the Bitcoin amount be typed, to eight decimals, with its dollar value under it\nContinue is off while the amount is zero\nSending to names the recipient: the contact, or the DUI or the phone number as typed. Change Recipient returns to the step before',
+        'Monto: se escribe en el teclado de la app, las teclas de la pantalla del PIN más un punto decimal. El teclado del sistema no se abre\nSe muestra tal como se escribe, con “$” delante: dígitos, un punto decimal, dos decimales como máximo; “$0.00” en gris hasta que se escribe algo\nDisponible es el saldo de la moneda que se envía, exacto, como en Inicio; un saldo de Bitcoin lleva su valor en dólares\nBitcoin: el monto se escribe en dólares y la cantidad de Bitcoin se muestra debajo, al precio del momento. Ingresar el monto en Bitcoin permite escribir la cantidad de Bitcoin, hasta ocho decimales, con su valor en dólares debajo\nContinuar está apagado mientras el monto es cero\nEnviar a nombra al destinatario: el contacto, o el DUI o el número de celular como se escribió. Cambiar destinatario vuelve al paso anterior') },
+      { k: L('Opens from', 'Se abre desde'), v: L('Send Dollars or Send Bitcoin → Next, or a contact of the tray\nChivo Contacts → a saved contact, as in the app’s first capture: Send Dollars to that contact. The back arrow and Change Recipient then return to Chivo Contacts', 'Enviar dólares o Enviar Bitcoin → Siguiente, o un contacto de la bandeja\nContactos Chivo → un contacto guardado, como en la primera captura de la app: Enviar dólares a ese contacto. La flecha de regreso y Cambiar destinatario vuelven entonces a Contactos Chivo') },
+      { k: L('Not captured', 'Sin capturas'), v: L('What the app does with an amount above the balance or above a limit, and every error. Here Continue stays off above the balance, so the sample balance cannot fall below zero\nThe button under Continue: the captures cut it off. It is drawn as Change Recipient, as the first board has it\nWhat “Enter BTC” does to an amount that is already typed: here the amount starts again', 'Qué hace la app con un monto mayor que el saldo o que un límite, y todo error. Aquí Continuar sigue apagado por encima del saldo, así que el saldo de ejemplo no puede bajar de cero\nEl botón bajo Continuar: las capturas lo cortan. Se dibuja como Cambiar destinatario, como lo tiene el primer tablero\nQué hace “Enter BTC” con un monto ya escrito: aquí el monto empieza de nuevo') },
+      { k: 'Demo', v: L('The price is the sample’s: 1 BTC = $100,000, the price behind Home’s Bitcoin balance. Opened by JUMP, the screen names the first sample contact\nNot built: the keypad’s pressed state, sound and vibration (the PIN screen’s row Keypad)', 'El precio es el de la muestra: 1 BTC = $100,000, el precio detrás del saldo de Bitcoin de Inicio. Abierta con IR A, la pantalla nombra el primer contacto de ejemplo\nNo construido: el estado presionado del teclado, el sonido y la vibración (fila Teclado de la pantalla del PIN)') },
+      { k: L('Back', 'Atrás'), v: via ? L('Back → Chivo Contacts · Profile.dc.html (opened from a saved contact)', 'Atrás → Contactos Chivo · Profile.dc.html (abierta desde un contacto guardado)') : L('Back → who gets it (page who)', 'Atrás → quién lo recibe (página who)') },
+      { k: L('Next', 'Siguiente'), v: L('Continue → Confirm Send (page confirm)', 'Continuar → Confirmar envío (página confirm)') }
+    ];
+    else if (p === 'confirm') rows = [
+      { k: L('Screen', 'Pantalla'), v: L('Confirm Send', 'Confirmar envío') + ' · Send.dc.html (' + L('page confirm', 'página confirm') + ')' },
+      { k: L('Draft', 'Borrador'), v: draft + L(': Confirm send, to a contact, a DUI and a phone number, in dollars and in Bitcoin\nClaude’s calls, not decided: the amount with cents, “$1.00” (the app: “$1” and a chip, USD); a Bitcoin amount leads with “≈ $1.00” under it, by Home’s rule (the app: the amount, a chip BTC, “≈ $1.00 USD”); a DUI reads “DUI 00000000-0” and a phone number “+503 7000-0000” (the app: “DUI: …”, and the digits of the number run together); Cancel is a link (a second button in the app)', ': Confirm send, a un contacto, un DUI y un número de celular, en dólares y en Bitcoin\nDecisiones de Claude, sin decidir: el monto con centavos, “$1.00” (la app: “$1” y una etiqueta, USD); una cantidad de Bitcoin va primero con “≈ $1.00” debajo, por la regla de Inicio (la app: la cantidad, una etiqueta BTC, “≈ $1.00 USD”); un DUI dice “DUI 00000000-0” y un número de celular “+503 7000-0000” (la app: “DUI: …”, y los dígitos del número corridos); Cancelar es un enlace (un segundo botón en la app)') },
+      { k: L('Rule', 'Regla'), v: L('Who gets the money, how much, and a note, which is optional\nFor a contact the name. For a DUI or a phone number only what was typed: the app shows no name before the money is sent\nConfirm goes on to the PIN. Nothing is sent before the PIN', 'Quién recibe el dinero, cuánto, y una nota, que es opcional\nPara un contacto, el nombre. Para un DUI o un número de celular solo lo que se escribió: la app no muestra ningún nombre antes de enviar el dinero\nConfirmar sigue al PIN. Nada se envía antes del PIN') },
+      { k: L('Not captured', 'Sin capturas'), v: L('Where Cancel leads: here it ends the send and returns to Home\nHow long a note may be', 'Adónde lleva Cancelar: aquí termina el envío y vuelve a Inicio\nQué largo puede tener una nota') },
+      { k: L('Back', 'Atrás'), v: L('Back → the amount (page amount)', 'Atrás → el monto (página amount)') },
+      { k: L('Next', 'Siguiente'), v: L('Confirm → Enter Your PIN · PinEnter.dc.html (purpose send)\nCancel → Home · Home.dc.html', 'Confirmar → Ingresa tu PIN · PinEnter.dc.html (propósito send)\nCancelar → Inicio · Home.dc.html') }
+    ];
+    else if (p === 'pin') rows = [
+      { k: L('Screen', 'Pantalla'), v: flow + L(': Enter Your PIN', ': Ingresa tu PIN') + ' · PinEnter.dc.html (' + L('purpose send', 'propósito send') + '), ' + L('over', 'sobre') + ' Send.dc.html (' + L('page pin', 'página pin') + ')' },
+      { k: L('Draft', 'Borrador'), v: draft + L(': Enter PIN\nThe master’s PIN screen, with one more purpose\nClaude’s calls, not decided: under the heading the screen says what the PIN is for, in a sentence, “Enter your PIN to send $1.00 to …” (the app: one line, “1 USD · NAME”, with the title in the bar); Forgot Your PIN? is on the screen, as on every PIN screen of 4.0, and opens the PIN reset at its identity check, as Change PIN in Settings does (the app’s screen has no such link)', ': Enter PIN\nLa pantalla del PIN del maestro, con un propósito más\nDecisiones de Claude, sin decidir: bajo el encabezado la pantalla dice para qué es el PIN, en una oración, “Ingresa tu PIN para enviar $1.00 a …” (la app: una línea, “1 USD · NOMBRE”, con el título en la barra); ¿Olvidaste tu PIN? está en la pantalla, como en toda pantalla de PIN de 4.0, y abre el restablecimiento de PIN en su verificación de identidad, como Cambiar PIN en Configuración (la pantalla de la app no tiene ese enlace)') },
+      { k: L('Rule', 'Regla'), v: L('The PIN is asked for every send\nThe send goes out when the sixth digit is entered: there is no button\nA wrong PIN, the count of wrong PINs and the lock are the PIN screen’s own: 5 wrong PINs lock the PIN, and the reset is then the only way on', 'El PIN se pide en cada envío\nEl envío sale al ingresar el sexto dígito: no hay botón\nUn PIN incorrecto, el conteo de PIN incorrectos y el bloqueo son los de la pantalla del PIN: 5 PIN incorrectos bloquean el PIN, y el restablecimiento es entonces el único camino') },
+      { k: L('Not captured', 'Sin capturas'), v: L('A wrong PIN on this screen, and what the app shows while the send is on its way', 'Un PIN incorrecto en esta pantalla, y qué muestra la app mientras el envío está en camino') },
+      { k: 'Demo', v: L('000000 is the wrong PIN; any other 6 digits pass', '000000 es el PIN incorrecto; cualquier otro de 6 dígitos pasa') },
+      { k: L('Back', 'Atrás'), v: L('Back → Confirm Send (page confirm)', 'Atrás → Confirmar envío (página confirm)') },
+      { k: L('Next', 'Siguiente'), v: L('The sixth digit → Request Received (page done)\nForgot Your PIN? → the PIN reset, at its identity check · PhoneChange.dc.html', 'El sexto dígito → Solicitud recibida (página done)\n¿Olvidaste tu PIN? → el restablecimiento de PIN, en su verificación de identidad · PhoneChange.dc.html') }
+    ];
+    else rows = [
+      { k: L('Screen', 'Pantalla'), v: flow + L(': Request Received', ': Solicitud recibida') + ' · Send.dc.html (' + L('page done', 'página done') + ')' },
+      { k: L('Draft', 'Borrador'), v: draft + L(': Request received\nClaude’s calls, not decided: the check mark is the master’s, from PIN reset done, with the heading and the sentence under it, and what was sent in a light box below (the app: a dark card with the amount, the name and the note, then a check mark, then the sentence); View History is the gold button and Back to Home the link (the app: two buttons); the bar keeps the name of the flow and has no back arrow (the app: “Request received” in the bar, no arrow)', ': Request received\nDecisiones de Claude, sin decidir: la marca de verificación es la del maestro, de PIN restablecido, con el encabezado y la oración debajo, y lo enviado en un recuadro claro más abajo (la app: una tarjeta oscura con el monto, el nombre y la nota, luego una marca de verificación, luego la oración); Ver historial es el botón dorado y Volver a Inicio el enlace (la app: dos botones); la barra mantiene el nombre del flujo y no tiene flecha de regreso (la app: “Request received” en la barra, sin flecha)') },
+      { k: L('Rule', 'Regla'), v: L('The request was handed over. The screen does not say that the money arrived: the sentence sends the person to History for the final status\nIt shows what was sent: the amount, the recipient, and the note when there is one\nView History opens History, where the notice Review Previous Operation stands on top until it is dismissed\nBack to Home returns to Home', 'La solicitud se entregó. La pantalla no dice que el dinero llegó: la oración envía a la persona a Historial para ver el estado final\nMuestra lo que se envió: el monto, el destinatario, y la nota cuando la hay\nVer historial abre Historial, donde el aviso Revisa la operación anterior queda arriba hasta que se descarta\nVolver a Inicio vuelve a Inicio') },
+      { k: 'Demo', v: L('The send is added to the sample: a new row on Home and in History, dated the sample’s day, and the balance falls by the amount. Sent by DUI or by phone number, the row names a sample person. It lasts until the prototype is loaded again\nOpened by JUMP, the screen shows a sample send, and nothing is added', 'El envío se agrega a la muestra: una fila nueva en Inicio y en Historial, con la fecha del día de la muestra, y el saldo baja en el monto. Enviado por DUI o por número de celular, la fila nombra a una persona de ejemplo. Dura hasta que el prototipo se carga de nuevo\nAbierta con IR A, la pantalla muestra un envío de ejemplo, y no se agrega nada') },
+      { k: L('Next', 'Siguiente'), v: L('View History → History · History.dc.html, with the notice on top\nBack to Home → Home · Home.dc.html', 'Ver historial → Historial · History.dc.html, con el aviso arriba\nVolver a Inicio → Inicio · Home.dc.html') }
+    ];
+    var key = JSON.stringify(rows);
+    if (key === this.lastReport) return;
+    this.lastReport = key;
+    this.props.report(rows);
+  }
+  renderVals() {
+    var self = this, s = this.state || {};
+    var lang = s.langOverride || this.props.lang || 'en', es = lang === 'es'; var T = STR[lang];
+    var navy = this.props.navy ?? '#121A3A';
+    var pg = this.pg(), btc = this.cur() === 'btc', m = this.sums(), sent = pg === 'done' ? s.sent : null;
+    // ---- Who: the kind of ID and what is typed for it.
+    var kinds = btc ? ['dui', 'phone', 'nit', 'passport', 'btcaddr', 'lightning'] : ['dui', 'phone', 'nit', 'passport'];
+    var kind = kinds.indexOf(s.kind) >= 0 ? s.kind : 'dui', doc = s.doc || '', code = s.code == null ? '503' : s.code, number = s.number || '';
+    var lim = phoneLimits(code), iso = PHONES[code] ? PHONES[code][0] : '';
+    // Next: a DUI of nine digits, or a number as long as its country's. NIT and Passport were not captured, the address and the invoice are not drawn yet: Next stays off for them.
+    var ready = kind === 'dui' ? doc.length === 9 : (kind === 'phone' ? (!!code && number.length >= lim[0] && number.length <= lim[1]) : false);
+    var docShown = kind === 'dui' ? fmtDui(doc) : (kind === 'nit' ? fmtNit(doc) : doc);
+    var setWho = function (w) { self.setState({ who: w, amt: '', unit: 'usd', note: '', tray: false, query: '' }); self.go('amount'); };
+    var q = (s.query || '').trim().toLowerCase();
+    var shown = CONTACTS.filter(function (n) { return !q || n.toLowerCase().indexOf(q) >= 0; });
+    // ---- The amount.
+    var amt = s.amt || '', unit = btc && s.unit === 'btc' ? 'btc' : 'usd', dec = unit === 'btc' ? 8 : 2;
+    var parts = amt.split('.');
+    var amtText = unit === 'btc' ? (amt || '0') + ' BTC' : (amt ? '$' + parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (parts.length > 1 ? '.' + parts[1] : '') : '$0.00');
+    var amtKey = function (ch) { return function () { self.setState({ amt: amtClean(amt + ch, dec) }); }; };
+    // ---- What is sent, on Confirm Send and on Request Received: the transaction once it is made.
+    var sumText = sent ? (sent.cur === 'btc' ? sent.amt + ' BTC' : usdText(Math.round(pkNum(sent.amt) * 100))) : (btc ? btcText(m.sats) : usdText(m.cents));
+    var sumOther = '≈ ' + (sent && sent.usd ? usdText(Math.round(pkNum(sent.usd) * 100)) : usdText(m.cents));
+    var whoText = this.whoText(), note = s.note || '', noteShown = sent ? sent.note[0] : note.trim();
+    var vals = {
+      navy: navy, t: T, lang: lang,
+      langPill: this.props.langPill !== false, langLabel: (es ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(), noPill: false,
+      toggleLang: function () { self.setState({ langOverride: lang === 'en' ? 'es' : 'en' }); },
+      pgChoose: pg === '', pgWho: pg === 'who', pgAmount: pg === 'amount', pgConfirm: pg === 'confirm', pgPin: pg === 'pin', pgDone: pg === 'done',
+      barTitle: pg === '' ? T.barSend : (pg === 'confirm' ? T.barConfirm : (btc ? T.barBtc : T.barUsd)),
+      hasBar: pg !== 'pin', hasBack: pg !== 'done', titlePad: pg === 'done' ? '0' : '57px', goBack: function () { self.back(); },
+      isUsd: !btc, isBtc: btc,
+      // Choose an Option
+      usdOn: btc ? 'false' : 'true', btcOn: btc ? 'true' : 'false',
+      pickUsd: function () { self.setState({ cur: 'usd', unit: 'usd' }); }, pickBtc: function () { self.setState({ cur: 'btc', unit: 'usd' }); },
+      chooseNext: function () { self.go('who'); },
+      // Who
+      scanLabel: btc ? T.scanBtc : T.scanUsd, kindFor: btc ? 'pkKindBtc' : 'pkKindUsd', kind: kind,
+      onKind: function (e) { var k = e.target.value; if (k !== kind) self.setState({ kind: k, doc: '' }); },
+      kindDoc: kind !== 'phone', kindPhone: kind === 'phone',
+      docShown: docShown, docMode: kind === 'dui' || kind === 'nit' ? 'numeric' : 'text',
+      docAria: kind === 'dui' ? T.docDui : (kind === 'nit' ? T.docNit : (kind === 'passport' ? T.docPassport : (kind === 'btcaddr' ? T.docBtc : T.docLightning))),
+      docPh: kind === 'dui' ? '00000000-0' : (kind === 'nit' ? '0000-000000-000-0' : (kind === 'passport' ? T.docPassport : (kind === 'btcaddr' ? T.docBtc : T.docLightning))),
+      onDoc: function (e) { var v = String(e.target.value || ''); self.setState({ doc: kind === 'dui' ? v.replace(/\D/g, '').slice(0, 9) : (kind === 'nit' ? v.replace(/\D/g, '').slice(0, 14) : (kind === 'passport' ? v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 9) : v.replace(/\s+/g, '').slice(0, 400))) }); },
+      code: code, codeWidth: (Math.max(code.length, 1) * 9.5 + 3) + 'px', flagSv: iso === 'SV', flagEmojiOn: !!iso && iso !== 'SV', flagEmoji: iso && iso !== 'SV' ? flagOf(iso) : '', flagGlobe: !iso,
+      onCode: function (e) { var c = String(e.target.value || '').replace(/\D/g, '').slice(0, 3); self.setState({ code: c, number: number.slice(0, phoneLimits(c)[1]) }); },
+      phoneShown: phoneFmt(code, number),
+      onPhone: function (e) { self.setState({ number: String(e.target.value || '').replace(/\D/g, '').slice(0, lim[1]) }); },
+      nextOff: !ready,
+      whoNext: function () { if (!ready) return; setWho(kind === 'dui' ? { type: 'dui', value: doc } : { type: 'phone', code: code, number: number }); },
+      trayOpen: pg === 'who' && !!s.tray, trayOpenTap: function () { self.setState({ tray: true, query: '' }); }, trayClose: function () { self.setState({ tray: false, query: '' }); },
+      query: s.query || '', hasQuery: !!s.query, onQuery: function (e) { self.setState({ query: e.target.value || '' }); }, clearQuery: function () { self.setState({ query: '' }); },
+      contactList: shown.map(function (n) { return { name: n, initials: initials(n), pick: function () { setWho({ type: 'contact', name: n }); } }; }), noContacts: shown.length === 0,
+      manage: function () { if (typeof self.props.manage === 'function') self.props.manage(); },
+      // The amount
+      availText: btc ? btcText(m.availS) + ' ≈ ' + usdText(Math.round(m.availS * RATE / 1e6)) : usdText(m.availC),
+      amt: amt, amtText: amtText, amtInk: amt ? navy : '#5C6279', amtSize: unit === 'btc' ? '36px' : '48px', amtAria: unit === 'btc' ? T.amtBtc : T.amtUsd,
+      otherText: unit === 'btc' ? usdText(m.cents) : btcText(m.sats),
+      unitLabel: unit === 'btc' ? T.unitUsd : T.unitBtc, toggleUnit: function () { self.setState({ unit: unit === 'btc' ? 'usd' : 'btc', amt: '' }); },
+      whoText: whoText, amtOff: !m.ok,
+      onAmt: function (e) { self.setState({ amt: amtClean(e.target.value, dec) }); },
+      akPoint: amtKey('.'), akDel: function () { self.setState({ amt: amt.slice(0, -1) }); },
+      amtNext: function () { if (m.ok) self.go('confirm'); },
+      changeWho: function () { if (self.viaContacts()) { if (typeof self.props.back === 'function') self.props.back(); } else self.go('who'); },
+      // Confirm Send
+      sumText: sumText, sumSize: (sent ? sent.cur === 'btc' : btc) ? '32px' : '48px', sumOther: sumOther,
+      note: note, onNote: function (e) { self.setState({ note: e.target.value }); },
+      confirmNext: function () { self.go('pin'); },
+      cancel: function () { if (typeof self.props.home === 'function') self.props.home(); else self.go(''); },
+      // The PIN: what it is for, in a sentence; a correct PIN sends.
+      pinSummary: T.pinIntro.replace('{a}', btc ? btcText(m.sats) : usdText(m.cents)).replace('{w}', whoText),
+      pinNext: function () { self.sendNow(); }, pinBack: function () { self.go('confirm'); },
+      pinForgot: function () { if (typeof self.props.changePin === 'function') self.props.changePin(); },
+      // Request Received
+      hasNote: !!noteShown, noteShown: noteShown,
+      viewHistory: function () { if (typeof self.props.history === 'function') self.props.history(); },
+      backHome: function () { if (typeof self.props.home === 'function') self.props.home(); else self.go(''); }
+    };
+    '0123456789'.split('').forEach(function (ch) { vals['ak' + ch] = amtKey(ch); });
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

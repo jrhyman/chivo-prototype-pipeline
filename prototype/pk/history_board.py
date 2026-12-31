@@ -19,6 +19,9 @@ Nothing of the captures is repeated: they hold testers' names, document numbers 
 up (TXS), the people are the sample contacts of Chivo Contacts, the bank is not a real one.
 
 The sample transactions and the row of a list are written into two boards, Home and History, from this one file (shared_js, row).
+
+Post-KYC build 26 (Send, pk/send_board.py): what was sent in the session stands in front of the sample (prop extra, on Home and here), and
+after a send the list carries the app's notice, Review Previous Operation, on top until it is dismissed (props notice, onNotice).
 """
 import json
 
@@ -71,7 +74,9 @@ def shared_js():
     return ('// ---- Post-KYC build 25: the sample transactions and the row of a list of transactions. The same text is written into Home and into History\n'
             '// (pk/history_board.py). All of it is made up: the people are the sample contacts of Chivo Contacts, the bank is not a real one.\n'
             'var PK_TXS = ' + json.dumps(TXS, ensure_ascii=False) + ';\n'
-            'var PK_BY = {}; PK_TXS.forEach(function (x) { PK_BY[x.id] = x; });\n'
+            '// Since post-KYC build 26: what Send made in this session (the flow player\'s list, newest first; prop extra) stands in front of the sample.\n'
+            'function pkAll(extra) { return extra && extra.length ? extra.concat(PK_TXS) : PK_TXS; }\n'
+            'function pkFind(all, id) { for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i]; return null; }\n'
             + r'''var PK_MONTHS = { en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], es: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'] };
 // A day as Home writes it: "October 26, 2026" / "26 de octubre de 2026". A time: "3:42 PM" / "3:42 p. m.", held together by no-break spaces.
 function pkDate(d, es) { return es ? d[2] + ' de ' + PK_MONTHS.es[d[1] - 1] + ' de ' + d[0] : PK_MONTHS.en[d[1] - 1] + ' ' + d[2] + ', ' + d[0]; }
@@ -121,13 +126,15 @@ STR_EN = ("back: 'Back', bar: 'History', filter: 'Show', fAll: 'All', dollars: '
           "    tSent: 'Transfer Sent', tReceived: 'Transfer Received', tConversion: 'Conversion', tWithdrawal: 'Withdrawal',\n"
           "    fromUser: 'From Chivo user', toUser: 'To Chivo user', fromUsd: 'From your dollar account', toUsd: 'To your dollar account', fromBtc: 'From your Bitcoin account', toBtc: 'To your Bitcoin account', from: 'From', to: 'To',\n"
           "    details: 'Details', dDate: 'Date and time', dId: 'Transaction ID', dStatus: 'Status', dFee: 'Fee', dType: 'Transaction type', dBalance: 'Balance afterwards', dFrom: 'From', dTo: 'To', dNote: 'Note', dRef: 'Reference',\n"
-          "    dProvider: 'Bank / provider', dBank: 'Destination bank', dAccount: 'Destination account', tyTransfer: 'Transfer', tyTrade: 'Trade', tyOther: 'Other', refreshWd: 'Refresh Withdrawal Details'")
+          "    dProvider: 'Bank / provider', dBank: 'Destination bank', dAccount: 'Destination account', tyTransfer: 'Transfer', tyTrade: 'Trade', tyOther: 'Other', refreshWd: 'Refresh Withdrawal Details',\n"
+          "    nTitle: 'Review Previous Operation', nPayment: 'Payment', nBody: 'The service received the request. Check your history for its final status.', nCheck: 'I checked history or contacted support.', nDismiss: 'Dismiss This Notice', nFoot: 'Dismissing this notice does not confirm or cancel the operation.'")
 STR_ES = ("back: 'Atrás', bar: 'Historial', filter: 'Mostrar', fAll: 'Todas', dollars: 'Dólares', bitcoin: 'Bitcoin', refreshing: 'Actualizando historial…', none: 'Sin transacciones.', loadMore: 'Cargar más',\n"
           "    sent: 'Enviaste', received: 'Recibiste', withdrawal: 'Retiro', conversion: 'Conversión', pending: 'Pendiente', approved: 'Aprobada',\n"
           "    tSent: 'Transferencia enviada', tReceived: 'Transferencia recibida', tConversion: 'Conversión', tWithdrawal: 'Retiro',\n"
           "    fromUser: 'De usuario Chivo', toUser: 'Para usuario Chivo', fromUsd: 'De tu cuenta en dólares', toUsd: 'A tu cuenta en dólares', fromBtc: 'De tu cuenta en Bitcoin', toBtc: 'A tu cuenta en Bitcoin', from: 'De', to: 'Para',\n"
           "    details: 'Detalles', dDate: 'Fecha y hora', dId: 'ID de transacción', dStatus: 'Estado', dFee: 'Comisión', dType: 'Tipo de transacción', dBalance: 'Saldo posterior', dFrom: 'De', dTo: 'Para', dNote: 'Nota', dRef: 'Referencia',\n"
-          "    dProvider: 'Banco / proveedor', dBank: 'Banco de destino', dAccount: 'Cuenta de destino', tyTransfer: 'Transferencia', tyTrade: 'Intercambio', tyOther: 'Otro', refreshWd: 'Actualizar detalles del retiro'")
+          "    dProvider: 'Banco / proveedor', dBank: 'Banco de destino', dAccount: 'Cuenta de destino', tyTransfer: 'Transferencia', tyTrade: 'Intercambio', tyOther: 'Otro', refreshWd: 'Actualizar detalles del retiro',\n"
+          "    nTitle: 'Revisa la operación anterior', nPayment: 'Pago', nBody: 'El servicio recibió la solicitud. Revisa tu historial para ver su estado final.', nCheck: 'Revisé el historial o contacté a soporte.', nDismiss: 'Descartar este aviso', nFoot: 'Descartar este aviso no confirma ni cancela la operación.'")
 # What Home's copy table gains: the two kinds and the status its row may now show.
 HOME_STR_EN = "withdrawal: 'Withdrawal', conversion: 'Conversion', pending: 'Pending', "
 HOME_STR_ES = "withdrawal: 'Retiro', conversion: 'Conversión', pending: 'Pendiente', "
@@ -182,6 +189,20 @@ def template(icon_tx, icon_refresh, coins):
     L.append('<!-- ===== History: the filter, then the days, newest first. ===== -->')
     L.append('<sc-if value="{{pgList}}" hint-placeholder-val="{{ true }}">')
     L.append('<div data-pk-page="history" style="position: absolute; top: 144px; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 30px 30px 0 0; box-sizing: border-box; padding: 35px 20px 0; display: flex; flex-direction: column">')
+    L.append('<!-- The notice of the app after a send (post-KYC build 26): Review Previous Operation. It stands on top of the list, above the filter, until it is dismissed, and it can only be\n'
+             '     dismissed once the box is ticked. In the light box of things that are not tappable; the box and the button are the master\'s. The app\'s notice also has a button, View history: on\n'
+             '     this screen it has nowhere to lead, so it is not drawn here. -->')
+    L.append('<sc-if value="{{noticeOn}}" hint-placeholder-val="{{ false }}">')
+    L.append('<section aria-labelledby="pkNoticeTitle" data-pk-notice="1" style="flex: none; margin-bottom: 20px; border-radius: 12px; background: #EAECF5; padding: 16px; display: flex; flex-direction: column">')
+    L.append('<h2 id="pkNoticeTitle" style="margin: 0; font-size: 16px; line-height: 20px; font-weight: 600">{{t.nTitle}}</h2>')
+    L.append('<p style="margin: 6px 0 0; font-size: 14px; line-height: 18px"><span data-pk-notice-what="1" style="display: block; font-weight: 600">{{noticeWhat}}</span><span style="display: block">{{noticeWhen}}</span></p>')
+    L.append('<p style="margin: 8px 0 0; font-size: 14px; line-height: 18px; color: ' + GREY + '">{{t.nBody}}</p>')
+    L.append('<label for="pkNoticeCheck" style="margin-top: 10px; display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer"><input id="pkNoticeCheck" type="checkbox" checked="{{nChecked}}" onChange="{{nCheck}}" data-pk-notice-check="1" style="flex: none; margin: 0">'
+             '<span style="font-size: 15px; line-height: 20px">{{t.nCheck}}</span></label>')
+    L.append('<button type="button" disabled="{{nOff}}" onClick="{{nDismiss}}" data-pk-notice-dismiss="1" style="%s; margin-top: 10px; border-color: {{nEdge}}; color: {{nInk}}; cursor: {{nCursor}}">{{t.nDismiss}}</button>' % WHITE)
+    L.append('<p style="margin: 8px 0 0; font-size: 13px; line-height: 16px; color: ' + GREY + '">{{t.nFoot}}</p>')
+    L.append('</section>')
+    L.append('</sc-if>')
     L.append('<!-- The filter: All, Dollars or Bitcoin; one is always chosen. The switch of Receive Bitcoin and of the language, with a third part: the chosen part is #243374 with white letters,\n'
              '     the chosen state on a white screen. In the app: three pills, All, USD and BTC. It stays in place while the list scrolls. -->')
     L.append('<div role="group" aria-label="{{t.filter}}" style="flex: none; display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: #EAECF5; box-shadow: inset 0 1px 1px rgba(16,40,95,0.18)">')
@@ -274,8 +295,8 @@ def template(icon_tx, icon_refresh, coins):
 
 PROPS = ('{"lang":{"editor":"enum","options":["en","es"],"default":"en","section":"Language"},"langPill":{"editor":null},"navy":{"editor":"color","options":["#121A3A","#101A3C"],"default":"#121A3A","section":"Theme"},'
          '"page":{"editor":"enum","options":["","tx"],"default":"","section":"Flow"},"tx":{"editor":"enum","options":[%s],"default":"k1","section":"Flow"},'
-         '"from":{"editor":"enum","options":["home","list"],"default":"list","section":"Flow"},"empty":{"editor":"boolean","default":false,"section":"Flow"},'
-         '"account":{"editor":null},"displayName":{"editor":null},"onPage":{"editor":null},"onOpen":{"editor":null},"onTx":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'
+         '"from":{"editor":"enum","options":["home","list"],"default":"list","section":"Flow"},"empty":{"editor":"boolean","default":false,"section":"Flow"},"notice":{"editor":"enum","options":["","k1"],"default":"","section":"Flow"},'
+         '"account":{"editor":null},"displayName":{"editor":null},"extra":{"editor":null},"onNotice":{"editor":null},"onPage":{"editor":null},"onOpen":{"editor":null},"onTx":{"editor":null},"back":{"editor":null},"report":{"editor":null},"$preview":{"width":390,"height":844}}'
          % ','.join('"%s"' % x['id'] for x in TXS))
 
 SCRIPT = r'''// Copy, both languages (the Spanish is a draft: the app's own Spanish was not captured).
@@ -288,10 +309,15 @@ function initials(name) { return (name || '').trim().split(/\s+/).slice(0, 2).ma
   // History (post-KYC build %(build)d): the list behind View All on Home (page ''), and one opened transaction (page 'tx'). In the flow the flow player holds the page, the
   // transaction and the way in (props page, tx, from; onPage, onOpen, onTx), so that JUMP, SCREEN NAME and the back arrow agree; opened on its own, the board holds them.
   // filter: all | usd | btc. loaded: Load More was tapped. refreshing: the list is being refreshed, which the app does when the screen opens.
-  constructor(props) { super(props); this.state = { filter: 'all', loaded: false, refreshing: false }; this.lastReport = ''; }
+  // Since post-KYC build 26: prop extra, what Send made in this session, newest first, in front of the sample; prop notice, the transaction the notice Review Previous Operation
+  // is about ('' for none), and onNotice, which dismisses it; ticked: the box of the notice.
+  constructor(props) { super(props); this.state = { filter: 'all', loaded: false, refreshing: false, ticked: false }; this.lastReport = ''; }
+  all() { return pkAll(this.props.extra); }
+  // The transaction the notice is about. On its own the board keeps the dismissal itself.
+  noticeTx() { var s = this.state || {}; if (s.noticeGone === this.props.notice) return null; return this.props.notice ? pkFind(this.all(), this.props.notice) : null; }
   held() { return typeof this.props.onPage === 'function'; }
   pg() { var s = this.state || {}; return this.held() ? (this.props.page || '') : (s.pg != null ? s.pg : (this.props.page || '')); }
-  txId() { var s = this.state || {}; var id = this.held() ? this.props.tx : (s.tx || this.props.tx); return PK_BY[id] ? id : PK_TXS[0].id; }
+  txId() { var s = this.state || {}; var id = this.held() ? this.props.tx : (s.tx || this.props.tx), all = this.all(); return pkFind(all, id) ? id : all[0].id; }
   // The way in: 'home' (a row of Home: the back arrow returns to Home) or 'list' (a row of History: it returns to History).
   via() { var s = this.state || {}; return this.held() ? (this.props.from || 'home') : (s.via || this.props.from || 'list'); }
   open(id) { if (typeof this.props.onOpen === 'function') this.props.onOpen(id); else this.setState({ pg: 'tx', tx: id, via: 'list' }); }
@@ -312,30 +338,30 @@ function initials(name) { return (name || '').trim().split(/\s+/).slice(0, 2).ma
     var L = function (a, b) { return es ? b : a; };
     var T = STR[es ? 'es' : 'en'], rows;
     if (this.pg() === 'tx') {
-      var x = PK_BY[this.txId()], home = this.via() === 'home';
+      var x = pkFind(this.all(), this.txId()), home = this.via() === 'home';
       rows = [
         { k: L('Screen', 'Pantalla'), v: L('Transaction: ', 'Transacción: ') + this.title(x, T) + ' · History.dc.html (' + L('page tx, sample ', 'página tx, muestra ') + x.id + ')' },
         { k: L('Draft', 'Borrador'), v: L('POST-KYC DRAFT (post-KYC build %(build)d): a first draft that Jeff has not reviewed. Drawn in the 4.0 patterns from the app’s captures of Dec 30: Transfer received (Bitcoin and dollars), Transfer sent, Conversion and Withdrawal\nClaude’s calls, not decided: the bar titles in title case, Transfer Received and Transfer Sent (the app also titles one kind “Transfer”); a Bitcoin amount leads with its dollar value under it and no figure carries “USD”, by Home’s rule (the app: “$1.00 USD” over the Bitcoin amount); the fee reads $0.00 (the app: $0); a Chivo user is the initials in a circle, as in Chivo Contacts (the app: one grey figure for everyone); the names as the sample has them (the app: in capitals, as on the ID)',
           'BORRADOR POST-KYC (compilación post-KYC %(build)d): un primer borrador que Jeff no ha revisado. Dibujado en los patrones 4.0 a partir de las capturas de la app del 30 de diciembre: Transfer received (Bitcoin y dólares), Transfer sent, Conversion y Withdrawal\nDecisiones de Claude, sin decidir: los títulos de la barra, Transferencia recibida y Transferencia enviada (la app también titula un tipo “Transfer”); una cantidad de Bitcoin va primero con su valor en dólares debajo y ninguna cifra lleva “USD”, por la regla de Inicio (la app: “$1.00 USD” sobre la cantidad de Bitcoin); la comisión dice $0.00 (la app: $0); un usuario Chivo son las iniciales en un círculo, como en Contactos Chivo (la app: una figura gris para todos); los nombres como los tiene la muestra (la app: en mayúsculas, como en el documento)') },
         { k: L('Rule', 'Regla'), v: L('Top: who or which account the money left, an arrow, who or which account it reached. An account shows its coin and the amount; a Chivo user shows the name\nDetails, in the app’s order: Date and time, Transaction ID, Status, Fee, Transaction type, Balance afterwards, From, To, Note, Reference\nA conversion has no Fee, Note or Reference in its capture. A bank withdrawal has no Fee and no Note, and adds Bank / provider, Destination bank and Destination account before Reference\nStatus: a green dot for Approved, an empty ring for Pending\nA withdrawal ends with the button Refresh Withdrawal Details\nThe values are the app’s, as it writes them today: Transaction type reads Transfer, Trade or Other, and Bank / provider is the app’s own name for the bank, written as one word',
           'Arriba: quién o qué cuenta entregó el dinero, una flecha, quién o qué cuenta lo recibió. Una cuenta muestra su moneda y el monto; un usuario Chivo muestra el nombre\nDetalles, en el orden de la app: Fecha y hora, ID de transacción, Estado, Comisión, Tipo de transacción, Saldo posterior, De, Para, Nota, Referencia\nUna conversión no tiene Comisión, Nota ni Referencia en su captura. Un retiro bancario no tiene Comisión ni Nota, y agrega Banco / proveedor, Banco de destino y Cuenta de destino antes de Referencia\nEstado: un punto verde para Aprobada, un anillo vacío para Pendiente\nUn retiro termina con el botón Actualizar detalles del retiro\nLos valores son los de la app, como los escribe hoy: Tipo de transacción dice Transferencia, Intercambio u Otro, y Banco / proveedor es el nombre propio de la app para el banco, escrito como una sola palabra') },
-        { k: L('Opens from', 'Se abre desde'), v: L('Home → a row of Transactions; the back arrow returns to Home\nHistory → a row; the back arrow returns to History', 'Inicio → una fila de Transacciones; la flecha de regreso vuelve a Inicio\nHistorial → una fila; la flecha de regreso vuelve a Historial') },
-        { k: L('Not captured', 'Sin capturas'), v: L('What a tap on Refresh Withdrawal Details shows, so it does nothing here\nThe top of a withdrawal’s screen: the capture is scrolled past it. It is drawn as a transfer has it, From your dollar account\nA conversion below the row To: the capture ends there\nA transfer with no note; a transaction that failed or was cancelled\nNot drawn yet: Bitcoin sent to an address or by Lightning, which the app lists as a Withdrawal with a Destination address. It comes with Send Bitcoin',
-          'Qué muestra un toque en Actualizar detalles del retiro, así que aquí no hace nada\nLa parte superior de la pantalla de un retiro: la captura está desplazada más abajo. Se dibuja como la tiene una transferencia, De tu cuenta en dólares\nUna conversión bajo la fila Para: la captura termina ahí\nUna transferencia sin nota; una transacción fallida o cancelada\nTodavía sin dibujar: Bitcoin enviado a una dirección o por Lightning, que la app lista como un Retiro con una Dirección de destino. Llega con Enviar Bitcoin') },
-        { k: 'Demo', v: L('The SAMPLE pill steps through the ten sample transactions. The names, amounts, numbers, the bank and its account number are made up', 'La píldora MUESTRA recorre las diez transacciones de ejemplo. Los nombres, montos, números, el banco y su número de cuenta son inventados') },
+        { k: L('Opens from', 'Se abre desde'), v: L('Home → a row of Transactions; the back arrow returns to Home\nHistory → a row; the back arrow returns to History\nA send made in this session (Send, JUMP M2) is a row like the others, on top', 'Inicio → una fila de Transacciones; la flecha de regreso vuelve a Inicio\nHistorial → una fila; la flecha de regreso vuelve a Historial\nUn envío hecho en esta sesión (Enviar, IR A M2) es una fila como las demás, arriba') },
+        { k: L('Not captured', 'Sin capturas'), v: L('What a tap on Refresh Withdrawal Details shows, so it does nothing here\nThe top of a withdrawal’s screen: the capture is scrolled past it. It is drawn as a transfer has it, From your dollar account\nA conversion below the row To: the capture ends there\nA transfer with no note: here the row Note is left out; a transaction that failed or was cancelled\nNot drawn yet: Bitcoin sent to an address or by Lightning, which the app lists as a Withdrawal with a Destination address. It comes with the next build of Send',
+          'Qué muestra un toque en Actualizar detalles del retiro, así que aquí no hace nada\nLa parte superior de la pantalla de un retiro: la captura está desplazada más abajo. Se dibuja como la tiene una transferencia, De tu cuenta en dólares\nUna conversión bajo la fila Para: la captura termina ahí\nUna transferencia sin nota: aquí la fila Nota se omite; una transacción fallida o cancelada\nTodavía sin dibujar: Bitcoin enviado a una dirección o por Lightning, que la app lista como un Retiro con una Dirección de destino. Llega con la próxima compilación de Enviar') },
+        { k: 'Demo', v: L('The SAMPLE pill steps through the ten sample transactions, and through what was sent in this session before them. The names, amounts, numbers, the bank and its account number are made up', 'La píldora MUESTRA recorre las diez transacciones de ejemplo, y antes de ellas lo que se envió en esta sesión. Los nombres, montos, números, el banco y su número de cuenta son inventados') },
         { k: L('Back', 'Atrás'), v: home ? L('Back → Home · Home.dc.html (opened from a row of Home)', 'Atrás → Inicio · Home.dc.html (abierta desde una fila de Inicio)') : L('Back → History · History.dc.html (opened from a row of History)', 'Atrás → Historial · History.dc.html (abierta desde una fila de Historial)') }
       ];
     } else {
       rows = [
-        { k: L('Screen', 'Pantalla'), v: L('History', 'Historial') + ' · History.dc.html' + (this.props.empty ? L(' (no transactions)', ' (sin transacciones)') : '') },
-        { k: L('Draft', 'Borrador'), v: L('POST-KYC DRAFT (post-KYC build %(build)d): a first draft that Jeff has not reviewed. Drawn in the 4.0 patterns from the app’s captures of Dec 30 (the Miro board “SCREENSHOTS - POST KYC - IN APP FLOWS”, section TAB 1 HOME: History refreshing, All, Load more, the USD filter, the BTC filter)\nFrom Home, as Jeff decided there: the row (the arrow in a circle, “You sent” and “You received”, a Bitcoin amount first with its dollar value under it, no “USD”), the date with the rule under it, and the list that fades out at the bottom\nClaude’s calls, not decided: the filter is the switch of Receive Bitcoin with a third part and reads All, Dollars, Bitcoin (the app: three pills, All, USD, BTC); a row shows its status only while it is not final, where the app writes Approved on every row; “Refreshing history…” is one line with the turning icon at the right of the first date, so nothing moves (the app: a card that pushes the list down and then goes); the filter stays in place while the list scrolls (in the app the whole screen scrolls); a conversion carries the two arrows of the Convert tab',
-          'BORRADOR POST-KYC (compilación post-KYC %(build)d): un primer borrador que Jeff no ha revisado. Dibujado en los patrones 4.0 a partir de las capturas de la app del 30 de diciembre (el tablero de Miro “SCREENSHOTS - POST KYC - IN APP FLOWS”, sección TAB 1 HOME: History refreshing, All, Load more, el filtro USD, el filtro BTC)\nDe Inicio, como Jeff lo decidió ahí: la fila (la flecha en un círculo, “Enviaste” y “Recibiste”, una cantidad de Bitcoin primero con su valor en dólares debajo, sin “USD”), la fecha con la línea debajo, y la lista que se desvanece al final\nDecisiones de Claude, sin decidir: el filtro es el interruptor de Recibir Bitcoin con una tercera parte y dice Todas, Dólares, Bitcoin (la app: tres píldoras, All, USD, BTC); una fila muestra su estado solo mientras no es final, donde la app escribe Approved en cada fila; “Actualizando historial…” es una línea con el ícono que gira a la derecha de la primera fecha, así que nada se mueve (la app: una tarjeta que empuja la lista hacia abajo y luego se va); el filtro se queda en su lugar mientras la lista se desplaza (en la app se desplaza toda la pantalla); una conversión lleva las dos flechas de la pestaña Convertir') },
-        { k: L('Rule', 'Regla'), v: L('The transactions of the account, newest first, under the date of their day\nWhen the screen opens the list is refreshed: “Refreshing history…” shows with the turning icon until the answer arrives, and the list on hand stays on screen meanwhile\nFilter: All, Dollars or Bitcoin. One is always chosen, All when the screen opens\nLoad More, at the end of the list, loads the next older transactions. It is not drawn once none are left\nA row opens its transaction\nA row says what happened (You sent, You received, Withdrawal, Conversion), in which currency, and the amount with its sign. A Bitcoin amount leads and carries its dollar value under it. A status shows only while it is Pending',
-          'Las transacciones de la cuenta, de la más reciente a la más antigua, bajo la fecha de su día\nAl abrirse la pantalla la lista se actualiza: “Actualizando historial…” se muestra con el ícono que gira hasta que llega la respuesta, y la lista que ya se tiene sigue en pantalla mientras tanto\nFiltro: Todas, Dólares o Bitcoin. Siempre hay uno elegido, Todas al abrirse la pantalla\nCargar más, al final de la lista, carga las transacciones anteriores. No se dibuja cuando ya no quedan\nUna fila abre su transacción\nUna fila dice qué pasó (Enviaste, Recibiste, Retiro, Conversión), en qué moneda, y el monto con su signo. Una cantidad de Bitcoin va primero y lleva su valor en dólares debajo. Un estado se muestra solo mientras es Pendiente') },
-        { k: L('Opens from', 'Se abre desde'), v: L('Home → View All\nIn the app also View History, at the end of Send and of Convert; those flows are not drawn yet', 'Inicio → Ver todas\nEn la app también View history, al final de Enviar y de Convertir; esos flujos todavía no se dibujan') },
-        { k: L('Not captured', 'Sin capturas'), v: L('What the list says when a filter leaves no rows, and when the refresh fails\nWhether Load More shows a loader, and how many rows it loads\nWhether the list is refreshed again when a transaction is closed\nNot drawn yet: the notice “Review previous operation”, which the app puts on top of this list after a send; it comes with Send\nNot drawn: the orange line “Automatic conversion” that the app shows under a conversion. When it shows was not captured',
-          'Qué dice la lista cuando un filtro no deja filas, y cuando la actualización falla\nSi Cargar más muestra un indicador de carga, y cuántas filas carga\nSi la lista se actualiza de nuevo al cerrar una transacción\nTodavía sin dibujar: el aviso “Review previous operation”, que la app pone sobre esta lista después de un envío; llega con Enviar\nSin dibujar: la línea naranja “Automatic conversion” que la app muestra bajo una conversión. No se capturó cuándo aparece') },
-        { k: 'Demo', v: L('Ten sample transactions on three days; the names, amounts and numbers are made up. Seven show first; Load More adds three and then goes. The refresh takes 1.6 s and loads nothing. With ROWS: 0 on Home the list is empty', 'Diez transacciones de ejemplo en tres días; los nombres, montos y números son inventados. Primero se muestran siete; Cargar más agrega tres y luego desaparece. La actualización dura 1.6 s y no carga nada. Con FILAS: 0 en Inicio la lista está vacía') },
+        { k: L('Screen', 'Pantalla'), v: L('History', 'Historial') + ' · History.dc.html' + (this.props.empty ? L(' (no transactions)', ' (sin transacciones)') : '') + (this.noticeTx() ? L(' (with the notice Review Previous Operation)', ' (con el aviso Revisa la operación anterior)') : '') },
+        { k: L('Draft', 'Borrador'), v: L('POST-KYC DRAFT (post-KYC build %(build)d): a first draft that Jeff has not reviewed. Drawn in the 4.0 patterns from the app’s captures of Dec 30 (the Miro board “SCREENSHOTS - POST KYC - IN APP FLOWS”, section TAB 1 HOME: History refreshing, All, Load more, the USD filter, the BTC filter)\nFrom Home, as Jeff decided there: the row (the arrow in a circle, “You sent” and “You received”, a Bitcoin amount first with its dollar value under it, no “USD”), the date with the rule under it, and the list that fades out at the bottom\nClaude’s calls, not decided: the filter is the switch of Receive Bitcoin with a third part and reads All, Dollars, Bitcoin (the app: three pills, All, USD, BTC); a row shows its status only while it is not final, where the app writes Approved on every row; “Refreshing history…” is one line with the turning icon at the right of the first date, so nothing moves (the app: a card that pushes the list down and then goes); the filter stays in place while the list scrolls (in the app the whole screen scrolls); a conversion carries the two arrows of the Convert tab\nThe notice (post-KYC build 26, from the captures Review previous operation): the light box of things that are not tappable, with the master’s check box and white button; the operation reads “Payment · $1.00” with its date written as the details write it (the app: “Payment · 1.00 USD” and 12/30/2026, 2:49:21 PM); its sentence is the one of Request Received, word for word (the app’s two differ by one word); the app’s button View history is not drawn in it here, because on this screen it has nowhere to lead',
+          'BORRADOR POST-KYC (compilación post-KYC %(build)d): un primer borrador que Jeff no ha revisado. Dibujado en los patrones 4.0 a partir de las capturas de la app del 30 de diciembre (el tablero de Miro “SCREENSHOTS - POST KYC - IN APP FLOWS”, sección TAB 1 HOME: History refreshing, All, Load more, el filtro USD, el filtro BTC)\nDe Inicio, como Jeff lo decidió ahí: la fila (la flecha en un círculo, “Enviaste” y “Recibiste”, una cantidad de Bitcoin primero con su valor en dólares debajo, sin “USD”), la fecha con la línea debajo, y la lista que se desvanece al final\nDecisiones de Claude, sin decidir: el filtro es el interruptor de Recibir Bitcoin con una tercera parte y dice Todas, Dólares, Bitcoin (la app: tres píldoras, All, USD, BTC); una fila muestra su estado solo mientras no es final, donde la app escribe Approved en cada fila; “Actualizando historial…” es una línea con el ícono que gira a la derecha de la primera fecha, así que nada se mueve (la app: una tarjeta que empuja la lista hacia abajo y luego se va); el filtro se queda en su lugar mientras la lista se desplaza (en la app se desplaza toda la pantalla); una conversión lleva las dos flechas de la pestaña Convertir\nEl aviso (compilación post-KYC 26, de las capturas Review previous operation): el recuadro claro de lo que no se toca, con la casilla y el botón blanco del maestro; la operación dice “Pago · $1.00” con su fecha escrita como la escriben los detalles (la app: “Payment · 1.00 USD” y 12/30/2026, 2:49:21 PM); su oración es la de Solicitud recibida, palabra por palabra (las dos de la app difieren en una palabra); el botón View history de la app no se dibuja aquí en el aviso, porque en esta pantalla no tiene adónde llevar') },
+        { k: L('Rule', 'Regla'), v: L('The transactions of the account, newest first, under the date of their day\nWhen the screen opens the list is refreshed: “Refreshing history…” shows with the turning icon until the answer arrives, and the list on hand stays on screen meanwhile\nFilter: All, Dollars or Bitcoin. One is always chosen, All when the screen opens\nLoad More, at the end of the list, loads the next older transactions. It is not drawn once none are left\nA row opens its transaction\nA row says what happened (You sent, You received, Withdrawal, Conversion), in which currency, and the amount with its sign. A Bitcoin amount leads and carries its dollar value under it. A status shows only while it is Pending\nAfter a send the notice Review Previous Operation stands on top of the list, above the filter: what the operation was, when, and that History has its final status. It stays, on every visit, until it is dismissed, and it can be dismissed only once the box “I checked history or contacted support.” is ticked. Dismissing it does not confirm or cancel the operation',
+          'Las transacciones de la cuenta, de la más reciente a la más antigua, bajo la fecha de su día\nAl abrirse la pantalla la lista se actualiza: “Actualizando historial…” se muestra con el ícono que gira hasta que llega la respuesta, y la lista que ya se tiene sigue en pantalla mientras tanto\nFiltro: Todas, Dólares o Bitcoin. Siempre hay uno elegido, Todas al abrirse la pantalla\nCargar más, al final de la lista, carga las transacciones anteriores. No se dibuja cuando ya no quedan\nUna fila abre su transacción\nUna fila dice qué pasó (Enviaste, Recibiste, Retiro, Conversión), en qué moneda, y el monto con su signo. Una cantidad de Bitcoin va primero y lleva su valor en dólares debajo. Un estado se muestra solo mientras es Pendiente\nDespués de un envío el aviso Revisa la operación anterior queda arriba de la lista, sobre el filtro: qué fue la operación, cuándo, y que Historial tiene su estado final. Se queda, en cada visita, hasta que se descarta, y solo se puede descartar una vez marcada la casilla “Revisé el historial o contacté a soporte.”. Descartarlo no confirma ni cancela la operación') },
+        { k: L('Opens from', 'Se abre desde'), v: L('Home → View All\nRequest Received, at the end of Send → View History · Send.dc.html (page done)\nIn the app also View History at the end of Convert; that flow is not drawn yet', 'Inicio → Ver todas\nSolicitud recibida, al final de Enviar → Ver historial · Send.dc.html (página done)\nEn la app también View history al final de Convertir; ese flujo todavía no se dibuja') },
+        { k: L('Not captured', 'Sin capturas'), v: L('What the list says when a filter leaves no rows, and when the refresh fails\nWhether Load More shows a loader, and how many rows it loads\nWhether the list is refreshed again when a transaction is closed\nThe notice: what its button View history does, and whether it also shows after a send that failed\nNot drawn: the orange line “Automatic conversion” that the app shows under a conversion. When it shows was not captured',
+          'Qué dice la lista cuando un filtro no deja filas, y cuando la actualización falla\nSi Cargar más muestra un indicador de carga, y cuántas filas carga\nSi la lista se actualiza de nuevo al cerrar una transacción\nEl aviso: qué hace su botón View history, y si también aparece después de un envío que falló\nSin dibujar: la línea naranja “Automatic conversion” que la app muestra bajo una conversión. No se capturó cuándo aparece') },
+        { k: 'Demo', v: L('Ten sample transactions on three days; the names, amounts and numbers are made up. Seven show first; Load More adds three and then goes. The refresh takes 1.6 s and loads nothing. With ROWS: 0 on Home the list is empty\nA send made in this session (Send, JUMP M2) is a row on top, dated the sample’s day, and brings the notice. JUMP M10 shows the notice for a sample send', 'Diez transacciones de ejemplo en tres días; los nombres, montos y números son inventados. Primero se muestran siete; Cargar más agrega tres y luego desaparece. La actualización dura 1.6 s y no carga nada. Con FILAS: 0 en Inicio la lista está vacía\nUn envío hecho en esta sesión (Enviar, IR A M2) es una fila arriba, con la fecha del día de la muestra, y trae el aviso. IR A M10 muestra el aviso para un envío de ejemplo') },
         { k: L('Back', 'Atrás'), v: L('Back → Home · Home.dc.html', 'Atrás → Inicio · Home.dc.html') }
       ];
     }
@@ -351,12 +377,13 @@ function initials(name) { return (name || '').trim().split(/\s+/).slice(0, 2).ma
     var pg = this.pg();
     // ---- History: the rows that the filter leaves, under the date of their day.
     var filter = s.filter || 'all', loaded = !!s.loaded, empty = !!this.props.empty;
-    var shown = empty ? [] : PK_TXS.filter(function (x) { return (loaded || !x.more) && (filter === 'all' || x.cur === filter); });
+    var all = this.all();
+    var shown = empty ? [] : all.filter(function (x) { return (loaded || !x.more) && (filter === 'all' || x.cur === filter); });
     var groups = [], last = null;
     shown.forEach(function (x) { var d = pkDate(x.day, es); if (!last || last.date !== d) { last = { date: d, rows: [], top: groups.length ? '26px' : '0' }; groups.push(last); } last.rows.push(pkTxRow(x, T, function () { self.open(x.id); })); });
     var seg = function (key, label) { var on = filter === key; return { key: key, label: label, on: on ? 'true' : 'false', bg: on ? '#243374' : 'transparent', ink: on ? '#FFFFFF' : '#121A3A', pick: function () { self.setState({ filter: key }); } }; };
     // ---- One transaction.
-    var x = PK_BY[this.txId()], btc = x.cur === 'btc', me = this.props.displayName || 'María Hernández';
+    var x = pkFind(all, this.txId()), btc = x.cur === 'btc', me = this.props.displayName || 'María Hernández';
     var none = { isUser: false, isUsd: false, isBtc: false, isChivo: false, initials: '', sub: '', hasSub: false };
     // An account of one's own: its coin and the amount. A Bitcoin amount leads and carries its dollar value under it (Home's rule).
     var acct = function (dir) { return Object.assign({}, none, { isUsd: !btc, isBtc: btc, label: T[dir + (btc ? 'Btc' : 'Usd')], main: btc ? x.amt + ' BTC' : '$' + x.amt, sub: btc ? '$' + x.usd : '', hasSub: btc }); };
@@ -372,11 +399,13 @@ function initials(name) { return (name || '').trim().split(/\s+/).slice(0, 2).ma
     if (transfer) rows.push(row(T.dFee, '$0.00'));
     rows.push(row(T.dType, transfer ? T.tyTransfer : (x.kind === 'conversion' ? T.tyTrade : T.tyOther)), row(T.dBalance, btc ? x.after + ' BTC' : '$' + x.after));
     rows.push(row(T.dFrom, x.kind === 'received' ? x.who : (x.kind === 'conversion' ? 'Chivo' : me)), row(T.dTo, x.kind === 'sent' ? x.who : me));
-    if (transfer) rows.push(row(T.dNote, x.note[es ? 1 : 0]));
+    if (transfer && x.note[es ? 1 : 0]) rows.push(row(T.dNote, x.note[es ? 1 : 0]));   // a send with no note has no such row here; the app's own case was not captured
     if (x.bank) rows.push(row(T.dProvider, x.bank.code), row(T.dBank, x.bank.name), row(T.dAccount, x.bank.account));
     if (x.ref) rows.push(row(T.dRef, x.ref));
     rows.forEach(function (r, i) { r.line = i ? '1px solid rgba(18,26,58,0.1)' : '0'; });
-    var at = PK_TXS.indexOf(x);
+    var at = all.indexOf(x);
+    // ---- The notice after a send.
+    var nx = pg === 'tx' ? null : this.noticeTx(), ticked = !!s.ticked;
     return {
       navy: navy, t: T, lang: lang,
       langPill: this.props.langPill !== false, langLabel: (es ? 'IDIOMA: ' : 'LANG: ') + lang.toUpperCase(),
@@ -390,8 +419,13 @@ function initials(name) { return (name || '').trim().split(/\s+/).slice(0, 2).ma
       refreshing: !!s.refreshing, refreshSaid: s.refreshing ? T.refreshing : '',
       // One transaction
       from: from, to: to, rows: rows, isWithdrawal: x.kind === 'withdrawal', txPad: x.kind === 'withdrawal' ? '12px' : '20px',
-      sampleLabel: (es ? 'MUESTRA: ' : 'SAMPLE: ') + (at + 1) + '/' + PK_TXS.length,
-      nextSample: function () { self.show(PK_TXS[(at + 1) %% PK_TXS.length].id); }
+      sampleLabel: (es ? 'MUESTRA: ' : 'SAMPLE: ') + (at + 1) + '/' + all.length,
+      nextSample: function () { self.show(all[(at + 1) %% all.length].id); },
+      // The notice: what the operation was and when; the box; Dismiss, which is off until the box is ticked.
+      noticeOn: !!nx, noticeWhat: nx ? T.nPayment + ' · ' + (nx.cur === 'btc' ? nx.amt + ' BTC' : '$' + nx.amt) : '', noticeWhen: nx ? pkDate(nx.day, es) + (es ? ', ' : ' at ') + pkTime(nx.t, es) : '',
+      nChecked: ticked, nCheck: function (e) { self.setState({ ticked: !!(e && e.target && e.target.checked) }); },
+      nOff: !ticked, nEdge: ticked ? 'rgba(18,26,58,0.5)' : 'rgba(18,26,58,0.2)', nInk: ticked ? '#121A3A' : '#A3A4BD', nCursor: ticked ? 'pointer' : 'default',
+      nDismiss: function () { if (!ticked) return; self.setState({ ticked: false, noticeGone: self.props.notice }); if (typeof self.props.onNotice === 'function') self.props.onNotice(); }
     };
   }
 }
@@ -420,56 +454,58 @@ def home(t, rep):
     """Home's script: the shared sample and row, the two handlers, the copy the row may now need. The markup is pk/home_body.html."""
     t = rep(t, 'class Component extends DCLogic {\n', shared_js() + 'class Component extends DCLogic {\n', 'Home: the sample transactions and the row, shared with History')
     t = rep(t, "      txs: [['sent', 'dollars', '-$1.00 USD', ''], ['sent', 'dollars', '-$5.00 USD', ''], ['received', 'bitcoin', '+0.00006260 BTC', '+$5.00 USD'], ['sent', 'bitcoin', '-0.00006263 BTC', '-$5.00 USD']].map(function (r) { return { kind: T[r[0]], asset: T[r[1]], amount: r[2], sub: r[3], rot: r[0] === 'sent' ? '0deg' : '180deg', ink: self.props.navy ?? '#121A3A' }; }),\n",
-            "      // Post-KYC build 25: the newest %d of the sample transactions, the same ones History lists; a row opens its transaction and View All opens History (the flow player's handlers).\n"
-            "      txs: PK_TXS.slice(0, %d).map(function (x) { return pkTxRow(x, T, function () { self.pkOpenTx(x.id); }); }),\n"
+            "      // Post-KYC build 25: the newest %d of the transactions, the same ones History lists (since build 26: what was sent in this session, prop extra, then the sample);\n"
+            "      // a row opens its transaction and View All opens History (the flow player's handlers).\n"
+            "      txs: pkAll(self.props.extra).slice(0, %d).map(function (x) { return pkTxRow(x, T, function () { self.pkOpenTx(x.id); }); }),\n"
             "      viewAll: function () { if (typeof self.props.history === 'function') self.props.history(pkNoTx); },\n" % (HOME_ROWS, HOME_ROWS), 'Home: sample rows, View All')
     t = rep(t, '  componentDidMount() { this.report(); }\n',
             '  // Post-KYC build 25: a row opens its transaction (prop openTx; the board History).\n'
             '  pkOpenTx(id) { if (typeof this.props.openTx === \'function\') this.props.openTx(id); }\n'
             '  componentDidMount() { this.report(); }\n', 'Home: a row opens its transaction')
-    t = rep(t, '"receive":{"editor":null},', '"receive":{"editor":null},"history":{"editor":null},"openTx":{"editor":null},', 'Home: history and openTx props')
+    t = rep(t, '"receive":{"editor":null},', '"receive":{"editor":null},"history":{"editor":null},"openTx":{"editor":null},"extra":{"editor":null},', 'Home: history, openTx and extra props')
     t = rep(t, "sent: 'You sent', received: 'You received', ", "sent: 'You sent', received: 'You received', " + HOME_STR_EN, 'Home: STR en, the kinds and the status of a row')
     t = rep(t, "sent: 'Enviaste', received: 'Recibiste', ", "sent: 'Enviaste', received: 'Recibiste', " + HOME_STR_ES, 'Home: STR es, the kinds and the status of a row')
     return t
 
 
 # ---- The flow player ------------------------------------------------------------------------------------------------------------------
-# JUMP rows, in the section M · MONEY after Receive Bitcoin and Send Dollars: key, state, English label and row, Spanish label and row.
-JROWS = [('history', "historyPage: '', historyTx: null, historyFrom: 'home', historyEmpty: false", 'History (first draft)', 'History', 'Historial (primer borrador)', 'Historial'),
-         ('historyTx', "historyPage: 'tx', historyTx: 'k1', historyFrom: 'list', historyEmpty: false", 'Transaction (first draft)', 'Transaction', 'Transacción (primer borrador)', 'Transacción')]
+# JUMP rows, in the section M · MONEY: key, state, English label and row, Spanish label and row. The notice came with post-KYC build 26.
+JROWS = [('history', "historyPage: '', historyTx: null, historyFrom: 'home', historyEmpty: false, pkNoticeDemo: false", 'History (first draft)', 'History', 'Historial (primer borrador)', 'Historial'),
+         ('historyTx', "historyPage: 'tx', historyTx: 'k1', historyFrom: 'list', historyEmpty: false, pkNoticeDemo: false", 'Transaction (first draft)', 'Transaction', 'Transacción (primer borrador)', 'Transacción'),
+         ('historyNotice', "historyPage: '', historyTx: null, historyFrom: 'home', historyEmpty: false, pkNoticeDemo: true", 'History: the notice after a send (first draft)', 'History: notice', 'Historial: el aviso después de un envío (primer borrador)', 'Historial: aviso')]
+NOTICE_SAMPLE = 'k1'   # the sample send that the notice is about when no send was made in the session (JUMP M10)
 
 
-def main(t, rep, build):
-    """The flow player: the screen 'history', which holds the page, the transaction and the way in; Home's two handlers; the JUMP rows."""
-    import re
+def main(t, rep, build, jumps):
+    """The flow player: the screen 'history', which holds the page, the transaction and the way in; Home's two handlers; the notice; the JUMP rows.
+    It runs after the pass of Send (pk/send_board.py: main), which adds pkSent, the list of what was sent in the session."""
+    assert TXS[0]['id'] == NOTICE_SAMPLE and TXS[0]['kind'] == 'sent'
     anchor = '<!-- Profile: the email on the account (edit, resend, status) and Log out. Opened from the Profile tab on Home and from Change email on the nudge. -->\n'
     t = rep(t, anchor,
-            '<!-- Post-KYC build 25: History, the list behind View All on Home, and an opened transaction (the board History; pk/history_board.py). -->\n'
+            '<!-- Post-KYC build 25: History, the list behind View All on Home, and an opened transaction (the board History; pk/history_board.py). Since build 26: what was sent in the session (extra) and the notice after a send. -->\n'
             '<sc-if value="{{screenHistory}}" hint-placeholder-val="{{ false }}">\n'
             '<div style="position: absolute; left: 0; top: 0; width: var(--fw, 390px); height: var(--fh, 844px)">\n'
             '<dc-import name="History" lang="{{lang}}" langPill="{{noLangPill}}" navy="{{navy}}" account="{{homeAccount}}" displayName="{{homeName}}" page="{{historyPage}}" tx="{{historyTx}}" from="{{historyFrom}}" empty="{{historyEmpty}}" '
-            'onPage="{{historySetPage}}" onOpen="{{historyOpen}}" onTx="{{historyShow}}" back="{{historyBack}}" report="{{devReport}}" hint-size="390px,844px"></dc-import>\n'
+            'extra="{{pkSent}}" notice="{{historyNotice}}" onNotice="{{historyDismiss}}" onPage="{{historySetPage}}" onOpen="{{historyOpen}}" onTx="{{historyShow}}" back="{{historyBack}}" report="{{devReport}}" hint-size="390px,844px"></dc-import>\n'
             '</div>\n</sc-if>\n' + anchor, 'Main: the screen History')
-    t = rep(t, 'receive="{{homeReceive}}"', 'receive="{{homeReceive}}" history="{{homeHistory}}" openTx="{{homeOpenTx}}"', 'Main: Home history and openTx props')
+    t = rep(t, 'receive="{{homeReceive}}"', 'receive="{{homeReceive}}" history="{{homeHistory}}" openTx="{{homeOpenTx}}" extra="{{pkSent}}"', 'Main: Home history, openTx and extra props')
     t = rep(t, "      screenProfile: scr === 'profile',\n",
             "      screenProfile: scr === 'profile',\n"
             "      // Post-KYC build 25: History and an opened transaction. The flow player holds the page ('' the list, 'tx' one transaction), the transaction and the way in\n"
             "      // ('home': a row of Home, so the back arrow returns to Home; 'list': a row of History), so that JUMP, SCREEN NAME and the back arrow agree.\n"
             "      screenHistory: scr === 'history',\n"
             "      historyPage: s.historyPage || '', historyTx: s.historyTx || 'k1', historyFrom: s.historyFrom || 'home', historyEmpty: !!s.historyEmpty,\n"
+            "      // Post-KYC build 26: the notice Review Previous Operation. pkNotice: the send it is about (set when a send goes out, cleared when the notice is dismissed);\n"
+            "      // pkNoticeDemo: no send was made and the notice shows for a sample one (JUMP M10, and View History on a Request Received that JUMP opened).\n"
+            "      historyNotice: s.pkNotice || (s.pkNoticeDemo ? '%s' : ''),\n"
+            "      historyDismiss: function () { self.setState({ pkNotice: null, pkNoticeDemo: false, childRows: null }); },\n"
             "      homeHistory: function (empty) { self.setState({ screen: 'history', historyPage: '', historyTx: null, historyFrom: 'home', historyEmpty: !!empty, childRows: null }); },\n"
             "      homeOpenTx: function (id) { self.setState({ screen: 'history', historyPage: 'tx', historyTx: id, historyFrom: 'home', historyEmpty: false, childRows: null }); },\n"
             "      historySetPage: function (p) { self.setState({ historyPage: p || '', childRows: null }); },\n"
             "      historyOpen: function (id) { self.setState({ historyPage: 'tx', historyTx: id, historyFrom: 'list', childRows: null }); },\n"
             "      historyShow: function (id) { self.setState({ historyTx: id, childRows: null }); },\n"
-            "      historyBack: function () { self.setState({ screen: 'home', historyPage: '', historyTx: null, childRows: null }); },\n", 'Main: History handlers')
-    last = "  moneySend: { label: 'Send Dollars (first draft)', row: 'Send Dollars', st: { screen: 'profile', kyc: 'post', profilePage: 'send' } },\n"
-    t = rep(t, last, last + ''.join("  %s: { label: '%s', row: '%s', st: { screen: 'history', kyc: 'post', %s } },\n" % (k, en, enr, st) for k, st, en, enr, es, esr in JROWS), 'Main: JUMPS, History')
-    last = "  moneySend: ['Enviar dólares (primer borrador)', 'Enviar dólares'],\n"
-    t = rep(t, last, last + ''.join("  %s: ['%s', '%s'],\n" % (k, es, esr) for k, st, en, enr, es, esr in JROWS), 'Main: JUMPS_ES, History')
-    t = rep(t, "letter: 'M', ids: ['moneyReceive','moneySend'] }", "letter: 'M', ids: ['moneyReceive','moneySend'," + ','.join("'%s'" % r[0] for r in JROWS) + "] }", 'Main: JMENU, History')
-    t = rep(t, "  if (s.screen === 'profile') { for (var pk in JUMPS)", "  if (s.screen === 'history') return s.historyPage === 'tx' ? 'historyTx' : 'history';\n  if (s.screen === 'profile') { for (var pk in JUMPS)", 'Main: where, History')
-    m = re.search(r"(var CHANGED_IN = \{[^\n]*?)\bmoneySend: \d+, ", t)
-    assert m, 'Main: CHANGED_IN'
-    t = t.replace(m.group(0), m.group(0) + ''.join('%s: %d, ' % (r[0], build) for r in JROWS), 1)
+            "      historyBack: function () { self.setState({ screen: 'home', historyPage: '', historyTx: null, childRows: null }); },\n" % NOTICE_SAMPLE, 'Main: History handlers')
+    t = jumps.add(t, rep, [(k, "screen: 'history', kyc: 'post', " + st, en, enr, es, esr) for k, st, en, enr, es, esr in JROWS], build, 'History')
+    t = rep(t, "  if (s.screen === 'profile') { for (var pk in JUMPS)",
+            "  if (s.screen === 'history') return s.historyPage === 'tx' ? 'historyTx' : ((s.pkNotice || s.pkNoticeDemo) ? 'historyNotice' : 'history');\n  if (s.screen === 'profile') { for (var pk in JUMPS)", 'Main: where, History')
     return t
