@@ -63,7 +63,7 @@ groups=[
 ('Figures and objects',E('figure-candidates',('C1_ref_b_full.png','Businessman, second version'),('C4_ref_a_full.png','Mother and child, second version'),('C5_ref_b_full.png','Young woman, second version'))+E('originals-as-generated',('C1.png','Businessman, original'),('C4.png','Mother and child, original'),('C5.png','Young woman, original'),('P1.png','Padlock and key, original'))+E('lock-candidates',('L1_snap.png','Padlock with a dotted key'),('L3_snap.png','Padlock, coarse dots'))),
 ]
 n=0
-GONE={13,15,16,17,18,37,*range(21,37),*range(38,44),53,54,57,59,61,62,63,65,66,*range(69,73),*range(74,78),*range(80,84),*range(89,97),*range(98,108),*range(84,89),44,45,*range(48,52),55,56,78,114,115,116}   # codes N.. Jeff took off the sheet, Dec 29, 2026; never reused
+GONE={13,15,16,17,18,37,*range(21,37),*range(38,44),53,54,57,59,61,62,63,65,66,*range(69,73),*range(74,78),*range(80,84),*range(89,97),*range(98,108),*range(84,89),44,45,*range(48,52),55,56,78,114,115,116,20}   # codes N.. Jeff took off the sheet, Dec 29, 2026; never reused. 20, the second surfer: Jeff, Dec 31, 9:55 AM ET, "remove n20"
 def pic(p,num=None):
     global n
     if num is None: n+=1;num=n
