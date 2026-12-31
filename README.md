@@ -331,6 +331,20 @@ drawing on More Information. The torogoz is the master's own placed file, the dr
 for it in `pk/illus/` and nothing was uploaded. A drawing that the master already places is reused that way; `pk/make_illus.py` is only for
 drawings the master does not have.
 
+Post-KYC build 24 (Dec 31, 2026; made in the illustrations chat, on Jeff's word there: "for no transactions lets swap out the tree"): two
+drawings changed places. On Home, while there are no transactions, the drawing is the Maquilishuat: `pk/home_body.html` holds the placeholder
+`@@ILLUS_EMPTY@@`, which `postkyc.py` fills from `ILLUS['maquilishuat']` of `pk/profile_pages.py`; the slot, 300 by 263, is written out in the
+body and asserted in `postkyc.py`. Settings has the Centro Histórico drawing, the National Palace (`ILLUS['centro-historico']`, 300 by 273).
+The reason is master build 876, which put the palace on Politically Exposed Person (R18): a new user would have seen it there and again on
+Home minutes later. That Settings takes the palace in return is the illustrations chat's reading, so that no drawing shows twice after log in;
+Jeff was told, and can have another drawing there. Both placed files and both assets are the ones of builds 6 and 22: nothing was drawn or
+uploaded. The DEV rows say where each drawing is, in both languages: Home's note, and Section rules of the Profile section, which also names
+the two drawings that show before log in too (the torogoz and, since master build 876, the palace). The build stands on master build 872,
+like builds 12 to 23: the branch was not merged with `main` for it, so the standalone's own Politically Exposed Person still shows the izote
+until it is. Three older journeys were changed in place, Post-KYC 21, 22 and 23, which had named the tree on Settings, and "Post-KYC 24" was
+added: the two boards, the two placed files, Home with rows, without rows and outside El Salvador, Settings, each of the six drawings once
+after log in, the DEV rows in both languages and the change log.
+
 The standalone's new copy is on the copy review sheet as a tab of its own, "Post-KYC (new)", since Dec 30, 2026 (Jeff:
 "add all new spanish to the review sheet"). `prototype/pk/sheet_rows.py` makes its rows: every English/Spanish pair
 that the standalone's boards hold and the master's do not, with the columns of the tab "New since sign-off"; how to
@@ -340,8 +354,8 @@ and the PIN step for biometrics. The standalone has build numbers of its own (`P
 never takes a number from the master's sequence.
 
 - Build: `cd prototype && python3 postkyc.py`.
-- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 23 on
-  master build 872: journeys 122 / 2,501 checks / 3 with failures, all three by design (the journeys of builds 866 and
+- Test: `cd suite && CHIVO_SRC=../prototype/outpk_rig node s_journeys.js` and the other four. At post-KYC build 24 on
+  master build 872: journeys 123 / 2,528 checks / 3 with failures, all three by design (the journeys of builds 866 and
   867 expect the row of five test pills at the bottom on L7 and L8, and here it is at the top, since Home has a title
   bar; the first change-log entry is the standalone's own); JUMP 61 rows in 2 languages, 2,509 checks / 0, English on
   Spanish 0; 748 suite 54 / 0; static 396 distinct, every one a button with no handler (the master's, Home's, since
@@ -349,7 +363,7 @@ never takes a number from the master's sequence.
   17 the two halves of Dollars / Bitcoin, Receive With Lightning and Request Amount on Receive Bitcoin, 16 of them; since
   build 18 Refresh on Home has a handler and Profile has no Terms link, 84 fewer; since build 20 the two legal rows of More
   Information are links, 8 fewer) or
-  one of the master's two duplicate DEV row names on Document; fuzz 300 runs / 0. (Build 22 on 872: journeys 121 / 2,479 / 3, static 396. Build 21 on 872: journeys 120 / 2,463 / 3, static 396. Build 20 on 872: journeys 119 / 2,398 / 3, static 396. Build 19 on 872: journeys 118 / 2,365 / 3, static 404. Build 18 on 872: journeys 117 / 2,337 / 3, JUMP 2,509,
+  one of the master's two duplicate DEV row names on Document; fuzz 300 runs / 0. (Build 23 on 872: journeys 122 / 2,501 / 3, static 396. Build 22 on 872: journeys 121 / 2,479 / 3, static 396. Build 21 on 872: journeys 120 / 2,463 / 3, static 396. Build 20 on 872: journeys 119 / 2,398 / 3, static 396. Build 19 on 872: journeys 118 / 2,365 / 3, static 404. Build 18 on 872: journeys 117 / 2,337 / 3, JUMP 2,509,
   static 404. Build 17 on 872: journeys 116 / 2,278 / 3,
   JUMP 2,505, static 488. Build 16 on 872: journeys 115 / 2,181 / 3,
   JUMP 59 rows, 2,437, static 472. Build 15 on 872: journeys 114 / 2,156 / 3, JUMP 2,433. Build 14 on 872: journeys 113 / 2,145 / 3. Build 13 on 872: journeys 112 / 2,132 / 3. Build 12 on 872: journeys 111 / 2,114 / 3.
@@ -370,10 +384,10 @@ never takes a number from the master's sequence.
   (`(?:stroke|fill)="#5C6279"`), which the master passes unchanged; and since post-KYC build 10 three counts are the
   standalone's (58 JUMP rows after Welcome in the build 852 journey since build 11, 57 at build 10; 41 fields in rule 35
   of the build 854 journey; and Profile's three trays in the table of the build 869 journey), with a journey of its
-  own, "Post-KYC 10 and 11: the Profile section", and since builds 12 to 23 twelve more, "Post-KYC 12" to
-  "Post-KYC 23". Since build 18 the journey of master build 870 expects the second sentence of the tray Turn On
+  own, "Post-KYC 10 and 11: the Profile section", and since builds 12 to 24 thirteen more, "Post-KYC 12" to
+  "Post-KYC 24". Since build 18 the journey of master build 870 expects the second sentence of the tray Turn On
   Notifications as the standalone words it (`tray_pk` in `postkyc.py` changes it in Home, Verifying and Outcome).
-  Those three counts, that journey and the thirteen journeys fail on the master's `out/` until the section is merged, by design. Since build 12 the journey of
+  Those three counts, that journey and the fourteen journeys fail on the master's `out/` until the section is merged, by design. Since build 12 the journey of
   master build 872 lets one more board hold the words "Build ###" and "Compilación ###": the standalone's Profile,
   known by `data-pk-main`, for its version line; on the master's boards that check is as strict as before. In `render.js`: the pictures of the standalone's five placed drawings (Centro Histórico, surfer, Maquilishuat, Izalco, palm) and the option
   `scrollPk`. A note for any pass that adds a control: since master build 871 a click that is not on a `button`, `a`,
