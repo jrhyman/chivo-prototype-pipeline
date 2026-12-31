@@ -342,8 +342,11 @@ area opens scrolled to its end.
 Android" (17tn9eaezhv) hands to engineering as a zip, as it stands at prototype build 875: `README.md`, `src/`
 (`ChivoWelcome.tsx`, `timeline.ts`, `types.ts`, `index.ts` and the two player adapters), `assets/` (`chivo.mp4`, the
 clip, and `chivo.png`, its last frame) and `reference/` (the opening as it must look, ES and EN). To hand it over, copy
-the folder as `Chivo-React-Native-build-<n>` and zip that. The build 824 package (Dec 27, 2026) is the zip on that task;
-it was never in this repository.
+the folder as `Chivo-React-Native-build-<n>` and zip that. Since Dec 30, 2026, 11:44 PM ET that task
+carries it as Chivo-React-Native-build-875.zip, with a short description (what changed, why, what to do now) and a note to
+the owner. The build 824 package (Dec 27, 2026) is attached beside it and was never in this repository. A chat's workspace
+cannot upload a file to ClickUp unless the host mcp.clickup.com is allowed for it: Jeff attached both zips himself. In a
+ClickUp text, write a file name that ends in .zip as code: ClickUp turns a bare one into a link to a web address.
 
 What 875 changed against 824 is in the package's own README: no text follows the phone's text size
 (`allowFontScaling={false}` on every `Text`; Jeff, Dec 30, 2026), the gold is #F9AE00, Point of Sale is underlined, and
