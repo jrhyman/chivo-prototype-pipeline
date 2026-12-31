@@ -21,7 +21,7 @@ used=[
 (M+'idcheck_illus_alpha_tight@3x.png','ID card and magnifying glass','Hello (R1), Welcome Back (L1), and the identity check intro (P2, C1)'),
 (M+'verified_pocket_illus_alpha_tight@3x.png','Businessman putting his ID away','Your Identity Is Verified (P4, C3, R14, R15)'),
 (M+'error_illus_cloud_behind_alpha@3x.png','Waiting out the rain','Identity Check Unavailable (R11, R12, R13) and expired ID (R14, R15)'),   # since build 862 PIN reset and Change Number (P4, C3) show no expired-ID screen of their own
-(M+'izote_mirror_illus_alpha_tight@3x.png','Izote, the national flower','Politically Exposed Person (R18) and We’ve Updated Our Terms (L15)'),
+(M+'izote_mirror_illus_alpha_tight@3x.png','Izote, the national flower','We’ve Updated Our Terms (L15)'),   # until master build 875 also on Politically Exposed Person (R18), where the National Palace (N2) stands since build 876
 (M+'submitting_mirror_illus_alpha_tight@3x.png','Torogoz across the sun','Submitting Your Registration (R20), and Email Address (A10) in the post-KYC prototype'),
 (M+'ready_illus_alpha_tight@3x.png','The toast','Your Account Is Ready (R20)'),
 (M+'biometric_illus_alpha_tight@3x.png','One glance','Log In Faster Next Time (L5)'),
@@ -31,7 +31,9 @@ used=[
 # N drawings that are on a screen: code -> where. Their cards stand in "Used" after U1 to U11, in this order (the order of the screens in the app).
 # Jeff, Dec 30, 2026, 11:19 PM ET, told that the sheet still listed the palace and the surfer as not on a screen: "update the sheret please".
 # By then the post-KYC standalone (its build 23) also showed the tree, the palm and Izalco; the screens were read from its live boards.
-PLACED={2:'Post-KYC prototype: Home, while there are no transactions (L7)',117:'Post-KYC prototype: Settings (A2)',19:'Post-KYC prototype: More Information (A4)',
+# Dec 31, 2026, master build 876: the palace is on the master too, on Politically Exposed Person (Jeff, 10:08 AM ET: "Lets replace the PEP illustration with teh national palace."),
+# so a caption here can name a master screen as well: write the master's screen first, as the torogoz's caption does.
+PLACED={2:'Politically Exposed Person (R18), and Home, while there are no transactions (L7), in the post-KYC prototype',117:'Post-KYC prototype: Settings (A2)',19:'Post-KYC prototype: More Information (A4)',
         1:'Post-KYC prototype: ATMs (A5)',3:'Post-KYC prototype: Support (A9)'}
 ready=[
 (S+'IZALCO_up_alpha.png','Izalco volcano','Finished December 29'),(S+'CENTRO_HISTORICO_up_alpha.png','National Palace, San Salvador','Finished December 29'),
