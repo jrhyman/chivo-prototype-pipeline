@@ -25,7 +25,7 @@ import jumps as J            # the JUMP rows of the standalone's own boards
 
 PK, OUTPK, OUTPK_RIG = HERE + '/pk', HERE + '/outpk', HERE + '/outpk_rig'
 PK_BUILD = 30
-PK_STAMP = 'Dec 31, 2026 · 2:45 PM PT · 22:45 GMT'
+PK_STAMP = 'Dec 31, 2026 · 2:55 PM PT · 22:55 GMT'
 PK_DATE_EN, PK_DATE_ES = 'Dec 31, 2026', '31 dic 2026'
 PK_ARTIFACT = '50e41bd1-59eb-460f-98d7-05296156c9c5'   # the standalone: https://claude.ai/artifact/AzMEDNFMZrva7yXk97MBcp (a Design artifact, created Dec 29, 2026; its assets are copies of the master's, ids in pk/ids.json)
 PK_TITLE = 'Chivo 4.0 – Post-KYC prototype (standalone)'   # the artifact's title; canvas.json carries the same
