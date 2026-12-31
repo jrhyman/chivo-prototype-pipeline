@@ -19,6 +19,8 @@
 #   the sheet, whatever changed on its screen: the reviewers may have noted a number. A row that is new takes the next number after the last one
 #   ever used, and a text that left the standalone is listed under "retired" with its number, which is never given to another row. Use it
 #   from post-KYC build 21 on (that build reworded rows in the middle of the tab and took one text off a screen).
+#   A retired row stays on the sheet until Jeff says to delete it. Once it is deleted there, write the day into its entry under "retired" in
+#   the rows file, by hand, as "deleted": the entry is carried into every later rows file, and the report says from then on that the row is gone.
 # Output: out.json = {"build", "master", "header", "rows", "keys", "left_out", "report"} and the rows as <out>.csv beside it, which is
 #   the file the Sheet imports as a new tab. The columns are those of "New since sign-off", so the two tabs are reviewed the same way.
 #
@@ -205,7 +207,8 @@ def main():
             if o is None: report.append('new row #%d: %s | %s' % (r['num'], r['screens'], r['en'][:70]))
             elif (o[1], o[3], o[4], o[9] or '', o[10]) != (r['screens'], r['en'], r['es'], r['before'], r['state']):
                 report.append('row #%d changed: %s' % (r['num'], '; '.join('%s: %s -> %s' % (h, str(a)[:60], str(b)[:60]) for h, a, b in (('Screens', o[1], r['screens']), ('English', o[3], r['en']), ('Spanish', o[4], r['es']), ('Before', o[9] or '', r['before']), ('State', o[10], r['state'])) if a != b)))
-        for x in retired: report.append('retired #%d (no longer in the standalone since post-KYC %d): %s | %s' % (x['num'], x['left_at'], x['screens'], x['en'][:70]))
+        for x in retired: report.append('retired #%d (no longer in the standalone since post-KYC %d; %s): %s | %s' % (x['num'], x['left_at'],
+            'its row was deleted from the sheet, ' + x['deleted'] if x.get('deleted') else 'its row is still on the sheet, until Jeff says to delete it', x['screens'], x['en'][:70]))
     else:
         for i, r in enumerate(rows): r['num'] = i + 1
     typed = re.compile(r"^(?:[=+\-@'].*|[$€]?\d[\d.,:/ ]*%?|\d{1,4}[-/]\d{1,2}(?:[-/]\d{1,4})?|true|false|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* \d{1,4}(?:, \d{4})?)$", re.I)

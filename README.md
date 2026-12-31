@@ -313,7 +313,10 @@ Maquilishuat on Settings, the Izalco volcano on ATMs, the palm on Email Address 
 Conversion; More Information has none yet. To place another drawing: add it to `SET` in `pk/make_illus.py` and run it, upload the
 file to the standalone and put its md5 and asset id into `pk/ids.json`, add its line to `BLOBS` in `render.js`, and its md5 and
 slot to `ILLUS`. The sheet's rows keep their numbers from this build on: `sheet_rows.py` takes the rows of the last build
-(`pk/sheet/postkyc_<n>.json`) as its seventh argument.
+(`pk/sheet/postkyc_<n>.json`) as its seventh argument. A text that left the standalone is listed there under `retired` and keeps its
+row on the sheet until Jeff says to delete it. Number 30 ("Information", the heading of the box that Automatic Conversion lost in
+build 21) was deleted from the sheet on Dec 30, 2026 (Jeff: "delete it"; sheet revision 550): its entry in `postkyc_21.json` says so
+under `deleted`, written by hand, and the script's report repeats it. The tab has 82 rows since, numbered 1 to 83 without 30.
 
 Post-KYC build 22 (Dec 30, 2026): the Maquilishuat on Settings is the tree with the pink blossom, the master file on `main` since
 `e574f08`. Build 21 had placed the white tree, the file this branch still held. The one file
