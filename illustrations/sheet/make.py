@@ -33,7 +33,10 @@ used=[
 # By then the post-KYC standalone (its build 23) also showed the tree, the palm and Izalco; the screens were read from its live boards.
 # Dec 31, 2026, master build 876: the palace is on the master too, on Politically Exposed Person (Jeff, 10:08 AM ET: "Lets replace the PEP illustration with teh national palace."),
 # so a caption here can name a master screen as well: write the master's screen first, as the torogoz's caption does.
-PLACED={2:'Politically Exposed Person (R18), and Home, while there are no transactions (L7), in the post-KYC prototype',117:'Post-KYC prototype: Settings (A2)',19:'Post-KYC prototype: More Information (A4)',
+# Dec 31, 2026, post-KYC build 24: the palace and the tree changed places in the standalone (Jeff, 10:17 AM ET, told that a new user would see the
+# palace on PEP and again on Home minutes later: "for no transactions lets swap out the tree"). The tree is on Home while there are no transactions;
+# that Settings takes the palace in return is the illustrations chat's reading, so that no drawing shows twice after log in.
+PLACED={2:'Politically Exposed Person (R18), and Settings (A2) in the post-KYC prototype',117:'Post-KYC prototype: Home, while there are no transactions (L7)',19:'Post-KYC prototype: More Information (A4)',
         1:'Post-KYC prototype: ATMs (A5)',3:'Post-KYC prototype: Support (A9)'}
 ready=[
 (S+'IZALCO_up_alpha.png','Izalco volcano','Finished December 29'),(S+'CENTRO_HISTORICO_up_alpha.png','National Palace, San Salvador','Finished December 29'),
