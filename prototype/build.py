@@ -3899,7 +3899,7 @@ def small_phones_875(t, b):
 
 # ---- build number, change log, engineering copy ---------------------------------------------------
 BUILD = 876
-STAMP = 'Dec 31, 2026 · 7:13 AM PT · 15:13 GMT'
+STAMP = 'Dec 31, 2026 · 7:34 AM PT · 15:34 GMT'
 SYNC_EN = 'Dec 31, 2026'
 SYNC_ES = '31 dic 2026'
 SPLASH26 = True  # the 00D26 opening animation, prototype/splash26 (replaces SPLASH, the build 803 attempt)
